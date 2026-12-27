@@ -43,7 +43,7 @@
     <string name="ms_export_files">Export files</string>
     <string name="ms_follow_system">Follow system</string>
     <string name="ms_gitee_releases">Gitee releases</string>
-    <string name="ms_github">GitHub repository</string>
+    <string name="ms_repository">%1$s repository</string>
     <string name="ms_hide_details">Hide details</string>
     <string name="ms_home">Home</string>
     <string name="ms_language">Language</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">Turn off to collapse the bar as you scroll. Tap it to expand.</string>
     <string name="ms_fps_counter">FPS counter</string>
     <string name="ms_fps_counter_hint">Show frames rendered per second in MonetSU</string>
+    <string name="ms_hdr_settings">HDR settings</string>
+    <string name="ms_hdr_settings_hint">Adjust glass highlights, white thumbs, and option backgrounds</string>
     <string name="ms_hdr_glass">HDR glass highlights</string>
     <string name="ms_hdr_glass_hint">Brightens the glass edges and reflections while dragging the bottom bar slider</string>
     <string name="ms_hdr_unavailable">HDR highlights require a compatible display and Android 14 or later</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">Choose photo</string>
     <string name="ms_freeze_home_detail">Filter, freeze, or restore user and system apps</string>
     <string name="ms_about_author_detail">Visit the developer’s Coolapk profile</string>
-    <string name="ms_about_github_detail">Browse source code, releases, and issue reports</string>
+    <string name="ms_about_repository_detail">Browse source code, releases, and issue reports</string>
     <string name="ms_tools_addons">ADB modules</string>
     <string name="ms_tools_addons_tab">Modules</string>
     <string name="ms_tools_terminal">Terminal</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">Clear search</string>
     <string name="ms_accent_color">Accent color</string>
     <string name="ms_accent_hint">Customize buttons, links and selected items</string>
+    <string name="ms_bold_text">Bold text</string>
+    <string name="ms_bold_text_hint">Use heavier text in MonetSU</string>
     <string name="ms_track_color">Slider and switch color</string>
     <string name="ms_track_color_hint">Set the slider fill and the color of switches when on</string>
     <string name="ms_accent_hex_hint">Choose a color or enter a six-digit hex value</string>

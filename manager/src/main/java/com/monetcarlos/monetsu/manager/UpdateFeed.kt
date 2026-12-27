@@ -9,7 +9,8 @@ internal enum class UpdateChannel(val label: String, val origin: String, val rep
     GITEE("Gitee", "https://gitee.com", "monetcarlos/monetsu", "https://gitee.com/api/v5"),
     GITHUB("GitHub", "https://github.com", "monetcarlos2026/MonetSU", "https://api.github.com");
 
-    val releases get() = "$origin/$repo/releases"
+    val repositoryUrl get() = "$origin/$repo"
+    val releases get() = "$repositoryUrl/releases"
     val latestApi get() = "$api/repos/$repo/releases/latest"
 }
 

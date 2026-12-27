@@ -43,7 +43,7 @@
     <string name="ms_export_files">Экспортировать файлы</string>
     <string name="ms_follow_system">Как в системе</string>
     <string name="ms_gitee_releases">Релизы на Gitee</string>
-    <string name="ms_github">Репозиторий GitHub</string>
+    <string name="ms_repository">Репозиторий %1$s</string>
     <string name="ms_hide_details">Скрыть подробности</string>
     <string name="ms_home">Главная</string>
     <string name="ms_language">Язык</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">Если отключить, панель сворачивается при прокрутке. Коснитесь её, чтобы развернуть.</string>
     <string name="ms_fps_counter">Счётчик FPS</string>
     <string name="ms_fps_counter_hint">Показывать число кадров в секунду в MonetSU вверху экрана</string>
+    <string name="ms_hdr_settings">Настройки HDR</string>
+    <string name="ms_hdr_settings_hint">Настройте блики на стекле, белые ползунки и фон параметров</string>
     <string name="ms_hdr_glass">HDR-блики на стекле</string>
     <string name="ms_hdr_glass_hint">При перетаскивании ползунка нижней панели края стекла и отражения становятся ярче</string>
     <string name="ms_hdr_unavailable">Для HDR-бликов нужен совместимый дисплей и Android 14 или новее</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">Выбрать фото</string>
     <string name="ms_freeze_home_detail">Фильтрация, заморозка и восстановление пользовательских и системных приложений</string>
     <string name="ms_about_author_detail">Открыть профиль разработчика в Coolapk</string>
-    <string name="ms_about_github_detail">Исходный код, релизы и сообщения об ошибках</string>
+    <string name="ms_about_repository_detail">Исходный код, релизы и сообщения об ошибках</string>
     <string name="ms_tools_addons">Модули ADB</string>
     <string name="ms_tools_addons_tab">Модули</string>
     <string name="ms_tools_terminal">Терминал</string>
@@ -459,6 +461,8 @@
     <string name="ms_clear_search">Очистить поиск</string>
     <string name="ms_accent_color">Цвет акцента</string>
     <string name="ms_accent_hint">Настройте цвет кнопок, ссылок и выбранных элементов</string>
+    <string name="ms_bold_text">Жирный шрифт</string>
+    <string name="ms_bold_text_hint">Использовать более жирный шрифт в MonetSU</string>
     <string name="ms_track_color">Цвет ползунков и переключателей</string>
     <string name="ms_track_color_hint">Выберите цвет заполненной части шкалы и включённых переключателей</string>
     <string name="ms_accent_hex_hint">Выберите цвет или введите шестизначный HEX-код</string>

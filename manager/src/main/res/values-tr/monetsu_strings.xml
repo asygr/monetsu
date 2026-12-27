@@ -43,7 +43,7 @@
     <string name="ms_export_files">Dosyaları dışa aktar</string>
     <string name="ms_follow_system">Sistemi izle</string>
     <string name="ms_gitee_releases">Gitee sürümleri</string>
-    <string name="ms_github">GitHub deposu</string>
+    <string name="ms_repository">%1$s deposu</string>
     <string name="ms_hide_details">Ayrıntıları gizle</string>
     <string name="ms_home">Ana sayfa</string>
     <string name="ms_language">Dil</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">Kapatıldığında kaydırırken çubuk daralır. Genişletmek için çubuğa dokunun.</string>
     <string name="ms_fps_counter">FPS sayacı</string>
     <string name="ms_fps_counter_hint">MonetSU tarafından saniyede çizilen kare sayısını ekranın üstünde göster</string>
+    <string name="ms_hdr_settings">HDR ayarları</string>
+    <string name="ms_hdr_settings_hint">Cam parlamalarını, beyaz kaydırma düğmelerini ve seçenek arka planlarını ayarlayın</string>
     <string name="ms_hdr_glass">HDR cam vurguları</string>
     <string name="ms_hdr_glass_hint">Alt çubuk kaydırıcısı sürüklenirken cam kenarlarını ve yansımaları aydınlatır</string>
     <string name="ms_hdr_unavailable">HDR vurguları için uyumlu bir ekran ve Android 14 veya üzeri gerekir</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">Fotoğraf seç</string>
     <string name="ms_freeze_home_detail">Kullanıcı ve sistem uygulamalarını filtrele, dondur veya geri yükle</string>
     <string name="ms_about_author_detail">Geliştiricinin Coolapk profilini ziyaret et</string>
-    <string name="ms_about_github_detail">Kaynak kodunu, sürümleri ve sorun bildirimlerini görüntüle</string>
+    <string name="ms_about_repository_detail">Kaynak kodunu, sürümleri ve sorun bildirimlerini görüntüle</string>
     <string name="ms_tools_addons">ADB modülleri</string>
     <string name="ms_tools_addons_tab">Modüller</string>
     <string name="ms_tools_terminal">Terminal</string>
@@ -456,6 +458,8 @@
     <string name="ms_clear_search">Arama metnini temizle</string>
     <string name="ms_accent_color">Vurgu rengi</string>
     <string name="ms_accent_hint">Düğmelerin, bağlantıların ve seçili öğelerin rengini özelleştirin</string>
+    <string name="ms_bold_text">Kalın metin</string>
+    <string name="ms_bold_text_hint">MonetSU içinde daha kalın yazı kullan</string>
     <string name="ms_track_color">Kaydırıcı ve anahtar rengi</string>
     <string name="ms_track_color_hint">Kaydırıcıların dolu kısmı ve açık anahtarlar için renk seçin</string>
     <string name="ms_accent_hex_hint">Bir renk seçin veya altı basamaklı onaltılık kod girin</string>

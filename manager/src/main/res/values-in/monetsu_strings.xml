@@ -43,7 +43,7 @@
     <string name="ms_export_files">Ekspor file</string>
     <string name="ms_follow_system">Ikuti sistem</string>
     <string name="ms_gitee_releases">Rilis Gitee</string>
-    <string name="ms_github">Repositori GitHub</string>
+    <string name="ms_repository">Repositori %1$s</string>
     <string name="ms_hide_details">Sembunyikan detail</string>
     <string name="ms_home">Beranda</string>
     <string name="ms_language">Bahasa</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">Jika dinonaktifkan, bilah akan mengecil saat menggulir. Ketuk untuk memperluas.</string>
     <string name="ms_fps_counter">Penghitung FPS</string>
     <string name="ms_fps_counter_hint">Tampilkan jumlah bingkai per detik yang dirender MonetSU di bagian atas layar</string>
+    <string name="ms_hdr_settings">Pengaturan HDR</string>
+    <string name="ms_hdr_settings_hint">Atur kilau kaca, kenop putih, dan latar opsi</string>
     <string name="ms_hdr_glass">Sorotan kaca HDR</string>
     <string name="ms_hdr_glass_hint">Mencerahkan tepi kaca dan pantulan saat penggeser bilah bawah digeser</string>
     <string name="ms_hdr_unavailable">Sorotan HDR memerlukan layar yang kompatibel dan Android 14 atau lebih baru</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">Pilih foto</string>
     <string name="ms_freeze_home_detail">Filter, bekukan, atau pulihkan aplikasi pengguna dan sistem</string>
     <string name="ms_about_author_detail">Kunjungi profil pengembang di Coolapk</string>
-    <string name="ms_about_github_detail">Lihat kode sumber, rilis, dan laporan masalah</string>
+    <string name="ms_about_repository_detail">Lihat kode sumber, rilis, dan laporan masalah</string>
     <string name="ms_tools_addons">Modul ADB</string>
     <string name="ms_tools_addons_tab">Modul</string>
     <string name="ms_tools_terminal">Terminal</string>
@@ -456,6 +458,8 @@
     <string name="ms_clear_search">Hapus teks pencarian</string>
     <string name="ms_accent_color">Warna aksen</string>
     <string name="ms_accent_hint">Sesuaikan warna tombol, tautan, dan pilihan</string>
+    <string name="ms_bold_text">Teks tebal</string>
+    <string name="ms_bold_text_hint">Gunakan teks tebal di MonetSU</string>
     <string name="ms_track_color">Warna penggeser dan sakelar</string>
     <string name="ms_track_color_hint">Atur warna bagian penggeser yang terisi dan sakelar yang aktif</string>
     <string name="ms_accent_hex_hint">Pilih warna atau masukkan kode heksadesimal enam digit</string>

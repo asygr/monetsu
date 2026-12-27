@@ -43,7 +43,7 @@
     <string name="ms_export_files">फ़ाइलें निर्यात करें</string>
     <string name="ms_follow_system">सिस्टम के अनुसार</string>
     <string name="ms_gitee_releases">Gitee रिलीज़</string>
-    <string name="ms_github">GitHub रिपॉज़िटरी</string>
+    <string name="ms_repository">%1$s रिपॉज़िटरी</string>
     <string name="ms_hide_details">विवरण छिपाएँ</string>
     <string name="ms_home">होम</string>
     <string name="ms_language">भाषा</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">बंद करने पर स्क्रॉल करते समय बार सिमट जाता है। खोलने के लिए उस पर टैप करें।</string>
     <string name="ms_fps_counter">FPS काउंटर</string>
     <string name="ms_fps_counter_hint">MonetSU में प्रति सेकंड बने फ़्रेम की संख्या स्क्रीन के ऊपर दिखाएँ</string>
+    <string name="ms_hdr_settings">HDR सेटिंग</string>
+    <string name="ms_hdr_settings_hint">ग्लास हाइलाइट, सफ़ेद स्लाइडर नॉब और विकल्पों की पृष्ठभूमि बदलें</string>
     <string name="ms_hdr_glass">HDR ग्लास हाइलाइट</string>
     <string name="ms_hdr_glass_hint">निचली बार के स्लाइडर को खिसकाते समय ग्लास के किनारों और प्रतिबिंब को चमकीला बनाता है</string>
     <string name="ms_hdr_unavailable">HDR हाइलाइट के लिए संगत डिस्प्ले और Android 14 या बाद के संस्करण की आवश्यकता है</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">फ़ोटो चुनें</string>
     <string name="ms_freeze_home_detail">यूज़र और सिस्टम ऐप्स फ़िल्टर, फ़्रीज़ या बहाल करें</string>
     <string name="ms_about_author_detail">डेवलपर की Coolapk प्रोफ़ाइल देखें</string>
-    <string name="ms_about_github_detail">सोर्स कोड, रिलीज़ और समस्या रिपोर्ट देखें</string>
+    <string name="ms_about_repository_detail">सोर्स कोड, रिलीज़ और समस्या रिपोर्ट देखें</string>
     <string name="ms_tools_addons">ADB मॉड्यूल</string>
     <string name="ms_tools_addons_tab">मॉड्यूल</string>
     <string name="ms_tools_terminal">टर्मिनल</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">खोज साफ़ करें</string>
     <string name="ms_accent_color">एक्सेंट रंग</string>
     <string name="ms_accent_hint">बटन, लिंक और चुने हुए आइटम का रंग कस्टमाइज़ करें</string>
+    <string name="ms_bold_text">मोटा टेक्स्ट</string>
+    <string name="ms_bold_text_hint">MonetSU में मोटा फ़ॉन्ट इस्तेमाल करें</string>
     <string name="ms_track_color">स्लाइडर और स्विच का रंग</string>
     <string name="ms_track_color_hint">स्लाइडर के भरे हुए हिस्से और चालू स्विच का रंग चुनें</string>
     <string name="ms_accent_hex_hint">रंग चुनें या छह अंकों का हेक्स मान डालें</string>

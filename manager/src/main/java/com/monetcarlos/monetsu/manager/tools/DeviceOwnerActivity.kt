@@ -58,7 +58,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                 val detail = if (selected == Owner.DEVICE) R.string.ms_device_owner_scope
                     else R.string.ms_profile_owner_scope
                 Block {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Label(stringResource(selected.label), 18, weight = FontWeight.SemiBold)
                         Label(owner ?: stringResource(if (ordinaryAdmin) R.string.ms_owner_admin_only
                             else R.string.ms_device_owner_none), 15)
@@ -67,7 +67,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                 }
                 if (isOwner && adminActive && !removing) {
                     Block {
-                        Row(Modifier.fillMaxWidth().padding(16.dp),
+                        Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp),
                             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Label(stringResource(R.string.ms_dhizuku_bridge), 17, weight = FontWeight.SemiBold)
@@ -80,12 +80,12 @@ class DeviceOwnerActivity : SubpageActivity() {
                     }
                 }
                 if (removing) {
-                    Label(stringResource(R.string.ms_owner_removing), 15, muted())
+                    OptionNote(stringResource(R.string.ms_owner_removing), 15)
                 } else if (managedOwner) {
-                    Label(stringResource(R.string.ms_owner_managed_profile_notice), 14, muted())
+                    OptionNote(stringResource(R.string.ms_owner_managed_profile_notice))
                 } else if (isOwner || ordinaryAdmin) {
                     Block {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Label(stringResource(R.string.ms_owner_remove), 18, weight = FontWeight.SemiBold)
                             Label(stringResource(R.string.ms_owner_remove_detail), 14, muted())
                             Action(stringResource(R.string.ms_owner_remove), Modifier.fillMaxWidth(), danger = true) {
@@ -96,8 +96,8 @@ class DeviceOwnerActivity : SubpageActivity() {
                 } else if (owner == null) {
                     val operation = if (selected == Owner.DEVICE) "set-device-owner" else "set-profile-owner"
                     val command = "adb shell dpm $operation " + DhizukuBridge.admin(this@DeviceOwnerActivity).flattenToShortString()
-                    Label(stringResource(R.string.ms_dhizuku_owner_required), 14, muted())
-                    Label(stringResource(R.string.ms_owner_provision_notice), 14, muted())
+                    OptionNote(stringResource(R.string.ms_dhizuku_owner_required))
+                    OptionNote(stringResource(R.string.ms_owner_provision_notice))
                     Label(command, 14, accent())
                     Action(stringResource(R.string.ms_copy_command), Modifier.fillMaxWidth()) {
                         getSystemService(ClipboardManager::class.java).setPrimaryClip(

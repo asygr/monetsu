@@ -25,9 +25,9 @@ class AutomationActivity : SubpageActivity() {
             var action by remember { mutableStateOf(ServiceAction.START) }
             var chooseAction by remember { mutableStateOf(false) }
             Page(stringResource(R.string.ms_automation), ::returnToParent) {
-                Label(stringResource(R.string.ms_automation_hint), 15, muted())
+                OptionNote(stringResource(R.string.ms_automation_hint), 15)
                 Block {
-                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Label(stringResource(R.string.ms_automation_enable), 17, modifier = Modifier.weight(1f))
                         Switch(enabled, stringResource(R.string.ms_automation_enable), optimistic = false) { value ->
                             identity.run {

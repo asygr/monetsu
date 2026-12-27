@@ -35,7 +35,7 @@ internal object SettingsBackup {
         MonetSUSettings.HDR_DOCK_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS,
     )
     private val boolKeys = setOf(
-        InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.FPS,
+        InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS,
         MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_SLIDERS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
         MonetSUSettings.HIDE_FROM_RECENTS, "runtime_logging_enabled", UpdateFeed.AUTO,
     )

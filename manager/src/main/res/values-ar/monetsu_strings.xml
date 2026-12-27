@@ -43,7 +43,7 @@
     <string name="ms_export_files">تصدير الملفات</string>
     <string name="ms_follow_system">اتباع النظام</string>
     <string name="ms_gitee_releases">إصدارات Gitee</string>
-    <string name="ms_github">مستودع GitHub</string>
+    <string name="ms_repository">مستودع %1$s</string>
     <string name="ms_hide_details">إخفاء التفاصيل</string>
     <string name="ms_home">الرئيسية</string>
     <string name="ms_language">اللغة</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">عند التعطيل، يتقلص الشريط أثناء التمرير. اضغط عليه لتوسيعه.</string>
     <string name="ms_fps_counter">عدّاد الإطارات (FPS)</string>
     <string name="ms_fps_counter_hint">عرض عدد الإطارات التي يرسمها MonetSU في الثانية أعلى الشاشة</string>
+    <string name="ms_hdr_settings">إعدادات HDR</string>
+    <string name="ms_hdr_settings_hint">ضبط لمعان الزجاج وأزرار التمرير البيضاء وخلفيات الخيارات</string>
     <string name="ms_hdr_glass">لمعان الزجاج بتقنية HDR</string>
     <string name="ms_hdr_glass_hint">يزيد إضاءة الحواف الزجاجية والانعكاسات عند سحب شريط التمرير السفلي</string>
     <string name="ms_hdr_unavailable">يتطلب لمعان HDR شاشة متوافقة وإصدار Android 14 أو أحدث</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">اختيار صورة</string>
     <string name="ms_freeze_home_detail">تصفية تطبيقات المستخدم والنظام أو تجميدها أو استعادتها</string>
     <string name="ms_about_author_detail">زيارة صفحة المطوّر على Coolapk</string>
-    <string name="ms_about_github_detail">تصفح الشفرة المصدرية والإصدارات وبلاغات المشاكل</string>
+    <string name="ms_about_repository_detail">تصفح الشفرة المصدرية والإصدارات وبلاغات المشاكل</string>
     <string name="ms_tools_addons">وحدات ADB</string>
     <string name="ms_tools_addons_tab">الوحدات</string>
     <string name="ms_tools_terminal">الطرفية</string>
@@ -456,6 +458,8 @@
     <string name="ms_clear_search">مسح نص البحث</string>
     <string name="ms_accent_color">لون التمييز</string>
     <string name="ms_accent_hint">خصّص لون الأزرار والروابط والعناصر المحددة</string>
+    <string name="ms_bold_text">نص عريض</string>
+    <string name="ms_bold_text_hint">استخدام خط عريض في MonetSU</string>
     <string name="ms_track_color">لون أشرطة التمرير والمفاتيح</string>
     <string name="ms_track_color_hint">اختر لون الجزء الممتلئ من شريط التمرير والمفاتيح عند تشغيلها</string>
     <string name="ms_accent_hex_hint">اختر لونًا أو أدخل رمزًا سداسيًا من ست خانات</string>

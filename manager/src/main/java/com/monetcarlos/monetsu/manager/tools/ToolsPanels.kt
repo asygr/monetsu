@@ -87,10 +87,10 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     terminal.clear()
                 }
             }
-            if (adb) Label(stringResource(R.string.ms_tools_local_adb_hint), 14, muted())
-            else if (!shellAvailable) Label(stringResource(R.string.ms_tools_need_adb), 14, muted())
+            if (adb) OptionNote(stringResource(R.string.ms_tools_local_adb_hint))
+            else if (!shellAvailable) OptionNote(stringResource(R.string.ms_tools_need_adb))
             Block {
-                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Label(stringResource(R.string.ms_tools_command), 16, weight = FontWeight.SemiBold)
                     var editor by remember(terminalMode) { mutableStateOf(TextFieldValue(command)) }
                     InputFrame {
@@ -479,7 +479,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     @Composable
     private fun OutputPanel(session: ShellSession) {
         Block {
-            Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Label(stringResource(R.string.ms_tools_output), 16, weight = FontWeight.SemiBold)
                 when {
                     session.active -> Label(stringResource(R.string.ms_tools_running), 14, muted())

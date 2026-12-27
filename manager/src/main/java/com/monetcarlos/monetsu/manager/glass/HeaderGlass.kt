@@ -1,5 +1,6 @@
 package com.monetcarlos.monetsu.manager.glass
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -68,7 +69,15 @@ internal fun Modifier.headerGlass(
             }
         },
         onDrawSurface = { drawRect(tint, alpha = opacity) },
-    ).drawWithCache {
+    )
+}
+
+// Both the SDR reflection and the gain map must go dark at the same endpoint.
+// Attach after the remembered optical material to avoid rebuilding it on a drag.
+@Composable
+internal fun Modifier.headerFinish(shape: () -> Shape, dark: Boolean): Modifier {
+    val hdr = LocalGlassHdr.current
+    return drawWithCache {
         val path = Path().apply { addOutline(shape().createOutline(size, layoutDirection, this@drawWithCache)) }
         val bounds = path.getBounds()
         if (bounds.isEmpty) return@drawWithCache onDrawBehind {}
@@ -77,17 +86,17 @@ internal fun Modifier.headerGlass(
         val base = Color.Black.copy(alpha = if (dark) .32f else .10f)
         val line = Brush.verticalGradient(0f to base, .15f to base, .40f to side, .60f to side,
             .85f to base, 1f to base, startY = bounds.top, endY = bounds.bottom)
-        val crest = Color.White.copy(alpha = if (dark) .18f else .25f)
-        val sheen = Brush.verticalGradient(0f to crest, .12f to crest.copy(alpha = .08f),
-            .35f to Color.Transparent, .65f to Color.Transparent, .88f to crest.copy(alpha = .08f),
+        val crest = Color.White.copy(alpha = if (dark) .27f else .92f)
+        val sheen = Brush.verticalGradient(0f to crest, .12f to crest.copy(alpha = crest.alpha * .32f),
+            .35f to Color.Transparent, .65f to Color.Transparent, .88f to crest.copy(alpha = crest.alpha * .32f),
             1f to crest, startY = bounds.top, endY = bounds.bottom)
         // A diffuse lift inside each face stays separate from the adjustable HDR rim.
         // Use the same vertical profile for circles, long capsules and their shared neck.
         val lift = if (dark) .038f else .22f
         val face = Brush.verticalGradient(
-            0f to Color.White.copy(alpha = lift * .48f),
+            0f to Color.Transparent,
             .46f to Color.White.copy(alpha = lift),
-            1f to Color.White.copy(alpha = lift * .62f),
+            1f to Color.Transparent,
             startY = bounds.top, endY = bounds.bottom,
         )
         val stroke = Stroke(1.dp.toPx())
@@ -95,11 +104,14 @@ internal fun Modifier.headerGlass(
         onDrawBehind {
             clipPath(path) {
                 drawPath(path, face)
-                drawPath(path, sheen, style = reflection, blendMode = BlendMode.Plus)
+                if (hdr != null && hdr.highlightsEnabled) {
+                    val strength = hdr.headerEdge.fraction
+                    if (strength > 0f) drawPath(path, sheen, alpha = strength, style = reflection)
+                }
                 drawPath(path, line, style = stroke)
             }
         }
-    }
+    }.monetGlassHighlight(HdrSurface.Header, contour = shape)
 }
 
 /** The rim is part of the moving button, so no border is left behind when it lifts. */

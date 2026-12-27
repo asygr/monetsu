@@ -38,7 +38,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
-import io.github.neoruaa.glasmio.scaffold.glasmioNavigationScrollHint
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -139,7 +138,6 @@ private enum class Appearance(@StringRes val label: Int, val nightMode: Int) {
 }
 
 private const val SERVICE_SUBJECT_GENDER_KEY = "service_subject_gender"
-private const val HIDDEN_DOCK_TABS_KEY = "hidden_dock_tabs"
 private const val FIRST_OPENED_AT_KEY = "first_opened_at"
 private const val MILLIS_PER_DAY = 86_400_000L
 
@@ -235,6 +233,13 @@ class MainActivity : LocalizedActivity() {
         }
     private val backupSettings = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) recreate()
+    }
+
+    private val hdrSettings = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val target = result.data?.getIntExtra(HdrSettingsActivity.EXTRA_PAGE, -1)
+            DockTab.entries.firstOrNull { it.page == target }?.let { tab = it.page }
+        }
     }
 
     private val modulePicker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -560,9 +565,6 @@ class MainActivity : LocalizedActivity() {
             R.string.ms_tools_modules_hint, R.string.ms_guide_terminal)
         val lists = titles.map { rememberLazyListState() }
         val shellAvailable = service?.uid == SHELL_UID
-        val dockTabs = remember(hiddenDockTabs) {
-            DockTab.entries.filter { it == DockTab.SETTINGS || it.name !in hiddenDockTabs }
-        }
         LaunchedEffect(tab) {
             if (tab == DockTab.SETTINGS.page && !cacheClearing) {
                 cacheUsage = withContext(Dispatchers.IO) { AppCache.scan(this@MainActivity) }
@@ -630,11 +632,10 @@ class MainActivity : LocalizedActivity() {
                     }
                 },
                 dock = { backdrop, bottom ->
-                    Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
-                        Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(dockScroll.scrollHintProgress)
-                        .padding(bottom = bottom + 12.dp)
-                        .widthIn(max = (dockTabs.size * 79).coerceAtLeast(96).dp)
-                        .fillMaxWidth(.94f))
+                    PageDock(tab, hiddenDockTabs, backdrop, dockScroll, bottom) {
+                        tab = it
+                        if (it != DockTab.APPS.page) selection = null
+                    }
                 }
             ) { top, bottom ->
                 Crossfade(tab, label = "tabs") { page ->
@@ -646,7 +647,7 @@ class MainActivity : LocalizedActivity() {
                         when (page) {
                             0 -> item { Home() }
                             1 -> apps()
-                            2 -> item { Preferences(dockScroll::expand) }
+                            2 -> item { Preferences() }
                             3 -> with(tools) {
                                 Modules(shellAvailable = shellAvailable, serviceRunning = service != null) {
                                     identity.run {
@@ -1549,7 +1550,7 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    @Composable private fun Preferences(expandDock: () -> Unit) {
+    @Composable private fun Preferences() {
         var recovery by remember { mutableStateOf(ServiceRecovery.isEnabled()) }
         var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
         var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
@@ -1576,7 +1577,7 @@ class MainActivity : LocalizedActivity() {
             setting(
                 R.string.ms_appearance, R.string.ms_settings_appearance_hint, appearance.label,
                 R.string.ms_accent_color, R.string.ms_accent_hint,
-                R.string.ms_track_color, R.string.ms_track_color_hint,
+                R.string.ms_track_color, R.string.ms_track_color_hint, R.string.ms_bold_text, R.string.ms_bold_text_hint,
                 extra = AccentPreference.entries.joinToString(" ") { it.hex.orEmpty() },
             ) {
                 Line(stringResource(R.string.ms_appearance), stringResource(R.string.ms_settings_appearance_hint),
@@ -1586,13 +1587,11 @@ class MainActivity : LocalizedActivity() {
                 Line(stringResource(R.string.ms_app_icon), stringResource(R.string.ms_settings_app_icon_hint),
                     value = stringResource(iconStyle.label)) { openSheet(Sheet.APP_ICON) }
             }
-            setting(R.string.ms_dock_tabs, R.string.ms_settings_dock_tabs_hint) {
+            setting(R.string.ms_dock_tabs, R.string.ms_settings_dock_tabs_hint,
+                R.string.ms_expand_dock, R.string.ms_expand_dock_hint) {
                 Line(stringResource(R.string.ms_dock_tabs), stringResource(R.string.ms_settings_dock_tabs_hint)) {
                     openSheet(Sheet.DOCK_TABS)
                 }
-            }
-            setting(R.string.ms_expand_dock, R.string.ms_expand_dock_hint) {
-                PreferenceFlag(InterfaceSettings.EXPAND, true, R.string.ms_expand_dock, R.string.ms_expand_dock_hint)
             }
             setting(R.string.ms_language, R.string.ms_settings_language_hint, extra = AppLanguage.current(this@MainActivity).displayName(getString(R.string.ms_follow_system))) {
                 val language = AppLanguage.current(this@MainActivity)
@@ -1623,34 +1622,15 @@ class MainActivity : LocalizedActivity() {
                 PreferenceFlag(InterfaceSettings.REDUCE, false, R.string.ms_reduce_transparency,
                     R.string.ms_reduce_transparency_hint, hdr::applyPreferences)
             }
-            setting(R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint) {
-                PreferenceFlag(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true, R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, hdr::applyPreferences)
-            }
-            setting(R.string.ms_hdr_button_brightness) {
-                HdrBrightnessSetting(stringResource(R.string.ms_hdr_button_brightness), hdr.buttons, hdr.highlightsEnabled)
-            }
-            setting(R.string.ms_hdr_header_brightness) {
-                HdrBrightnessSetting(stringResource(R.string.ms_hdr_header_brightness), hdr.header, hdr.highlightsEnabled)
-            }
-            setting(R.string.ms_hdr_header_edge_brightness) {
-                HdrBrightnessSetting(stringResource(R.string.ms_hdr_header_edge_brightness), hdr.headerEdge, hdr.highlightsEnabled)
-            }
-            setting(R.string.ms_hdr_dock_brightness) {
-                HdrBrightnessSetting(stringResource(R.string.ms_hdr_dock_brightness), hdr.dock, hdr.highlightsEnabled, expandDock)
-            }
-            setting(R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint) {
-                PreferenceFlag(MonetSUSettings.HDR_SLIDERS, MonetSUSettings.DEFAULT_HDR_SLIDERS,
-                    R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint, hdr::applyPreferences)
-            }
-            setting(R.string.ms_hdr_slider_brightness) {
-                HdrBrightnessSetting(stringResource(R.string.ms_hdr_slider_brightness), hdr.slider, hdr.slidersEnabled)
-            }
-            setting(R.string.ms_hdr_options, R.string.ms_hdr_options_hint) {
-                PreferenceFlag(MonetSUSettings.HDR_OPTION_BACKGROUNDS, MonetSUSettings.DEFAULT_HDR_OPTION_BACKGROUNDS,
-                    R.string.ms_hdr_options, R.string.ms_hdr_options_hint, hdr::applyPreferences)
-                if (!hdr.supported()) {
-                    Label(stringResource(R.string.ms_hdr_unavailable), 13, muted(),
-                        modifier = Modifier.padding(start = ListRowInset, end = ListRowInset, bottom = 16.dp))
+            setting(
+                R.string.ms_hdr_settings, R.string.ms_hdr_settings_hint,
+                R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, R.string.ms_hdr_button_brightness,
+                R.string.ms_hdr_header_brightness, R.string.ms_hdr_header_edge_brightness,
+                R.string.ms_hdr_dock_brightness, R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint,
+                R.string.ms_hdr_slider_brightness, R.string.ms_hdr_options, R.string.ms_hdr_options_hint,
+            ) {
+                Line(stringResource(R.string.ms_hdr_settings), stringResource(R.string.ms_hdr_settings_hint)) {
+                    hdrSettings.launch(Intent(this@MainActivity, HdrSettingsActivity::class.java))
                 }
             }
         }
@@ -2000,23 +1980,6 @@ class MainActivity : LocalizedActivity() {
     }
 
     @Composable
-    private fun PreferenceFlag(
-        key: String,
-        defaultValue: Boolean,
-        @StringRes title: Int,
-        @StringRes hint: Int,
-        onChanged: () -> Unit = {},
-    ) {
-        val preferences = MonetSUSettings.getPreferences()
-        var enabled by remember(key) { mutableStateOf(preferences.getBoolean(key, defaultValue)) }
-        PreferenceSwitch(title, hint, enabled) { value ->
-            preferences.edit().putBoolean(key, value).apply()
-            enabled = value
-            onChanged()
-        }
-    }
-
-    @Composable
     private fun AppScopeSelector() {
         SegmentedOptions(AppScope.entries, appScope, { stringResource(it.label) }) { scope ->
             if (scope != appScope) {
@@ -2346,12 +2309,12 @@ class MainActivity : LocalizedActivity() {
         catch(e:ActivityNotFoundException) { toast(getString(R.string.ms_enable_developer)) }
     }
 
-    @Composable private fun RepositoryLink(inLicenses: Boolean = false) {
-        val repository = stringResource(R.string.ms_github)
+    @Composable private fun RepositoryLink(channel: UpdateChannel, inLicenses: Boolean = false) {
+        val repository = stringResource(R.string.ms_repository, channel.label)
         val title = if (inLicenses) stringResource(R.string.app_name) else repository
-        val description = if (inLicenses) repository else stringResource(R.string.ms_about_github_detail)
+        val description = if (inLicenses) repository else stringResource(R.string.ms_about_repository_detail)
         Line(title, description, leading = { Glyph("code", accent()) }) {
-            openWebLink(android.net.Uri.parse("https://github.com/monetcarlos2026/MonetSU"), title)
+            openWebLink(android.net.Uri.parse(channel.repositoryUrl), title)
         }
     }
 
@@ -2513,7 +2476,7 @@ class MainActivity : LocalizedActivity() {
                                 BootStartupJob.setMode(this@MainActivity, mode)
                                 bootMode = mode
                             }
-                            Label(stringResource(bootMode.hint), 15, muted())
+                            OptionNote(stringResource(bootMode.hint), 15)
                         }
                         Sheet.APP_ACCESS -> page.app?.let { AppAccessOptions(it, close) }
                         Sheet.AUTHORIZATION_DIAGNOSTICS -> page.app?.let { AuthorizationDiagnostics(it) }
@@ -2612,6 +2575,8 @@ class MainActivity : LocalizedActivity() {
                                     trailing = { AccentSample(trackColor()) }) {
                                     openSheet(Sheet.TRACK_COLOR)
                                 }
+                                Rule()
+                                PreferenceFlag(InterfaceSettings.BOLD_TEXT, false, R.string.ms_bold_text, R.string.ms_bold_text_hint)
                             }
                         }
                         Sheet.ACCENT_COLOR -> AccentColorOptions(AccentPreference.Interface, close)
@@ -2625,7 +2590,7 @@ class MainActivity : LocalizedActivity() {
                         }
                         Sheet.INITIAL_GENDER, Sheet.SERVICE_SUBJECT_GENDER -> {
                             if (current == Sheet.INITIAL_GENDER) {
-                                Label(stringResource(R.string.ms_gender_first_hint), 15, muted())
+                                OptionNote(stringResource(R.string.ms_gender_first_hint), 15)
                             }
                             ChoiceOptions(ServiceSubjectGender.entries, serviceSubjectGender,
                                 label = { stringResource(it.label) }
@@ -2635,6 +2600,9 @@ class MainActivity : LocalizedActivity() {
                             }
                         }
                         Sheet.DOCK_TABS -> {
+                            Block {
+                                PreferenceFlag(InterfaceSettings.EXPAND, true, R.string.ms_expand_dock, R.string.ms_expand_dock_hint)
+                            }
                             Block {
                                 DockTab.entries.filter { it != DockTab.SETTINGS }.forEachIndexed { index, item ->
                                     if (index > 0) Rule()
@@ -2652,7 +2620,7 @@ class MainActivity : LocalizedActivity() {
                                     }
                                 }
                             }
-                            Label(stringResource(R.string.ms_dock_tabs_settings_hint), 14, muted())
+                            OptionNote(stringResource(R.string.ms_dock_tabs_settings_hint))
                         }
                         Sheet.CLEAR_CACHE -> {
                             Label(cacheSizeLabel(), 22, weight = FontWeight.SemiBold)
@@ -2754,7 +2722,9 @@ class MainActivity : LocalizedActivity() {
                                     openWebLink(android.net.Uri.parse("https://www.coolapk.com/u/9021855"), author)
                                 }
                                 Rule()
-                                RepositoryLink()
+                                RepositoryLink(UpdateChannel.GITHUB)
+                                Rule()
+                                RepositoryLink(UpdateChannel.GITEE)
                             }
                         }
                         Sheet.LICENSES -> {
@@ -2762,7 +2732,7 @@ class MainActivity : LocalizedActivity() {
                                 Label(stringResource(R.string.ms_license_intro), 15, muted())
                                 Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
                                 Block {
-                                    RepositoryLink(inLicenses = true)
+                                    RepositoryLink(UpdateChannel.GITHUB, inLicenses = true)
                                     listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEach { id ->
                                         Rule()
                                         Line(id, leading = { Glyph("file", accent()) }) { openSheet(Sheet.LICENSES, id) }

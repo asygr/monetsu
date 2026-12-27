@@ -43,7 +43,7 @@
     <string name="ms_export_files">파일 내보내기</string>
     <string name="ms_follow_system">시스템 설정 따르기</string>
     <string name="ms_gitee_releases">Gitee 릴리스</string>
-    <string name="ms_github">GitHub 저장소</string>
+    <string name="ms_repository">%1$s 저장소</string>
     <string name="ms_hide_details">세부 정보 숨기기</string>
     <string name="ms_home">홈</string>
     <string name="ms_language">언어</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">끄면 스크롤할 때 하단 바가 접힙니다. 탭하여 다시 펼칠 수 있습니다</string>
     <string name="ms_fps_counter">FPS 카운터</string>
     <string name="ms_fps_counter_hint">MonetSU가 초당 그린 프레임 수를 화면 상단에 표시합니다</string>
+    <string name="ms_hdr_settings">HDR 설정</string>
+    <string name="ms_hdr_settings_hint">유리 하이라이트, 흰색 슬라이더 손잡이 및 옵션 배경 조절</string>
     <string name="ms_hdr_glass">HDR 유리 하이라이트</string>
     <string name="ms_hdr_glass_hint">하단 바 슬라이더를 드래그할 때 유리 가장자리와 반사를 밝게 표현합니다</string>
     <string name="ms_hdr_unavailable">HDR 하이라이트는 호환되는 디스플레이 및 Android 14 이상이 필요합니다</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">사진 선택</string>
     <string name="ms_freeze_home_detail">사용자 앱 및 시스템 앱 필터링, 동결 또는 복원</string>
     <string name="ms_about_author_detail">개발자의 Coolapk 프로필 방문</string>
-    <string name="ms_about_github_detail">소스 코드, 릴리스 및 문제 보고서 보기</string>
+    <string name="ms_about_repository_detail">소스 코드, 릴리스 및 문제 보고서 보기</string>
     <string name="ms_tools_addons">ADB 모듈</string>
     <string name="ms_tools_addons_tab">모듈</string>
     <string name="ms_tools_terminal">터미널</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">검색 지우기</string>
     <string name="ms_accent_color">강조 색상</string>
     <string name="ms_accent_hint">버튼, 링크 및 선택 항목 사용자 지정</string>
+    <string name="ms_bold_text">굵은 글씨</string>
+    <string name="ms_bold_text_hint">MonetSU에서 더 굵은 글씨 사용</string>
     <string name="ms_track_color">슬라이더 및 스위치 색상</string>
     <string name="ms_track_color_hint">슬라이더의 채워진 부분과 켜진 스위치의 색상을 설정합니다</string>
     <string name="ms_accent_hex_hint">색상을 선택하거나 6자리 16진수 값을 입력하세요</string>

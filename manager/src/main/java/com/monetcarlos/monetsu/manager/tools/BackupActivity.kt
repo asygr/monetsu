@@ -37,7 +37,7 @@ class BackupActivity : SubpageActivity() {
         super.onCreate(savedInstanceState)
         showSubpage {
             Page(stringResource(R.string.ms_backup), ::returnToParent) {
-                Label(stringResource(R.string.ms_backup_scope), 15, muted())
+                OptionNote(stringResource(R.string.ms_backup_scope), 15)
                 Block {
                     Line(stringResource(R.string.ms_backup_export), stringResource(R.string.ms_backup_export_hint)) {
                         if (!busy) export.launch("MonetSU-backup.zip")
@@ -47,7 +47,7 @@ class BackupActivity : SubpageActivity() {
                         if (!busy) selectRestore.launch(arrayOf("application/zip", "application/octet-stream"))
                     }
                 }
-                if (busy) Label(stringResource(R.string.ms_backup_working), 15, muted())
+                if (busy) OptionNote(stringResource(R.string.ms_backup_working), 15)
             }
             restoreFile?.let { uri ->
                 AnimatedGlassDialog(onDismissRequest = { restoreFile = null }) { entrance, closeDialog ->

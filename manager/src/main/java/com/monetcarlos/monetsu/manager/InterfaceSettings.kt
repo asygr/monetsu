@@ -41,11 +41,13 @@ import kotlin.math.roundToInt
 internal data class InterfaceSettings(
     val glass: GlassAppearance = GlassAppearance(),
     val alwaysExpand: Boolean = true,
+    val boldText: Boolean = false,
     val fps: Boolean = false,
 ) {
     companion object {
         const val DIFFUSION = "glass_diffusion"
         const val REDUCE = "reduce_transparency"
+        const val BOLD_TEXT = "bold_text"
         const val EXPAND = "always_expand_dock"
         const val FPS = "show_fps"
 
@@ -55,6 +57,7 @@ internal data class InterfaceSettings(
                 glassDiffusion = prefs.getInt(DIFFUSION, 50).coerceIn(0, 100) / 100f,
             ),
             alwaysExpand = prefs.getBoolean(EXPAND, true),
+            boldText = prefs.getBoolean(BOLD_TEXT, false),
             fps = prefs.getBoolean(FPS, false),
         )
     }
@@ -70,7 +73,7 @@ internal fun rememberInterfaceSettings(): InterfaceSettings {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
             when (key) {
                 null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE,
-                InterfaceSettings.EXPAND, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
+                InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
             }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -130,7 +133,6 @@ internal fun HdrBrightnessSetting(
     title: String,
     brightness: HdrBrightness,
     enabled: Boolean,
-    onPreview: () -> Unit = {},
 ) {
     val percent = brightness.percent
     val label = "$percent%"
@@ -141,10 +143,7 @@ internal fun HdrBrightnessSetting(
             Label(label, 14, muted())
             // The actual button rim doubles as the live preview on this screen.
             MonetButton(
-                onClick = {
-                    onPreview()
-                    brightness.reset()
-                },
+                onClick = brightness::reset,
                 modifier = Modifier.widthIn(max = 112.dp).semantics { contentDescription = "$reset $title" },
                 tone = ButtonTone.Secondary, size = GlasmioButtonSize.Medium, enabled = enabled,
             ) { Label(reset, 14, if (enabled) accent() else muted(), FontWeight.Medium, lines = 1) }
@@ -154,10 +153,7 @@ internal fun HdrBrightnessSetting(
         CompositionLocalProvider(LocalSheetLensHost provides null) {
             GlasmioSlider(
                 value = brightness.fraction,
-                onValueChange = {
-                    onPreview()
-                    brightness.preview(it)
-                },
+                onValueChange = brightness::preview,
                 onValueChangeFinished = brightness::save,
                 enabled = enabled,
                 thumbTintColor = if (enabled) Color.Unspecified else Color.White,

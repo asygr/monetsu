@@ -12,6 +12,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 
 internal const val DIALOG_ENTRANCE_MS = IosAlertMotion.DurationMillis
@@ -63,9 +64,12 @@ internal fun GraphicsLayerScope.applyDialogEntrance(visibility: Float) {
     // background. This mask also applies during alpha/scale and predictive back.
     shape = dialogShape
     clip = true
+    // Cache the content in panel coordinates during movement. The alpha and
+    // transform can then change without reapplying the blur to the whole panel.
+    compositingStrategy = if (visibility < 1f) CompositingStrategy.Offscreen else CompositingStrategy.Auto
     val remaining = 1f - visibility
     translationY = 0f
-    scaleX = 1f + (IosAlertMotion.InitialScale - 1f) * remaining
+    scaleX = 1f + .065f * remaining
     scaleY = scaleX
     alpha = visibility
 }

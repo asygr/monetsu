@@ -43,7 +43,7 @@
     <string name="ms_export_files">ファイルをエクスポート</string>
     <string name="ms_follow_system">システム設定に従う</string>
     <string name="ms_gitee_releases">Gitee リリース</string>
-    <string name="ms_github">GitHub リポジトリ</string>
+    <string name="ms_repository">%1$s リポジトリ</string>
     <string name="ms_hide_details">詳細を非表示</string>
     <string name="ms_home">ホーム</string>
     <string name="ms_language">言語</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">オフにするとスクロールでバーが縮み、タップで展開します</string>
     <string name="ms_fps_counter">FPS カウンター</string>
     <string name="ms_fps_counter_hint">MonetSU が 1 秒間に描画したフレーム数を画面上部に表示します</string>
+    <string name="ms_hdr_settings">HDR 設定</string>
+    <string name="ms_hdr_settings_hint">ガラスのハイライト、白いつまみ、項目の背景を調整</string>
     <string name="ms_hdr_glass">HDR ガラスのハイライト</string>
     <string name="ms_hdr_glass_hint">下部バーのスライダーをドラッグしている間、ガラスの輪郭と反射を明るくする</string>
     <string name="ms_hdr_unavailable">HDR ハイライトには対応ディスプレイと Android 14 以降が必要です</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">写真を選択</string>
     <string name="ms_freeze_home_detail">ユーザーアプリとシステムアプリの絞り込み、凍結、復元</string>
     <string name="ms_about_author_detail">開発者の Coolapk プロフィールを表示</string>
-    <string name="ms_about_github_detail">ソースコード、リリース、問題報告を閲覧</string>
+    <string name="ms_about_repository_detail">ソースコード、リリース、問題報告を閲覧</string>
     <string name="ms_tools_addons">ADB モジュール</string>
     <string name="ms_tools_addons_tab">モジュール</string>
     <string name="ms_tools_terminal">ターミナル</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">検索をクリア</string>
     <string name="ms_accent_color">アクセントカラー</string>
     <string name="ms_accent_hint">ボタン、リンク、選択項目の色をカスタマイズ</string>
+    <string name="ms_bold_text">文字を太くする</string>
+    <string name="ms_bold_text_hint">MonetSU 内の文字を太字で表示</string>
     <string name="ms_track_color">スライダーとスイッチの色</string>
     <string name="ms_track_color_hint">スライダーの塗りつぶし部分とオンのスイッチの色を設定します</string>
     <string name="ms_accent_hex_hint">色を選択するか、6桁の16進数を入力してください</string>

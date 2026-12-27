@@ -1,6 +1,7 @@
 package com.monetcarlos.monetsu.manager
 
 import android.content.pm.ApplicationInfo
+import android.content.res.Configuration
 import androidx.annotation.StringRes
 import io.github.neoruaa.glasmio.core.*
 import io.github.neoruaa.glasmio.glass.GlassEmphasis
@@ -13,6 +14,7 @@ import io.github.neoruaa.glasmio.icons.SfSymbol
 import io.github.neoruaa.glasmio.ui.*
 import io.github.neoruaa.glasmio.scaffold.GlasmioProgressIndicator
 import io.github.neoruaa.glasmio.scaffold.GlasmioNavigationScrollState
+import io.github.neoruaa.glasmio.scaffold.glasmioNavigationScrollHint
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -30,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
@@ -61,7 +64,18 @@ internal fun MonetTheme(content: @Composable () -> Unit) {
         else if (dark) Color(0xFF0091FF) else Color(0xFF0088FF)
     val scheme = remember(dark, tint) { glasmioColorScheme(dark, tint) }
     val settings = rememberInterfaceSettings()
-    CompositionLocalProvider(LocalInterfaceSettings provides settings) {
+    // Resolve a heavier face for all Compose text, including Glasmio labels and
+    // editable fields. Never change the activity or the device configuration.
+    val resolver = if (settings.boldText) {
+        val context = LocalContext.current
+        val adjustment = LocalConfiguration.current.fontWeightAdjustment
+        remember(context, adjustment) {
+            val systemWeight = if (adjustment == Configuration.FONT_WEIGHT_ADJUSTMENT_UNDEFINED) 0 else adjustment
+            val config = Configuration().apply { fontWeightAdjustment = systemWeight + 300 }
+            createFontFamilyResolver(context.createConfigurationContext(config))
+        }
+    } else LocalFontFamilyResolver.current
+    CompositionLocalProvider(LocalInterfaceSettings provides settings, LocalFontFamilyResolver provides resolver) {
         GlasmioTheme(isDark = dark, colorScheme = scheme, appearance = settings.glass) {
             // Scrolling controls must never sample the layer that contains themselves.
             GlasmioBackdropProvider(rememberCanvasBackdrop(canvasColor()), content)
@@ -173,6 +187,12 @@ private fun groupAndActionFill(): Color {
     }
 }
 
+/** Group descriptions share the content inset of the rows and separators. */
+@Composable
+internal fun OptionNote(text: String, size: Int = 14) {
+    Label(text, size, muted(), modifier = Modifier.fillMaxWidth().padding(horizontal = ListRowInset))
+}
+
 @Composable internal fun Rule() {
     Box(Modifier.fillMaxWidth().height(1.dp)
         .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = ListRowInset))
@@ -269,6 +289,23 @@ internal fun Line(
         titleContent = { GlasmioListRowText(title, Modifier.fillMaxWidth(), maxLines = 2) },
         subtitleContent = secondary, leading = leading, trailing = trailing, onClick = click, showTopSeparator = false,
     )
+}
+
+@Composable
+internal fun PreferenceFlag(
+    key: String,
+    defaultValue: Boolean,
+    @StringRes title: Int,
+    @StringRes hint: Int,
+    onChanged: () -> Unit = {},
+) {
+    val preferences = MonetSUSettings.getPreferences()
+    var enabled by remember(key) { mutableStateOf(preferences.getBoolean(key, defaultValue)) }
+    PreferenceSwitch(title, hint, enabled) { value ->
+        preferences.edit().putBoolean(key, value).apply()
+        enabled = value
+        onChanged()
+    }
 }
 
 @Composable
@@ -390,6 +427,8 @@ internal fun Switch(value: Boolean, title: String, optimistic: Boolean = true, t
     )
 }
 
+internal const val HIDDEN_DOCK_TABS_KEY = "hidden_dock_tabs"
+
 internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
     HOME(0, R.string.ms_home, "home"),
     APPS(1, R.string.ms_apps, "app_grid"),
@@ -398,7 +437,24 @@ internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
     SETTINGS(2, R.string.ms_settings, "gear"),
 }
 
-@Composable internal fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop,
+@Composable
+internal fun BoxScope.PageDock(
+    tab: Int,
+    hidden: Set<String>,
+    backdrop: Backdrop,
+    scroll: GlasmioNavigationScrollState,
+    bottom: Dp,
+    choose: (Int) -> Unit,
+) {
+    val tabs = remember(hidden) { DockTab.entries.filter { it == DockTab.SETTINGS || it.name !in hidden } }
+    Dock(tab, tabs, choose, backdrop, scroll,
+        Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(scroll.scrollHintProgress)
+            .padding(bottom = bottom + 12.dp)
+            .widthIn(max = (tabs.size * 79).coerceAtLeast(96).dp)
+            .fillMaxWidth(.94f))
+}
+
+@Composable private fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop,
     scroll: GlasmioNavigationScrollState, modifier: Modifier) {
     if (tabs.isEmpty()) return
     GlasmioNavigationBar(

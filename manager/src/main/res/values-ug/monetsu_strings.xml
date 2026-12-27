@@ -43,7 +43,7 @@
     <string name="ms_export_files">ھۆججەت ئېكسپورت قىلىش</string>
     <string name="ms_follow_system">سىستېمىغا ئەگىشىش</string>
     <string name="ms_gitee_releases">Gitee نەشرلىرى</string>
-    <string name="ms_github">GitHub ئامبىرى</string>
+    <string name="ms_repository">%1$s ئامبىرى</string>
     <string name="ms_hide_details">تەپسىلاتلارنى يوشۇرۇش</string>
     <string name="ms_home">باش بەت</string>
     <string name="ms_language">تىل</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">ئېتىلسا سۈرگەندە بالداق يىغىلىدۇ، چېكىپ يايسىڭىز بولىدۇ</string>
     <string name="ms_fps_counter">FPS سانىغۇچ</string>
     <string name="ms_fps_counter_hint">ئېكراننىڭ ئۈستىدە MonetSU نىڭ سېكۇنتىغا سىزغان كاندۇك سانىنى كۆرسىتىدۇ</string>
+    <string name="ms_hdr_settings">HDR تەڭشىكى</string>
+    <string name="ms_hdr_settings_hint">ئەينەك نۇرى، ئاق سۈرگۈچ ۋە تاللانما تەگلىكىنى تەڭشەش</string>
     <string name="ms_hdr_glass">HDR ئەينەك يارقىن نۇرى</string>
     <string name="ms_hdr_glass_hint">ئاستىدىكى بالداقنى سۆرىگەندە ئەينەك گىرۋەك ۋە ئەكس نۇرنى يورۇتۇش</string>
     <string name="ms_hdr_unavailable">HDR يارقىن نۇرىغا ماس ئېكران ۋە Android 14 ياكى ئۇنىڭدىن يۇقىرى نەشر كېرەك</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">رەسىم تاللاش</string>
     <string name="ms_freeze_home_detail">ئىشلەتكۈچى ۋە سىستېما ئەپلىرىنى سۈزۈش، توڭلىتىش ياكى ئەسلىگە كەلتۈرۈش</string>
     <string name="ms_about_author_detail">ئاچقۇچىنىڭ Coolapk بېتىنى كۆرۈش</string>
-    <string name="ms_about_github_detail">مەنبە كود، نەشرلەر ۋە مەسىلە دوكلاتلىرىنى كۆرۈش</string>
+    <string name="ms_about_repository_detail">مەنبە كود، نەشرلەر ۋە مەسىلە دوكلاتلىرىنى كۆرۈش</string>
     <string name="ms_tools_addons">ADB مودۇللىرى</string>
     <string name="ms_tools_addons_tab">مودۇللار</string>
     <string name="ms_tools_terminal">تېرمىنال</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">ئىزدەشنى تازىلاش</string>
     <string name="ms_accent_color">ئاساسىي رەڭ</string>
     <string name="ms_accent_hint">كۇنۇپكىلار، ئۇلانمىلار ۋە تاللانغان تۈرلەرنى خاسلاشتۇرۇش</string>
+    <string name="ms_bold_text">توم خەت</string>
+    <string name="ms_bold_text_hint">MonetSU ئىچىدىكى خەتنى توم كۆرسىتىدۇ</string>
     <string name="ms_track_color">سىيرىلغۇچ ۋە ئاچقۇچ رەڭگى</string>
     <string name="ms_track_color_hint">سىيرىلغۇچنىڭ تولغان قىسمى ۋە ئېچىلغان ئاچقۇچلارنىڭ رەڭگىنى بەلگىلەڭ</string>
     <string name="ms_accent_hex_hint">رەڭ تاللاڭ ياكى ئالتە خانىلىق ئون ئالتىلىق قىممەت كىرگۈزۈڭ</string>

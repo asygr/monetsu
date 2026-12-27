@@ -70,9 +70,9 @@ class AccessibilityManagerActivity : SubpageActivity() {
                 }.sortedByDescending { it.component.flattenToString() in locked }
             }
             Page(stringResource(R.string.ms_accessibility_manager), ::returnToParent) {
-                Label(stringResource(R.string.ms_access_watch_hint), 15, muted())
+                OptionNote(stringResource(R.string.ms_access_watch_hint), 15)
                 Block {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Label(stringResource(R.string.ms_access_watch), 18, weight = FontWeight.SemiBold)
@@ -117,7 +117,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                         }
                     }
                 }
-                Label(stringResource(R.string.ms_access_watch_switch_hint), 15, muted())
+                OptionNote(stringResource(R.string.ms_access_watch_switch_hint), 15)
                 Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
                     openAccessibilitySettings()
                 }

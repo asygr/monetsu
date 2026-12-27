@@ -204,7 +204,7 @@ class SecurityActivity : SubpageActivity() {
             var credentialOnly by remember { mutableStateOf(IdentityProtection.credentialOnly()) }
             Page(stringResource(R.string.ms_security), ::returnToParent) {
                 Block {
-                    Row(Modifier.fillMaxWidth().padding(16.dp),
+                    Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -219,7 +219,7 @@ class SecurityActivity : SubpageActivity() {
                         }
                     }
                     Rule()
-                    Row(Modifier.fillMaxWidth().padding(16.dp),
+                    Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -238,8 +238,7 @@ class SecurityActivity : SubpageActivity() {
                             .onFailure { Toast.makeText(this@SecurityActivity, R.string.ms_identity_unavailable, Toast.LENGTH_LONG).show() }
                     }
                 }
-                Label(stringResource(R.string.ms_identity_scope_hint), 13, muted(),
-                    modifier = Modifier.padding(horizontal = 16.dp))
+                OptionNote(stringResource(R.string.ms_identity_scope_hint), 13)
             }
         }
     }

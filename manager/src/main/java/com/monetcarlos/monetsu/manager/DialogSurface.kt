@@ -51,6 +51,14 @@ import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import com.monetcarlos.monetsu.manager.glass.dialogScrollEdges
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
+import io.github.neoruaa.glasmio.core.GlasmioTheme
+import io.github.neoruaa.glasmio.glass.LocalControlLensBackdrop
+import io.github.neoruaa.glasmio.glass.NavigationGlassMaterial
+import io.github.neoruaa.glasmio.glass.drawNavigationGlassMaterial
+import io.github.neoruaa.glasmio.glass.rememberSettledBackdrop
+import io.github.neoruaa.glasmio.glass.render.drawBackdrop
+import io.github.neoruaa.glasmio.glass.render.effects.blur
+import io.github.neoruaa.glasmio.glass.render.effects.lens
 import io.github.neoruaa.glasmio.glass.rememberRasterizedBackdrop
 import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.emptyBackdrop
@@ -158,9 +166,9 @@ internal fun PageGlassDialog(
                     entered * if (keepDim) 1f else (1f - motion.progress)
                 },
             ) {
-                GlasmioAlertSurface(
-                    title = "",
+                PageDialogSurface(
                     backdrop = source,
+                    visibility = visible,
                     modifier = Modifier.dialogFrame().onPlaced { anchor.value = it }
                         .graphicsLayer {
                             applyDialogEntrance(motion.entrance)
@@ -173,6 +181,54 @@ internal fun PageGlassDialog(
                 )
             }
         }
+    }
+}
+
+/**
+ * In-window panels already have a measured width, a fixed sampling anchor and
+ * their own transition. Only the glass layer needs an optical pass. Keep text,
+ * scroll masks and controls native resolution, with a separate lens source.
+ */
+@Composable
+private fun PageDialogSurface(
+    modifier: Modifier,
+    backdrop: Backdrop,
+    visibility: State<Float>,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val appearance = LocalGlassAppearance.current
+    val colors = GlasmioTheme.colors
+    if (appearance.usesBackdrop) {
+        val source = rememberSettledBackdrop(backdrop, LocalView.current) { visibility.value >= 1f }
+        // Keep underlying text from competing with the heading on busy pages.
+        val coating = alertCoating(!colors.isDark, false, appearance.resolvedGlassDiffusion).let {
+            it.copy(alpha = it.alpha + (if (colors.isDark) .11f else .20f))
+        }
+        val frost = (11f + 7f * appearance.resolvedGlassDiffusion).dp
+        val lenses = rememberLayerBackdrop()
+        val surface = remember(source, appearance, colors, lenses) {
+            Modifier.drawBackdrop(
+                backdrop = source,
+                shape = { dialogShape },
+                exportedBackdrop = lenses,
+                shadow = null,
+                samplingScale = { _, _ -> .25f },
+                effects = {
+                    blur(frost.toPx())
+                    if (appearance.usesRefraction) lens(12.dp.toPx(), 6.dp.toPx(), depthEffect = true)
+                },
+                onDrawSurface = {
+                    drawNavigationGlassMaterial(colors.container, colors.isDark,
+                        material = NavigationGlassMaterial.RegularMedium, alpha = .18f)
+                    drawRect(coating)
+                },
+            )
+        }
+        CompositionLocalProvider(LocalControlLensBackdrop provides lenses) {
+            Column(modifier.then(surface).padding(14.dp), content = content)
+        }
+    } else {
+        Column(modifier.background(colors.elevatedBackground, dialogShape).padding(14.dp), content = content)
     }
 }
 

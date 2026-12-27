@@ -43,7 +43,7 @@
     <string name="ms_export_files">匯出檔案</string>
     <string name="ms_follow_system">跟隨系統</string>
     <string name="ms_gitee_releases">Gitee 發行頁</string>
-    <string name="ms_github">GitHub 儲存庫</string>
+    <string name="ms_repository">%1$s 儲存庫</string>
     <string name="ms_hide_details">收合詳細記錄</string>
     <string name="ms_home">首頁</string>
     <string name="ms_language">語言</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">關閉後，向上滑動頁面可收合導覽列，輕點即可展開</string>
     <string name="ms_fps_counter">FPS 計數器</string>
     <string name="ms_fps_counter_hint">在螢幕頂端顯示 MonetSU 每秒繪製的影格數</string>
+    <string name="ms_hdr_settings">HDR 設定</string>
+    <string name="ms_hdr_settings_hint">調整玻璃高光、白色滑塊和選項背景</string>
     <string name="ms_hdr_glass">HDR 玻璃高光</string>
     <string name="ms_hdr_glass_hint">增強玻璃邊緣，以及拖曳底部列滑塊時的折射高光</string>
     <string name="ms_hdr_unavailable">HDR 玻璃高光需要支援 HDR 的螢幕和 Android 14 或更新版本</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">選擇照片</string>
     <string name="ms_freeze_home_detail">篩選、凍結或恢復使用者與系統應用程式</string>
     <string name="ms_about_author_detail">造訪開發者的酷安個人頁面</string>
-    <string name="ms_about_github_detail">查看原始碼、發行版本和問題回報</string>
+    <string name="ms_about_repository_detail">查看原始碼、發行版本和問題回報</string>
     <string name="ms_tools_addons">ADB 外掛程式</string>
     <string name="ms_tools_addons_tab">外掛</string>
     <string name="ms_tools_terminal">終端機</string>
@@ -456,6 +458,8 @@
     <string name="ms_clear_search">清除搜尋文字</string>
     <string name="ms_accent_color">醒目色</string>
     <string name="ms_accent_hint">自訂按鈕、連結和選取項目的顏色</string>
+    <string name="ms_bold_text">粗體文字</string>
+    <string name="ms_bold_text_hint">加粗 MonetSU 內的文字</string>
     <string name="ms_track_color">滑桿與開關顏色</string>
     <string name="ms_track_color_hint">設定滑桿填滿部分和開關開啟時的顏色</string>
     <string name="ms_accent_hex_hint">選擇預設顏色，或輸入六位十六進位色碼</string>

@@ -43,7 +43,7 @@
     <string name="ms_export_files">ཡིག་ཆ་ཕྱིར་འདྲེན་བྱེད་པ།</string>
     <string name="ms_follow_system">མ་ལག་གི་སྒྲིག་སྟངས་ལྟར།</string>
     <string name="ms_gitee_releases">Gitee འགྲེམ་སྤེལ་བྱས།</string>
-    <string name="ms_github">GitHub མཛོད་ཁང་།</string>
+    <string name="ms_repository">%1$s མཛོད་ཁང་།</string>
     <string name="ms_hide_details">ཞིབ་ཕྲའི་གནས་ཚུལ་སྦས།</string>
     <string name="ms_home">གཙོ་ངོས།</string>
     <string name="ms_language">སྐད་ཡིག</string>
@@ -199,6 +199,8 @@
     <string name="ms_expand_dock_hint">སྒོ་བརྒྱབ་ན་འདྲིལ་སྐབས་སྡེ་མིག་བསྡུ་བ་དང་མནན་ན་འགྲེམས།</string>
     <string name="ms_fps_counter">FPS གྲངས་བརྩི་ཆས།</string>
     <string name="ms_fps_counter_hint">MonetSU ཡིས་སྐར་ཆ་རེར་བྲིས་པའི་བརྙན་རིས་ཀྱི་གྲངས་མངོན་ཡོལ་སྟེང་དུ་སྟོན།</string>
+    <string name="ms_hdr_settings">HDR སྒྲིག་འགོད།</string>
+    <string name="ms_hdr_settings_hint">ཤེལ་གྱི་འོད་མདངས་དང་། འདྲུད་མཐེབ་དཀར་པོ། འདེམས་ཚན་གྱི་རྒྱབ་ལྗོངས་བཅས་སྙོམ་སྒྲིག་བྱེད་པ།</string>
     <string name="ms_hdr_glass">HDRཤེལ་གྱི་འོད་མདངས་གསལ་བ།</string>
     <string name="ms_hdr_glass_hint">གཤམ་གྱི་ཕྲ་རིང་བཤུད་སྒྲིལ་འདྲུད་སྐབས་ཤེལ་གྱི་མཐའ་མཚམས་དང་འོད་མདངས་འཚེར་བར་བྱེད།</string>
     <string name="ms_hdr_unavailable">HDR འོད་མདངས་ལ་མཐུན་པའི་བརྙན་ཤེལ་དགོས་པ་དང་། Android 14 ཡང་ན་དེ་ལས་མང་བ་དགོས།</string>
@@ -311,7 +313,7 @@
     <string name="ms_app_icon_pick_photo">པར་འདེམས།</string>
     <string name="ms_freeze_home_detail">ཚགས་བཤེར་དང་། འཁྱགས་སྒམ། ཡང་ན་སྤྱོད་མཁན་དང་མ་ལག་གི་མཉེན་ཆས་སླར་གསོ་བྱེད་པ།</string>
     <string name="ms_about_author_detail">འཕེལ་རྒྱས་གཏོང་མཁན་གྱི་Coolapk གསལ་སྡུད་ལ་གཟིགས་རོགས།</string>
-    <string name="ms_about_github_detail">འབྱུང་ཁོངས་ཨང་རྟགས་དང་། ཁྱབ་སྤེལ་ཐོན་རིམ། གནད་དོན་སྙན་ཞུ་བཅས་ལ་ལྟ།</string>
+    <string name="ms_about_repository_detail">འབྱུང་ཁོངས་ཨང་རྟགས་དང་། ཁྱབ་སྤེལ་ཐོན་རིམ། གནད་དོན་སྙན་ཞུ་བཅས་ལ་ལྟ།</string>
     <string name="ms_tools_addons">ADBཚད་གཞི།</string>
     <string name="ms_tools_addons_tab">ཚད་གཞི།</string>
     <string name="ms_tools_terminal">མཐའ་སྣེ།</string>
@@ -456,6 +458,8 @@
     <string name="ms_clear_search">འཚོལ་ཚིག་བསུབ།</string>
     <string name="ms_accent_color">མངོན་གསལ་གྱི་ཁ་དོག</string>
     <string name="ms_accent_hint">མཐེབ་དང་། སྦྲེལ་ཐག འདེམས་ཟིན་པའི་རྣམ་གྲངས་ཀྱི་ཁ་དོག་སྒྲིག</string>
+    <string name="ms_bold_text">ཡིག་གཟུགས་སྦོམ་པོ།</string>
+    <string name="ms_bold_text_hint">MonetSU ནང་གི་ཡི་གེ་སྦོམ་པོར་སྟོན་པ།</string>
     <string name="ms_track_color">འདྲུད་ཐིག་དང་ཁ་འབྱེད་སྒོ་རྒྱག་གི་ཁ་དོག</string>
     <string name="ms_track_color_hint">འདྲུད་ཐིག་གི་བཀང་ཟིན་པའི་ཆ་དང་ཁ་ཕྱེ་བའི་སྐབས་ཀྱི་ཁ་དོག་འདེམས།</string>
     <string name="ms_accent_hex_hint">ཁ་དོག་ཅིག་འདེམས་པའམ་གནས་དྲུག་གི་ HEX ཨང་བྲིས།</string>

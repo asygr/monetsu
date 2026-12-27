@@ -46,9 +46,9 @@ class WifiShareActivity : SubpageActivity() {
         super.onCreate(savedInstanceState)
         showSubpage {
             Page(stringResource(R.string.ms_wifi_share_title), ::returnToParent) {
-                Label(stringResource(R.string.ms_wifi_share_intro), 14, muted())
+                OptionNote(stringResource(R.string.ms_wifi_share_intro))
                 Block {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         StateRow(R.string.ms_wifi_share_concurrency, status.concurrent,
                             R.string.ms_wifi_share_supported, R.string.ms_wifi_share_unsupported)
                         Rule()
@@ -60,9 +60,9 @@ class WifiShareActivity : SubpageActivity() {
                         StateRow(R.string.ms_wifi_share_mobile, status.mobileData, R.string.ms_wifi_share_on, R.string.ms_wifi_share_off)
                     }
                 }
-                Label(stringResource(R.string.ms_wifi_share_notice), 14, muted())
+                OptionNote(stringResource(R.string.ms_wifi_share_notice))
                 if (status.restricted) {
-                    Label(stringResource(R.string.ms_wifi_share_restricted), 14, muted())
+                    OptionNote(stringResource(R.string.ms_wifi_share_restricted))
                 } else if (status.concurrent != false) {
                     Action(stringResource(R.string.ms_wifi_share_open_hotspot), Modifier.fillMaxWidth(), primary = true) {
                         openSettings("android.settings.TETHER_SETTINGS", Settings.ACTION_WIRELESS_SETTINGS)

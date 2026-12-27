@@ -155,6 +155,10 @@
             android:theme="@style/MonetSUSecondaryPage"
             android:exported="false" />
         <activity
+            android:name=".HdrSettingsActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:exported="false" />
+        <activity
             android:name=".SecurityActivity"
             android:theme="@style/MonetSUSecondaryPage"
             android:exported="false" />
