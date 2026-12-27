@@ -196,7 +196,8 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                         .graphicsLayer { alpha = reveal?.let { ((it.value - .73f) / .23f).coerceIn(0f, 1f) } ?: 1f }
 ''' + line
             if (line.trim() == 'text = placeholder,') return line + '\n                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,'
-            if (line.trim() == 'systemName = "xmark",') return line + '''
+            if (line.trim() == 'size = 20.dp,') return line.replace('20.dp', '22.dp')
+            if (line.trim() == 'systemName = "xmark",') return line.replace('xmark', 'header_close') + '''
                         modifier = Modifier.graphicsLayer {
                             val split = reveal?.let { ((it.value - .10f) / .34f).coerceIn(0f, 1f) } ?: 1f
                             alpha = split

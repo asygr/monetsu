@@ -55,7 +55,7 @@ final class StudioUi {
             canvas.save();
             canvas.translate((width - size) / 2, (height - size) / 2);
             canvas.scale(size / 24f, size / 24f);
-            if (rtl && ("back".equals(name) || "chevron".equals(name))) {
+            if (rtl && ("back".equals(name) || "header_back".equals(name) || "chevron".equals(name))) {
                 canvas.scale(-1f, 1f, 12f, 12f);
             }
             switch (name) {
@@ -277,6 +277,35 @@ final class StudioUi {
                     path(canvas, 6, 8, 18, 8);
                     path(canvas, 6, 12, 18, 12);
                     path(canvas, 6, 16, 18, 16);
+                }
+                // Toolbar artwork has a larger optical footprint than inline glyphs.
+                case "header_back" -> {
+                    paint.setStrokeWidth(2.35f);
+                    path(canvas, 15.5f, 4.2f, 7.7f, 12f, 15.5f, 19.8f);
+                }
+                case "header_refresh" -> {
+                    paint.setStrokeWidth(1.85f);
+                    for (int half = 0; half < 2; half++) {
+                        canvas.drawArc(3, 3, 21, 21, 185, 157, false, paint);
+                        path(canvas, 14.8f, 9.5f, 20.8f, 9.5f, 20.8f, 3.5f);
+                        canvas.rotate(180f, 12f, 12f);
+                    }
+                }
+                case "header_close" -> {
+                    paint.setStrokeWidth(1.95f);
+                    path(canvas, 5.1f, 5.1f, 18.9f, 18.9f);
+                    path(canvas, 18.9f, 5.1f, 5.1f, 18.9f);
+                }
+                case "header_search" -> {
+                    paint.setStrokeWidth(1.95f);
+                    canvas.drawCircle(10.1f, 10.1f, 6.7f, paint);
+                    canvas.drawLine(14.95f, 14.95f, 20.5f, 20.5f, paint);
+                }
+                case "header_filter" -> {
+                    paint.setStrokeWidth(1.9f);
+                    canvas.drawLine(3, 5, 21, 5, paint);
+                    canvas.drawLine(6, 12, 18, 12, paint);
+                    canvas.drawLine(9.5f, 19, 14.5f, 19, paint);
                 }
                 case "back" -> path(canvas, 15, 6, 9, 12, 15, 18);
                 case "arrow" -> {

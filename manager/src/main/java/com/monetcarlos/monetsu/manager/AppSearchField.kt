@@ -24,7 +24,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionGroup
+import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionHost
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionStyle
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarContactRow
 import io.github.neoruaa.glasmio.ui.GlasmioSearchBar
@@ -68,9 +68,12 @@ internal fun SearchHeader(
                 header()
                 if (searchable || actions != null) {
                     GlasmioToolbarContactRow(enabled = searchable && actions != null) {
-                        GlasmioToolbarActionGroup(style = GlasmioToolbarActionStyle.Separated) {
-                            actions?.invoke(this)
-                            if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                        GlasmioToolbarActionHost(style = GlasmioToolbarActionStyle.Separated) {
+                            // Two 2dp insets and the 4dp gap leave the contact contours 8dp apart.
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                actions?.invoke(this)
+                                if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                            }
                         }
                     }
                 }
@@ -79,7 +82,7 @@ internal fun SearchHeader(
         if (opening || showField) {
             // The field starts on top of the trailing button. Glasmio computes
             // the narrowing bridge from their actual bounds, in either direction.
-            GlasmioToolbarContactRow(Modifier.fillMaxWidth().graphicsLayer {
+            GlasmioToolbarContactRow(Modifier.fillMaxWidth().padding(2.dp).graphicsLayer {
                 alpha = ramp(reveal.value, 0f, .14f)
             }) {
                 GlasmioSearchBar(
@@ -98,6 +101,7 @@ internal fun SearchHeader(
                         focus.clearFocus()
                         keyboard?.hide()
                     },
+                    searchIconSize = 20.dp,
                     placeholder = hint,
                     closeContentDescription = stringResource(R.string.ms_close),
                     modifier = Modifier.fillMaxWidth(),

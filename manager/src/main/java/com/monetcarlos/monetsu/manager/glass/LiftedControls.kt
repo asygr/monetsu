@@ -19,6 +19,7 @@ import com.kyant.shapes.Capsule
 import io.github.neoruaa.glasmio.glass.InteractiveHighlight
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.inset
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -92,15 +93,18 @@ internal fun Modifier.toolbarGlassEdge(contour: (() -> Shape)? = null) = drawWit
 /** Use Glasmio's pointer and spring independently of the full-surface dodge pass. */
 internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolean) = drawWithCache {
     if (size.isEmpty()) return@drawWithCache onDrawBehind {}
-    val radius = minOf(size.minDimension * .82f, 72.dp.toPx())
+    val radius = size.height * 1.08f
+    val spread = (size.width * .36f).coerceIn(radius, maxOf(radius, 140.dp.toPx()))
     val area = Path().apply { addOutline(Capsule().createOutline(size, layoutDirection, this@drawWithCache)) }
-    // A soft penumbra keeps the glint legible on white. Cache the gradient and
-    // move only its origin so dragging does not rebuild the shader or recompose.
-    val shade = if (dark) Color.Transparent else Color(0x16303B4C)
+    // Broad, flat crest with no bright point or dark halo. Reuse the same
+    // shader across the drag, changing only the drawing transform.
+    val peak = if (dark) .12f else .16f
     val light = Brush.radialGradient(
-        0f to Color.White.copy(alpha = if (dark) .30f else .68f),
-        .28f to Color.White.copy(alpha = if (dark) .14f else .36f),
-        .72f to shade, 1f to shade.copy(alpha = 0f),
+        0f to Color.White.copy(alpha = peak),
+        .24f to Color.White.copy(alpha = peak * .96f),
+        .50f to Color.White.copy(alpha = peak * .66f),
+        .78f to Color.White.copy(alpha = peak * .20f),
+        1f to Color.White.copy(alpha = 0f),
         center = Offset.Zero, radius = radius,
     )
     onDrawBehind {
@@ -109,7 +113,9 @@ internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolea
             val point = press.highlightPosition(size)
             clipPath(area) {
                 translate(point.x.coerceIn(0f, size.width), point.y.coerceIn(0f, size.height)) {
-                    drawCircle(light, radius, Offset.Zero, alpha = progress)
+                    scale(spread / radius, 1f, Offset.Zero) {
+                        drawCircle(light, radius, Offset.Zero, alpha = progress)
+                    }
                 }
             }
         }

@@ -389,7 +389,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                         Label(stringResource(R.string.ms_module_access_blocked), 14, muted())
                     }
                     allowedEntries.forEach { entry ->
-                        Action(stringResource(entry.label), Modifier.fillMaxWidth(), primary = true) {
+                        Action(stringResource(entry.label), Modifier.fillMaxWidth(), primary = allowedEntries.size == 1) {
                             changeModules {
                                 val command = store.script(module, entry)
                                 if (!ModuleAccessPolicy.allows(entry)) showMessage(R.string.ms_module_access_blocked)
@@ -400,7 +400,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     }
                 }
                 if (!isRunning && !busy) {
-                    Action(stringResource(R.string.ms_tools_uninstall), Modifier.fillMaxWidth()) { remove = true }
+                    Action(stringResource(R.string.ms_tools_uninstall), Modifier.fillMaxWidth(), danger = true) { remove = true }
                 }
                 if (moduleId == module.id) OutputPanel(moduleProcess)
             }

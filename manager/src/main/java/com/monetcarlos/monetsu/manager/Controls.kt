@@ -267,17 +267,31 @@ internal fun PreferenceSwitch(@StringRes title: Int, @StringRes hint: Int, check
     })
 }
 
-internal enum class ButtonTone { Glass, Secondary, Dismiss, Primary, Destructive }
+internal enum class ButtonTone { Glass, Secondary, Primary, Destructive }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary -> Color.White
     ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
     ButtonTone.Secondary -> accent()
-    ButtonTone.Glass, ButtonTone.Dismiss -> ink()
+    ButtonTone.Glass -> ink()
 }
 
-/** Use Glasmio's alert gray over the panel itself, retaining the normal button press motion. */
+/** Keep the original MonetSU action palette on the Glasmio press surface. */
+@Composable
+private fun actionFill(tone: ButtonTone): Color? = when (tone) {
+    ButtonTone.Glass -> null
+    ButtonTone.Primary -> {
+        val custom = AccentPreference.color
+        if (custom == null) colorResource(R.color.primary_button)
+        else remember(custom) { readableColor(custom, Color.White) }
+    }
+    ButtonTone.Secondary, ButtonTone.Destructive -> {
+        val soft = colorResource(R.color.soft)
+        if (LocalGlassAppearance.current.reduceTransparency) soft else soft.copy(alpha = .86f)
+    }
+}
+
 @Composable
 internal fun MonetButton(
     onClick: () -> Unit,
@@ -287,22 +301,12 @@ internal fun MonetButton(
     size: GlasmioButtonSize? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val tinted = tone != ButtonTone.Glass && tone != ButtonTone.Primary
-    val fill = if (tinted) {
-        val gray = if (GlasmioTheme.colors.isDark) Color(0x52787880) else Color(0x28787880)
-        val tint = when {
-            !LocalDialogContent.current -> gray
-            GlasmioTheme.colors.isDark -> Color.White.copy(alpha = if (tone == ButtonTone.Secondary) .105f else .15f)
-            tone == ButtonTone.Secondary -> Color.Black.copy(alpha = .072f)
-            else -> Color.Black.copy(alpha = .115f)
-        }
-        if (LocalGlassAppearance.current.reduceTransparency) tint.compositeOver(paper()) else tint
-    } else null
+    val fill = actionFill(tone)
     GlasmioButton(
         onClick = onClick, modifier = modifier, enabled = enabled, size = size,
         emphasis = if (tone == ButtonTone.Primary) GlassEmphasis.Prominent else GlassEmphasis.Regular,
-        navigationSurfaceColor = fill, navigationSurfaceAlphaMultiplier = if (tinted) 1f else 1.25f,
-        sampleBackdrop = !tinted, destructive = tone == ButtonTone.Destructive, content = content,
+        navigationSurfaceColor = fill, navigationSurfaceAlphaMultiplier = if (fill == null) 1.25f else 1f,
+        sampleBackdrop = fill == null, destructive = tone == ButtonTone.Destructive, content = content,
     )
 }
 
@@ -310,7 +314,7 @@ internal fun MonetButton(
     danger: Boolean = false, click: () -> Unit) {
     val tone = when {
         danger -> ButtonTone.Destructive
-        primary && !LocalDialogContent.current -> ButtonTone.Primary
+        primary -> ButtonTone.Primary
         else -> ButtonTone.Secondary
     }
     TextAction(text, modifier, tone, primary || danger, click)
@@ -318,7 +322,7 @@ internal fun MonetButton(
 
 @Composable
 internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
-    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Dismiss, true, click)
+    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Secondary, true, click)
 
 @Composable
 private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold: Boolean, click: () -> Unit) {
@@ -379,10 +383,14 @@ internal fun RefreshIconButton(onClick: () -> Unit) {
 
 @Composable
 internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit) {
+    val symbol = when (icon) {
+        "back", "refresh", "close", "filter", "search" -> "header_$icon"
+        else -> icon
+    }
     GlasmioIconButton(
         onClick = onClick,
-        modifier = Modifier.semantics { contentDescription = label },
-    ) { Glyph(icon, ink()) }
+        modifier = Modifier.size(48.dp).padding(2.dp).semantics { contentDescription = label },
+    ) { Glyph(symbol, if (GlasmioTheme.colors.isDark) Color.White else Color.Black, 22) }
 }
 
 @Composable
