@@ -23,7 +23,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -61,7 +60,9 @@ internal class BackMotion(
         }
     }
 
-    override fun handleOnBackStarted(backEvent: BackEventCompat) {
+    override fun handleOnBackStarted(backEvent: BackEventCompat) = beginGesture()
+
+    fun beginGesture() {
         if (isClosing) return
         cancelAnimation()
         gestureInProgress = true
@@ -69,9 +70,11 @@ internal class BackMotion(
         startOffset = offset
     }
 
-    override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+    override fun handleOnBackProgressed(backEvent: BackEventCompat) = seekGesture(backEvent.progress)
+
+    fun seekGesture(value: Float) {
         if (isClosing) return
-        val fraction = backEvent.progress.coerceIn(0f, 1f)
+        val fraction = value.coerceIn(0f, 1f)
         progress = interpolate(startProgress, 1f, fraction)
         // The edge selects the system gesture, not the physical exit direction.
         offset = interpolate(startOffset, 1f, fraction)
@@ -202,7 +205,7 @@ internal fun SlidingPage(backMotion: BackMotion, animateEntry: Boolean, content:
     LaunchedEffect(entry) {
         if (entry.value != 0f) entry.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
     }
-    Box(Modifier.fillMaxSize().clipToBounds()) {
+    PageSwipeBack(motion = backMotion, onBack = backMotion::close) {
         Box(Modifier.fillMaxSize().graphicsLayer {
             val progress = maxOf(backMotion.progress, entry.value)
             val offset = entry.value * direction * (1f - backMotion.progress) + backMotion.offset

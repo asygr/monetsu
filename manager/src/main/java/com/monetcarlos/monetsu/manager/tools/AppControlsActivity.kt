@@ -38,7 +38,13 @@ import kotlinx.coroutines.withContext
 import moe.shizuku.server.IShizukuService
 
 class AppControlsActivity : SubpageActivity() {
-    private data class App(val label: String, val info: PackageInfo) {
+    private data class PendingPermission(val pkg: String, val name: String, val grant: Boolean)
+
+    private data class App(
+        val label: String,
+        val info: PackageInfo,
+        val permissions: List<Triple<String, String, Boolean>>? = null,
+    ) {
         val system: Boolean
             get() = (info.applicationInfo?.flags ?: 0) and
                 (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
@@ -56,6 +62,7 @@ class AppControlsActivity : SubpageActivity() {
     private var chain by mutableStateOf<Boolean?>(null)
     private var denied by mutableStateOf<Boolean?>(null)
     private var busy by mutableStateOf(false)
+    private var pendingPermission by mutableStateOf<PendingPermission?>(null)
     private var error by mutableIntStateOf(0)
 
     private fun back() {
@@ -164,9 +171,9 @@ class AppControlsActivity : SubpageActivity() {
     @Composable
     private fun PermissionDetails(app: App, close: () -> Unit) {
         // Resolve permission labels away from the entrance animation's frame loop.
-        val permissions by produceState<List<Triple<String, String, Boolean>>?>(null, app.info) {
+        val permissions = app.permissions ?: produceState<List<Triple<String, String, Boolean>>?>(null, app.info) {
             value = withContext(Dispatchers.IO) { runtimePermissions(app.info) }
-        }
+        }.value
         ScrollViewport(header = {
             Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(ControlGap),
@@ -204,8 +211,13 @@ class AppControlsActivity : SubpageActivity() {
                                 Label(permission.second, 13, muted())
                             }
                             if (app.info.packageName != packageName && MonetSU.pingBinder()) {
-                                Switch(permission.third, permission.first, optimistic = false) { grant ->
-                                    identity.run { changeRuntimePermission(app.info, permission.second, grant) }
+                                Switch(
+                                    permission.third, permission.first, optimistic = false,
+                                    pendingChecked = pendingPermission?.takeIf {
+                                        it.pkg == app.info.packageName && it.name == permission.second
+                                    }?.grant,
+                                ) { grant ->
+                                    if (!busy) identity.run { changeRuntimePermission(app.info, permission.second, grant) }
                                 }
                             } else {
                                 Label(stringResource(if (permission.third) R.string.ms_filter_granted
@@ -339,9 +351,10 @@ class AppControlsActivity : SubpageActivity() {
         val pkg = target.packageName
         if (pkg == packageName || !PACKAGE.matches(pkg) || !PACKAGE.matches(permission)) return
         busy = true
+        pendingPermission = PendingPermission(pkg, permission, grant)
         lifecycleScope.launch {
             try {
-                val current = withContext(Dispatchers.IO) {
+                val (current, permissions) = withContext(Dispatchers.IO) {
                     val binder = checkNotNull(MonetSU.getBinder())
                     val before = currentPackage(pkg)
                     val uid = checkNotNull(before.applicationInfo).uid
@@ -355,15 +368,20 @@ class AppControlsActivity : SubpageActivity() {
                             allowRoot = true)
                         check(result.exitCode == 0)
                     }
-                    currentPackage(pkg)
+                    val after = currentPackage(pkg)
+                    after to runtimePermissions(after)
                 }
-                apps = apps.map { if (it.info.packageName == pkg) it.copy(info = current) else it }
-                check(runtimePermissions(current).any { it.second == permission && it.third == grant })
+                // Publish the readback and labels together before releasing the thumb.
+                apps = apps.map {
+                    if (it.info.packageName == pkg) it.copy(info = current, permissions = permissions) else it
+                }
+                check(permissions.any { it.second == permission && it.third == grant })
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
                 Toast.makeText(this@AppControlsActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
             } finally {
+                pendingPermission = null
                 busy = false
             }
         }

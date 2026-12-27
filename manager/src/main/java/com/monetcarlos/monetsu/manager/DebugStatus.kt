@@ -22,6 +22,7 @@ import com.monetcarlos.monetsu.manager.starter.DebuggingPreferences
 import com.monetcarlos.monetsu.manager.starter.StartMode
 import io.github.neoruaa.glasmio.ui.GlasmioListRowText
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
@@ -37,6 +38,16 @@ private data class DebugSnapshot(
     val savedPort: Int?,
 )
 
+// Android can redact ADB_ENABLED to 0. Only accept "off" when the persistent
+// USB function list corroborates it. Cable presence is not the debug switch.
+private fun usbDebugging(reported: Boolean?, functions: String?): Boolean? {
+    if (reported == true) return true
+    if (functions.isNullOrBlank()) return null
+    val configured = functions.split(',').map { it.trim() }
+    if ("adb" in configured) return true
+    return if (reported == false && configured.any { it.isNotEmpty() }) false else null
+}
+
 private fun readDebugStatus(context: Context): DebugSnapshot {
     fun flag(key: String) = when (runCatching { Settings.Global.getInt(context.contentResolver, key) }.getOrNull()) {
         1 -> true
@@ -50,8 +61,9 @@ private fun readDebugStatus(context: Context): DebugSnapshot {
         return runCatching { MonetSUSystemProperties.get(key, "") }.getOrNull()
     }
     fun port(key: String) = property(key)?.toIntOrNull()?.takeIf { it in 1..65535 }
+    val usb = flag(Settings.Global.ADB_ENABLED)
     return DebugSnapshot(
-        usb = flag(Settings.Global.ADB_ENABLED),
+        usb = usbDebugging(usb, if (usb == true) null else property("persist.sys.usb.config")),
         wifi = flag(DebuggingPreferences.WIFI_DEBUGGING),
         mode = if (alive) StartMode.connected() else null,
         serviceAlive = alive,
@@ -82,14 +94,14 @@ internal fun DebugStatus(lifecycle: Lifecycle) {
     LaunchedEffect(findWireless, lifecycle) {
         if (!findWireless) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            val discovery = AdbMdns(context, AdbMdns.TLS_CONNECT) { port ->
-                if (isActive) announcedPort = port.takeIf { it in 1..65535 }
-            }
+            val discovery = runCatching {
+                AdbMdns(context, AdbMdns.TLS_CONNECT) { port ->
+                    if (isActive) announcedPort = port.takeIf { it in 1..65535 }
+                }
+            }.getOrNull() ?: return@repeatOnLifecycle
             try {
-                discovery.start()
-                kotlinx.coroutines.awaitCancellation()
-            } catch (_: SecurityException) {
-                // The OS can deny local discovery even with the network permission.
+                // Local discovery may be rejected by the OS despite permission.
+                if (runCatching { discovery.start() }.isSuccess) awaitCancellation()
             } finally {
                 runCatching { discovery.stop() }
                 announcedPort = null

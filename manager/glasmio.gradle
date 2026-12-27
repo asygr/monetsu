@@ -105,19 +105,30 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     }
     // Requests that need a confirmation must reflect the last confirmed value on release.
     filesMatching('**/GlassControls.kt') {
+        def settlingSwitch = false
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
             if (line.trim().startsWith('.then(if (appearance.usesRefraction && isLifted) thumbGlassModifier'))
                 return '                    .hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f }\n' + line
             if (line.trim() == '.background(indicatorColor, Capsule()))')
                 return '                .then(if (isLight) Modifier.hdrSliderFill() else Modifier)\n' + line
-            if (line.trim() == 'onTintColor: Color = Color.Unspecified,') return line + '\n    optimistic: Boolean = true,'
-            if (line.trim() == 'val currentChecked by rememberUpdatedState(checked)') return line + '\n    val optimisticChange by rememberUpdatedState(optimistic)'
-            if (line.trim() == 'currentOnCheckedChange(fraction == 1f)') return line + '''
-                if (!optimisticChange) {
-                    fraction = if (currentChecked) 1f else 0f
-                    updateValue(fraction)
-                }'''
+            if (line.trim() == 'onTintColor: Color = Color.Unspecified,') return line + '''
+    optimistic: Boolean = true,
+    pendingChecked: Boolean? = null,'''
+            if (line.trim() == 'val currentChecked by rememberUpdatedState(checked)') return line + '''
+    val optimisticChange by rememberUpdatedState(optimistic)
+    var releaseId by remember { mutableIntStateOf(0) }'''
+            // Let the owner handle the request before choosing the spring target.
+            // Cancelled prompts must settle even if checked never changes. Only the
+            // visual target can be pending, semantics still report confirmed state.
+            if (line.trim() == 'onDragStopped = {') settlingSwitch = true
+            if (settlingSwitch && line.trim() == 'updateValue(fraction)')
+                return '                if (optimisticChange) updateValue(fraction) else releaseId++'
+            if (line.trim() == 'currentOnCheckedChange(fraction == 1f)') settlingSwitch = false
+            if (line.trim() == 'LaunchedEffect(checked, enabled, animation) {')
+                return '    LaunchedEffect(checked, pendingChecked, enabled, animation, releaseId) {'
+            if (line.trim() == 'val target = if (checked) 1f else 0f')
+                return '        val target = if (pendingChecked ?: checked) 1f else 0f'
             line
         }
     }

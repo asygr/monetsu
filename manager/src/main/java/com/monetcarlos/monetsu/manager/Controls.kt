@@ -217,7 +217,7 @@ internal fun OptionNote(text: String, size: Int = 14) {
 internal fun <T> FilterOptions(
     options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+    Row(Modifier.fillMaxWidth().swipeBackExcluded().horizontalScroll(rememberScrollState())
         .padding(horizontal = 4.dp, vertical = 4.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
         options.forEach { option ->
@@ -359,11 +359,11 @@ internal fun InputFrame(content: @Composable () -> Unit) {
     }
 }
 
-internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, Dismiss }
+internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, DestructivePrimary, Dismiss }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
-    ButtonTone.Primary -> Color.White
+    ButtonTone.Primary, ButtonTone.DestructivePrimary -> Color.White
     ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
     ButtonTone.Secondary, ButtonTone.Dismiss -> accent()
     ButtonTone.Glass, ButtonTone.Neutral -> ink()
@@ -373,6 +373,7 @@ internal fun ButtonTone.labelColor() = when (this) {
 @Composable
 private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
+    ButtonTone.DestructivePrimary -> Color(0xFFD82330)
     ButtonTone.Dismiss, ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
     ButtonTone.Primary -> {
         val custom = AccentPreference.Interface.color
@@ -391,17 +392,20 @@ internal fun MonetButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val fill = actionFill(tone)
+    val prominent = tone == ButtonTone.Primary || tone == ButtonTone.DestructivePrimary
+    val destructive = tone == ButtonTone.Destructive || tone == ButtonTone.DestructivePrimary
     GlasmioButton(
-        onClick = onClick, modifier = modifier, enabled = enabled, size = size,
-        emphasis = if (tone == ButtonTone.Primary) GlassEmphasis.Prominent else GlassEmphasis.Regular,
+        onClick = onClick, modifier = modifier.swipeBackExcluded(), enabled = enabled, size = size,
+        emphasis = if (prominent) GlassEmphasis.Prominent else GlassEmphasis.Regular,
         navigationSurfaceColor = fill, navigationSurfaceAlphaMultiplier = if (fill == null) 1.25f else 1f,
-        sampleBackdrop = fill == null, destructive = tone == ButtonTone.Destructive, content = content,
+        sampleBackdrop = fill == null, destructive = destructive, content = content,
     )
 }
 
 @Composable internal fun Action(text: String, modifier: Modifier = Modifier, primary: Boolean = false,
     danger: Boolean = false, click: () -> Unit) {
     val tone = when {
+        danger && primary -> ButtonTone.DestructivePrimary
         danger -> ButtonTone.Destructive
         primary -> ButtonTone.Primary
         else -> ButtonTone.Secondary
@@ -427,12 +431,16 @@ private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold:
 }
 
 @Composable
-internal fun Switch(value: Boolean, title: String, optimistic: Boolean = true, toggle: (Boolean) -> Unit) {
+internal fun Switch(
+    value: Boolean, title: String, optimistic: Boolean = true,
+    pendingChecked: Boolean? = null, toggle: (Boolean) -> Unit,
+) {
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.semantics { contentDescription = title },
         onTintColor = trackColor(),
         optimistic = optimistic,
+        pendingChecked = pendingChecked,
         onCheckedChange = { next ->
             if (next != value) {
                 view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
@@ -509,7 +517,7 @@ private fun HeaderIcon(label: String, icon: String, onClick: () -> Unit) {
     }
     GlasmioIconButton(
         onClick = onClick,
-        modifier = Modifier.size(48.dp).padding(2.dp).semantics { contentDescription = label },
+        modifier = Modifier.size(48.dp).swipeBackExcluded().padding(2.dp).semantics { contentDescription = label },
     ) { Glyph(symbol, if (GlasmioTheme.colors.isDark) Color.White else Color.Black, 22) }
 }
 

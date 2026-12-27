@@ -225,7 +225,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         val label = stringResource(if (entry == ModuleEntry.ACTION) R.string.ms_module_allow_action else R.string.ms_module_allow_service)
                         Label(label, 17, modifier = Modifier.weight(1f))
-                        Switch(ModuleAccessPolicy.customAllowed(entry), label) { value ->
+                        Switch(ModuleAccessPolicy.customAllowed(entry), label, optimistic = false) { value ->
                             val change = { ModuleAccessPolicy.setCustom(entry, value); policyChanged() }
                             if (value) context.identity.run(action = change) else change()
                         }
@@ -239,7 +239,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                         Label(stringResource(R.string.ms_module_background), 17)
                         Label(stringResource(R.string.ms_module_background_hint), 13, muted())
                     }
-                    Switch(ModuleAccessPolicy.backgroundPreference(), stringResource(R.string.ms_module_background)) { value ->
+                    Switch(ModuleAccessPolicy.backgroundPreference(), stringResource(R.string.ms_module_background), optimistic = false) { value ->
                         val change = { ModuleAccessPolicy.setBackground(value); policyChanged() }
                         if (value) context.identity.run(action = change) else change()
                     }

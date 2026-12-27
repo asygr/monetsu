@@ -16,11 +16,13 @@ import android.graphics.drawable.Drawable
 import android.graphics.Shader
 import android.os.Build
 import android.view.Display
+import android.view.ViewTreeObserver
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -80,7 +82,9 @@ class GlassHdr(private val activity: Activity) {
     internal val slider = HdrBrightness(MonetSUSettings.HDR_SLIDER_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_SLIDER_BRIGHTNESS)
     internal val dock = HdrBrightness(MonetSUSettings.HDR_DOCK_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS)
     internal val highlightsEnabled: Boolean get() = glassOn.value
-    private val headroom = mutableStateOf(false)
+    // A recreated surface can report the same ratio as the old one. Allow
+    // explicit invalidation of the gain-map draws without rebuilding the page.
+    private val headroom = mutableStateOf(false, neverEqualPolicy())
     private val glassOn = mutableStateOf(false)
     private val darkMode = mutableStateOf(false)
     private val sliderOn = mutableStateOf(false)
@@ -101,16 +105,37 @@ class GlassHdr(private val activity: Activity) {
         optionBackgrounds.keys.forEach { it.invalidateSelf() }
     }
 
-    private fun setHeadroom(available: Boolean) {
-        if (headroom.value == available) return
+    private fun setHeadroom(available: Boolean, redraw: Boolean = false) {
+        if (!redraw && headroom.value == available) return
         headroom.value = available
         if (optionOn.value) invalidateOptionBackgrounds()
     }
 
     private var observedDisplay: Display? = null
+    private var watching = false
     private val listener = Consumer<Display> { display ->
-        if (display.displayId == observedDisplay?.displayId) {
-            setHeadroom(display.hdrSdrRatio > 1.01f)
+        if (Build.VERSION.SDK_INT >= 34 && display === observedDisplay) {
+            val available = display.hdrSdrRatio > 1.01f
+            setHeadroom(available)
+            // The ratio may dip and recover without crossing the SDR threshold.
+            // Re-record the cached layers once when the display settles.
+            refreshAfterTransition()
+        }
+    }
+    private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { focused ->
+        if (focused) refreshAfterTransition()
+    }
+    private val recheck = Runnable {
+        if (watching && !activity.isDestroyed) syncWindow(redraw = true)
+    }
+
+    // Focus and the HDR ratio can settle after onResume, especially after
+    // unlocking or removing an offscreen dialog layer. Coalesce the rechecks.
+    internal fun refreshAfterTransition() {
+        if (!watching) return
+        activity.window.decorView.run {
+            removeCallbacks(recheck)
+            postOnAnimationDelayed(recheck, 320L)
         }
     }
 
@@ -136,9 +161,20 @@ class GlassHdr(private val activity: Activity) {
             optionOn.value = optionsEnabled
             invalidateOptionBackgrounds()
         }
+        if (Build.VERSION.SDK_INT >= 34 && (glassEnabled || optionsEnabled || slidersEnabled)) {
+            if (!watching) {
+                activity.window.decorView.viewTreeObserver.addOnWindowFocusChangeListener(focusListener)
+                watching = true
+            }
+            refreshAfterTransition()
+        } else stop()
+        syncWindow()
+    }
+
+    private fun syncWindow(redraw: Boolean = false) {
         val display = activity.display
         val window = activity.window
-        val useHdr = (glassEnabled || optionsEnabled || slidersEnabled) && supported()
+        val useHdr = watching && supported()
         val wasHdr = window.colorMode == ActivityInfo.COLOR_MODE_HDR
         if (useHdr != wasHdr) {
             window.colorMode = if (useHdr) ActivityInfo.COLOR_MODE_HDR else ActivityInfo.COLOR_MODE_DEFAULT
@@ -146,33 +182,46 @@ class GlassHdr(private val activity: Activity) {
         if (Build.VERSION.SDK_INT >= 35) {
             val requested = when {
                 !useHdr -> 0f
-                !glassEnabled -> if (slidersEnabled) SLIDER_HEADROOM else OPTION_HEADROOM
+                !highlightsEnabled -> if (slidersEnabled) SLIDER_HEADROOM else OPTION_HEADROOM
                 darkMode.value -> DARK_GLASS_HEADROOM
                 else -> GLASS_HEADROOM
             }
             if (window.desiredHdrHeadroom != requested) window.setDesiredHdrHeadroom(requested)
         }
-        if (Build.VERSION.SDK_INT >= 34 && useHdr && display != null) {
-            if (display.isHdrSdrRatioAvailable) {
-                if (observedDisplay?.displayId != display.displayId) {
-                    stop()
-                    display.registerHdrSdrRatioChangedListener(activity.mainExecutor, listener)
-                    observedDisplay = display
-                }
-                setHeadroom(display.hdrSdrRatio > 1.01f)
-            } else {
-                stop()
-                // Some HDR displays leave the ratio calculation entirely to the compositor.
-                setHeadroom(true)
-            }
-        } else {
-            stop()
+        if (Build.VERSION.SDK_INT < 34 || !useHdr || display == null) {
+            detachDisplay()
+            setHeadroom(false)
+            return
         }
+        val reportsRatio = display.isHdrSdrRatioAvailable
+        if (observedDisplay !== display || !reportsRatio) detachDisplay()
+        if (observedDisplay == null && reportsRatio) {
+            try {
+                display.registerHdrSdrRatioChangedListener(activity.mainExecutor, listener)
+                observedDisplay = display
+            } catch (_: IllegalStateException) {
+                // The ratio became unavailable between the query and registration.
+                if (!redraw) refreshAfterTransition()
+            }
+        }
+        // Some displays let the compositor handle HDR without reporting a ratio.
+        setHeadroom(!reportsRatio || display.hdrSdrRatio > 1.01f, redraw)
+    }
+
+    private fun detachDisplay() {
+        if (Build.VERSION.SDK_INT >= 34) observedDisplay?.unregisterHdrSdrRatioChangedListener(listener)
+        observedDisplay = null
     }
 
     fun stop() {
-        if (Build.VERSION.SDK_INT >= 34) observedDisplay?.unregisterHdrSdrRatioChangedListener(listener)
-        observedDisplay = null
+        if (watching) {
+            watching = false
+            activity.window.decorView.run {
+                removeCallbacks(recheck)
+                viewTreeObserver.removeOnWindowFocusChangeListener(focusListener)
+            }
+        }
+        detachDisplay()
         setHeadroom(false)
     }
 }

@@ -20,7 +20,13 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -300,6 +306,7 @@ class MainActivity : LocalizedActivity() {
     private var appFilter by mutableStateOf(AppFilter.ALL)
     private var selection by mutableStateOf<Set<Int>?>(null)
     private var updatingPermissions by mutableStateOf(false)
+    private var pendingGrant by mutableStateOf<Pair<Int, Boolean>?>(null)
     private var refreshJob:Job? = null
     private var initialResume = true
     private var debugSettingsAllowed by mutableStateOf(false)
@@ -707,7 +714,13 @@ class MainActivity : LocalizedActivity() {
                 .graphicsLayer {
                     compositingStrategy = if (modal) CompositingStrategy.Offscreen else CompositingStrategy.Auto
                 }
-                .behindModal(modal), content)
+                .behindModal(modal)) {
+                PageSwipeBack(
+                    enabled = !modal && tab != DockTab.HOME.page,
+                    onBack = { if (!modal && tab != DockTab.HOME.page) onBackPressedDispatcher.onBackPressed() },
+                    content = { content() },
+                )
+            }
             if (detail != null) Detail(detail, dialogBackdrop, aboutIcon.value)
             if (moduleVisible) tools.ModuleDetails(shellAvailable, dialogBackdrop)
         }
@@ -1167,7 +1180,8 @@ class MainActivity : LocalizedActivity() {
         }
         items(list,key={"${it.uid}/${it.pkg}"}) { c ->
             val isSelected = c.granted && selected?.contains(c.uid) == true
-            val row = Modifier.fillMaxWidth().glasmioGroupedListBackground()
+            val placement = if (appFilter == AppFilter.ALL) Modifier else Modifier.animateItem()
+            val row = placement.fillMaxWidth().glasmioGroupedListBackground()
                 .background(if (isSelected) accent().copy(alpha = .12f) else Color.Transparent)
                 .then(if (isSelected) Modifier else Modifier.hdrOptionFill(LocalGlassHdr.current))
             val rowInteraction = if (selected != null && c.supportsAuthorization) {
@@ -1201,9 +1215,19 @@ class MainActivity : LocalizedActivity() {
                         Label(c.pkg,12,muted(),lines=2)
                         if (!c.supportsAuthorization) {
                             Label(stringResource(R.string.ms_app_authorization_unsupported), 12, muted())
-                        } else if (c.granted && serviceMode != null) {
-                            Label(stringResource(R.string.ms_app_authorization_source, serviceMode), 12, accent())
-                            if (c.permission == AppPermission.SESSION) Label(stringResource(R.string.ms_temporary_grant), 12, accent())
+                        } else if (serviceMode != null) {
+                            AnimatedVisibility(
+                                visible = c.granted,
+                                enter = expandVertically(tween(210), expandFrom = Alignment.Top) + fadeIn(tween(150)),
+                                exit = shrinkVertically(tween(190), shrinkTowards = Alignment.Top) + fadeOut(tween(120)),
+                            ) {
+                                Column {
+                                    Label(stringResource(R.string.ms_app_authorization_source, serviceMode), 12, accent())
+                                    if (c.permission == AppPermission.SESSION) {
+                                        Label(stringResource(R.string.ms_temporary_grant), 12, accent())
+                                    }
+                                }
+                            }
                         }
                         if (c.independentAdb != null) {
                             val status = when (c.independentAdbRunning) {
@@ -1232,8 +1256,11 @@ class MainActivity : LocalizedActivity() {
                         if (isSelected) Glyph("check", accent(), 20)
                         else Box(Modifier.size(20.dp).border(1.5.dp, muted().copy(alpha = if (c.granted) 1f else .3f), CircleShape))
                     }
-                } else Switch(c.granted, c.name, optimistic = false) { enabled ->
-                    setAppAccess(c, enabled)
+                } else Switch(
+                    c.granted, c.name, optimistic = false,
+                    pendingChecked = pendingGrant?.takeIf { it.first == c.uid }?.second,
+                ) { enabled ->
+                    if (!updatingPermissions) setAppAccess(c, enabled)
                 }
             }
         }
@@ -1250,12 +1277,29 @@ class MainActivity : LocalizedActivity() {
             return
         }
         updatingPermissions = true
+        // Only start the visual transition once identity protection has accepted
+        // the request. Labels, filters and counts wait for the service readback.
+        pendingGrant = client.uid to enabled
         lifecycleScope.launch {
+            var needsReload = true
             try {
-                val updated = withContext(Dispatchers.IO) {
-                    AuthorizationManager.setGranted(binder, client.uid, client.pkg, enabled)
+                val permission = withContext(Dispatchers.IO) {
+                    if (AuthorizationManager.setGranted(binder, client.uid, client.pkg, enabled)) {
+                        AuthorizationManager.status(client.uid)
+                    } else null
                 }
-                if (!updated) {
+                check(MonetSU.getBinder() == binder && binder.isBinderAlive)
+                if (permission != null) {
+                    if (client.supportsAuthorization && refreshJob?.isActive != true) {
+                        // Permission is per UID, including packages sharing that UID.
+                        clients = clients.map {
+                            if (it.uid == client.uid && it.supportsAuthorization) it.copy(permission = permission) else it
+                        }
+                        if (!permission.granted) selection = selection?.minus(client.uid)
+                        needsReload = false
+                    }
+                    if (permission.granted != enabled) toast(getString(R.string.ms_permission_update_failed))
+                } else {
                     if (!client.supportsAuthorization && tab == 1 && detailPage == null) {
                         val independent = client.independentAdb
                         if (independent != null) activateAdbApp(independent, client)
@@ -1269,8 +1313,9 @@ class MainActivity : LocalizedActivity() {
             } catch (_: Exception) {
                 toast(getString(R.string.ms_permission_update_failed))
             } finally {
+                pendingGrant = null
                 updatingPermissions = false
-                reload()
+                if (needsReload && isActive) reload()
             }
         }
     }
@@ -1351,6 +1396,7 @@ class MainActivity : LocalizedActivity() {
     @Composable
     private fun AuthorizationAllowlist() {
         var state by remember(service) { mutableStateOf<Boolean?>(null) }
+        var pending by remember(service) { mutableStateOf<Boolean?>(null) }
         LaunchedEffect(service) {
             state = withContext(Dispatchers.IO) { runCatching { AuthorizationManager.allowlistOnly() }.getOrNull() }
         }
@@ -1360,12 +1406,19 @@ class MainActivity : LocalizedActivity() {
                     Label(stringResource(R.string.ms_auth_allowlist), 17, weight = FontWeight.Medium)
                     Label(stringResource(R.string.ms_auth_allowlist_hint), 13, muted())
                 }
-                Switch(enabled, stringResource(R.string.ms_auth_allowlist)) { checked ->
+                Switch(enabled, stringResource(R.string.ms_auth_allowlist),
+                    optimistic = false, pendingChecked = pending) { checked ->
+                    if (pending != null) return@Switch
+                    pending = checked
                     lifecycleScope.launch {
-                        val result = withContext(Dispatchers.IO) {
-                            runCatching { AuthorizationManager.allowlistOnly(checked) }.getOrNull()
+                        try {
+                            val result = withContext(Dispatchers.IO) {
+                                runCatching { AuthorizationManager.allowlistOnly(checked) }.getOrNull()
+                            }
+                            if (result != null) state = result else toast(getString(R.string.ms_permission_update_failed))
+                        } finally {
+                            pending = null
                         }
-                        if (result != null) state = result else toast(getString(R.string.ms_permission_update_failed))
                     }
                 }
             }
@@ -1432,7 +1485,7 @@ class MainActivity : LocalizedActivity() {
             Label(stringResource(R.string.ms_shizuku_compat_unavailable), 15, muted())
         }
         if (state == CompatibilityPlugin.State.INSTALLED) {
-            Action(stringResource(R.string.ms_shizuku_compat_uninstall), Modifier.fillMaxWidth(), danger = true) {
+            Action(stringResource(R.string.ms_shizuku_compat_uninstall), Modifier.fillMaxWidth(), primary = true, danger = true) {
                 identity.run {
                     try {
                         startActivity(plugin.uninstallIntent(this))

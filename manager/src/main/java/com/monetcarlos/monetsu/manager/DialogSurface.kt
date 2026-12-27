@@ -155,6 +155,10 @@ internal fun PageGlassDialog(
     val source = rememberStationaryBackdrop(backdrop, remember(anchor) { { anchor.value } })
     val visible = remember(motion) { derivedStateOf { motion.entrance * (1f - motion.progress) } }
     LaunchedEffect(motion) { motion.enter() }
+    val pageHdr = LocalGlassHdr.current
+    DisposableEffect(pageHdr) {
+        onDispose { pageHdr?.refreshAfterTransition() }
+    }
     CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
         LocalDialogVisibility provides visible) {
         LiftedControlHost(Modifier.fillMaxSize()
