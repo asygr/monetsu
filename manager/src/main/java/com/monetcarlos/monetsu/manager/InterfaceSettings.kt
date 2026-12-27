@@ -28,6 +28,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.neoruaa.glasmio.core.GlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
+import io.github.neoruaa.glasmio.ui.GlasmioListRowText
 import io.github.neoruaa.glasmio.ui.GlasmioSlider
 import io.github.neoruaa.glasmio.ui.GlasmioSliderTrackConfiguration
 import kotlinx.coroutines.delay
@@ -86,15 +87,15 @@ internal fun GlassDiffusionSetting() {
     // tick description on the stable outer semantics node instead of swapping titles.
     val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
     val percentLabel by remember(glass) { derivedStateOf { "${(preview * 100).roundToInt()}%" } }
-    Column(Modifier.fillMaxWidth().graphicsLayer().padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Label(title, 17, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
+            GlasmioListRowText(title, Modifier.weight(1f), maxLines = 2)
             Box(Modifier.widthIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
                 Label(percentLabel, 14, muted())
             }
         }
         GlasmioSlider(
-            value = glass.resolvedGlassDiffusion,
+            value = preview,
             onValueChange = { preview = it },
             onValueChangeFinished = {
                 // Keep pointer updates local. Apply the new material once, on release.

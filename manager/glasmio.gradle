@@ -56,6 +56,29 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
         filter { line -> line == '                    Column(' ?
             '                    if (titleContent != null || title.isNotEmpty() || message != null) Column(' : line }
     }
+    // Sample the presenting view across Compose windows. Keep Glasmio's alert
+    // lens, press motion and shadows, with a lighter coating over the blurred page.
+    filesMatching('**/IosAlerts.kt') {
+        filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.LocalDialogPage\nimport com.monetcarlos.monetsu.manager.alertCoating'
+            if (line.trim() == 'sourceView = LocalView.current,')
+                return '    sourceView = LocalDialogPage.current?.view ?: LocalView.current,'
+            if (line.trim() == 'val alertShape = ContinuousRoundedRectangle(34.dp)')
+                return line + '\n    val systemBlur = backdrop === emptyBackdrop() && appearance.usesBackdrop'
+            if (line.trim() == 'containerColor = colors.container,') return '''
+                containerColor = if (systemBlur) Color.Transparent else colors.container,
+                sampleBackdrop = !systemBlur,
+                preserveBackdropColors = true,
+                materialPaintAlpha = .18f,
+                innerShadowAlpha = .55f,
+                shadowAlpha = .60f,
+                overlayColor = alertCoating(light, systemBlur, appearance.resolvedGlassDiffusion),'''
+            if (line.trim() == 'val alertWidth = 300.dp.coerceAtMost(maxWidth)')
+                return '        val alertWidth = 420.dp.coerceAtMost(maxWidth)'
+            line.replace('blurRadius = NavigationGlassMaterial.RegularMedium.frostRadius,',
+                'blurRadius = (11f + 7f * appearance.resolvedGlassDiffusion).dp,')
+        }
+    }
     // GraphicsLayerScope.outsets arrived after Compose 1.10. Keep the popup layout margin.
     filesMatching('**/IosMenus.kt') {
         filter { line ->
@@ -98,29 +121,6 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
             line.replace('.then(navigationGlassModifier)', '.then(navigationGlassModifier).monetGlassHighlight()')
                 .replace('.then(indicatorBackdropModifier),', '.then(indicatorBackdropModifier).monetGlassHighlight { selectionPressProgressState.value },')
-        }
-    }
-    // The slider has zero below-layer warp. Only switch thumbs need the 50dp warp
-    // allowance. Keep the full-resolution lens and downsample just its Gaussian blur.
-    filesMatching('**/NativeControlLens.kt') {
-        filter { line ->
-            line.replace('val requiredPadding = if (small) 72.dp.toPx()',
-                'val requiredPadding = if (style == NativeControlLensStyle.SliderThumb) 36.dp.toPx() else if (small) 72.dp.toPx()')
-                .replace('val blurScale = if (tab) .25f else 1f',
-                    'val blurScale = if (tab) .25f else if (style == NativeControlLensStyle.SliderThumb) .5f else 1f')
-        }
-    }
-    // The continuous slider already tracks the finger locally. Read it from the
-    // draw/placement passes, and let the release spring settle after the gesture.
-    filesMatching('**/GlasmioSlider.kt') {
-        filter { line ->
-            if (line.trim().startsWith('var lensStretchSample by ') || line.trim() == 'lensStretchSample++') return null
-            if (line.trim() == 'Modifier.drawPlainBackdrop(')
-                return line + '\n                        samplingScale = { _, d -> (1.5f / d.density).coerceIn(.5f, 1f) },'
-            line.replace('if (dragging) dragValue else currentValue', 'if (dragging && scale.snapsToTicks) dragValue else currentValue')
-                .replace('?: displayedProgress }', '?: if (dragging) scale.progress(dragValue) else displayedProgress }')
-                .replace('LaunchedEffect(lensStretchSample, scale, enabled, sliderStyle)', 'LaunchedEffect(dragging, scale, enabled, sliderStyle)')
-                .replace('if (lensStretch != 0f)', 'if (!dragging && lensStretch != 0f)')
         }
     }
     into generated

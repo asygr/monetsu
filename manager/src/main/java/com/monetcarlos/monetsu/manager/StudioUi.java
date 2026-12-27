@@ -59,6 +59,23 @@ final class StudioUi {
                 canvas.scale(-1f, 1f, 12f, 12f);
             }
             switch (name) {
+                case "sun" -> {
+                    canvas.drawCircle(12, 12, 4.5f, paint);
+                    canvas.save();
+                    for (int i = 0; i < 8; i++) {
+                        canvas.drawLine(12, 2, 12, 4.5f, paint);
+                        canvas.rotate(45, 12, 12);
+                    }
+                    canvas.restore();
+                }
+                case "moon" -> {
+                    outline.rewind();
+                    outline.moveTo(10, 3);
+                    outline.cubicTo(0, 6, 2, 21, 12, 21);
+                    outline.cubicTo(16, 21, 19, 19, 21, 15);
+                    outline.cubicTo(13, 17, 7, 10, 10, 3);
+                    canvas.drawPath(outline, paint);
+                }
                 case "home" -> {
                     path(canvas, 3, 11, 12, 3.5f, 21, 11);
                     path(canvas, 5.5f, 10, 5.5f, 20.5f, 10, 20.5f, 10, 15, 14, 15, 14, 20.5f, 18.5f, 20.5f, 18.5f, 10);

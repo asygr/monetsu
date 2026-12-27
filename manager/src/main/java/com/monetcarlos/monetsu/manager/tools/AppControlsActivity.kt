@@ -220,7 +220,7 @@ class AppControlsActivity : SubpageActivity() {
                                 }
                             }
                         }
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = ::back)
+                        DismissAction(click = ::back)
                     },
                 ) {
                     val status = when {

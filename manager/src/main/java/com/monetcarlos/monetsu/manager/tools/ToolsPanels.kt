@@ -123,7 +123,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         item {
             Block {
                 Row(
-                    Modifier.fillMaxWidth().padding(16.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -149,7 +149,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         item {
             if (modules.isEmpty()) {
                 Block {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Label(stringResource(R.string.ms_tools_modules_empty), 17, weight = FontWeight.SemiBold)
                         Label(stringResource(R.string.ms_tools_modules_hint), 14, muted())
                         if (!busy) {
@@ -204,7 +204,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             if (mode == ModuleAccessMode.CUSTOM) {
                 ModuleEntry.entries.forEach { entry ->
                     Rule()
-                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         val label = stringResource(if (entry == ModuleEntry.ACTION) R.string.ms_module_allow_action else R.string.ms_module_allow_service)
                         Label(label, 17, modifier = Modifier.weight(1f))
                         Switch(ModuleAccessPolicy.customAllowed(entry), label) { value ->
@@ -216,7 +216,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             }
             if (mode == ModuleAccessMode.FULL) {
                 Rule()
-                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Label(stringResource(R.string.ms_module_background), 17)
                         Label(stringResource(R.string.ms_module_background_hint), 13, muted())
@@ -228,7 +228,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
             }
             Rule()
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Label(stringResource(R.string.ms_module_action_confirm), 17)
                     Label(stringResource(R.string.ms_module_action_confirm_hint), 13, muted())
@@ -239,18 +239,27 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
             }
         }
-        if (chooseMode) ModuleDialog(stringResource(R.string.ms_module_access_mode), { chooseMode = false }) {
-            ModuleAccessMode.entries.forEach { candidate ->
-                Line(stringResource(candidate.label), stringResource(candidate.hint),
-                    value = if (candidate == mode) stringResource(R.string.ms_module_mode_selected) else null) {
-                    if (candidate == ModuleAccessMode.SAFE) {
-                        ModuleAccessPolicy.setMode(candidate)
-                        policyChanged()
-                        chooseMode = false
-                    } else if (candidate != mode) {
-                        chooseMode = false
-                        pendingMode = candidate
-                    } else chooseMode = false
+        if (chooseMode) GlassMenuSheet(stringResource(R.string.ms_module_access_mode), { chooseMode = false }) {
+            Block {
+                ModuleAccessMode.entries.forEachIndexed { index, candidate ->
+                    if (index > 0) Rule()
+                    val icon = when (candidate) {
+                        ModuleAccessMode.SAFE -> "lock"
+                        ModuleAccessMode.CUSTOM -> "gear"
+                        ModuleAccessMode.FULL -> "unlock"
+                    }
+                    Line(stringResource(candidate.label), stringResource(candidate.hint),
+                        leading = { Glyph(icon, accent()) },
+                        value = if (candidate == mode) stringResource(R.string.ms_module_mode_selected) else null) {
+                        if (candidate == ModuleAccessMode.SAFE) {
+                            ModuleAccessPolicy.setMode(candidate)
+                            policyChanged()
+                            chooseMode = false
+                        } else if (candidate != mode) {
+                            chooseMode = false
+                            pendingMode = candidate
+                        } else chooseMode = false
+                    }
                 }
             }
         }
@@ -339,10 +348,11 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     }
                 }
             }
-            codeFiles != null -> ModuleDialog(stringResource(R.string.ms_tools_view_code), { codeFiles = null }) {
-                Column {
-                    checkNotNull(codeFiles).forEach { path ->
-                        Line(path) { changeModules { currentCode = path to store.source(module, path) } }
+            codeFiles != null -> GlassMenuSheet(stringResource(R.string.ms_tools_view_code), { codeFiles = null }) {
+                Block {
+                    checkNotNull(codeFiles).forEachIndexed { index, path ->
+                        if (index > 0) Rule()
+                        Line(path, leading = { Glyph("file", accent()) }) { changeModules { currentCode = path to store.source(module, path) } }
                     }
                 }
             }
@@ -482,7 +492,7 @@ private fun ModuleDialog(title: String, dismiss: () -> Unit, content: @Composabl
                     Label(title, 20, weight = FontWeight.Bold)
                 },
                 footer = {
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = dismiss)
+                    DismissAction(click = dismiss)
                 },
             ) {
                 content()

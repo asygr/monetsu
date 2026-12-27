@@ -131,7 +131,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                                         confirmRemoval = null
                                         removeOwnAdmin(role)
                                     }
-                                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
+                                    DismissAction {
                                         confirmRemoval = null
                                     }
                                 },

@@ -45,6 +45,8 @@ import kotlinx.coroutines.withContext
 @Composable internal fun paper() = colorResource(R.color.surface)
 @Composable internal fun canvasColor() = colorResource(R.color.page)
 internal val ControlGap = 10.dp
+// Match GlasmioOptionRow for custom content inside grouped cards.
+internal val ListRowInset = 20.dp
 internal val cardShape = RoundedRectangle(26.dp)
 internal val optionShape = RoundedRectangle(14.dp)
 
@@ -78,7 +80,7 @@ internal fun MonetScreen(content: @Composable () -> Unit) = MonetTheme {
         ),
     ) {
         LiftedControlHost(Modifier.fillMaxSize()) {
-            content()
+            DialogPageHost(content)
             if (LocalInterfaceSettings.current.fps) FrameCounter()
         }
     }
@@ -140,7 +142,11 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val surface = if (LocalDialogContent.current) colorResource(R.color.soft) else GlasmioTheme.colors.elevatedBackground
-    CompositionLocalProvider(LocalGlassColors provides GlasmioTheme.colors.copy(elevatedBackground = surface)) {
+    val opacity = if (LocalDialogContent.current && LocalGlassAppearance.current.usesBackdrop) .43f else 1f
+    CompositionLocalProvider(
+        LocalGlassColors provides GlasmioTheme.colors.copy(elevatedBackground = surface),
+        LocalGroupedListBackgroundAlpha provides opacity,
+    ) {
         GlasmioGroupedList(modifier) {
             GlasmioBackdropProvider(rememberCanvasBackdrop(surface)) {
                 Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
@@ -151,7 +157,7 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 
 @Composable internal fun Rule() {
     Box(Modifier.fillMaxWidth().height(1.dp)
-        .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = 20.dp))
+        .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = ListRowInset))
 }
 
 @Composable
@@ -163,12 +169,13 @@ internal fun <T> FilterOptions(
         horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
         options.forEach { option ->
             val active = option == selected
+            val tone = if (active) ButtonTone.Primary else ButtonTone.Secondary
             MonetButton(
-                onClick = { onSelect(option) },
+                onClick = { onSelect(option) }, tone = tone,
                 modifier = Modifier.semantics { this.selected = active },
                 size = GlasmioButtonSize.Medium,
             ) {
-                Label(label(option), 14, if (active) accent() else ink(), FontWeight.SemiBold, lines = 1)
+                Label(label(option), 14, tone.labelColor(), FontWeight.SemiBold, lines = 1)
             }
         }
     }
@@ -226,7 +233,7 @@ internal fun <T> ChoiceOptions(
 @Composable
 internal fun Line(
     title: String, detail: String = "", leading: (@Composable () -> Unit)? = null,
-    value: String? = null, click: (() -> Unit)? = null,
+    value: String? = null, trailing: (@Composable () -> Unit)? = null, click: (() -> Unit)? = null,
 ) {
     val secondary: (@Composable () -> Unit)? = if (detail.isBlank() && value.isNullOrBlank()) null else {
         {
@@ -236,17 +243,26 @@ internal fun Line(
     }
     GlasmioListRow(
         titleContent = { GlasmioListRowText(title, Modifier.fillMaxWidth(), maxLines = 2) },
-        subtitleContent = secondary, leading = leading, onClick = click, showTopSeparator = false,
+        subtitleContent = secondary, leading = leading, trailing = trailing, onClick = click, showTopSeparator = false,
     )
 }
 
-internal enum class ButtonTone { Glass, Neutral, Primary, Destructive }
+@Composable
+internal fun PreferenceSwitch(@StringRes title: Int, @StringRes hint: Int, checked: Boolean, toggle: (Boolean) -> Unit) {
+    val label = stringResource(title)
+    Line(label, stringResource(hint), trailing = {
+        Box(Modifier.padding(start = 10.dp)) { Switch(checked, label, toggle = toggle) }
+    })
+}
+
+internal enum class ButtonTone { Glass, Secondary, Dismiss, Primary, Destructive }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary -> Color.White
     ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
-    else -> ink()
+    ButtonTone.Secondary -> accent()
+    ButtonTone.Glass, ButtonTone.Dismiss -> ink()
 }
 
 /** Use Glasmio's alert gray over the panel itself, retaining the normal button press motion. */
@@ -259,10 +275,14 @@ internal fun MonetButton(
     size: GlasmioButtonSize? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    val tinted = tone == ButtonTone.Neutral || tone == ButtonTone.Destructive
+    val tinted = tone != ButtonTone.Glass && tone != ButtonTone.Primary
     val fill = if (tinted) {
         val gray = if (GlasmioTheme.colors.isDark) Color(0x52787880) else Color(0x28787880)
-        val tint = gray.copy(alpha = gray.alpha * if (LocalDialogContent.current) 1.35f else 1f)
+        val tint = when {
+            !LocalDialogContent.current -> gray
+            GlasmioTheme.colors.isDark -> Color.White.copy(alpha = .15f)
+            else -> Color.Black.copy(alpha = .125f)
+        }
         if (LocalGlassAppearance.current.reduceTransparency) tint.compositeOver(paper()) else tint
     } else null
     GlasmioButton(
@@ -278,11 +298,20 @@ internal fun MonetButton(
     val tone = when {
         danger -> ButtonTone.Destructive
         primary && !LocalDialogContent.current -> ButtonTone.Primary
-        else -> ButtonTone.Neutral
+        else -> ButtonTone.Secondary
     }
+    TextAction(text, modifier, tone, primary || danger, click)
+}
+
+@Composable
+internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
+    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Dismiss, true, click)
+
+@Composable
+private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold: Boolean, click: () -> Unit) {
     MonetButton(onClick = click, modifier = modifier, tone = tone) {
         BasicText(text, style = TextStyle(color = tone.labelColor(), fontSize = 16.sp, lineHeight = 20.sp,
-            textAlign = TextAlign.Center, fontWeight = if (primary || danger) FontWeight.SemiBold else FontWeight.Medium),
+            textAlign = TextAlign.Center, fontWeight = if (bold) FontWeight.SemiBold else FontWeight.Medium),
             maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }

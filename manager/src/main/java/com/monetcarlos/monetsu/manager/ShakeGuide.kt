@@ -83,7 +83,7 @@ internal fun ShakeGuide(lifecycle: Lifecycle, @StringRes page: Int, @StringRes i
                         Label(stringResource(R.string.ms_current_screen_guide), 21, weight = FontWeight.Bold)
                     },
                     footer = {
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { open = false }
+                        DismissAction { open = false }
                     },
                 ) {
                     Label(stringResource(page), 17, weight = FontWeight.Medium)

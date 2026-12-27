@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -377,7 +376,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                 actions.chunked(columns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
                         row.forEach { action ->
-                            val tone = if (action.danger) ButtonTone.Destructive else ButtonTone.Neutral
+                            val tone = if (action.danger) ButtonTone.Destructive else ButtonTone.Secondary
                             val color = if (action.enabled) tone.labelColor() else muted()
                             MonetButton(
                                 onClick = action.click, modifier = Modifier.weight(1f).height(height),
@@ -395,21 +394,8 @@ class RuntimeLogsActivity : LogExportActivity() {
 
     @Composable
     private fun <T> ConsoleChoice(title: String, entries: List<T>, selected: T, label: @Composable (T) -> String, choose: (T) -> Unit) {
-        Dialog(onDismissRequest = { picker = null }) {
-            val entrance = rememberDialogEntrance()
-            GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                FixedDialogLayout(
-                    padding = 18.dp, spacing = 8.dp,
-                    header = {
-                        Label(title, 20, weight = FontWeight.SemiBold)
-                    },
-                    footer = {
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { picker = null }
-                    },
-                ) {
-                    ChoiceOptions(entries, selected, label) { picker = null; choose(it) }
-                }
-            }
+        GlassMenuSheet(title, { picker = null }) {
+            ChoiceOptions(entries, selected, label) { picker = null; choose(it) }
         }
     }
 

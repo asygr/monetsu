@@ -137,7 +137,7 @@ class SystemToolsActivity : SubpageActivity() {
                         Label(title, 21, weight = FontWeight.Bold)
                     },
                     footer = {
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = close)
+                        DismissAction(click = close)
                     },
                 ) {
                     content()

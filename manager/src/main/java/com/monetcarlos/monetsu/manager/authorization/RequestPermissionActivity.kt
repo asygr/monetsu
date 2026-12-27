@@ -61,7 +61,7 @@ class RequestPermissionActivity : LocalizedActivity() {
                             footer = {
                                 Action(stringResource(R.string.ms_allow_always),Modifier.fillMaxWidth(),true) { identity.run { decide(true, false) } }
                                 Action(stringResource(R.string.ms_allow_once),Modifier.fillMaxWidth()) { identity.run { decide(true) } }
-                                Action(stringResource(R.string.ms_deny),Modifier.fillMaxWidth()) { decide(false) }
+                                DismissAction(stringResource(R.string.ms_deny)) { decide(false) }
                             },
                         ) {
                             Label(ai.packageName,13,muted())

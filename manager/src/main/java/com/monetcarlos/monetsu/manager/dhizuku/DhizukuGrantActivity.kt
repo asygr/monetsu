@@ -47,7 +47,7 @@ class DhizukuGrantActivity : LocalizedActivity() {
                             Action(stringResource(R.string.ms_allow_once), Modifier.fillMaxWidth(), primary = true) {
                                 identity.run { finishRequest(true) }
                             }
-                            Action(stringResource(R.string.ms_deny), Modifier.fillMaxWidth()) { finishRequest(false) }
+                            DismissAction(stringResource(R.string.ms_deny)) { finishRequest(false) }
                         },
                     ) {
                         Label(client.packageName, 13, muted())

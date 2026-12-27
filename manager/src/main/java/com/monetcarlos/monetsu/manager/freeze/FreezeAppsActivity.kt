@@ -214,28 +214,13 @@ class FreezeAppsActivity : SubpageActivity() {
             }
         }
         if (showStatusFilter) {
-            Dialog(onDismissRequest = { showStatusFilter = false }) {
-                val entrance = rememberDialogEntrance()
-                GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                    FixedDialogLayout(
-                        padding = 20.dp, spacing = 15.dp,
-                        header = {
-                            Label(stringResource(R.string.ms_freeze_status), 22, weight = FontWeight.Bold)
-                        },
-                        footer = {
-                            Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) {
-                                showStatusFilter = false
-                            }
-                        },
-                    ) {
-                        ChoiceOptions(Status.entries, status, { stringResource(it.label) }) { option ->
-                            if (option != status) {
-                                status = option
-                                selected = emptySet()
-                            }
-                            showStatusFilter = false
-                        }
+            GlassMenuSheet(stringResource(R.string.ms_freeze_status), { showStatusFilter = false }) {
+                ChoiceOptions(Status.entries, status, { stringResource(it.label) }) { option ->
+                    if (option != status) {
+                        status = option
+                        selected = emptySet()
                     }
+                    showStatusFilter = false
                 }
             }
         }
@@ -294,7 +279,7 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
                         Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true,
                             click = onConfirm)
                     }
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
+                    DismissAction(click = onDismiss)
                 },
             ) {
                 Column(Modifier.heightIn(max = 112.dp).verticalScroll(rememberScrollState())) {

@@ -35,10 +35,10 @@ import java.util.WeakHashMap
 import java.util.function.Consumer
 import kotlin.math.ceil
 
-private const val GLASS_HEADROOM = 2f
-private const val OPTION_HEADROOM = 1.55f
-private const val DARK_GLASS_HEADROOM = 1.45f
-private const val DARK_GLINT_OPACITY = .68f
+private const val GLASS_HEADROOM = 1.55f
+private const val OPTION_HEADROOM = 1.22f
+private const val DARK_GLASS_HEADROOM = 1.25f
+private const val DARK_GLINT_OPACITY = .50f
 internal val LocalGlassHdr = staticCompositionLocalOf<GlassHdr?> { null }
 
 class GlassHdr(private val activity: Activity) {
@@ -50,7 +50,7 @@ class GlassHdr(private val activity: Activity) {
     internal val hasHeadroom: Boolean get() = headroom.value
     internal val canDraw: Boolean get() = glassOn.value && hasHeadroom
     internal val canDrawOptions: Boolean get() = optionOn.value && hasHeadroom
-    internal val glintOpacity: Float get() = if (darkMode.value) DARK_GLINT_OPACITY else 1f
+    internal val glintOpacity: Float get() = if (darkMode.value) DARK_GLINT_OPACITY else .78f
 
     internal fun trackOptionBackground(background: Drawable) {
         optionBackgrounds[background] = Unit
@@ -184,7 +184,7 @@ private object GlassGlintGainmap {
 internal fun Modifier.hdrOptionFill(hdr: GlassHdr?): Modifier = drawWithCache {
     if (Build.VERSION.SDK_INT < 34 || hdr?.canDrawOptions != true) return@drawWithCache onDrawBehind {}
     val bounds = Rect(0, 0, ceil(size.width).toInt(), ceil(size.height).toInt())
-    val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 160 }
+    val paint = Paint().apply { alpha = 126 }
     onDrawBehind {
         drawIntoCanvas { canvas ->
             if (canvas.nativeCanvas.isHardwareAccelerated) HdrOptionFill.draw(canvas.nativeCanvas, bounds, paint)
@@ -194,15 +194,10 @@ internal fun Modifier.hdrOptionFill(hdr: GlassHdr?): Modifier = drawWithCache {
 
 @RequiresApi(34)
 internal object HdrOptionFill {
-    private val fill = Bitmap.createBitmap(1, 64, Bitmap.Config.ARGB_8888).apply {
+    // A constant gain keeps every row equally bright regardless of the group height.
+    private val fill = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply {
         eraseColor(Color.WHITE)
-        val gain = Bitmap.createBitmap(1, height, Bitmap.Config.ARGB_8888)
-        for (y in 0 until height) {
-            val fraction = y.toFloat() / (height - 1)
-            val fade = 1f - fraction
-            val gray = (56f + 199f * fade * fade).toInt()
-            gain.setPixel(0, y, Color.rgb(gray, gray, gray))
-        }
+        val gain = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
         setGainmap(sdrGainmap(gain, OPTION_HEADROOM))
     }
 

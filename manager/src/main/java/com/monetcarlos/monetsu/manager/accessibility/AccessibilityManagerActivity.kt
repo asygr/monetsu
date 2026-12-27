@@ -203,7 +203,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                                         refresh()
                                     }
                                 }
-                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { pendingEnable = null }
+                                DismissAction { pendingEnable = null }
                             },
                         ) {
                             Label(stringResource(R.string.ms_access_watch_enable_confirm), 14, muted())

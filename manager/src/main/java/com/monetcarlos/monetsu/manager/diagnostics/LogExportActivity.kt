@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.manager.GlassDialogPanel
 import com.monetcarlos.monetsu.manager.FixedDialogLayout
 import com.monetcarlos.monetsu.manager.Action
+import com.monetcarlos.monetsu.manager.DismissAction
 import com.monetcarlos.monetsu.manager.Label
 import com.monetcarlos.monetsu.manager.dialogEntrance
 import com.monetcarlos.monetsu.manager.rememberDialogEntrance
@@ -84,7 +85,7 @@ internal fun ClearLogDialog(onDismiss: () -> Unit, onClear: () -> Unit) {
                         onDismiss()
                         onClear()
                     }
-                    Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth(), click = onDismiss)
+                    DismissAction(click = onDismiss)
                 },
             ) {
                 Label(stringResource(R.string.ms_clear_logs_detail), 15)

@@ -38,7 +38,6 @@ import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
 import io.github.neoruaa.glasmio.scaffold.glasmioNavigationScrollHint
@@ -185,6 +184,13 @@ private enum class Sheet(@StringRes val title: Int) {
     ADB_ACTIVATION(R.string.ms_adb_activation),
     ADB_STOP(R.string.ms_adb_service_stop),
     BATCH_REVOKE(R.string.ms_batch_revoke)
+}
+
+// Choices and tools share a sheet. Confirmations keep their compact centered presentation.
+private val Sheet.usesMenu: Boolean get() = when (this) {
+    Sheet.STOP, Sheet.STOP_ACCESSIBILITY, Sheet.CLEAR_CACHE, Sheet.ADB_STOP,
+    Sheet.ROOT, Sheet.COMPUTER, Sheet.BATCH_REVOKE, Sheet.INITIAL_GENDER -> false
+    else -> true
 }
 
 private val CompatibilityPlugin.State.label: Int get() = when (this) {
@@ -660,7 +666,9 @@ class MainActivity : LocalizedActivity() {
                 }
             }
             if (detail != null) key(detail) {
-                CompositionLocalProvider(LocalDialogContent provides true) { Detail(detail, dialogBackdrop) }
+                CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
+                    Detail(detail, dialogBackdrop)
+                }
             }
             if (tab == 3 && detail == null) tools.ModuleDetails(shellAvailable)
         }
@@ -681,7 +689,7 @@ class MainActivity : LocalizedActivity() {
         Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
             Block {
                 Row(
-                    Modifier.fillMaxWidth().padding(16.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -726,7 +734,7 @@ class MainActivity : LocalizedActivity() {
             }
             if (activeService == null) {
                 Block {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         WirelessStartup(serviceRunning = false)
                     }
                     if (!accessibilityRunning) {
@@ -998,7 +1006,7 @@ class MainActivity : LocalizedActivity() {
             else -> Color(0xFFA34B00)
         }
         Column(
-            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            Modifier.fillMaxWidth().padding(start = ListRowInset, end = ListRowInset, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp)
         ) {
             Label(stringResource(R.string.ms_app_version, BuildConfig.VERSION_NAME), 14, muted())
@@ -1606,7 +1614,7 @@ class MainActivity : LocalizedActivity() {
                     R.string.ms_hdr_options, R.string.ms_hdr_options_hint, hdr::applyPreferences)
                 if (!hdr.supported()) {
                     Label(stringResource(R.string.ms_hdr_unavailable), 13, muted(),
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
+                        modifier = Modifier.padding(start = ListRowInset, end = ListRowInset, bottom = 16.dp))
                 }
             }
         }
@@ -1705,32 +1713,15 @@ class MainActivity : LocalizedActivity() {
                 }
             }
             setting(R.string.ms_recovery, R.string.ms_recovery_hint) {
-                Row(
-                    Modifier.fillMaxWidth().padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Label(stringResource(R.string.ms_recovery), 17, weight = FontWeight.Medium)
-                        Label(stringResource(R.string.ms_recovery_hint), 13, muted())
-                    }
-                    Switch(recovery, stringResource(R.string.ms_recovery)) { enabled ->
-                        ServiceRecovery.setEnabled(enabled)
-                        recovery = enabled
-                    }
+                PreferenceSwitch(R.string.ms_recovery, R.string.ms_recovery_hint, recovery) { enabled ->
+                    ServiceRecovery.setEnabled(enabled)
+                    recovery = enabled
                 }
             }
             setting(R.string.ms_offline_start, R.string.ms_offline_hint) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        Label(stringResource(R.string.ms_offline_start), 17, weight = FontWeight.Medium)
-                        Label(stringResource(R.string.ms_offline_hint), 13, muted())
-                    }
-                    Switch(offline, stringResource(R.string.ms_offline_start)) { enabled ->
-                        OfflineAccess.setEnabled(enabled)
-                        offline = enabled
-                    }
+                PreferenceSwitch(R.string.ms_offline_start, R.string.ms_offline_hint, offline) { enabled ->
+                    OfflineAccess.setEnabled(enabled)
+                    offline = enabled
                 }
             }
             setting(R.string.ms_stop_notice, R.string.ms_stop_notice_hint) {
@@ -1812,7 +1803,7 @@ class MainActivity : LocalizedActivity() {
                 }
                 if (!debugSettingsAllowed) {
                     val grant = "adb shell pm grant $packageName android.permission.WRITE_SECURE_SETTINGS"
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Label(stringResource(R.string.ms_debug_settings_permission_missing), 13, muted())
                         Label(grant, 13, accent())
                         Action(stringResource(R.string.ms_copy_command), Modifier.fillMaxWidth()) {
@@ -1840,19 +1831,9 @@ class MainActivity : LocalizedActivity() {
                 PreferenceFlag(MonetSUSettings.ROOT_DROP_TO_SHELL, false, R.string.ms_root_drop, R.string.ms_root_drop_hint)
             }
             setting(R.string.ms_process_guard, R.string.ms_process_guard_hint) {
-                Row(
-                    Modifier.fillMaxWidth().padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Label(stringResource(R.string.ms_process_guard), 17, weight = FontWeight.Medium)
-                        Label(stringResource(R.string.ms_process_guard_hint), 13, muted())
-                    }
-                    Switch(guard, stringResource(R.string.ms_process_guard)) { enabled ->
-                        ServiceRecovery.setGuardEnabled(enabled)
-                        guard = enabled
-                    }
+                PreferenceSwitch(R.string.ms_process_guard, R.string.ms_process_guard_hint, guard) { enabled ->
+                    ServiceRecovery.setGuardEnabled(enabled)
+                    guard = enabled
                 }
             }
             setting(R.string.ms_disable_usb_after_start, R.string.ms_disable_usb_after_start_hint) {
@@ -1878,20 +1859,10 @@ class MainActivity : LocalizedActivity() {
                 PreferenceFlag(InterfaceSettings.FPS, false, R.string.ms_fps_counter, R.string.ms_fps_counter_hint)
             }
             setting(R.string.ms_live_log_toggle, R.string.ms_settings_live_log_hint) {
-                Row(
-                    Modifier.fillMaxWidth().padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Label(stringResource(R.string.ms_live_log_toggle), 17, weight = FontWeight.Medium)
-                        Label(stringResource(R.string.ms_settings_live_log_hint), 13, muted())
-                    }
-                    Switch(loggingEnabled, stringResource(R.string.ms_live_log_toggle)) { enabled ->
-                        Diagnostics.setLoggingEnabled(enabled)
-                        loggingEnabled = enabled
-                        lifecycleScope.launch(Dispatchers.IO) { Diagnostics.readServiceLog() }
-                    }
+                PreferenceSwitch(R.string.ms_live_log_toggle, R.string.ms_settings_live_log_hint, loggingEnabled) { enabled ->
+                    Diagnostics.setLoggingEnabled(enabled)
+                    loggingEnabled = enabled
+                    lifecycleScope.launch(Dispatchers.IO) { Diagnostics.readServiceLog() }
                 }
             }
             setting(R.string.ms_crash_log, R.string.ms_settings_crash_log_hint) {
@@ -1949,7 +1920,7 @@ class MainActivity : LocalizedActivity() {
             }
             if (!hasResults) {
                 Label(stringResource(R.string.ms_settings_search_empty), 14, muted(),
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp))
+                    modifier = Modifier.padding(horizontal = ListRowInset, vertical = 16.dp))
             }
         }
     }
@@ -2002,20 +1973,10 @@ class MainActivity : LocalizedActivity() {
     ) {
         val preferences = MonetSUSettings.getPreferences()
         var enabled by remember(key) { mutableStateOf(preferences.getBoolean(key, defaultValue)) }
-        Row(
-            Modifier.fillMaxWidth().padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                Label(stringResource(title), 17, weight = FontWeight.Medium)
-                Label(stringResource(hint), 13, muted())
-            }
-            Switch(enabled, stringResource(title)) { value ->
-                preferences.edit().putBoolean(key, value).apply()
-                enabled = value
-                onChanged()
-            }
+        PreferenceSwitch(title, hint, enabled) { value ->
+            preferences.edit().putBoolean(key, value).apply()
+            enabled = value
+            onChanged()
         }
     }
 
@@ -2168,7 +2129,7 @@ class MainActivity : LocalizedActivity() {
             }
         }
         Block {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Label(stringResource(R.string.ms_tcp_mode), 18, weight = FontWeight.SemiBold)
                 Label(stringResource(R.string.ms_tcp_warning), 13, muted())
                 val current = recorded
@@ -2231,7 +2192,7 @@ class MainActivity : LocalizedActivity() {
                             val which = action
                             identity.run { perform(which) }
                         }
-                        Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { action = 0 }
+                        DismissAction { action = 0 }
                     },
                 ) {
                     Label(stringResource(when (action) {
@@ -2350,6 +2311,8 @@ class MainActivity : LocalizedActivity() {
         val current = page.sheet
         val document = page.document
         val detailBack = page.back
+        val menu = current.usesMenu
+        val drag = remember(page) { MenuDrag() }
         LaunchedEffect(detailBack) { detailBack.enter() }
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         val close = { detailBack.close(if (rtl) -1f else 1f) }
@@ -2365,22 +2328,31 @@ class MainActivity : LocalizedActivity() {
             GlasmioAlertSurface(
                 title = "",
                 backdrop = dialogBackdrop,
-                modifier = Modifier.align(Alignment.Center).systemBarsPadding().imePadding().padding(24.dp)
-                    .widthIn(max = 300.dp).fillMaxWidth().graphicsLayer {
+                modifier = Modifier.align(if (menu) Alignment.BottomCenter else Alignment.Center)
+                    .systemBarsPadding().imePadding().padding(if (menu) 10.dp else 24.dp)
+                    .widthIn(max = if (menu) sheetWidth else 300.dp).fillMaxWidth()
+                    .then(if (menu) Modifier.menuMotion(drag) else Modifier)
+                    .graphicsLayer {
                         val progress = detailBack.progress
-                        applyDialogEntrance(detailBack.entrance)
-                        translationX = 22.dp.toPx() * detailBack.offset
-                        scaleX *= 1f - .08f * kotlin.math.abs(detailBack.offset)
-                        scaleY = scaleX
+                        if (menu) {
+                            translationY = size.height * (1f - detailBack.entrance + progress)
+                            alpha = detailBack.entrance
+                        } else {
+                            applyDialogEntrance(detailBack.entrance)
+                            translationX = 22.dp.toPx() * detailBack.offset
+                            scaleX *= 1f - .08f * kotlin.math.abs(detailBack.offset)
+                            scaleY = scaleX
+                        }
                         alpha *= 1f - progress
-                    }
-                    .pointerInput(Unit) {
-                        awaitPointerEventScope { while (true) awaitPointerEvent() }
-                    }
+                    }.consumePanelTaps()
             ) {
                 FixedDialogLayout(
-                    spacing = 15.dp,
-                    header = { Label(document ?: stringResource(current.title), 22, weight = FontWeight.Bold) },
+                    padding = if (menu) 15.dp else 22.dp, spacing = 15.dp,
+                    header = {
+                        val title = document ?: stringResource(current.title)
+                        if (menu) MenuHeading(title, drag, close)
+                        else Label(title, 22, weight = FontWeight.Bold)
+                    },
                     footer = {
                         when (current) {
                             Sheet.ADB_STOP -> {
@@ -2434,9 +2406,8 @@ class MainActivity : LocalizedActivity() {
                             }
                             else -> Unit
                         }
-                        Action(
+                        DismissAction(
                             stringResource(if (current == Sheet.ADB_STOP) R.string.ms_adb_service_keep else R.string.ms_close),
-                            Modifier.fillMaxWidth(),
                             click = close,
                         )
                     },
@@ -2453,11 +2424,16 @@ class MainActivity : LocalizedActivity() {
                                     MonetSUSettings.getPreferences().edit().putString(UpdateFeed.CHANNEL, channel.name).apply()
                                 }
                             }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Label(stringResource(R.string.ms_update_auto), modifier = Modifier.weight(1f))
-                                Switch(autoUpdates, stringResource(R.string.ms_update_auto)) { enabled ->
-                                    autoUpdates = enabled
-                                    MonetSUSettings.getPreferences().edit().putBoolean(UpdateFeed.AUTO, enabled).apply()
+                            Block {
+                                Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 12.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically) {
+                                    Glyph("update", accent())
+                                    Label(stringResource(R.string.ms_update_auto), modifier = Modifier.weight(1f))
+                                    Switch(autoUpdates, stringResource(R.string.ms_update_auto)) { enabled ->
+                                        autoUpdates = enabled
+                                        MonetSUSettings.getPreferences().edit().putBoolean(UpdateFeed.AUTO, enabled).apply()
+                                    }
                                 }
                             }
                             Action(stringResource(if (checkingUpdate) R.string.ms_update_checking else R.string.ms_update_check),
@@ -2474,19 +2450,29 @@ class MainActivity : LocalizedActivity() {
                             }
                         }
                         Sheet.APP_ICON -> {
-                            ChoiceOptions(LauncherIconStyle.entries, iconStyle, { stringResource(it.label) }) { style ->
+                            MenuShortcuts(
+                                LauncherIconStyle.entries.filter { it != LauncherIconStyle.CUSTOM },
+                                iconStyle, label = { stringResource(it.label) },
+                                icon = { Image(painterResource(it.icon), null, Modifier.size(38.dp)) },
+                            ) { style ->
                                 try {
-                                    if (style == LauncherIconStyle.CUSTOM) {
-                                        chooseShortcutPhoto()
-                                    } else {
-                                        LauncherIcons.setBuiltIn(this@MainActivity, style)
-                                        dismissSheet()
-                                    }
+                                    LauncherIcons.setBuiltIn(this@MainActivity, style)
+                                    dismissSheet()
                                 } catch (_: Exception) {
                                     toast(getString(R.string.ms_app_icon_error))
                                 }
                             }
-                            Label(stringResource(R.string.ms_app_icon_custom_hint), 15, muted())
+                            Block {
+                                Line(stringResource(LauncherIconStyle.CUSTOM.label),
+                                    stringResource(R.string.ms_app_icon_custom_hint),
+                                    leading = { Glyph("works", accent()) }) {
+                                    try {
+                                        chooseShortcutPhoto()
+                                    } catch (_: Exception) {
+                                        toast(getString(R.string.ms_app_icon_error))
+                                    }
+                                }
+                            }
                         }
                         Sheet.APP_ICON_PIN -> {
                             Label(stringResource(if (shortcutPinRequested) R.string.ms_app_icon_pin_confirm
@@ -2516,7 +2502,7 @@ class MainActivity : LocalizedActivity() {
                         Sheet.AUTHORIZATION_DIAGNOSTICS -> page.app?.let { AuthorizationDiagnostics(it) }
                         Sheet.SHIZUKU_COMPAT -> {
                             Block {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Label(stringResource(R.string.ms_shizuku_compat), 17, weight = FontWeight.SemiBold)
                                     Label("moe.shizuku.privileged.api", 13, muted())
                                     Label(stringResource(R.string.ms_shizuku_compat_hint), 15, muted())
@@ -2524,7 +2510,7 @@ class MainActivity : LocalizedActivity() {
                                 }
                             }
                             Block {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Label(stringResource(R.string.ms_dhizuku_name), 17, weight = FontWeight.SemiBold)
                                     Label("com.rosan.dhizuku", 13, muted())
                                     Label(stringResource(R.string.ms_dhizuku_bridge_hint), 15, muted())
@@ -2580,9 +2566,15 @@ class MainActivity : LocalizedActivity() {
                         Sheet.BATCH_REVOKE -> {
                             Label(stringResource(R.string.ms_batch_revoke_hint, selection.orEmpty().size), 15, muted())
                         }
-                        Sheet.APPEARANCE -> ChoiceOptions(
-                            Appearance.entries, appearance,
-                            label = { stringResource(it.label) }
+                        Sheet.APPEARANCE -> MenuShortcuts(
+                            Appearance.entries, appearance, label = { stringResource(it.label) },
+                            icon = { choice ->
+                                Glyph(when (choice) {
+                                    Appearance.LIGHT -> "sun"
+                                    Appearance.DARK -> "moon"
+                                    Appearance.SYSTEM -> "theme"
+                                }, accent())
+                            },
                         ) { option ->
                             dismissSheet()
                             if (option != appearance) {
@@ -2610,12 +2602,14 @@ class MainActivity : LocalizedActivity() {
                             }
                         }
                         Sheet.DOCK_TABS -> {
-                            for (item in DockTab.entries) {
-                                val label = stringResource(item.label)
-                                if (item == DockTab.SETTINGS) {
-                                    Label(stringResource(R.string.ms_dock_tabs_settings_hint), 14, muted())
-                                } else {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                            Block {
+                                DockTab.entries.filter { it != DockTab.SETTINGS }.forEachIndexed { index, item ->
+                                    if (index > 0) Rule()
+                                    val label = stringResource(item.label)
+                                    Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 12.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        verticalAlignment = Alignment.CenterVertically) {
+                                        Glyph(item.icon, accent())
                                         Label(label, modifier = Modifier.weight(1f))
                                         Switch(item.name !in hiddenDockTabs, label) { visible ->
                                             hiddenDockTabs = if (visible) hiddenDockTabs - item.name else hiddenDockTabs + item.name
@@ -2625,6 +2619,7 @@ class MainActivity : LocalizedActivity() {
                                     }
                                 }
                             }
+                            Label(stringResource(R.string.ms_dock_tabs_settings_hint), 14, muted())
                         }
                         Sheet.CLEAR_CACHE -> {
                             Label(cacheSizeLabel(), 22, weight = FontWeight.SemiBold)
@@ -2724,12 +2719,12 @@ class MainActivity : LocalizedActivity() {
                             Label(stringResource(R.string.ms_about_details),15,muted())
                             Block {
                                 val author = stringResource(R.string.app_author)
-                                Line(author, stringResource(R.string.ms_about_author_detail)) {
+                                Line(author, stringResource(R.string.ms_about_author_detail), leading = { Glyph("person", accent()) }) {
                                     openWebLink(android.net.Uri.parse("https://www.coolapk.com/u/9021855"), author)
                                 }
                                 Rule()
                                 val repository = stringResource(R.string.ms_github)
-                                Line(repository, stringResource(R.string.ms_about_github_detail)) {
+                                Line(repository, stringResource(R.string.ms_about_github_detail), leading = { Glyph("code", accent()) }) {
                                     openWebLink(android.net.Uri.parse("https://github.com/monetcarlos2026/MonetSU"), repository)
                                 }
                             }
@@ -2738,8 +2733,11 @@ class MainActivity : LocalizedActivity() {
                             if (document == null) {
                                 Label(stringResource(R.string.ms_license_intro), 15, muted())
                                 Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
-                                listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEach { id ->
-                                    Action(id, Modifier.fillMaxWidth()) { openSheet(Sheet.LICENSES, id) }
+                                Block {
+                                    listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEachIndexed { index, id ->
+                                        if (index > 0) Rule()
+                                        Line(id, leading = { Glyph("file", accent()) }) { openSheet(Sheet.LICENSES, id) }
+                                    }
                                 }
                             } else {
                                 Label(remember(document) {

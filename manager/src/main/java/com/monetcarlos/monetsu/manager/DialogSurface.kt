@@ -1,9 +1,13 @@
 package com.monetcarlos.monetsu.manager
 
 import android.graphics.drawable.GradientDrawable
+import android.view.View
 import android.view.Window
+import java.util.function.Consumer
 import android.view.WindowManager
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -21,6 +26,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.kyant.capsule.ContinuousRoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
+import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
+import io.github.neoruaa.glasmio.core.LocalGlassAppearance
+import io.github.neoruaa.glasmio.glass.render.backdrops.LayerBackdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.emptyBackdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.layerBackdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
+import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 
 internal const val DIALOG_DIM = .32f
@@ -28,49 +41,90 @@ internal val LocalDialogContent = staticCompositionLocalOf { false }
 private val dialogRadius = 34.dp
 internal val dialogShape = ContinuousRoundedRectangle(dialogRadius)
 
+/** Record only while a separate dialog window needs the presenting page. */
+internal class DialogPage(val view: View, val backdrop: LayerBackdrop) {
+    var consumers by mutableIntStateOf(0)
+}
+internal val LocalDialogPage = staticCompositionLocalOf<DialogPage?> { null }
+
+@Composable
+internal fun DialogPageHost(content: @Composable () -> Unit) {
+    val view = LocalView.current
+    val backdrop = rememberLayerBackdrop()
+    val page = remember(view, backdrop) { DialogPage(view, backdrop) }
+    val capture = if (page.consumers == 0) Modifier else
+        Modifier.layerBackdrop(backdrop, reuseContent = true).trackBackdropPosition(backdrop)
+    CompositionLocalProvider(LocalDialogPage provides page) {
+        Box(Modifier.fillMaxSize().then(capture)) { content() }
+    }
+}
+
+// A neutral wash over the sampled page. Standalone authorization windows use
+// Android's own blur and need more contrast against arbitrary backgrounds.
+internal fun alertCoating(light: Boolean, systemBlur: Boolean, diffusion: Float): Color {
+    val base = if (light) Color(0xFFFAF9FC) else Color(0xFF24232A)
+    val alpha = if (systemBlur) .70f else if (light) .26f else .42f
+    return base.copy(alpha = alpha + .16f * diffusion)
+}
+
 /** Native Dialogs keep their own window, focus handling and dismissal behavior. */
 @Composable
 internal fun GlassDialogPanel(
     modifier: Modifier = Modifier,
     dialogWindow: Window? = null,
+    maxWidth: Dp = 300.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val view = LocalView.current
     val window = dialogWindow ?: (view.parent as? DialogWindowProvider)?.window
     val density = LocalDensity.current
-    DisposableEffect(window, density) {
-        val original = window?.decorView?.background
-        val originalDim = window?.attributes?.dimAmount
-        val originalBlur = window?.attributes?.blurBehindRadius ?: 0
-        val flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-        val addedFlags = flags and (window?.attributes?.flags ?: 0).inv()
-        if (window != null) {
-            window.addFlags(flags)
-            window.attributes = window.attributes.apply {
-                blurBehindRadius = with(density) { 16.dp.roundToPx() }.coerceAtMost(64)
-            }
-            window.setDimAmount(DIALOG_DIM)
-            window.setBackgroundDrawable(GradientDrawable().apply {
-                cornerRadius = with(density) { dialogRadius.toPx() }
-                setColor(android.graphics.Color.TRANSPARENT)
-            })
-            window.setBackgroundBlurRadius(with(density) { 16.dp.roundToPx() }.coerceAtMost(120))
-        }
-        onDispose {
-            if (window != null) {
-                window.setBackgroundBlurRadius(0)
-                window.setBackgroundDrawable(original)
-                originalDim?.let(window::setDimAmount)
-                window.clearFlags(addedFlags)
-                window.attributes = window.attributes.apply { blurBehindRadius = originalBlur }
-            }
-        }
-    }
+    val page = LocalDialogPage.current?.takeIf { it.view.rootView !== view.rootView }
     MonetTheme {
-        CompositionLocalProvider(LocalDialogContent provides true) {
+        val transparent = LocalGlassAppearance.current.usesBackdrop
+        val manager = window?.windowManager?.takeIf { transparent && page == null }
+        var systemBlur by remember(manager) { mutableStateOf(manager?.isCrossWindowBlurEnabled == true) }
+        DisposableEffect(manager) {
+            val listener = Consumer<Boolean> { systemBlur = it }
+            manager?.addCrossWindowBlurEnabledListener(listener)
+            onDispose { manager?.removeCrossWindowBlurEnabledListener(listener) }
+        }
+        DisposableEffect(page, transparent) {
+            if (page != null && transparent) page.consumers++
+            onDispose { if (page != null && transparent) page.consumers-- }
+        }
+        DisposableEffect(window, density, systemBlur) {
+            val original = window?.decorView?.background
+            val originalDim = window?.attributes?.dimAmount
+            val dimFlag = WindowManager.LayoutParams.FLAG_DIM_BEHIND
+            val addedDim = (window?.attributes?.flags ?: 0) and dimFlag == 0
+            if (window != null) {
+                window.addFlags(dimFlag)
+                window.setDimAmount(DIALOG_DIM)
+                window.setBackgroundDrawable(GradientDrawable().apply {
+                    cornerRadius = with(density) { dialogRadius.toPx() }
+                    setColor(android.graphics.Color.TRANSPARENT)
+                })
+                if (systemBlur) window.setBackgroundBlurRadius(with(density) { 24.dp.roundToPx() }.coerceAtMost(120))
+            }
+            onDispose {
+                if (window != null) {
+                    if (systemBlur) window.setBackgroundBlurRadius(0)
+                    window.setBackgroundDrawable(original)
+                    originalDim?.let(window::setDimAmount)
+                    if (addedDim) window.clearFlags(dimFlag)
+                }
+            }
+        }
+        val source = when {
+            !transparent -> emptyBackdrop()
+            page != null -> page.backdrop
+            systemBlur -> emptyBackdrop()
+            else -> rememberCanvasBackdrop(paper())
+        }
+        CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
             LiftedControlHost {
-                GlasmioAlertSurface(modifier.widthIn(max = 300.dp).fillMaxWidth(), title = "",
-                    dimAmount = DIALOG_DIM, content = content)
+                GlasmioAlertSurface(modifier.widthIn(max = maxWidth).fillMaxWidth(), title = "",
+                    backdrop = source, dimAmount = DIALOG_DIM, content = content)
             }
         }
     }

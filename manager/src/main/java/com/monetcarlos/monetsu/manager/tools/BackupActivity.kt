@@ -71,7 +71,7 @@ class BackupActivity : SubpageActivity() {
                                         finish()
                                     }
                                 }
-                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { restoreFile = null }
+                                DismissAction { restoreFile = null }
                             },
                         ) {
                             Label(stringResource(R.string.ms_backup_confirm), 15, muted())

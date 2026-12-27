@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
 
@@ -79,23 +78,10 @@ class AutomationActivity : SubpageActivity() {
                 }
             }
             if (enabled && chooseAction) {
-                Dialog(onDismissRequest = { chooseAction = false }) {
-                    val entrance = rememberDialogEntrance()
-                    GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-                        FixedDialogLayout(
-                            padding = 20.dp, spacing = 12.dp,
-                            header = {
-                                Label(stringResource(R.string.ms_automation_choose_action), 22, weight = FontWeight.Bold)
-                            },
-                            footer = {
-                                Action(stringResource(R.string.ms_close), Modifier.fillMaxWidth()) { chooseAction = false }
-                            },
-                        ) {
-                            ChoiceOptions(ServiceAction.entries, action, { stringResource(it.label) }) {
-                                action = it
-                                chooseAction = false
-                            }
-                        }
+                GlassMenuSheet(stringResource(R.string.ms_automation_choose_action), { chooseAction = false }) {
+                    ChoiceOptions(ServiceAction.entries, action, { stringResource(it.label) }) {
+                        action = it
+                        chooseAction = false
                     }
                 }
             }
