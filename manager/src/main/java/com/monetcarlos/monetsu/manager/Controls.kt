@@ -375,7 +375,6 @@ internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Un
     GlasmioIconButton(
         onClick = onClick,
         modifier = Modifier.semantics { contentDescription = label },
-        nativeNavigationFlex = true,
     ) { Glyph(icon, ink()) }
 }
 

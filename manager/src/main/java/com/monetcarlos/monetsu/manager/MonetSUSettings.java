@@ -27,7 +27,10 @@ public class MonetSUSettings {
     public static final String HDR_OPTION_BACKGROUNDS = "hdr_option_backgrounds";
     public static final boolean DEFAULT_HDR_OPTION_BACKGROUNDS = false;
     public static final String HDR_SLIDERS = "hdr_sliders";
-    public static final boolean DEFAULT_HDR_SLIDERS = true;
+    public static final boolean DEFAULT_HDR_SLIDERS = false;
+    public static final String HDR_BUTTON_BRIGHTNESS = "hdr_button_brightness";
+    public static final String HDR_DOCK_BRIGHTNESS = "hdr_dock_brightness";
+    public static final int DEFAULT_HDR_BRIGHTNESS = 50;
     public static final String ROOT_DROP_TO_SHELL = "root_drop_to_shell";
     public static final String HIDE_FROM_RECENTS = "hide_from_recents";
 

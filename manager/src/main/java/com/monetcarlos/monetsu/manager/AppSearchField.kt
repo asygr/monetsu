@@ -11,6 +11,8 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
+import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionGroup
+import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionStyle
 import io.github.neoruaa.glasmio.ui.GlasmioSearchBar
 
 /** Replace the header in place so opening search never adds a second toolbar. */
@@ -21,6 +23,7 @@ internal fun SearchHeader(
     modifier: Modifier = Modifier,
     @StringRes placeholder: Int = R.string.ms_search_apps,
     searchable: Boolean = true,
+    actions: (@Composable RowScope.() -> Unit)? = null,
     header: @Composable RowScope.() -> Unit,
 ) {
     val focus = LocalFocusManager.current
@@ -63,7 +66,12 @@ internal fun SearchHeader(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ControlGap),
                 verticalAlignment = Alignment.CenterVertically) {
                 header()
-                if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                if (searchable || actions != null) {
+                    GlasmioToolbarActionGroup(style = GlasmioToolbarActionStyle.Separated) {
+                        actions?.invoke(this)
+                        if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                    }
+                }
             }
         }
     }

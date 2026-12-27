@@ -1,6 +1,7 @@
 package com.monetcarlos.monetsu.manager.glass
 
 import android.app.Activity
+import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -16,7 +17,10 @@ import android.os.Build
 import android.view.Display
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.CacheDrawScope
@@ -46,7 +50,28 @@ private const val DARK_GLINT_OPACITY = .50f
 internal val LocalSliderHdr = staticCompositionLocalOf<GlassHdr?> { null }
 internal val LocalGlassHdr = staticCompositionLocalOf<GlassHdr?> { null }
 
+/** Only draw observers and the corresponding settings row follow a live drag. */
+internal class HdrBrightness(private val key: String) {
+    var percent by mutableIntStateOf(MonetSUSettings.DEFAULT_HDR_BRIGHTNESS)
+        private set
+
+    fun load(preferences: SharedPreferences) {
+        preview(preferences.getInt(key, MonetSUSettings.DEFAULT_HDR_BRIGHTNESS))
+    }
+
+    fun preview(value: Int) {
+        percent = value.coerceIn(0, 100)
+    }
+
+    fun save() {
+        MonetSUSettings.getPreferences().edit().putInt(key, percent).apply()
+    }
+}
+
 class GlassHdr(private val activity: Activity) {
+    internal val buttons = HdrBrightness(MonetSUSettings.HDR_BUTTON_BRIGHTNESS)
+    internal val dock = HdrBrightness(MonetSUSettings.HDR_DOCK_BRIGHTNESS)
+    internal val highlightsEnabled: Boolean get() = glassOn.value
     private val headroom = mutableStateOf(false)
     private val glassOn = mutableStateOf(false)
     private val darkMode = mutableStateOf(false)
@@ -84,6 +109,8 @@ class GlassHdr(private val activity: Activity) {
 
     fun applyPreferences() {
         val preferences = MonetSUSettings.getPreferences()
+        buttons.load(preferences)
+        dock.load(preferences)
         val glassEnabled = !preferences.getBoolean(InterfaceSettings.REDUCE, false) &&
             preferences.getBoolean(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true)
         darkMode.value = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -145,11 +172,27 @@ internal fun Modifier.monetGlassHighlight(button: Boolean = false, dragProgress:
     if (Build.VERSION.SDK_INT < 34) return this
     return drawWithCache {
         if (!hdr.canDraw || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}
+        val level = if (button) hdr.buttons else hdr.dock
         val glint = glassGlint(dragProgress != null, button).asImageBitmap()
+        // The midpoint reproduces the previous material exactly. Only brighter button
+        // settings need the wider, higher-gain rim. Never allocate a bitmap per move.
+        val brightRim by lazy(LazyThreadSafetyMode.NONE) {
+            glassGlint(refracted = false, button = false).asImageBitmap()
+        }
         onDrawWithContent {
             drawContent()
-            val amount = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
-            if (amount > 0f) drawImage(glint, alpha = amount * hdr.glintOpacity * if (button) .30f else 1f)
+            val strength = level.percent / MonetSUSettings.DEFAULT_HDR_BRIGHTNESS.toFloat()
+            val lift = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
+            if (strength <= 0f || lift <= 0f) return@onDrawWithContent
+            val opacity = lift * hdr.glintOpacity
+            if (button) {
+                drawImage(glint, alpha = opacity * .30f * strength.coerceAtMost(1f))
+                if (strength > 1f) drawImage(brightRim, alpha = opacity * (strength - 1f))
+            } else {
+                val alpha = if (strength <= 1f) opacity * strength
+                    else opacity + lift * .22f * (strength - 1f)
+                drawImage(glint, alpha = alpha.coerceIn(0f, 1f))
+            }
         }
     }
 }

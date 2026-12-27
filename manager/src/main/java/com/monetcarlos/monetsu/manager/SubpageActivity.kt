@@ -48,7 +48,6 @@ internal class BackMotion(
         private set
     var entrance by mutableFloatStateOf(if (animateEntrance) 0f else 1f)
         private set
-    private var direction = 1f
     private var startProgress = 0f
     private var startOffset = 0f
     private var gestureInProgress = false
@@ -66,7 +65,6 @@ internal class BackMotion(
         if (isClosing) return
         cancelAnimation()
         gestureInProgress = true
-        direction = if (backEvent.swipeEdge == BackEventCompat.EDGE_RIGHT) -1f else 1f
         startProgress = progress
         startOffset = offset
     }
@@ -75,7 +73,8 @@ internal class BackMotion(
         if (isClosing) return
         val fraction = backEvent.progress.coerceIn(0f, 1f)
         progress = interpolate(startProgress, 1f, fraction)
-        offset = interpolate(startOffset, direction, fraction)
+        // The edge selects the system gesture, not the physical exit direction.
+        offset = interpolate(startOffset, 1f, fraction)
     }
 
     override fun handleOnBackCancelled() {
@@ -83,14 +82,13 @@ internal class BackMotion(
         if (!isClosing) animate(0f, 0f, 200, targetEntrance = 1f)
     }
 
-    override fun handleOnBackPressed() = close(direction)
+    override fun handleOnBackPressed() = close()
 
-    fun close(defaultDirection: Float) {
+    fun close() {
         if (isClosing) return
         isClosing = true
-        if (progress == 0f) direction = defaultDirection
         val ordinaryAlertDismiss = animateEntrance && progress == 0f
-        animate(1f, if (ordinaryAlertDismiss) 0f else direction,
+        animate(1f, if (ordinaryAlertDismiss) 0f else 1f,
             ((1f - progress) * if (animateEntrance) DIALOG_EXIT_MS else 250).roundToInt().coerceAtLeast(90),
             complete = onClose)
     }
@@ -195,10 +193,7 @@ abstract class SubpageActivity : LocalizedActivity() {
         } })
     }
 
-    protected fun returnToParent() {
-        val rtl = resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
-        backMotion.close(if (rtl) -1f else 1f)
-    }
+    protected fun returnToParent() = backMotion.close()
 
     override fun onDestroy() {
         backMotion.dispose()

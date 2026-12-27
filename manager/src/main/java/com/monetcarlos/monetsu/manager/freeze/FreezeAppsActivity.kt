@@ -138,12 +138,13 @@ class FreezeAppsActivity : SubpageActivity() {
                 ) {
                     item {
                         SearchHeader(search, { search = it; selected = emptySet() },
-                            searchable = liveBinder != null && error == null) {
+                            searchable = liveBinder != null && error == null,
+                            actions = if (liveBinder == null || working) null else ({
+                                RefreshIconButton { if (!loading) refresh++ }
+                            }),
+                        ) {
                             PageBackButton(::returnToParent)
                             Label(stringResource(R.string.ms_freeze_apps), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                            if (liveBinder != null && !working) {
-                                RefreshIconButton { if (!loading) refresh++ }
-                            }
                         }
                     }
                     if (liveBinder == null || error != null) {

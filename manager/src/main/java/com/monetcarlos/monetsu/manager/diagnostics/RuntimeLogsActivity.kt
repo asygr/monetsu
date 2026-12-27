@@ -86,10 +86,10 @@ class RuntimeLogsActivity : LogExportActivity() {
                     query, { query = it.take(256) },
                     modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
                     placeholder = R.string.ms_console_search, searchable = tab != Tab.SAVED,
+                    actions = { RefreshIconButton { lifecycleScope.launch { refreshLogs(); refreshSaved() } } },
                 ) {
                     PageBackButton(::returnToParent)
                     Label(stringResource(R.string.ms_console_title), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    RefreshIconButton { lifecycleScope.launch { refreshLogs(); refreshSaved() } }
                 }
             }) { top, bottom ->
                 LazyColumn(

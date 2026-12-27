@@ -27,6 +27,7 @@ internal object SettingsBackup {
     private const val MAX_MODULES = 32
     private const val DOCK_KEY = "hidden_dock_tabs"
     private const val GENDER_KEY = "service_subject_gender"
+    private val brightnessKeys = listOf(MonetSUSettings.HDR_BUTTON_BRIGHTNESS, MonetSUSettings.HDR_DOCK_BRIGHTNESS)
     private val boolKeys = setOf(
         InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.FPS,
         MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_SLIDERS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
@@ -43,6 +44,7 @@ internal object SettingsBackup {
             put("version", VERSION)
             put(MonetSUSettings.NIGHT_MODE, MonetSUSettings.getNightMode())
             put(InterfaceSettings.DIFFUSION, preferences.getInt(InterfaceSettings.DIFFUSION, 50))
+            for (key in brightnessKeys) put(key, preferences.getInt(key, MonetSUSettings.DEFAULT_HDR_BRIGHTNESS))
             put(AccentPreference.KEY, preferences.getString(AccentPreference.KEY, "").orEmpty())
             put(MonetSUSettings.LANGUAGE, AppLanguage.current(context).tag)
             put(GENDER_KEY, preferences.getString(GENDER_KEY, "UNSET"))
@@ -120,6 +122,11 @@ internal object SettingsBackup {
                 .putString(GENDER_KEY, gender)
                 .putStringSet(DOCK_KEY, dock)
                 .putString(UpdateFeed.CHANNEL, update)
+            for (key in brightnessKeys) {
+                val percent = if (configuration.has(key)) configuration.getInt(key) else MonetSUSettings.DEFAULT_HDR_BRIGHTNESS
+                require(percent in 0..100)
+                editor.putInt(key, percent)
+            }
             if (configuration.has(AccentPreference.KEY)) {
                 val hex = configuration.getString(AccentPreference.KEY)
                 require(hex.isEmpty() || AccentPreference.parse(hex) != null)

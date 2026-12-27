@@ -604,7 +604,8 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
         val dialogBackdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
-            Box(if (detail == null) Modifier.fillMaxSize()
+            // A released control should remain behind the new sheet and its dim layer.
+            LiftedControlHost(if (detail == null) Modifier.fillMaxSize()
                 else Modifier.fillMaxSize().layerBackdrop(dialogBackdrop, reuseContent = true)
                     .trackBackdropPosition(dialogBackdrop).semantics { hideFromAccessibility() }) {
                 ScrollViewport(
@@ -629,10 +630,7 @@ class MainActivity : LocalizedActivity() {
                                     modifier = Modifier.padding(start = 4.dp, bottom = 3.dp),
                                     placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
                                     searchable = page == 2 || (page == 1 && service != null),
-                                ) {
-                                    Label(stringResource(titles[page]),
-                                        34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
-                                    if (page == 1) {
+                                    actions = if (page != 1) null else ({
                                         if (service != null) {
                                             val selecting = selection != null
                                             PageHeaderIconButton(
@@ -644,13 +642,16 @@ class MainActivity : LocalizedActivity() {
                                             }
                                         }
                                         RefreshIconButton(::reload)
-                                    }
+                                    }),
+                                ) {
+                                    Label(stringResource(titles[page]),
+                                        34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                                 }
                             }
                             when (page) {
                                 0 -> item { Home() }
                                 1 -> apps()
-                                2 -> item { Preferences() }
+                                2 -> item { Preferences(dockScroll::expand) }
                                 3 -> with(tools) {
                                     Modules(shellAvailable = shellAvailable, serviceRunning = service != null) {
                                         identity.run {
@@ -1530,7 +1531,7 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    @Composable private fun Preferences() {
+    @Composable private fun Preferences(expandDock: () -> Unit) {
         var recovery by remember { mutableStateOf(ServiceRecovery.isEnabled()) }
         var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
         var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
@@ -1607,6 +1608,12 @@ class MainActivity : LocalizedActivity() {
             }
             setting(R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint) {
                 PreferenceFlag(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true, R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, hdr::applyPreferences)
+            }
+            setting(R.string.ms_hdr_button_brightness) {
+                HdrBrightnessSetting(stringResource(R.string.ms_hdr_button_brightness), hdr.buttons, hdr.highlightsEnabled)
+            }
+            setting(R.string.ms_hdr_dock_brightness) {
+                HdrBrightnessSetting(stringResource(R.string.ms_hdr_dock_brightness), hdr.dock, hdr.highlightsEnabled, expandDock)
             }
             setting(R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint) {
                 PreferenceFlag(MonetSUSettings.HDR_SLIDERS, MonetSUSettings.DEFAULT_HDR_SLIDERS,
@@ -2316,8 +2323,7 @@ class MainActivity : LocalizedActivity() {
         val menu = current.usesMenu
         val drag = remember(page) { MenuDrag() }
         LaunchedEffect(detailBack) { detailBack.enter() }
-        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
-        val close = { detailBack.close(if (rtl) -1f else 1f) }
+        val close = detailBack::close
         Box(Modifier.fillMaxSize().blockWhileClosing { detailBack.isClosing }) {
             Box(Modifier.matchParentSize()
                 .drawBehind {

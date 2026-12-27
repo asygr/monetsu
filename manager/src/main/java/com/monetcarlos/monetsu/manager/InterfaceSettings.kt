@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.monetcarlos.monetsu.manager.glass.HdrBrightness
+import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import io.github.neoruaa.glasmio.core.GlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.ui.GlasmioListRowText
@@ -118,6 +120,49 @@ internal fun GlassDiffusionSetting() {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             labels.forEach { Label(it, 12, muted()) }
         }
+    }
+}
+
+@Composable
+internal fun HdrBrightnessSetting(
+    title: String,
+    brightness: HdrBrightness,
+    enabled: Boolean,
+    onPreview: () -> Unit = {},
+) {
+    val percent = brightness.percent
+    val label = "$percent%"
+    val reset = stringResource(R.string.ms_hdr_reset)
+    val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
+    Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GlasmioListRowText(title, Modifier.weight(1f), maxLines = 3, color = if (enabled) ink() else muted())
+            Label(label, 14, muted())
+            // The actual button rim doubles as the live preview on this screen.
+            MonetButton(
+                onClick = {
+                    onPreview()
+                    brightness.preview(MonetSUSettings.DEFAULT_HDR_BRIGHTNESS)
+                    brightness.save()
+                },
+                modifier = Modifier.widthIn(max = 112.dp).semantics { contentDescription = "$reset $title" },
+                tone = ButtonTone.Secondary, size = GlasmioButtonSize.Medium, enabled = enabled,
+            ) { Label(reset, 14, if (enabled) accent() else muted(), FontWeight.Medium, lines = 1) }
+        }
+        GlasmioSlider(
+            value = percent / 100f,
+            onValueChange = {
+                onPreview()
+                brightness.preview((it * 100f).roundToInt())
+            },
+            onValueChangeFinished = brightness::save,
+            enabled = enabled,
+            trackConfiguration = track,
+            modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = title
+                stateDescription = label
+            },
+        )
     }
 }
 
