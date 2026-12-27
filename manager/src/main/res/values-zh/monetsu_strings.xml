@@ -486,6 +486,10 @@
     <string name="ms_guide_apps">按应用名或包名搜索，再选择应用管理授权</string>
     <string name="ms_guide_settings">在这里调整外观、服务行为和安全选项</string>
     <string name="ms_guide_terminal">选择 Shell 或 ADB，输入命令后点「运行」</string>
+    <string name="ms_gestures">手势设置</string>
+    <string name="ms_gestures_hint">摇一摇查看指南、预测性返回手势</string>
+    <string name="ms_predictive_back">预测性返回手势</string>
+    <string name="ms_predictive_back_hint">在 Android 14 及以上版本，使用系统边缘手势预览上一页，替代页内右滑返回</string>
     <string name="ms_shake_guide">摇一摇查看指南</string>
     <string name="ms_shake_guide_hint">在 MonetSU 内摇动手机，打开当前页面的指南</string>
     <string name="ms_security">安全</string>

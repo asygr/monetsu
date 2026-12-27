@@ -487,6 +487,10 @@
     <string name="ms_guide_apps">이름이나 패키지로 검색한 다음 앱을 선택해 권한을 관리하세요</string>
     <string name="ms_guide_settings">여기에서 화면 설정, 서비스 동작 및 보안 설정을 변경하세요</string>
     <string name="ms_guide_terminal">Shell 또는 ADB를 선택하고 명령어를 입력한 후 실행을 탭하세요</string>
+    <string name="ms_gestures">제스처 설정</string>
+    <string name="ms_gestures_hint">흔들어서 안내 보기 및 뒤로 가기 미리보기</string>
+    <string name="ms_predictive_back">예측 뒤로 가기 제스처</string>
+    <string name="ms_predictive_back_hint">Android 14 이상에서는 페이지 안에서 오른쪽으로 미는 대신 화면 가장자리에서 스와이프하여 이전 페이지를 미리 봅니다</string>
     <string name="ms_shake_guide">흔들어서 안내 보기</string>
     <string name="ms_shake_guide_hint">MonetSU 사용 중 기기를 흔들면 현재 화면 안내가 열립니다</string>
     <string name="ms_security">보안</string>

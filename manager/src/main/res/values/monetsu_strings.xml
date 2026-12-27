@@ -487,6 +487,10 @@
     <string name="ms_guide_apps">Search by name or package, then select the app to manage its access</string>
     <string name="ms_guide_settings">Change appearance, service behavior and security here</string>
     <string name="ms_guide_terminal">Choose Shell or ADB, enter a command and tap Run</string>
+    <string name="ms_gestures">Gestures</string>
+    <string name="ms_gestures_hint">Shake for guide and predictive back</string>
+    <string name="ms_predictive_back">Predictive back</string>
+    <string name="ms_predictive_back_hint">On Android 14 or later, swipe from the screen edge to preview the previous page instead of swiping right within a page.</string>
     <string name="ms_shake_guide">Shake for guide</string>
     <string name="ms_shake_guide_hint">Shake the device while using MonetSU to open the current screen guide</string>
     <string name="ms_security">Security</string>

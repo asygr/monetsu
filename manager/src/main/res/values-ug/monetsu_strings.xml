@@ -487,6 +487,10 @@
     <string name="ms_guide_apps">ئىسىم ياكى بوغچا بويىچە ئىزدەپ، ھوقۇقىنى باشقۇرماقچى بولغان ئەپنى تاللاڭ</string>
     <string name="ms_guide_settings">بۇ يەردە كۆرۈنۈش، مۇلازىمەت ھەرىكىتى ۋە بىخەتەرلىكنى ئۆزگەرتىڭ</string>
     <string name="ms_guide_terminal">Shell ياكى ADB نى تاللاپ، بۇيرۇق كىرگۈزۈپ «ئىجرا قىلىش» نى بېسىڭ</string>
+    <string name="ms_gestures">قول ئىشارىتى تەڭشىكى</string>
+    <string name="ms_gestures_hint">سىلكىپ قوللانمىنى ئېچىش ۋە قايتىشنى ئالدىن كۆرۈش</string>
+    <string name="ms_predictive_back">ئالدىن كۆرۈپ قايتىش قول ئىشارىتى</string>
+    <string name="ms_predictive_back_hint">Android 14 ۋە ئۇنىڭدىن كېيىنكى نەشرىدە، بەت ئىچىدە ئوڭغا سىيرىشنىڭ ئورنىغا ئېكران چېتىدىن سىيرىپ ئالدىنقى بەتنى ئالدىن كۆرۈڭ</string>
     <string name="ms_shake_guide">سىلكىپ قوللانمىنى ئېچىش</string>
     <string name="ms_shake_guide_hint">MonetSU ئىشلىتىۋاتقاندا ئۈسكۈنىنى سىلكىپ نۆۋەتتىكى ئېكران قوللانمىسىنى ئېچىڭ</string>
     <string name="ms_security">بىخەتەرلىك</string>

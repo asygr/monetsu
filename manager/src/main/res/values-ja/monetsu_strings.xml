@@ -487,6 +487,10 @@
     <string name="ms_guide_apps">アプリ名またはパッケージ名で検索し、アプリを選択してアクセス権を管理します</string>
     <string name="ms_guide_settings">ここで外観、サービスの動作、セキュリティを変更します</string>
     <string name="ms_guide_terminal">Shell または ADB を選択し、コマンドを入力して「実行」をタップしてください</string>
+    <string name="ms_gestures">ジェスチャー設定</string>
+    <string name="ms_gestures_hint">シェイクでガイドを表示、予測型「戻る」ジェスチャー</string>
+    <string name="ms_predictive_back">予測型「戻る」ジェスチャー</string>
+    <string name="ms_predictive_back_hint">Android 14 以降では、ページ内の右スワイプに代えて、画面の端からスワイプして前のページをプレビューします</string>
     <string name="ms_shake_guide">振ってガイドを表示</string>
     <string name="ms_shake_guide_hint">MonetSU の使用中に端末を振ると、現在の画面のガイドを開きます</string>
     <string name="ms_security">セキュリティ</string>

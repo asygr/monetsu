@@ -486,6 +486,10 @@
     <string name="ms_guide_apps">ابحث بالاسم أو الحزمة ثم اختر التطبيق لإدارة وصوله</string>
     <string name="ms_guide_settings">غيّر المظهر وسلوك الخدمة والأمان هنا</string>
     <string name="ms_guide_terminal">اختر Shell أو ADB ثم أدخل أمرًا واضغط تشغيل</string>
+    <string name="ms_gestures">إعدادات الإيماءات</string>
+    <string name="ms_gestures_hint">الهز لعرض الدليل والرجوع التنبؤي</string>
+    <string name="ms_predictive_back">إيماءة الرجوع التنبؤي</string>
+    <string name="ms_predictive_back_hint">على Android 14 أو أحدث، اسحب من حافة الشاشة لمعاينة الصفحة السابقة بدلاً من السحب لليمين داخل الصفحة</string>
     <string name="ms_shake_guide">هزّ الجهاز للدليل</string>
     <string name="ms_shake_guide_hint">هزّ الجهاز أثناء استخدام MonetSU لفتح دليل الشاشة الحالية</string>
     <string name="ms_security">الأمان</string>

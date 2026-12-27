@@ -486,6 +486,10 @@
     <string name="ms_guide_apps">Cari nama atau paket, lalu pilih aplikasi untuk mengelola akses</string>
     <string name="ms_guide_settings">Ubah tampilan, perilaku layanan, dan keamanan di sini</string>
     <string name="ms_guide_terminal">Pilih Shell atau ADB, masukkan perintah, lalu ketuk Jalankan</string>
+    <string name="ms_gestures">Setelan gestur</string>
+    <string name="ms_gestures_hint">Goyang untuk panduan dan gestur kembali prediktif</string>
+    <string name="ms_predictive_back">Gestur kembali prediktif</string>
+    <string name="ms_predictive_back_hint">Di Android 14 atau lebih baru, geser dari tepi layar untuk melihat pratinjau halaman sebelumnya sebagai pengganti geser ke kanan di dalam halaman</string>
     <string name="ms_shake_guide">Goyang untuk panduan</string>
     <string name="ms_shake_guide_hint">Goyangkan perangkat saat memakai MonetSU untuk membuka panduan layar saat ini</string>
     <string name="ms_security">Keamanan</string>

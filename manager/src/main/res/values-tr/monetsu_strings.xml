@@ -486,6 +486,10 @@
     <string name="ms_guide_apps">Uygulama adını veya paketini arayıp erişimini yönetmek için seçin</string>
     <string name="ms_guide_settings">Görünümü, hizmet davranışını ve güvenliği buradan ayarlayın</string>
     <string name="ms_guide_terminal">Shell veya ADB seçin, komutu girip Çalıştır’a dokunun</string>
+    <string name="ms_gestures">Hareket ayarları</string>
+    <string name="ms_gestures_hint">Kılavuz için salla ve tahminli geri hareketi</string>
+    <string name="ms_predictive_back">Tahminli geri hareketi</string>
+    <string name="ms_predictive_back_hint">Android 14 ve sonrasında önceki sayfayı önizlemek için sayfa içinde sağa kaydırmak yerine ekran kenarından kaydırın</string>
     <string name="ms_shake_guide">Kılavuz için salla</string>
     <string name="ms_shake_guide_hint">MonetSU açıkken geçerli ekranın kılavuzu için cihazı sallayın</string>
     <string name="ms_security">Güvenlik</string>

@@ -486,6 +486,10 @@
     <string name="ms_guide_apps">མཉེན་ཆས་མིང་ངམ་ཐུམ་མིང་འཚོལ་ནས་དབང་ཆ་དོ་དམ་བྱེད།</string>
     <string name="ms_guide_settings">ངོས་ཀྱི་རྣམ་པ་དང་ཞབས་ཞུ། བདེ་འཇགས་བཅས་སྒྲིག</string>
     <string name="ms_guide_terminal">Shell ཡང་ན་ ADB འདེམས། བཀའ་ཚིག་བྲིས་ནས་སྒོ་འབྱེད།</string>
+    <string name="ms_gestures">ལག་བརྡའི་སྒྲིག་འགོད།</string>
+    <string name="ms_gestures_hint">གཡུག་ནས་ལམ་སྟོན་ལ་ལྟ་བ་དང་ཕྱིར་ལོག་སྔོན་ལྟ།</string>
+    <string name="ms_predictive_back">ཕྱིར་ལོག་སྔོན་ལྟའི་ལག་བརྡ།</string>
+    <string name="ms_predictive_back_hint">Android 14 དང་དེ་ལས་མཐོ་བའི་པར་གཞིར། ཤོག་ངོས་ནང་གཡས་སུ་འདྲུད་པའི་ཚབ་ཏུ་བརྙན་ཡོལ་གྱི་མཐའ་ནས་འདྲུད་དེ་ཤོག་ངོས་སྔ་མར་སྔོན་ལྟ་བྱེད།</string>
     <string name="ms_shake_guide">གཡུག་ནས་ལམ་སྟོན་ལ་ལྟ།</string>
     <string name="ms_shake_guide_hint">MonetSU སྤྱོད་སྐབས་ཁ་པར་གཡུག་ནས་ད་ལྟའི་ངོས་ཀྱི་ལམ་སྟོན་ཁ་ཕྱེ།</string>
     <string name="ms_security">བདེ་འཇགས།</string>

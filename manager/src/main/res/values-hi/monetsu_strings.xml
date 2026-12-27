@@ -487,6 +487,10 @@
     <string name="ms_guide_apps">नाम या पैकेज से खोजें, फिर एक्सेस प्रबंधित करने के लिए ऐप चुनें</string>
     <string name="ms_guide_settings">यहाँ दिखावट, सेवा का व्यवहार और सुरक्षा बदलें</string>
     <string name="ms_guide_terminal">Shell या ADB चुनें, कमांड डालें और चलाएँ पर टैप करें</string>
+    <string name="ms_gestures">जेस्चर सेटिंग</string>
+    <string name="ms_gestures_hint">गाइड देखने के लिए हिलाएँ और वापस जाने का पूर्वावलोकन देखें</string>
+    <string name="ms_predictive_back">अनुमानित बैक जेस्चर</string>
+    <string name="ms_predictive_back_hint">Android 14 या उसके बाद के वर्शन पर, पेज में दाईं ओर स्वाइप करने के बजाय, पिछला पेज देखने के लिए स्क्रीन के किनारे से स्वाइप करें</string>
     <string name="ms_shake_guide">मार्गदर्शिका के लिए हिलाएँ</string>
     <string name="ms_shake_guide_hint">वर्तमान स्क्रीन की मार्गदर्शिका खोलने के लिए MonetSU का उपयोग करते समय डिवाइस हिलाएँ</string>
     <string name="ms_security">सुरक्षा</string>

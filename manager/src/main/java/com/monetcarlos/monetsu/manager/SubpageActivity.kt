@@ -60,7 +60,9 @@ internal class BackMotion(
         }
     }
 
-    override fun handleOnBackStarted(backEvent: BackEventCompat) = beginGesture()
+    override fun handleOnBackStarted(backEvent: BackEventCompat) {
+        if (InterfaceSettings.useSystemBack()) beginGesture()
+    }
 
     fun beginGesture() {
         if (isClosing) return
@@ -70,7 +72,9 @@ internal class BackMotion(
         startOffset = offset
     }
 
-    override fun handleOnBackProgressed(backEvent: BackEventCompat) = seekGesture(backEvent.progress)
+    override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+        if (gestureInProgress) seekGesture(backEvent.progress)
+    }
 
     fun seekGesture(value: Float) {
         if (isClosing) return
@@ -81,6 +85,7 @@ internal class BackMotion(
     }
 
     override fun handleOnBackCancelled() {
+        if (!gestureInProgress) return
         gestureInProgress = false
         if (!isClosing) animate(0f, 0f, 200, targetEntrance = 1f)
     }
@@ -150,17 +155,25 @@ abstract class SubpageActivity : LocalizedActivity() {
     private val backMotion by lazy { BackMotion { finish() } }
     private val hdr by lazy { GlassHdr(this) }
     private var animateEntry = true
+    private val systemBack by lazy { InterfaceSettings.useSystemBack() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (systemBack) setTheme(R.style.MonetSUSystemPage)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        animateEntry = savedInstanceState == null
-        if (Build.VERSION.SDK_INT >= 34) {
-            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
-            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+        if (systemBack) {
+            // The manifest uses a translucent window for our slide. Let Android
+            // own both surfaces and the default back callback in system mode.
+            setTranslucent(false)
+        } else {
+            animateEntry = savedInstanceState == null
+            if (Build.VERSION.SDK_INT >= 34) {
+                overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
+                overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
+            }
+            onBackPressedDispatcher.addCallback(this, backMotion)
         }
         hdr.applyPreferences()
-        onBackPressedDispatcher.addCallback(this, backMotion)
     }
 
     override fun onResume() {
@@ -175,16 +188,22 @@ abstract class SubpageActivity : LocalizedActivity() {
 
     protected fun showSubpage(content: @Composable () -> Unit) {
         setContentView(ComposeView(this).apply { setContent {
-            SlidingPage(backMotion, animateEntry) {
-                CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen(content) }
+            CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) {
+                if (systemBack) {
+                    Box(Modifier.fillMaxSize().background(canvasColor())) { MonetScreen(content) }
+                } else {
+                    SlidingPage(backMotion, animateEntry) { MonetScreen(content) }
+                }
             }
         } })
     }
 
-    protected fun returnToParent() = backMotion.close()
+    protected fun returnToParent() {
+        if (systemBack) finish() else backMotion.close()
+    }
 
     override fun onDestroy() {
-        backMotion.dispose()
+        if (!systemBack) backMotion.dispose()
         super.onDestroy()
     }
 
@@ -205,7 +224,7 @@ internal fun SlidingPage(backMotion: BackMotion, animateEntry: Boolean, content:
     LaunchedEffect(entry) {
         if (entry.value != 0f) entry.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
     }
-    PageSwipeBack(motion = backMotion, onBack = backMotion::close) {
+    PageSwipeBack(enabled = !LocalInterfaceSettings.current.predictiveBack, motion = backMotion, onBack = backMotion::close) {
         Box(Modifier.fillMaxSize().graphicsLayer {
             val progress = maxOf(backMotion.progress, entry.value)
             val offset = entry.value * direction * (1f - backMotion.progress) + backMotion.offset

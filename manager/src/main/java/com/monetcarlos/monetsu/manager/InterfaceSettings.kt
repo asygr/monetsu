@@ -1,6 +1,7 @@
 package com.monetcarlos.monetsu.manager
 
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -45,6 +46,7 @@ internal data class InterfaceSettings(
     val alwaysExpand: Boolean = true,
     val boldText: Boolean = false,
     val fps: Boolean = false,
+    val predictiveBack: Boolean = false,
 ) {
     companion object {
         const val DIFFUSION = "glass_diffusion"
@@ -52,6 +54,11 @@ internal data class InterfaceSettings(
         const val BOLD_TEXT = "bold_text"
         const val EXPAND = "always_expand_dock"
         const val FPS = "show_fps"
+        const val PREDICTIVE_BACK = "predictive_back"
+
+        // Android 14 introduced progress and cancellation events for in-app navigation.
+        fun useSystemBack(prefs: SharedPreferences = MonetSUSettings.getPreferences()): Boolean =
+            Build.VERSION.SDK_INT >= 34 && prefs.getBoolean(PREDICTIVE_BACK, false)
 
         fun read(prefs: SharedPreferences) = InterfaceSettings(
             glass = GlassAppearance(
@@ -61,6 +68,7 @@ internal data class InterfaceSettings(
             alwaysExpand = prefs.getBoolean(EXPAND, true),
             boldText = prefs.getBoolean(BOLD_TEXT, false),
             fps = prefs.getBoolean(FPS, false),
+            predictiveBack = useSystemBack(prefs),
         )
     }
 }
@@ -74,7 +82,7 @@ internal fun rememberInterfaceSettings(): InterfaceSettings {
     DisposableEffect(prefs) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
             when (key) {
-                null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE,
+                null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE, InterfaceSettings.PREDICTIVE_BACK,
                 InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
             }
         }

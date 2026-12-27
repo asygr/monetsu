@@ -14,7 +14,8 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.text.format.Formatter
 import android.widget.Toast
-import androidx.activity.addCallback
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +23,9 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -98,6 +102,7 @@ import com.monetcarlos.monetsu.server.ClientProvider
 import com.monetcarlos.monetsu.server.IndependentAdbApp
 import com.monetcarlos.monetsu.server.ServerConstants
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collectLatest
 import java.text.DateFormat
 import java.util.Date
 
@@ -159,6 +164,7 @@ private enum class ServiceSubjectGender(@StringRes val label: Int) {
 }
 
 private enum class Sheet(@StringRes val title: Int) {
+    GESTURES(R.string.ms_gestures),
     APPEARANCE(R.string.ms_appearance),
     ACCENT_COLOR(R.string.ms_accent_color),
     TRACK_COLOR(R.string.ms_track_color),
@@ -224,6 +230,29 @@ private data class RunningService(
 
 class MainActivity : LocalizedActivity() {
     private var tab by mutableIntStateOf(0)
+    private var homePreview by mutableStateOf<Float?>(null)
+    private val tabBack = object : OnBackPressedCallback(true) {
+        override fun handleOnBackStarted(backEvent: BackEventCompat) {
+            if (InterfaceSettings.useSystemBack() && tab != DockTab.HOME.page && selection == null) {
+                homePreview = 0f
+            }
+        }
+
+        override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+            if (homePreview != null) homePreview = backEvent.progress.coerceIn(0f, 1f)
+        }
+
+        override fun handleOnBackCancelled() { homePreview = null }
+
+        override fun handleOnBackPressed() {
+            homePreview = null
+            when {
+                tab == DockTab.APPS.page && selection != null -> selection = null
+                tab != DockTab.HOME.page -> tab = DockTab.HOME.page
+                else -> finish()
+            }
+        }
+    }
     private var hiddenDockTabs by mutableStateOf(emptySet<String>())
     private var firstInstalledAt = 0L
     private var cacheUsage by mutableStateOf<AppCache.Scan?>(null)
@@ -447,13 +476,7 @@ class MainActivity : LocalizedActivity() {
         updateChannel = UpdateFeed.channel()
         autoUpdates = MonetSUSettings.getPreferences().getBoolean(UpdateFeed.AUTO, true)
         MonetSUSettings.getPreferences().registerOnSharedPreferenceChangeListener(iconPreferenceListener)
-        onBackPressedDispatcher.addCallback(this) {
-            when {
-                tab == 1 && selection != null -> selection = null
-                tab != 0 -> tab = 0
-                else -> finish()
-            }
-        }
+        onBackPressedDispatcher.addCallback(this, tabBack)
         setContentView(ComposeView(this).apply { setContent {
             CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen { Screen() } }
         } })
@@ -569,6 +592,7 @@ class MainActivity : LocalizedActivity() {
         super.onDestroy()
     }
 
+    @OptIn(ExperimentalAnimationApi::class)
     @Composable private fun Screen() {
         val titles = listOf(R.string.app_name, R.string.ms_authorization, R.string.ms_settings,
             R.string.ms_tools_addons, R.string.ms_tools_terminal)
@@ -603,7 +627,20 @@ class MainActivity : LocalizedActivity() {
                 }
             }
         }
-        val alwaysExpand = LocalInterfaceSettings.current.alwaysExpand
+        val settings = LocalInterfaceSettings.current
+        // Release the root callback for the platform back-to-home animation.
+        SideEffect { tabBack.isEnabled = !settings.predictiveBack || tab != DockTab.HOME.page }
+        // Tabs share a window. Seek the existing crossfade without changing
+        // the selected tab or its list position until Android commits back.
+        val tabs = remember { SeekableTransitionState(tab) }
+        val transition = rememberTransition(tabs, label = "tabs")
+        LaunchedEffect(tabs) {
+            snapshotFlow { tab to homePreview }.collectLatest { (page, progress) ->
+                if (progress == null) tabs.animateTo(page)
+                else tabs.seekTo(progress, DockTab.HOME.page)
+            }
+        }
+        val alwaysExpand = settings.alwaysExpand
         val dockScroll = rememberGlasmioNavigationScrollState(listState = lists[tab], enabled = !alwaysExpand)
         LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
         ModalHost(titles[tab], guides[tab], shellAvailable) {
@@ -618,7 +655,7 @@ class MainActivity : LocalizedActivity() {
                         names.maxOf { measurer.measure(it, style, maxLines = 1).size.height }
                     }
                     val toolbarHeight = with(LocalDensity.current) { maxOf(48.dp, titleHeight.toDp()) }
-                    Crossfade(tab, label = "tab header") { page ->
+                    transition.Crossfade() { page ->
                         SearchHeader(
                             query = when (page) {
                                 1 -> query
@@ -659,7 +696,7 @@ class MainActivity : LocalizedActivity() {
                     }
                 }
             ) { top, bottom ->
-                Crossfade(tab, label = "tabs") { page ->
+                transition.Crossfade() { page ->
                     LazyColumn(
                         Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
                         contentPadding = PaddingValues(start = 17.dp, top = top, end = 17.dp, bottom = bottom),
@@ -716,7 +753,7 @@ class MainActivity : LocalizedActivity() {
                 }
                 .behindModal(modal)) {
                 PageSwipeBack(
-                    enabled = !modal && tab != DockTab.HOME.page,
+                    enabled = !modal && tab != DockTab.HOME.page && !LocalInterfaceSettings.current.predictiveBack,
                     onBack = { if (!modal && tab != DockTab.HOME.page) onBackPressedDispatcher.onBackPressed() },
                     content = { content() },
                 )
@@ -1645,8 +1682,13 @@ class MainActivity : LocalizedActivity() {
         }
         val terms = settingsQuery.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         group {
-            setting(R.string.ms_shake_guide, R.string.ms_shake_guide_hint) {
-                PreferenceFlag(SHAKE_GUIDE_KEY, false, R.string.ms_shake_guide, R.string.ms_shake_guide_hint)
+            setting(
+                R.string.ms_gestures, R.string.ms_gestures_hint, R.string.ms_shake_guide, R.string.ms_shake_guide_hint,
+                R.string.ms_predictive_back, R.string.ms_predictive_back_hint,
+            ) {
+                Line(stringResource(R.string.ms_gestures), stringResource(R.string.ms_gestures_hint)) {
+                    openSheet(Sheet.GESTURES)
+                }
             }
         }
         group {
@@ -2621,6 +2663,12 @@ class MainActivity : LocalizedActivity() {
                         }
                         Sheet.BATCH_REVOKE -> {
                             Label(stringResource(R.string.ms_batch_revoke_hint, selection.orEmpty().size), 15, muted())
+                        }
+                        Sheet.GESTURES -> Block {
+                            PreferenceFlag(SHAKE_GUIDE_KEY, false, R.string.ms_shake_guide, R.string.ms_shake_guide_hint)
+                            Rule()
+                            PreferenceFlag(InterfaceSettings.PREDICTIVE_BACK, false, R.string.ms_predictive_back,
+                                R.string.ms_predictive_back_hint)
                         }
                         Sheet.APPEARANCE -> {
                             MenuShortcuts(

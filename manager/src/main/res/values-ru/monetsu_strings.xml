@@ -489,6 +489,10 @@
     <string name="ms_guide_apps">Найдите приложение по имени или пакету и выберите его для настройки доступа</string>
     <string name="ms_guide_settings">Здесь можно настроить внешний вид, работу службы и безопасность</string>
     <string name="ms_guide_terminal">Выберите Shell или ADB, введите команду и нажмите «Выполнить»</string>
+    <string name="ms_gestures">Настройки жестов</string>
+    <string name="ms_gestures_hint">Встряхивание для вызова справки и предпросмотр при возврате</string>
+    <string name="ms_predictive_back">Предиктивный жест «Назад»</string>
+    <string name="ms_predictive_back_hint">На Android 14 и новее вместо смахивания вправо внутри страницы проведите от края экрана, чтобы увидеть предыдущую страницу</string>
     <string name="ms_shake_guide">Встряхнуть для справки</string>
     <string name="ms_shake_guide_hint">Встряхните устройство в MonetSU, чтобы открыть справку по текущему экрану</string>
     <string name="ms_security">Безопасность</string>
