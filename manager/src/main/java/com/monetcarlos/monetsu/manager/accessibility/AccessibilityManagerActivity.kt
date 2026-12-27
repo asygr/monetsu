@@ -1,6 +1,5 @@
 package com.monetcarlos.monetsu.manager.accessibility
 
-import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
@@ -15,16 +14,12 @@ import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -163,7 +158,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                             }
                             if (service.granted && readableGrantState) {
                                 val lockLabel = stringResource(if (selected) R.string.ms_access_watch_unlock else R.string.ms_access_watch_lock, service.name)
-                                Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button) {
+                                PageHeaderIconButton(lockLabel, if (selected) "lock" else "unlock", color = if (selected) accent() else muted(), onClick = {
                                     if (selected) {
                                         if (!AccessibilityWatch.unlock(key))
                                             Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
@@ -173,9 +168,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                                             Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
                                         afterSelection()
                                     }
-                                }.semantics { contentDescription = lockLabel }, contentAlignment = Alignment.Center) {
-                                    Glyph(if (selected) "lock" else "unlock", if (selected) accent() else muted(), 23)
-                                }
+                                })
                             }
                             Switch(service.granted, service.name, optimistic = false) { value ->
                                 if (!value) {

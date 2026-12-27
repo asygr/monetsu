@@ -147,7 +147,7 @@ internal fun Modifier.hdrGlassHighlight(
 private fun CacheDrawScope.glassGlint(refracted: Boolean): Bitmap {
     val bitmap = Bitmap.createBitmap(ceil(size.width).toInt(), ceil(size.height).toInt(), Bitmap.Config.ARGB_8888)
     val inset = if (refracted) 1.35.dp.toPx() else .55.dp.toPx()
-    val outline = GlassCapsule.createOutline(Size(size.width - 2 * inset, size.height - 2 * inset), layoutDirection, this)
+    val outline = com.kyant.shapes.Capsule().createOutline(Size(size.width - 2 * inset, size.height - 2 * inset), layoutDirection, this)
     val rim = Path().apply { addOutline(outline) }.asAndroidPath().apply { offset(inset, inset) }
 
     val clear = Color.TRANSPARENT

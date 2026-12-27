@@ -75,3 +75,4 @@
 -dontwarn androidx.window.extensions.core.util.function.Consumer
 -dontwarn androidx.window.extensions.core.util.function.Function
 -dontwarn androidx.window.extensions.core.util.function.Predicate
+-keep class io.github.neoruaa.glasmio.glass.LiquidMenuNativeField { *; }

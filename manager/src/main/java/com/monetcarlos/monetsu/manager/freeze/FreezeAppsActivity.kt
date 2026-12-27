@@ -14,23 +14,19 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
+import io.github.neoruaa.glasmio.ui.GlasmioTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.MonetSU
@@ -190,7 +186,7 @@ class FreezeAppsActivity : SubpageActivity() {
                             val checked = app.pkg in selected
                             Block {
                                 Row(
-                                    Modifier.fillMaxWidth().clip(cardShape).toggleable(
+                                    Modifier.fillMaxWidth().toggleable(
                                         checked, enabled = app.selectable && !working, role = Role.Checkbox,
                                     ) { checkedNow ->
                                         selected = if (checkedNow) selected + app.pkg else selected - app.pkg
@@ -279,20 +275,12 @@ private fun FreezeSelectionIndicator(checked: Boolean) {
 
 @Composable
 private fun FreezeCodeInput(value: String, onValueChange: (String) -> Unit) {
-    BasicTextField(
-        value, onValueChange,
-        Modifier.fillMaxWidth().dialogInputSurface().padding(14.dp),
-        textStyle = TextStyle(color = ink(), fontSize = 16.sp),
-        cursorBrush = SolidColor(accent()),
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        decorationBox = { input ->
-            Box {
-                if (value.isEmpty()) Label(stringResource(R.string.ms_freeze_code_input), 15, muted())
-                input()
-            }
-        },
-    )
+    Block {
+        GlasmioTextField(
+            value, onValueChange, placeholder = stringResource(R.string.ms_freeze_code_input),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        )
+    }
 }
 
 @Composable

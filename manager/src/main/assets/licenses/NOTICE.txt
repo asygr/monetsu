@@ -15,8 +15,8 @@ License texts and attribution are included in the app under Settings.
 
 Glasmio v0.1.7, Copyright 2026 NEORUAA and contributors, Apache License 2.0.
 https://github.com/NEORUAA/Glasmio, revision 43e47b599e5d5765185e427be29cb29784381142.
-MonetSU adapts the licensed signed-distance refraction, spectral sampling,
-key/fill highlight and regular-material face transfer, plus component geometry
-and appearance tokens, to its existing Backdrop/Compose implementation.
+MonetSU builds Glasmio core, glass and selected UI components from the pinned
+Apache-2.0 source artifacts. Changes include Compose compatibility, controlled
+switches, fixed alert content and a MonetSU icon adapter.
 No Glasmio demo artwork, Apple fonts, SF Symbols geometry, or icons are included.
 Existing Kyant and AndroidX notices remain applicable.

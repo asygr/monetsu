@@ -1,6 +1,8 @@
 package com.monetcarlos.monetsu.manager.glass
 
 import android.graphics.RenderEffect
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import io.github.neoruaa.glasmio.glass.render.asAndroidRuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.Modifier
@@ -14,11 +16,11 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.BackdropEffectScope
-import com.kyant.backdrop.drawPlainBackdrop
-import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.effect
+import io.github.neoruaa.glasmio.glass.render.Backdrop
+import io.github.neoruaa.glasmio.glass.render.BackdropEffectScope
+import io.github.neoruaa.glasmio.glass.render.drawPlainBackdrop
+import io.github.neoruaa.glasmio.glass.render.effects.blur
+import io.github.neoruaa.glasmio.glass.render.effects.effect
 import kotlin.math.ceil
 
 internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, bottom: Boolean = false): Modifier {
@@ -73,7 +75,7 @@ private fun BackdropEffectScope.progressiveBlurPass(name: String, radius: Float,
     shader.setFloatUniform("leadingHeight", 1f)
     shader.setFloatUniform("leadingStrength", 0f)
     shader.setFloatUniform("leadingFade", 0f)
-    effect(RenderEffect.createRuntimeShaderEffect(shader, "source"))
+    effect(RenderEffect.createRuntimeShaderEffect(shader.asAndroidRuntimeShader(), "source").asComposeRenderEffect())
 }
 
 internal const val ProgressiveBlur = """

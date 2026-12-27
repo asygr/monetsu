@@ -1,7 +1,7 @@
 package com.monetcarlos.monetsu.manager
 
 import androidx.compose.animation.core.Animatable
-import com.monetcarlos.monetsu.manager.glass.glasmio.IosAlertMotion
+import io.github.neoruaa.glasmio.ui.IosAlertMotion
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,7 +10,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.unit.dp
 
 internal const val DIALOG_ENTRANCE_MS = IosAlertMotion.DurationMillis
 

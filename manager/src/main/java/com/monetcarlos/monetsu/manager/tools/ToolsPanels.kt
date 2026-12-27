@@ -10,19 +10,19 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import io.github.neoruaa.glasmio.ui.GlasmioListRow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.BasicTextField
+import io.github.neoruaa.glasmio.ui.GlasmioEditableText
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -84,13 +84,17 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             Block {
                 Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Label(stringResource(R.string.ms_tools_command), 16, weight = FontWeight.SemiBold)
-                    BasicTextField(
-                        value = command,
-                        onValueChange = { commands[terminalMode] = it.take(8192) },
-                        modifier = Modifier.fillMaxWidth().background(canvasColor(), RoundedCornerShape(13.dp)).padding(12.dp),
+                    var editor by remember(terminalMode) { mutableStateOf(TextFieldValue(command)) }
+                    GlasmioEditableText(
+                        value = editor.copy(text = command),
+                        onValueChange = {
+                            editor = it
+                            commands[terminalMode] = it.text.take(8192)
+                        },
+                        modifier = Modifier.fillMaxWidth().background(canvasColor(), RoundedCornerShape(13.dp)).padding(12.dp).heightIn(min = 40.dp),
                         textStyle = TextStyle(color = ink(), fontSize = 15.sp, fontFamily = FontFamily.Monospace),
                         cursorBrush = SolidColor(accent()),
-                        minLines = 2,
+                        singleLine = false,
                         maxLines = 5,
                     )
                     val examples = if (adb) listOf("adb devices", "adb get-state", "adb shell id")
@@ -162,19 +166,16 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         items(modules, key = { it.id }) { module ->
             val running = moduleId == module.id && moduleProcess.active
             Block {
-                Row(
-                    Modifier.fillMaxWidth().clip(cardShape).clickable { selectedModule = module }.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Label(module.name, 17, weight = FontWeight.SemiBold, lines = 1)
-                        val details = moduleMetadata(module, running)
+                val details = moduleMetadata(module, running)
+                GlasmioListRow(
+                    titleContent = { Label(module.name, 17, weight = FontWeight.SemiBold, lines = 1) },
+                    subtitleContent = {
                         if (details.isNotEmpty()) Label(details, 13, muted(), lines = 2)
                         if (module.description.isNotEmpty()) Label(module.description, 13, muted(), lines = 2)
-                    }
-                    Glyph("chevron", muted(), 15)
-                }
+                    },
+                    onClick = { selectedModule = module },
+                    showTopSeparator = false,
+                )
             }
         }
     }

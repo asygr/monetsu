@@ -5,12 +5,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.draw.clip
+import io.github.neoruaa.glasmio.ui.GlasmioButton
+import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.*
@@ -354,31 +351,25 @@ class RuntimeLogsActivity : LogExportActivity() {
     }
     @Composable
     private fun FilterCell(title: String, value: String, active: Boolean, modifier: Modifier, select: () -> Unit) {
-        Column(
-            modifier.fillMaxHeight().heightIn(min = 56.dp).clip(optionShape)
-                .background(if (active) accent().copy(alpha = .12f) else paper())
-                .clickable(role = Role.Button, onClick = select).padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.Center
-        ) {
-            Label(title, 11, muted(), lines = 2)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                Label(value, 13, if (active) accent() else ink(), FontWeight.Medium, Modifier.weight(1f), lines = 2)
-                Glyph("chevron_down", muted(), 13)
+        GlasmioButton(onClick = select, modifier = modifier.height(56.dp), size = GlasmioButtonSize.Small) {
+            Column(Modifier.weight(1f)) {
+                Label(title, 11, muted(), lines = 1)
+                Label(value, 13, if (active) accent() else ink(), FontWeight.Medium, lines = 2)
             }
+            Glyph("chevron_down", muted(), 13)
         }
     }
 
     @Composable
     private fun ConsoleAction(title: String, modifier: Modifier, danger: Boolean = false, enabled: Boolean = true, click: () -> Unit) {
         val color = if (danger) Color(0xFFD63C35) else accent()
-        Box(
-            modifier.fillMaxHeight().heightIn(min = 48.dp).clip(optionShape)
-                .clickable(enabled = enabled, role = Role.Button, onClick = click)
-                .padding(horizontal = 4.dp, vertical = 5.dp),
-            contentAlignment = Alignment.Center
+        GlasmioButton(
+            onClick = click, modifier = modifier.height(48.dp), enabled = enabled,
+            destructive = danger, size = GlasmioButtonSize.Small,
         ) {
             BasicText(title, style = TextStyle(color = color.copy(alpha = if (enabled) 1f else .45f),
-                fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center))
+                fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
+                maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
     }
 

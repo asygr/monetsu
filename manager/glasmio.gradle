@@ -1,0 +1,83 @@
+// Build Glasmio 0.1.7 from its Apache-2.0 source artifacts. This keeps the host
+// toolchain and omits glasmio-icons, demo assets and Tapback artwork entirely.
+def glasmioSources = configurations.create("glasmioSources") {
+    canBeConsumed = false
+    transitive = false
+}
+def digests = [
+    scaffold: '80a82d5f47b84fcc323ae759500f616731a1afc52a5e67ad20aa87549f671d41',
+    core: '9f37d266cc632288955227fe9bf17130518c508b29eac6c66f64af5180547400',
+    glass: '61074c4171707d264f570e9ba5a01be6cda4f3e641d8a5d370ddfeabae47b3ac',
+    ui: '4ba7125672fc22fb422165fdb4dd60a5d2312cf0773f975444bb43c72ab091b5',
+]
+dependencies {
+    digests.keySet().each { part ->
+        add("glasmioSources", "io.github.neoruaa.glasmio:glasmio-${part}:0.1.7:sources@jar")
+    }
+    implementation 'androidx.compose.material3:material3:1.4.0'
+    implementation 'androidx.activity:activity-compose:1.12.4'
+    implementation 'io.github.kyant0:capsule:2.1.3'
+}
+def generated = layout.buildDirectory.dir('generated/glasmio')
+def unpack = tasks.register('prepareGlasmio', Sync) {
+    inputs.file('glasmio.gradle')
+    inputs.property('sha256', digests)
+    from(glasmioSources.elements.map { archives ->
+        archives.collect { location ->
+            def archive = location.asFile
+            def key = archive.name.split('-')[1]
+            def digest = java.security.MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
+            if (digests[key] != digest) throw new GradleException("Unexpected Glasmio source: $archive")
+            zipTree(archive)
+        }
+    })
+    include 'io/**/scaffold/GlasmioPullToRefreshBox.kt', 'native/**', 'io/**/glass/**/*.kt', 'io/**/core/**/*.kt'
+    ['GlassBottomBar', 'GlassButtons', 'GlassControls', 'GlassSearchBar', 'GlasmioBadge',
+     'GlasmioSlider', 'GlasmioSliderTrackConfiguration',
+     'IosLists', 'IosInputs', 'IosAlerts', 'IosAlertMotion', 'IosSheetTextMaterial',
+     'IosTextEditing', 'NavigationTabMotion', 'ControlLensBackground', 'ControlLensOverlay',
+     'IosMenus', 'IosCascadingMenu', 'IosAnchoredPlacement', 'IosSheetMaterial', 'IosSheetMotion',
+     'IosTextSelection', 'IosLoupeMotion', 'IosMagnifier', 'GlasmioListSwipeActions', 'EditingOverlayPlacement',
+     'MenuPanelMotion', 'MenuDragTargets', 'IosPopoverShape', 'GlasmioTabBar', 'GlasmioSidebar',
+     'IosToolbars', 'GlasmioSheetState', 'SheetBodyColumn', 'GlasmioHorizontalScroller'].each {
+        include "io/**/ui/${it}.kt"
+    }
+    // Compose 1.10 uses the default window type and token.
+    filesMatching('**/IosAlerts.kt') {
+        filter { line -> line.trim().startsWith('windowType = properties.') ||
+            line.trim().startsWith('windowToken = properties.') ? null : line }
+    }
+    filesMatching('**/DampedDragAnimation.kt') {
+        filter { line -> line.startsWith('package ') ? '@file:OptIn(kotlin.time.ExperimentalTime::class)\n' + line : line }
+    }
+    // MonetSU supplies its own fixed header and scrollable body in the alert's content slot.
+    filesMatching('**/IosAlerts.kt') {
+        filter { line -> line == '                    Column(' ?
+            '                    if (titleContent != null || title.isNotEmpty() || message != null) Column(' : line }
+    }
+    // GraphicsLayerScope.outsets arrived after Compose 1.10. Keep the popup layout margin.
+    filesMatching('**/IosMenus.kt') {
+        filter { line ->
+            if (line.endsWith('.LayerOutsets') || line.trim() == 'outsets = PopupMenuShadowOutsets') return null
+            line.replace('PopupMenuShadowOutsets = LayerOutsets(', 'PopupMenuShadowOutsets = listOf(')
+        }
+    }
+    // Requests that need a confirmation must reflect the last confirmed value on release.
+    filesMatching('**/GlassControls.kt') {
+        filter { line ->
+            if (line.trim() == 'onTintColor: Color = Color.Unspecified,') return line + '\n    optimistic: Boolean = true,'
+            if (line.trim() == 'val currentChecked by rememberUpdatedState(checked)') return line + '\n    val optimisticChange by rememberUpdatedState(optimistic)'
+            if (line.trim() == 'currentOnCheckedChange(fraction == 1f)') return line + '''
+                if (!optimisticChange) {
+                    fraction = if (currentChecked) 1f else 0f
+                    updateValue(fraction)
+                }'''
+            line
+        }
+    }
+    into generated
+}
+android.sourceSets.main.java.srcDir(generated)
+tasks.configureEach {
+    if (name == 'preBuild' || name.startsWith('configureCMake') || name.startsWith('buildCMake')) dependsOn(unpack)
+}

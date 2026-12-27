@@ -4,27 +4,22 @@ import android.content.SharedPreferences
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
+import io.github.neoruaa.glasmio.ui.GlasmioTextField
+import io.github.neoruaa.glasmio.ui.GlasmioIconButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 internal object AccentPreference {
     const val KEY = "accent_color_hex"
@@ -86,10 +81,10 @@ internal fun AccentColorOptions(close: () -> Unit) {
         for (hex in swatches) {
             val swatch = checkNotNull(AccentPreference.parse(hex))
             val selected = custom == swatch
-            Box(
-                Modifier.size(44.dp).clip(CircleShape).selectable(selected = selected, role = Role.RadioButton) { input = hex }
-                    .semantics { contentDescription = hex },
-                contentAlignment = Alignment.Center,
+            GlasmioIconButton(
+                onClick = { input = hex },
+                modifier = Modifier.semantics { contentDescription = hex; this.selected = selected },
+                size = 40.dp,
             ) {
                 Box(
                     Modifier.size(34.dp).background(swatch, CircleShape)
@@ -101,25 +96,17 @@ internal fun AccentColorOptions(close: () -> Unit) {
             }
         }
     }
-    BasicTextField(
-        value = input,
-        onValueChange = { input = it },
-        modifier = Modifier.fillMaxWidth().dialogInputSurface().padding(12.dp)
-            .semantics { contentDescription = hint },
-        textStyle = TextStyle(color = ink(), fontFamily = FontFamily.Monospace, fontSize = 16.sp),
-        cursorBrush = SolidColor(accent()),
-        singleLine = true,
-        decorationBox = { field ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.weight(1f)) {
-                    if (input.isEmpty()) Label("#1668CD", 16, muted())
-                    field()
-                }
+    Block {
+        GlasmioTextField(
+            value = input, onValueChange = { input = it },
+            modifier = Modifier.semantics { contentDescription = hint },
+            placeholder = "#1668CD",
+            trailing = {
                 Box(Modifier.size(24.dp).background(custom ?: accent(), CircleShape)
                     .border(1.dp, ink().copy(alpha = .15f), CircleShape))
-            }
-        },
-    )
+            },
+        )
+    }
     if (custom != null) {
         Action(stringResource(R.string.ms_accent_apply), Modifier.fillMaxWidth(), primary = true) {
             AccentPreference.set("#" + input.removePrefix("#").uppercase())

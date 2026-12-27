@@ -27,8 +27,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.BasicTextField
+import io.github.neoruaa.glasmio.glass.trackBackdropPosition
+import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
+import io.github.neoruaa.glasmio.ui.GlasmioButton
+import io.github.neoruaa.glasmio.ui.GlasmioTextField
+import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
+import io.github.neoruaa.glasmio.ui.glasmioGroupedListBackground
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
@@ -37,7 +41,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
@@ -45,7 +48,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
@@ -53,8 +55,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.backdrops.*
+import io.github.neoruaa.glasmio.glass.render.Backdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.*
 import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.MonetSUApiConstants
 import com.monetcarlos.monetsu.manager.adb.*
@@ -436,7 +438,7 @@ class MainActivity : LocalizedActivity() {
             }
         }
         setContentView(ComposeView(this).apply { setContent {
-            CompositionLocalProvider(LocalGlassHdr provides hdr) { Screen() }
+            CompositionLocalProvider(LocalGlassHdr provides hdr) { MonetScreen { Screen() } }
         } })
         MonetSU.addBinderReceivedListenerSticky(connected)
         MonetSU.addBinderDeadListener(disconnected)
@@ -592,7 +594,8 @@ class MainActivity : LocalizedActivity() {
         val dialogBackdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
             Box(if (detail == null) Modifier.fillMaxSize()
-                else Modifier.fillMaxSize().layerBackdrop(dialogBackdrop).semantics { hideFromAccessibility() }) {
+                else Modifier.fillMaxSize().layerBackdrop(dialogBackdrop, reuseContent = true)
+                    .trackBackdropPosition(dialogBackdrop).semantics { hideFromAccessibility() }) {
                 ScrollViewport(
                     dock = { backdrop, bottom ->
                     Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, Modifier.align(Alignment.BottomCenter)
@@ -613,19 +616,18 @@ class MainActivity : LocalizedActivity() {
                                     Label(stringResource(titles[page]),
                                         34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                                     if (page == 1) {
-                                        val scene = canvasColor()
-                                        val backdrop = rememberCanvasBackdrop { drawRect(scene) }
-                                        val dark = isSystemInDarkTheme()
                                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                             if (service != null) {
                                                 val selecting = selection != null
-                                                LiquidIconButton(backdrop,
-                                                    stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
-                                                    dark, {
+                                                PageHeaderIconButton(
+                                                    label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
+                                                    icon = if (selecting) "close" else "filter",
+                                                    color = if (selecting) accent() else ink(),
+                                                    onClick = {
                                                         if (selection != null) selection = null
                                                         else if (!updatingPermissions) selection = emptySet()
-                                                    }
-                                                ) { Glyph(if (selecting) "close" else "filter", if (selecting) accent() else ink()) }
+                                                    },
+                                                )
                                             }
                                             RefreshIconButton(::reload)
                                         }
@@ -764,19 +766,7 @@ class MainActivity : LocalizedActivity() {
         var packageName by remember { mutableStateOf("") }
         val placeholder = stringResource(R.string.ms_adb_activation_package)
         Label(stringResource(R.string.ms_adb_activation_hint), 15, muted())
-        BasicTextField(
-            value = packageName,
-            onValueChange = { packageName = it },
-            modifier = Modifier.fillMaxWidth().dialogInputSurface()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-            textStyle = TextStyle(color = ink(), fontSize = 16.sp),
-            cursorBrush = SolidColor(accent()),
-            singleLine = true,
-            decorationBox = { field ->
-                if (packageName.isBlank()) Label(placeholder, 16, muted())
-                field()
-            },
-        )
+        Block { GlasmioTextField(packageName, { packageName = it }, placeholder = placeholder) }
         Action(
             stringResource(if (activatingAdb) R.string.ms_adb_activation_starting else R.string.ms_start),
             Modifier.fillMaxWidth(),
@@ -1099,7 +1089,10 @@ class MainActivity : LocalizedActivity() {
                 } else {
                     val summary = clientLoadError?.let { stringResource(it) }
                         ?: stringResource(R.string.ms_authorization_summary, scoped.count { it.hasActiveAccess }, scoped.size)
-                    Label(summary, 14, muted(), modifier = Modifier.weight(1f).clip(optionShape).clickable { reload() })
+                    GlasmioButton(onClick = ::reload, modifier = Modifier.weight(1f, fill = false),
+                        size = GlasmioButtonSize.Medium) {
+                        Label(summary, 14, muted(), lines = 2)
+                    }
                 }
                 AppStatusFilterButton()
             }
@@ -1119,8 +1112,8 @@ class MainActivity : LocalizedActivity() {
         }
         items(list,key={"${it.uid}/${it.pkg}"}) { c ->
             val isSelected = c.granted && selected?.contains(c.uid) == true
-            val row = Modifier.fillMaxWidth().clip(cardShape)
-                .background(if (isSelected) accent().copy(alpha = .12f) else paper())
+            val row = Modifier.fillMaxWidth().glasmioGroupedListBackground()
+                .background(if (isSelected) accent().copy(alpha = .12f) else Color.Transparent)
                 .then(if (isSelected) Modifier else Modifier.hdrOptionFill(LocalGlassHdr.current))
             val rowInteraction = if (selected != null && c.supportsAuthorization) {
                 row.toggleable(isSelected, enabled = c.granted, role = Role.Checkbox) { enabled ->
@@ -1171,15 +1164,10 @@ class MainActivity : LocalizedActivity() {
                 if (!c.supportsAuthorization) {
                     if (selected == null) {
                         val color = if (updatingPermissions) muted() else accent()
-                        Box(
-                            Modifier.widthIn(max = 136.dp).heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(color.copy(alpha = .10f))
-                                .clickable(enabled = !updatingPermissions, role = Role.Button) {
-                                    setAppAccess(c, true)
-                                }
-                                .padding(horizontal = 10.dp, vertical = 6.dp),
-                            contentAlignment = Alignment.Center
+                        GlasmioButton(
+                            onClick = { setAppAccess(c, true) },
+                            enabled = !updatingPermissions,
+                            modifier = Modifier.widthIn(max = 136.dp),
                         ) {
                             Label(stringResource(R.string.ms_app_access_try), 13, color, FontWeight.Medium)
                         }
@@ -1189,7 +1177,7 @@ class MainActivity : LocalizedActivity() {
                         if (isSelected) Glyph("check", accent(), 20)
                         else Box(Modifier.size(20.dp).border(1.5.dp, muted().copy(alpha = if (c.granted) 1f else .3f), CircleShape))
                     }
-                } else Switch(c.granted, c.name) { enabled ->
+                } else Switch(c.granted, c.name, optimistic = false) { enabled ->
                     setAppAccess(c, enabled)
                 }
             }
@@ -2176,10 +2164,10 @@ class MainActivity : LocalizedActivity() {
                 if (!busy && current == null) {
                     Action(stringResource(R.string.ms_tcp_discover), Modifier.fillMaxWidth()) { action = 5 }
                     Label(stringResource(R.string.ms_tcp_fixed_port), 15)
-                    BasicTextField(portText, { portText = it.filter(Char::isDigit).take(5) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        textStyle = TextStyle(color = ink(), fontSize = 18.sp),
-                        modifier = Modifier.fillMaxWidth().background(paper(), RoundedCornerShape(12.dp)).padding(12.dp))
+                    Block {
+                        GlasmioTextField(portText, { portText = it.filter(Char::isDigit).take(5) },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Label(stringResource(R.string.ms_tcp_random), 15, modifier = Modifier.weight(1f))
                         Switch(random, stringResource(R.string.ms_tcp_random)) { random = it }
@@ -2359,8 +2347,10 @@ class MainActivity : LocalizedActivity() {
                 }
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = close)
                 .semantics { hideFromAccessibility() })
-            Box(
-                Modifier.align(Alignment.Center).systemBarsPadding().imePadding().padding(24.dp)
+            GlasmioAlertSurface(
+                title = "",
+                backdrop = dialogBackdrop,
+                modifier = Modifier.align(Alignment.Center).systemBarsPadding().imePadding().padding(24.dp)
                     .widthIn(max = 300.dp).fillMaxWidth().graphicsLayer {
                         val progress = detailBack.progress
                         applyDialogEntrance(detailBack.entrance)
@@ -2368,7 +2358,7 @@ class MainActivity : LocalizedActivity() {
                         scaleX *= 1f - .08f * kotlin.math.abs(detailBack.offset)
                         scaleY = scaleX
                         alpha *= 1f - progress
-                    }.dialogGlass(dialogBackdrop).hdrOptionFill(hdr)
+                    }
                     .pointerInput(Unit) {
                         awaitPointerEventScope { while (true) awaitPointerEvent() }
                     }
@@ -2682,21 +2672,17 @@ class MainActivity : LocalizedActivity() {
                             Label(stringResource(R.string.ms_wireless_port_hint), 15, muted())
                             val portLabel = stringResource(R.string.dialog_adb_port)
                             Label(portLabel, 15)
-                            BasicTextField(
-                                value = input,
-                                onValueChange = { value ->
-                                    input = value.mapNotNull(Char::digitToIntOrNull).joinToString("")
-                                    invalid = false
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                                    .dialogInputSurface()
-                                    .semantics { contentDescription = portLabel }
-                                    .padding(14.dp),
-                                singleLine = true,
-                                textStyle = TextStyle(color = ink(), fontSize = 17.sp),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                cursorBrush = SolidColor(accent()),
-                            )
+                            Block {
+                                GlasmioTextField(
+                                    value = input,
+                                    onValueChange = { value ->
+                                        input = value.mapNotNull(Char::digitToIntOrNull).joinToString("")
+                                        invalid = false
+                                    },
+                                    modifier = Modifier.semantics { contentDescription = portLabel },
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                )
+                            }
                             if (invalid) Label(stringResource(R.string.dialog_adb_invalid_port), 14, ink())
                             Action(stringResource(R.string.ms_wireless_port_save), Modifier.fillMaxWidth(), primary = true) {
                                 val port = input.toIntOrNull()?.takeIf { it in 1..65535 }
@@ -2736,6 +2722,7 @@ class MainActivity : LocalizedActivity() {
                         Sheet.LICENSES -> {
                             if (document == null) {
                                 Label(stringResource(R.string.ms_license_intro), 15, muted())
+                                Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
                                 listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEach { id ->
                                     Action(id, Modifier.fillMaxWidth()) { openSheet(Sheet.LICENSES, id) }
                                 }

@@ -2,36 +2,24 @@ package com.monetcarlos.monetsu.manager
 
 import android.content.pm.ApplicationInfo
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.ui.graphics.graphicsLayer
-import com.kyant.backdrop.drawBackdrop
-import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioControlLens
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
+import io.github.neoruaa.glasmio.core.*
+import io.github.neoruaa.glasmio.glass.GlassEmphasis
+import io.github.neoruaa.glasmio.glass.GlasmioBackdropProvider
+import io.github.neoruaa.glasmio.glass.render.Backdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
+import io.github.neoruaa.glasmio.icons.SfSymbol
+import io.github.neoruaa.glasmio.ui.*
+import io.github.neoruaa.glasmio.scaffold.GlasmioProgressIndicator
+
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -41,14 +29,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
-import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.backdrops.*
 import com.kyant.shapes.RoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.*
 import com.monetcarlos.monetsu.manager.utils.AppIconCache
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 @Composable internal fun ink() = colorResource(R.color.ink)
 @Composable internal fun muted() = colorResource(R.color.muted)
@@ -61,18 +45,34 @@ import kotlin.math.roundToInt
 @Composable internal fun canvasColor() = colorResource(R.color.page)
 internal val cardShape = RoundedRectangle(26.dp)
 internal val optionShape = RoundedRectangle(14.dp)
-private val dialogGroupShape = RoundedRectangle(20.dp)
-private val dialogInputShape = RoundedRectangle(12.dp)
-private val LocalDialogGroup = staticCompositionLocalOf { false }
 
 @Composable
-internal fun Modifier.dialogInputSurface(): Modifier {
-    var focused by remember { mutableStateOf(false) }
-    val fill = colorResource(R.color.soft)
-    val outline = if (focused) accent().copy(alpha = .72f) else ink().copy(alpha = .16f)
-    return onFocusChanged { focused = it.isFocused }
-        .background(fill, dialogInputShape)
-        .border(if (focused) 1.dp else .75.dp, outline, dialogInputShape)
+internal fun MonetTheme(content: @Composable () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    val tint = if (AccentPreference.color != null) accent()
+        else if (dark) Color(0xFF0091FF) else Color(0xFF0088FF)
+    val scheme = remember(dark, tint) { glasmioColorScheme(dark, tint) }
+    GlasmioTheme(isDark = dark, colorScheme = scheme) {
+        // Scrolling controls must never sample the layer that contains themselves.
+        GlasmioBackdropProvider(rememberCanvasBackdrop(canvasColor()), content)
+    }
+}
+
+@Composable
+internal fun MonetScreen(content: @Composable () -> Unit) = MonetTheme {
+    GlasmioTextSelectionHost(
+        labels = GlasmioTextSelectionLabels(
+            cut = stringResource(android.R.string.cut),
+            copy = stringResource(android.R.string.copy),
+            paste = stringResource(android.R.string.paste),
+            selectAll = stringResource(android.R.string.selectAll),
+            autofill = stringResource(android.R.string.autofill),
+            more = stringResource(R.string.ms_details),
+            expanded = stringResource(R.string.ms_hide_details),
+            collapsed = stringResource(R.string.ms_details),
+        ),
+        content = content,
+    )
 }
 
 @Composable internal fun Label(value: String, size: Int = 16, color: Color = ink(),
@@ -82,13 +82,6 @@ internal fun Modifier.dialogInputSurface(): Modifier {
 
 @Composable
 internal fun AppListProgress(modifier: Modifier = Modifier, @StringRes message: Int = R.string.ms_loading_apps) {
-    val color = accent()
-    val rotation by rememberInfiniteTransition(label = "App list progress").animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(tween(durationMillis = 900, easing = LinearEasing)),
-        label = "Arc rotation",
-    )
     Row(
         modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) {
             progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
@@ -96,11 +89,7 @@ internal fun AppListProgress(modifier: Modifier = Modifier, @StringRes message: 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Canvas(Modifier.size(18.dp).padding(2.dp)) {
-            val stroke = Stroke(2.dp.toPx(), cap = StrokeCap.Round)
-            drawCircle(color.copy(alpha = .16f), style = stroke)
-            drawArc(color, startAngle = rotation - 90f, sweepAngle = 100f, useCenter = false, style = stroke)
-        }
+        GlasmioProgressIndicator(color = muted(), size = 20.dp)
         Label(stringResource(message), 14, muted())
     }
 }
@@ -141,294 +130,146 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 }
 
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val inDialog = LocalDialogContent.current
-    val shape = if (inDialog) dialogGroupShape else cardShape
-    val background = if (inDialog) colorResource(R.color.soft) else paper()
-    val outline = if (inDialog) {
-        Modifier.drawWithContent {
-            drawContent()
-            drawGlassEdge(shape)
-        }
-    } else Modifier
-    Column(
-        modifier.fillMaxWidth().clip(shape).background(background)
-            .hdrOptionFill(LocalGlassHdr.current).then(outline),
-    ) {
-        if (inDialog) {
-            CompositionLocalProvider(LocalDialogGroup provides true) { content() }
-        } else {
-            content()
+    val surface = if (LocalDialogContent.current) colorResource(R.color.soft) else GlasmioTheme.colors.elevatedBackground
+    CompositionLocalProvider(LocalGlassColors provides GlasmioTheme.colors.copy(elevatedBackground = surface)) {
+        GlasmioGroupedList(modifier) {
+            GlasmioBackdropProvider(rememberCanvasBackdrop(surface)) {
+                Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
+            }
         }
     }
 }
 
 @Composable internal fun Rule() {
-    val inDialog = LocalDialogContent.current
-    val color = if (inDialog) ink().copy(alpha = .14f) else colorResource(R.color.divider)
-    Box(Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(if (inDialog) .8.dp else .6.dp)
-        .background(color))
+    Box(Modifier.fillMaxWidth().height(1.dp)
+        .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = 20.dp))
 }
 
 @Composable
 internal fun <T> FilterOptions(
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
+    options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { option ->
             val active = option == selected
-            Box(
-                Modifier.clip(RoundedCornerShape(50))
-                    .background(if (active) accent().copy(alpha = .14f) else paper())
-                    .selectable(selected = active, role = Role.RadioButton) { onSelect(option) }
-                    .heightIn(min = 48.dp).padding(horizontal = 14.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Label(label(option), 14, if (active) accent() else ink())
-            }
+            GlasmioButton(
+                onClick = { onSelect(option) },
+                modifier = Modifier.semantics { this.selected = active },
+                emphasis = if (active) GlassEmphasis.Prominent else GlassEmphasis.Regular,
+                size = GlasmioButtonSize.Medium,
+            ) { Label(label(option), 14, if (active) Color.White else ink(), lines = 1) }
         }
     }
 }
 
 @Composable
 internal fun <T> SegmentedOptions(
-    options: List<T>,
-    selection: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
+    options: List<T>, selection: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
     if (options.isEmpty()) return
-    val dark = isSystemInDarkTheme()
-    val track = (if (dark) Color.White.copy(alpha = .12f) else Color(0x1F767680)).compositeOver(canvasColor())
-    val thumb = if (dark) Color(0xFF636366) else Color.White
-    val segmentedBackdrop = rememberCanvasBackdrop { drawRect(track) }
-    val index = options.indexOf(selection)
-    val movingThumb = remember(options) { Animatable(index.coerceAtLeast(0).toFloat()) }
-    var dragPosition by remember(options) { mutableStateOf<Float?>(null) }
-    var dragFinished by remember(options) { mutableIntStateOf(0) }
-    val selectedIndex by rememberUpdatedState(index)
-    val select by rememberUpdatedState(onSelect)
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    LaunchedEffect(movingThumb, index, dragFinished) {
-        dragPosition?.let { movingThumb.snapTo(it) }
-        dragPosition = null
-        movingThumb.animateTo(index.coerceAtLeast(0).toFloat(), spring(.82f, 590f))
-    }
-    val lift by animateFloatAsState(if (dragPosition != null) 1f else 0f, spring(.82f, 460f), label = "Glasmio segmented lens")
-    BoxWithConstraints(
-        Modifier.fillMaxWidth()
-            .background(track, GlassCapsule)
-            .padding(4.dp)
-            .selectableGroup()
-            .pointerInput(options, rtl) {
-                fun moveThumb(x: Float) {
-                    val segmentWidth = size.width.toFloat() / options.size
-                    val distance = if (rtl) size.width - x else x
-                    dragPosition = (distance / segmentWidth - .5f).coerceIn(0f, options.lastIndex.toFloat())
-                }
-                detectHorizontalDragGestures(
-                    onDragStart = { moveThumb(it.x) },
-                    onDragCancel = { dragFinished++ },
-                    onDragEnd = {
-                        val target = dragPosition?.roundToInt()
-                        if (target != null && target != selectedIndex) select(options[target])
-                        dragFinished++
-                    },
-                ) { change, _ -> moveThumb(change.position.x) }
-            }
-    ) {
-        if (index >= 0 || dragPosition != null) {
-            val segmentWidth = maxWidth / options.size
-            Box(Modifier.matchParentSize()) {
-                Box(
-                    Modifier.offset {
-                        IntOffset((segmentWidth.toPx() * (dragPosition ?: movingThumb.value)).roundToInt(), 0)
-                    }
-                        .width(segmentWidth).fillMaxHeight()
-                        .graphicsLayer {
-                            scaleX = 1f + lift * .06f
-                            scaleY = 1f + lift * .12f
-                        }
-                        .drawBackdrop(
-                            backdrop = segmentedBackdrop,
-                            shape = { GlassCapsule },
-                            effects = { glasmioControlLens(lift) },
-                            highlight = { regularGlassHighlight.copy(alpha = lift) },
-                            shadow = { regularGlassShadow(dark) },
-                            onDrawSurface = { drawCapsuleSurface(thumb.copy(alpha = 1f - lift * .58f)) },
-                        )
-                )
-            }
-        }
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-            options.forEachIndexed { optionIndex, option ->
-                val selected = optionIndex == index
-                val highlighted = (dragPosition?.roundToInt() ?: index) == optionIndex
-                Box(
-                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 44.dp)
-                        .clip(GlassCapsule)
-                        .selectable(selected, role = Role.RadioButton) { onSelect(option) }
-                        .padding(horizontal = 6.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    BasicText(
-                        label(option),
-                        style = TextStyle(
-                            color = if (highlighted) accent() else ink(),
-                            fontSize = 14.sp,
-                            lineHeight = 18.sp,
-                            fontWeight = if (highlighted) FontWeight.SemiBold else FontWeight.Medium,
-                            textAlign = TextAlign.Center,
-                        ),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
+    val labels = options.map { it to label(it) }
+    GlasmioSegmentedControl(
+        items = labels, selected = selection, onSelected = onSelect, modifier = Modifier.fillMaxWidth(),
+        height = 44.dp, deferSelection = true,
+    ) { option, active ->
+        BasicText(labels.first { it.first == option }.second,
+            style = TextStyle(color = ink(), fontSize = 13.sp, lineHeight = 16.sp,
+                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                textAlign = TextAlign.Center), maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
 @Composable
-internal fun StatusFilterButton(
-    label: String,
-    active: Boolean,
-    description: String? = null,
-    onClick: () -> Unit,
-) {
-    val color = if (active) accent() else muted()
-    Box(
-        Modifier.widthIn(max = 160.dp).heightIn(min = 44.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
-            .padding(horizontal = 8.dp),
-        contentAlignment = Alignment.Center,
+internal fun StatusFilterButton(label: String, active: Boolean, description: String? = null, onClick: () -> Unit) {
+    val color = if (active) Color.White else ink()
+    GlasmioButton(
+        onClick = onClick,
+        modifier = Modifier.widthIn(max = 160.dp).semantics {
+            if (description != null) contentDescription = description
+        },
+        emphasis = if (active) GlassEmphasis.Prominent else GlassEmphasis.Regular,
+        size = GlasmioButtonSize.Medium,
     ) {
-        Row(
-            Modifier.background(if (active) color.copy(alpha = .13f) else paper(), CircleShape)
-                .padding(horizontal = 10.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Label(label, 13, color, FontWeight.Medium, Modifier.weight(1f, fill = false), lines = 2)
-            Glyph("chevron_down", color, 14)
-        }
+        Label(label, 13, color, FontWeight.Medium, Modifier.weight(1f, fill = false), lines = 2)
+        Glyph("chevron_down", color, 14)
     }
 }
 
 @Composable
 internal fun <T> ChoiceOptions(
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
+    options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().selectableGroup()) {
-        options.forEach { option ->
-            val isSelected = option == selected
-            Row(
-                modifier = Modifier.fillMaxWidth()
-                    .clip(optionShape)
-                    .selectable(isSelected, role = Role.RadioButton) { onSelect(option) }
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Label(label(option), modifier = Modifier.weight(1f))
-                if (isSelected) Glyph("check", accent(), 20)
-            }
+    Block(Modifier.selectableGroup()) {
+        options.forEachIndexed { index, option ->
+            val active = option == selected
+            GlasmioListRow(
+                titleContent = { GlasmioListRowText(label(option), Modifier.fillMaxWidth(), maxLines = 2) },
+                modifier = Modifier.selectable(active, role = Role.RadioButton) { onSelect(option) },
+                showTopSeparator = index > 0,
+                trailing = { if (active) Glyph("check", accent(), 20) },
+            )
         }
     }
 }
 
 @Composable
 internal fun Line(
-    title: String,
-    detail: String = "",
-    leading: (@Composable () -> Unit)? = null,
-    value: String? = null,
-    click: (() -> Unit)? = null
+    title: String, detail: String = "", leading: (@Composable () -> Unit)? = null,
+    value: String? = null, click: (() -> Unit)? = null,
 ) {
-    val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
-    val pressAlpha by animateFloatAsState(if (pressed) .12f else 0f, spring(.85f, 750f), label = "Glasmio list press")
-    val pressTint = if (isSystemInDarkTheme()) Color.White else Color.Black
-    Row(
-        Modifier.fillMaxWidth().clip(optionShape)
-            .background(pressTint.copy(alpha = pressAlpha))
-            .then(if (click != null) Modifier.clickable(interactionSource = interactions, indication = null, onClick = click) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 15.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        leading?.invoke()
-        Column(Modifier.weight(1f)) {
-            Label(title,17,weight=FontWeight.Medium)
-            if (detail.isNotBlank()) Label(detail,13,muted())
+    val secondary: (@Composable () -> Unit)? = if (detail.isBlank() && value.isNullOrBlank()) null else {
+        {
+            if (detail.isNotBlank()) GlasmioListRowText(detail, Modifier.fillMaxWidth(), secondary = true, maxLines = Int.MAX_VALUE)
             if (!value.isNullOrBlank()) Label(value, 12, accent(), modifier = Modifier.padding(top = 3.dp))
         }
-        if (click != null) Glyph("chevron",colorResource(R.color.chevron),17)
-        else Spacer(Modifier.size(17.dp))
     }
+    GlasmioListRow(
+        titleContent = { GlasmioListRowText(title, Modifier.fillMaxWidth(), maxLines = 2) },
+        subtitleContent = secondary, leading = leading, onClick = click, showTopSeparator = false,
+    )
 }
 
-@Composable internal fun Action(text:String, modifier: Modifier=Modifier, primary:Boolean=false, danger:Boolean=false,
-    click:()->Unit) {
-    val inDialogGroup = LocalDialogGroup.current
-    val soft = colorResource(R.color.soft)
-    val background = if (inDialogGroup) soft else paper()
-    val back = rememberCanvasBackdrop { drawRect(background) }
-    val custom = AccentPreference.color
-    val primaryColor = if (custom == null) colorResource(R.color.primary_button)
-        else remember(custom) { readableColor(custom, Color.White) }
+@Composable internal fun Action(text: String, modifier: Modifier = Modifier, primary: Boolean = false,
+    danger: Boolean = false, click: () -> Unit) {
     if (LocalDialogContent.current) {
-        // GlasmioAlertButton: 48dp, prominent blue; Cancel and Destructive use
-        // its neutral fill and distinct semantic text instead of old glass buttons.
-        val dark = isSystemInDarkTheme()
-        val fill = if (primary) primaryColor else if (dark) Color(0x52787880) else Color(0x28787880)
-        val textColor = when { primary -> Color.White; danger -> Color(0xFFFF3B30); else -> ink() }
-        Row(modifier.height(48.dp).clip(GlassCapsule).background(fill)
-            .clickable(interactionSource=null, indication=null, role=Role.Button, onClick=click),
-            horizontalArrangement=Arrangement.Center, verticalAlignment=Alignment.CenterVertically) {
-            Label(text,16,textColor,FontWeight.SemiBold,lines=1)
+        val role = when {
+            danger -> GlasmioAlertButtonRole.Destructive
+            primary -> GlasmioAlertButtonRole.Default
+            else -> GlasmioAlertButtonRole.Cancel
         }
-        return
-    }
-    val tint = when {
-        danger -> Color(0xFFD63C35)
-        primary -> primaryColor
-        inDialogGroup -> lerp(soft, ink(), if (isSystemInDarkTheme()) .13f else .09f)
-        else -> soft
-    }
-    LiquidButton(click, back, modifier, surfaceColor=tint, contentPadding=12.dp, castShadow=primary) {
-        Label(text,16,if(primary || danger) Color.White else accent(),FontWeight.SemiBold,lines=1)
+        GlasmioAlertButton(text, click, modifier, role) {
+            val color = when {
+                danger -> GlasmioTheme.colors.destructive
+                primary -> Color.White
+                else -> GlasmioTheme.colors.content
+            }
+            Label(text, 16, color, FontWeight.SemiBold, lines = 2)
+        }
+    } else {
+        GlasmioButton(
+            onClick = click, modifier = modifier.hdrGlassHighlight(LocalGlassHdr.current),
+            emphasis = if (primary || danger) GlassEmphasis.Prominent else GlassEmphasis.Regular,
+            destructive = danger,
+        ) {
+            Label(text, 16, if (primary || danger) Color.White else accent(), FontWeight.SemiBold, lines = 2)
+        }
     }
 }
 
 @Composable
 internal fun Switch(value: Boolean, title: String, optimistic: Boolean = true, toggle: (Boolean) -> Unit) {
-    val base = paper()
-    val back = rememberCanvasBackdrop { drawRect(base) }
-    val current = rememberUpdatedState(value)
-    val act = rememberUpdatedState(toggle)
     val view = LocalView.current
-    val change = remember(view) { { v:Boolean ->
-        if (v != current.value) {
-            view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-            act.value(v)
-        }
-    } }
-    LiquidToggle({ current.value }, change, back, Modifier.semantics {
-        contentDescription = title
-        role = Role.Switch
-        toggleableState = androidx.compose.ui.state.ToggleableState(value)
-        onClick { change(!value); true }
-    }, optimistic = optimistic)
+    GlasmioSwitch(
+        checked = value, modifier = Modifier.semantics { contentDescription = title },
+        optimistic = optimistic,
+        onCheckedChange = { next ->
+            if (next != value) {
+                view.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                toggle(next)
+            }
+        },
+    )
 }
 
 internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
@@ -440,27 +281,17 @@ internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
 }
 
 @Composable internal fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop, modifier: Modifier) {
-    val selectedTab = rememberUpdatedState(tab)
-    val callback = rememberUpdatedState(choose)
-    val read = remember(tabs) { { tabs.indexOfFirst { it.page == selectedTab.value }.coerceAtLeast(0) } }
-    val write = remember(tabs) { { index: Int -> tabs[index].page.let { if (it != selectedTab.value) callback.value(it) } } }
-    val visibleSelection = tabs.any { it.page == tab }
-    val normal = ink()
-    val selectedColor = if (AccentPreference.color != null) accent()
-        else if (isSystemInDarkTheme()) Color(0xFF0091FF) else Color(0xFF0088FF)
-    LiquidBottomTabs(read, write, back, tabs.size, modifier, showSelection = visibleSelection) { selection, reflection, lensBlend ->
-        val blend = rememberUpdatedState(lensBlend)
-        tabs.forEachIndexed { i, item ->
-            val strength by remember(selection,i) { derivedStateOf {
-                (1f - abs(selection() - i).coerceAtMost(1f)) * (1f - blend.value())
-            } }
-            val color = if (reflection) selectedColor else lerp(normal, selectedColor, if (visibleSelection) strength else 0f)
-            LiquidBottomTab({write(i)},Modifier.semantics(mergeDescendants=true) { selected = tab == item.page },!reflection) {
-                Glyph(item.icon,color,28)
-                Label(stringResource(item.label),10,color,FontWeight.Medium,lines=1)
-            }
-        }
-    }
+    if (tabs.isEmpty()) return
+    GlasmioNavigationBar(
+        items = tabs.map { GlasmioTabItem(it.page, stringResource(it.label), SfSymbol(it.icon)) },
+        selectedKey = tab,
+        onSelected = { if (it != tab) choose(it) },
+        onExpand = {},
+        compactProgress = remember { mutableFloatStateOf(0f) },
+        compactSize = CompactBottomControlSize,
+        modifier = modifier.hdrGlassHighlight(LocalGlassHdr.current),
+        backdrop = back,
+    )
 }
 
 @Composable
@@ -474,12 +305,14 @@ internal fun RefreshIconButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit, hdrForeground: Boolean = false) {
-    val surface = canvasColor()
-    val backdrop = rememberCanvasBackdrop { drawRect(surface) }
-    LiquidIconButton(backdrop, label, isSystemInDarkTheme(), onClick, hdrForeground = hdrForeground) {
-        Glyph(icon)
-    }
+internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit,
+    hdrForeground: Boolean = false, color: Color = ink()) {
+    GlasmioIconButton(
+        onClick = onClick,
+        modifier = Modifier.semantics { contentDescription = label }
+            .hdrGlassHighlight(LocalGlassHdr.current, foreground = hdrForeground),
+        nativeNavigationFlex = true,
+    ) { Glyph(icon, color) }
 }
 
 @Composable

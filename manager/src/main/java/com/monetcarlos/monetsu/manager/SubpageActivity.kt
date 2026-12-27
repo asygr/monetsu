@@ -2,7 +2,7 @@ package com.monetcarlos.monetsu.manager
 
 import android.animation.ValueAnimator
 import android.animation.TimeInterpolator
-import com.monetcarlos.monetsu.manager.glass.glasmio.IosAlertMotion
+import io.github.neoruaa.glasmio.ui.IosAlertMotion
 import android.os.Build
 import android.os.Bundle
 import android.view.animation.PathInterpolator
@@ -185,7 +185,7 @@ abstract class SubpageActivity : LocalizedActivity() {
                     clip = progress > 0f
                     shadowElevation = if (progress > 0f) 10.dp.toPx() else 0f
                 }.background(canvasColor())) {
-                    CompositionLocalProvider(LocalGlassHdr provides hdr, content = content)
+                    CompositionLocalProvider(LocalGlassHdr provides hdr) { MonetScreen(content) }
                 }
             }
         } })

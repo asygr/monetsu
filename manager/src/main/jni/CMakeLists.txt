@@ -40,3 +40,7 @@ if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_custom_command(TARGET adb POST_BUILD
             COMMAND ${CMAKE_STRIP} --remove-section=.comment "${CMAKE_LIBRARY_OUTPUT_DIRECTORY}/libadb.so")
 endif ()
+
+# Glasmio's native control contours, from the pinned source archive.
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../../build/generated/glasmio/native" glasmio)
+target_link_libraries(glasmio_liquid_menu_sdf PRIVATE cxx::cxx)
