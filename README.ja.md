@@ -137,10 +137,10 @@ ADB ユーティリティ、アプリ管理ツール、その他の Android ア�
 
 クライアント API は [api/](api) にあり、`aidl`、`shared`、`api`、`provider` の 4 つの Android Library モジュールが必要です。現時点でこのリポジトリでは、検証済みの公開 Maven 依存関係の座標を提供していません。ビルドの再現性を確保するため、ソースモジュールのリリースタグを固定し、[API ライセンス](api/LICENSE) と [NOTICE](NOTICE) の帰属表示を保持することを推奨します
 
-たとえば、バージョン 46.26.1227 を使用する場合、自分の Android プロジェクトのルートで次を実行します
+たとえば、バージョン 48.26.1228 を使用する場合、自分の Android プロジェクトのルートで次を実行します
 
 ```sh
-git clone --depth 1 --branch v46.26.1227 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v48.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 プロジェクトの Groovy 形式の `settings.gradle` に既存の設定を保持したまま以下を追加します
@@ -305,6 +305,6 @@ MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU �
 ### 派生版と原作者の帰属表示
 
 - フォーク、改変版、マージ版、再パッケージ版では、原作者名 **MonetCarlos** と [MonetSU のオリジナルリポジトリ](https://github.com/monetcarlos2026/MonetSU) を保持する必要があります。プロジェクトの README と関連する配布クレジットに両方を記載し、関連する [NOTICE](NOTICE) の内容を保持してください。派生プロジェクト独自の保守者やリポジトリも記載できます
-- 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `46.26.1227` のメジャーバージョンは、最初のドットより前の `46` です。現在の上限は **46** で、`46.x.x` はこの規則に適合しますが、`47.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
+- 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `48.26.1228` のメジャーバージョンは、最初のドットより前の `48` です。現在の上限は **48** で、`48.x.x` はこの規則に適合しますが、`49.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
 
 本リポジトリへの貢献、AI ツールによるマージ、改変、パッケージ化の際には [AGENTS.md](AGENTS.md) に従ってください。ソースコードのライセンス条項については [LICENSE](LICENSE) と [API ライセンス](api/LICENSE) を参照してください

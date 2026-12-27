@@ -1,6 +1,6 @@
 # MonetSU 隐私说明 · Privacy Notice
 
-更新日期：2026 年 12 月 27 日 · 适用范围：[MonetSU 官方 46.26.1227 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v46.26.1227) 的公开源码所描述的数据处理行为
+更新日期：2026 年 12 月 28 日 · 适用范围：[MonetSU 官方 48.26.1228 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v48.26.1228) 的公开源码所描述的数据处理行为
 
 [English](#english) · [安全政策](SECURITY.md) · [安全使用建议](docs/security-recommendations.md) · [免责声明](DISCLAIMER.md)
 
@@ -11,8 +11,8 @@ MonetSU 是由 MonetCarlos 维护的开源 Android 授权管理器（应用包�
 | 信息类别 | 用途与保存方式 |
 | --- | --- |
 | 应用与授权信息 | 读取设备已安装的应用名称、包名、图标、UID、权限和授权状态，用于应用列表、逐应用授权、冻结、权限管理等。服务端在本机保存授权记录及规则，近期连接和请求时间用于授权诊断 |
-| 设备及服务状态 | 读取 Android 版本、运行身份、设备相关信息、无线调试状态、网络连接以及端口等，用于兼容性、启动和诊断 |
-| 应用设置与个性化 | 保存语言、主题、底栏布局、启动与保活选项、更新渠道及首页个性化选择。首页性别显示设置可选「未设置」，也可以在设置中修改，相关选择用于本机显示 |
+| 设备及服务状态 | 读取 Android 版本、运行身份、设备相关信息、USB 与无线调试状态、可用的 ADB 连接信息、网络连接以及端口等，用于兼容性、启动和诊断 |
+| 应用设置与个性化 | 保存语言、主题、字体粗细、颜色、HDR 亮度、手势偏好、底栏布局、启动与保活选项、更新渠道及首页个性化选择。首页性别显示设置可选「未设置」，也可以在设置中修改，相关选择用于本机显示 |
 | ADB 配对信息及密钥 | 用于用户授权的本机无线调试与重新连接。应用生成的 ADB 私钥经 Android Keystore 中的加密密钥使用 AES-GCM 加密后保存在本机私有设置中；配对和调试协议会与相应调试服务交换必要的认证信息 |
 | 身份验证 | 启用身份保护时使用 Android 系统生物识别或锁屏凭据验证接口，应用处理认证结果，不直接获取或保存原始指纹、人脸模板或锁屏密码 |
 | 使用情况访问 | 在用户启用有关调试状态控制并授予使用情况访问权限时，读取前台应用使用事件，用于判断选定应用的运行状态；该功能不是远程行为统计 |
@@ -57,7 +57,7 @@ MonetSU 提供经用户授权的接口。第三方应用、脚本、模块及自
 
 ## English
 
-Updated: December 27, 2026. Scope: the data-handling behavior described by the public source of the [official MonetSU 46.26.1227 release](https://github.com/monetcarlos2026/MonetSU/releases/tag/v46.26.1227).
+Updated: December 28, 2026. Scope: the data-handling behavior described by the public source of the [official MonetSU 48.26.1228 release](https://github.com/monetcarlos2026/MonetSU/releases/tag/v48.26.1228).
 
 MonetSU is an open-source Android authorization manager maintained by MonetCarlos (package `com.monetcarlos.monetsu`). This notice describes information handled by the official release to provide app authorization, service startup, and on-device tools, along with available user controls. It does not cover the independent data practices of third-party apps, plugins, or unofficial modified builds.
 
@@ -66,8 +66,8 @@ MonetSU is an open-source Android authorization manager maintained by MonetCarlo
 | Information | Purpose and storage |
 | --- | --- |
 | Apps and authorization | Installed app names, package names, icons, UIDs, permissions and authorization status support app lists, authorization, freezing and permission management. The service stores authorization records and rules locally; recent connection and request times support diagnostics. |
-| Device and service state | Android version, service identity, device information, wireless debugging status, network connectivity and ports support compatibility, startup and diagnostics. |
-| Settings and personalization | Language, appearance, navigation, startup/recovery options, update channel and home personalization selections are stored locally. The optional gender display can be set to Not set or changed in settings. |
+| Device and service state | Android version, service identity, device information, USB and wireless debugging status, available ADB connection information, network connectivity and ports support compatibility, startup and diagnostics. |
+| Settings and personalization | Language, theme, font weight, colors, HDR brightness, gesture preferences, navigation, startup/recovery options, update channel and home personalization selections are stored locally. The optional gender display can be set to Not set or changed in settings. |
 | ADB pairing and keys | Used for user-authorized on-device debugging and reconnection. The generated ADB private key is encrypted using AES-GCM with an encryption key in Android Keystore and stored in private local settings. Authentication information is exchanged as necessary with the relevant debugging service. |
 | Identity verification | When enabled, Android system biometric/device credential interfaces perform verification. The app handles the result, not raw fingerprints, facial templates, or lock-screen passwords. |
 | Usage access | When the relevant debugging-state controls are enabled and usage access is granted, foreground app usage events are inspected to determine selected apps' running state. This is not remote behavior tracking. |

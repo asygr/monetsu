@@ -137,10 +137,10 @@ If you are developing an ADB utility, app manager, or other Android app, you can
 
 The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. This repository does not currently provide verified public Maven dependency coordinates. We recommend pinning a release tag of the source modules for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
 
-For example, run this from the root of your own Android project to use version 46.26.1227:
+For example, run this from the root of your own Android project to use version 48.26.1228:
 
 ```sh
-git clone --depth 1 --branch v46.26.1227 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v48.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Add the following to your project's Groovy `settings.gradle`, preserving its existing configuration:
@@ -303,6 +303,6 @@ Under [Section 6 of the Apache-2.0 license](LICENSE), using the MonetSU project 
 ### Derivative Versions and Original Author Attribution
 
 - Forks, modified versions, merged versions, and repackaged builds must retain the original author name **MonetCarlos** and the [original MonetSU repository](https://github.com/monetcarlos2026/MonetSU). Retain both in the project's README and applicable distribution credits, together with the relevant [NOTICE](NOTICE) contents. Downstream projects may also credit their own maintainers and repositories.
-- The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `46.26.1227`, the major version is `46`, the segment before the first dot. The current limit is **46**: `46.x.x` complies with this rule, while `47.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
+- The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `48.26.1228`, the major version is `48`, the segment before the first dot. The current limit is **48**: `48.x.x` complies with this rule, while `49.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
 
 When contributing to this repository or using AI tools to merge, modify, or package the project, follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) and the [API license](api/LICENSE) for the source code licensing terms.
