@@ -170,7 +170,39 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     filesMatching('**/InteractiveHighlight.kt') {
         filter { line ->
             if (line.trim().startsWith('val glowProgress: Float get()'))
-                return '    var buttonGlowScale = 1f\n' + line.replace('glowProgressAnimation.value', 'glowProgressAnimation.value * buttonGlowScale')
+                return '    var buttonGlowScale = 1f\n' +
+                    '    internal val touchLightProgress: Float get() = if (pressCancelled) 0f else glowProgressAnimation.value\n' +
+                    '    val glowProgress: Float get() = touchLightProgress * buttonGlowScale'
+            line
+        }
+    }
+    // The header supplies the same clock to the two contact members. Keep
+    // the upstream editor, cursor lens and keyboard/back handling intact.
+    filesMatching('**/GlassSearchBar.kt') {
+        filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.rememberSearchBounds\nimport kotlinx.coroutines.flow.first'
+            if (line.trim() == 'focusRequester: FocusRequester = remember { FocusRequester() },')
+                return line + '\n    reveal: androidx.compose.runtime.State<Float>? = null,'
+            if (line.trim() == 'val isActive = active && enabled') return line + '\n    val searchBounds = rememberSearchBounds(reveal)\n    val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current'
+            if (line.trim() == 'shape = Capsule(),') return line + '\n                        contactBounds = searchBounds,\n                        nativeNavigationFlex = searchBounds != null,'
+            if (line.trim() == '.fillMaxSize()') return line + '''
+                    .graphicsLayer {
+                        val bounds = searchBounds?.invoke(size)
+                        translationX = if (bounds == null) 0f else
+                            if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) bounds.left
+                            else bounds.right - size.width
+                    }'''
+            if (line.trim() == '.focusRequester(focusRequester)') return '''
+                        .graphicsLayer { alpha = reveal?.let { ((it.value - .73f) / .23f).coerceIn(0f, 1f) } ?: 1f }
+''' + line
+            if (line.trim() == 'text = placeholder,') return line + '\n                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,'
+            if (line.trim() == 'systemName = "xmark",') return line + '''
+                        modifier = Modifier.graphicsLayer {
+                            val split = reveal?.let { ((it.value - .10f) / .34f).coerceIn(0f, 1f) } ?: 1f
+                            alpha = split
+                            rotationZ = -45f * (1f - split)
+                        },'''
+            if (line.trim() == 'if (isActive) {') return line + '\n            if (reveal != null) androidx.compose.runtime.snapshotFlow { reveal.value }.first { it >= .87f }'
             line
         }
     }
@@ -181,8 +213,16 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     }
     filesMatching('**/GlassSurface.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
-            if (line.trim() == 'fun GlassSurface(') return line + '\n    buttonSurface: Boolean = false,'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge'
+            if (line.trim() == 'fun GlassSurface(') return line + '''
+    buttonSurface: Boolean = false,
+    contactBounds: ((androidx.compose.ui.geometry.Size) -> Rect)? = null,'''
+            // A growing capsule has a changing source width, not a stretched
+            // fixed-width path. Preserve the radius at both ends as it splits.
+            if (line.trim() == 'rememberBottomControlContactMember(') return line + '''
+            sourceSize = if (contactBounds != null && navigationFlexSize != null)
+                ({ contactBounds(navigationFlexSize.value).size }) else null,'''
+            if (line.trim() == 'visualBounds = { size ->') return line.replace('= { size ->', '= contactBounds ?: { size ->')
             if (line.trim() == 'interactiveHighlight.materialIsDark = materialDark')
                 return line + '\n    interactiveHighlight.buttonGlowScale = if (!buttonSurface) 1f else if (materialDark) .28f else .03f'
             if (line.trim() == 'containerAlphaMultiplier = navigationSurfaceAlphaMultiplier,')
@@ -194,7 +234,13 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     emphasis == GlassEmphasis.Regular && navigationSurfaceColor == null)
                     Color.Black.copy(alpha = .024f) else Color.Transparent,'''
             if (line.trim() == 'modifier = surfaceModifier')
-                return line + '\n                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = true) else Modifier)'
+                return line + '''
+                .then(if (buttonSurface && !sharesContactSurface && !sharesToolbarSurface &&
+                    emphasis == GlassEmphasis.Regular && navigationSurfaceColor == null)
+                    Modifier.toolbarGlassEdge() else Modifier)
+                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = true) else Modifier)
+                .then(if (buttonSurface && enabled && onClick != null)
+                    Modifier.buttonTouchLight(interactiveHighlight, materialDark) else Modifier)'''
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
         }
@@ -203,12 +249,12 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     // navigation material stays independent of the toolbar.
     filesMatching('**/BottomNavigationContact.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge'
             if (line.trim() == 'mergedProgress: State<Float>?,') return line + '\n    toolbarContact: Boolean = false,'
             if (line.contains('NavigationContactContainer(backdrop, modifier, mergedProgress = null)'))
                 return line.replace('mergedProgress = null)', 'mergedProgress = null, toolbarContact = true)')
             if (line.trim() == '}.then(background))')
-                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(button = true, contour = shape) else Modifier))')
+                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.toolbarGlassEdge(shape).monetGlassHighlight(button = true, contour = shape) else Modifier))')
             if (line.trim() == 'pressProgressState = press,') return line + '''
                         innerShadowAlpha = if (toolbarContact) .24f else 1f,
                         highlightAlphaMultiplier = if (toolbarContact) .62f else 1f,

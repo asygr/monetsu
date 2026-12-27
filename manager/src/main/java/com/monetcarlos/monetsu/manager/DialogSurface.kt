@@ -5,6 +5,14 @@ import android.view.View
 import android.view.Window
 import java.util.function.Consumer
 import android.view.WindowManager
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.background
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +24,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.dialog
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -72,6 +86,66 @@ internal fun alertCoating(light: Boolean, systemBlur: Boolean, diffusion: Float)
     val base = if (light) Color(0xFFFAF9FC) else Color(0xFF24232A)
     val alpha = if (systemBlur) .70f else if (light) .26f else .42f
     return base.copy(alpha = alpha + .16f * diffusion)
+}
+
+/** A same-window modal must exclude the page from both Tab and TalkBack navigation. */
+internal fun Modifier.behindModal(visible: Boolean) = this
+    .focusProperties { onEnter = { if (visible) cancelFocusChange() } }
+    .focusGroup()
+    .then(if (visible) Modifier.clearAndSetSemantics { hideFromAccessibility() } else Modifier)
+
+/** Share a single frame clock, dim layer and page source with the activity. */
+@Composable
+internal fun PageGlassDialog(
+    backdrop: Backdrop,
+    motion: BackMotion,
+    drag: MenuDrag? = null,
+    replacing: Boolean = false,
+    keepDim: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val menu = drag != null
+    val visible = remember(motion) { derivedStateOf { motion.entrance * (1f - motion.progress) } }
+    LaunchedEffect(motion) { motion.enter() }
+    CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
+        LocalDialogVisibility provides visible) {
+        LiftedControlHost(Modifier.fillMaxSize().blockWhileClosing { motion.isClosing }
+            .focusProperties { onExit = { cancelFocusChange() } }.focusGroup()) {
+            Box(Modifier.matchParentSize()
+                .graphicsLayer {
+                    // A single solid rect needs neither a new buffer nor a page redraw.
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                    val dim = if (replacing) 1f else motion.entrance
+                    alpha = DIALOG_DIM * dim * if (keepDim) 1f else (1f - motion.progress)
+                }
+                .background(Color.Black)
+                .focusProperties { canFocus = false }
+                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = motion::close)
+                .semantics { hideFromAccessibility() })
+            GlasmioAlertSurface(
+                title = "",
+                backdrop = backdrop,
+                modifier = Modifier.align(if (menu) Alignment.BottomCenter else Alignment.Center)
+                    .systemBarsPadding().imePadding().padding(if (menu) 10.dp else 24.dp)
+                    .widthIn(max = if (menu) sheetWidth else 300.dp).fillMaxWidth()
+                    .then(if (drag != null) Modifier.menuMotion(drag) else Modifier)
+                    .graphicsLayer {
+                        val progress = motion.progress
+                        if (menu) {
+                            translationY = size.height * (1f - motion.entrance + progress)
+                            alpha = motion.entrance
+                        } else {
+                            applyDialogEntrance(motion.entrance)
+                            translationX = 22.dp.toPx() * motion.offset
+                            scaleX *= 1f - .08f * kotlin.math.abs(motion.offset)
+                            scaleY = scaleX
+                        }
+                        alpha *= 1f - progress
+                    }.consumePanelTaps().semantics { dialog() },
+                content = content,
+            )
+        }
+    }
 }
 
 /** Native Dialogs keep their own window, focus handling and dismissal behavior. */

@@ -19,6 +19,7 @@ MonetSU builds Glasmio core, glass and selected UI components from the pinned
 Apache-2.0 source artifacts. Changes include Compose compatibility, controlled
 switches, fixed alert content, cross-window alert backdrops, button and lens
 overlays, slider refraction and motion, shared toolbar contact highlights,
-configurable HDR highlights and a MonetSU icon adapter.
+directional edges, moving press lights, search separation, configurable HDR
+highlights and a MonetSU icon adapter.
 No Glasmio demo artwork, Apple fonts, SF Symbols geometry, or icons are included.
 Existing Kyant and AndroidX notices remain applicable.

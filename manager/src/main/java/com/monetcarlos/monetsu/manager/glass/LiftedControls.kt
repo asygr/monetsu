@@ -6,6 +6,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
+import com.kyant.shapes.Capsule
+import io.github.neoruaa.glasmio.glass.InteractiveHighlight
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.drawscope.translate
@@ -52,6 +63,54 @@ internal fun Modifier.liftPressedButton(progress: State<Float>): Modifier {
             val margin = 48.dp.roundToPx()
             layer.record(size = IntSize(size.width.roundToInt() + 2 * margin, size.height.roundToInt() + 2 * margin)) {
                 inset(margin.toFloat()) { this@drawWithContent.drawContent() }
+            }
+        }
+    }
+}
+
+/**
+ * Shade the actual contact outline, including the neck of a separating pair.
+ * Keep the reflection in SDR so HDR strength only adjusts the extra glint.
+ */
+internal fun Modifier.toolbarGlassEdge(contour: (() -> Shape)? = null) = drawWithCache {
+    if (size.isEmpty()) return@drawWithCache onDrawBehind {}
+    val shape = contour?.invoke() ?: Capsule()
+    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    val edge = Brush.verticalGradient(
+        0f to Color(0xECFFFFFF), .14f to Color(0x69FFFFFF),
+        .33f to Color(0x3030333D), .5f to Color(0x4930333D), .67f to Color(0x3030333D),
+        .86f to Color(0x63FFFFFF), 1f to Color(0xDFFFFFFF),
+    )
+    val rim = Stroke(.86.dp.toPx())
+    val diffusion = Stroke(2.8.dp.toPx())
+    onDrawBehind {
+        drawPath(path, edge, alpha = .22f, style = diffusion)
+        drawPath(path, edge, style = rim)
+    }
+}
+
+/** Use Glasmio's pointer and spring independently of the full-surface dodge pass. */
+internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolean) = drawWithCache {
+    if (size.isEmpty()) return@drawWithCache onDrawBehind {}
+    val radius = minOf(size.minDimension * .82f, 72.dp.toPx())
+    val area = Path().apply { addOutline(Capsule().createOutline(size, layoutDirection, this@drawWithCache)) }
+    // A soft penumbra keeps the glint legible on white. Cache the gradient and
+    // move only its origin so dragging does not rebuild the shader or recompose.
+    val shade = if (dark) Color.Transparent else Color(0x16303B4C)
+    val light = Brush.radialGradient(
+        0f to Color.White.copy(alpha = if (dark) .30f else .68f),
+        .28f to Color.White.copy(alpha = if (dark) .14f else .36f),
+        .72f to shade, 1f to shade.copy(alpha = 0f),
+        center = Offset.Zero, radius = radius,
+    )
+    onDrawBehind {
+        val progress = press.touchLightProgress.coerceIn(0f, 1f)
+        if (progress > 0f) {
+            val point = press.highlightPosition(size)
+            clipPath(area) {
+                translate(point.x.coerceIn(0f, size.width), point.y.coerceIn(0f, size.height)) {
+                    drawCircle(light, radius, Offset.Zero, alpha = progress)
+                }
             }
         }
     }

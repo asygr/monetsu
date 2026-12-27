@@ -9,7 +9,10 @@ import com.monetcarlos.monetsu.manager.shell.ShellTutorialActivity
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.background
+import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.ui.GlasmioListRow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
@@ -24,6 +27,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -52,6 +60,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     private var policyRevision by mutableIntStateOf(0)
     private var busy by mutableStateOf(false)
     private var selectedModule by mutableStateOf<AdbModuleStore.Module?>(null)
+    val hasModuleSelection: Boolean get() = selectedModule != null
 
     init {
         scope.launch { modules = store.list() }
@@ -166,13 +175,21 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             val running = moduleId == module.id && moduleProcess.active
             Block {
                 val details = moduleMetadata(module, running)
+                val opener = remember { FocusRequester() }
+                var restoreFocus by remember { mutableStateOf(false) }
+                // Only the originating row observes dismissal. A removed item cannot regain focus.
+                if (restoreFocus && selectedModule == null) LaunchedEffect(opener) {
+                    opener.requestFocus()
+                    restoreFocus = false
+                }
                 GlasmioListRow(
+                    modifier = Modifier.focusRequester(opener),
                     titleContent = { Label(module.name, 17, weight = FontWeight.SemiBold, lines = 1) },
                     subtitleContent = {
                         if (details.isNotEmpty()) Label(details, 13, muted(), lines = 2)
                         if (module.description.isNotEmpty()) Label(module.description, 13, muted(), lines = 2)
                     },
-                    onClick = { selectedModule = module },
+                    onClick = { restoreFocus = true; selectedModule = module },
                     showTopSeparator = false,
                 )
             }
@@ -299,7 +316,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     }
 
     @Composable
-    fun ModuleDetails(shellAvailable: Boolean) {
+    fun ModuleDetails(shellAvailable: Boolean, backdrop: Backdrop) {
         val module = selectedModule ?: return
         var remove by remember(module.id) { mutableStateOf(false) }
         var script by remember(module.id) { mutableStateOf<Pair<ModuleEntry, String>?>(null) }
@@ -355,7 +372,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     }
                 }
             }
-            else -> ModuleDialog(module.name, { selectedModule = null }) {
+            else -> ModuleOverview(module, backdrop) {
                 Label(module.id, 13, muted())
                 val details = moduleMetadata(module)
                 if (details.isNotEmpty()) Label(details, 13, muted())
@@ -387,6 +404,33 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
                 if (moduleId == module.id) OutputPanel(moduleProcess)
             }
+        }
+    }
+
+    // Only the overview lives in the activity. Confirmations retain their own
+    // focus, identity checks and dismissal callbacks.
+    @Composable
+    private fun ModuleOverview(
+        module: AdbModuleStore.Module,
+        backdrop: Backdrop,
+        content: @Composable ColumnScope.() -> Unit,
+    ) {
+        val motion = remember(module.id) { BackMotion(animateEntrance = true) { selectedModule = null } }
+        DisposableEffect(motion) {
+            context.onBackPressedDispatcher.addCallback(context, motion)
+            onDispose { motion.dispose() }
+        }
+        val heading = remember { FocusRequester() }
+        val close = remember { FocusRequester() }
+        val focus = LocalFocusManager.current
+        LaunchedEffect(motion) {
+            focus.clearFocus(force = true)
+            heading.requestFocus()
+        }
+        PageGlassDialog(backdrop, motion) {
+            ModuleDialogBody(module.name, motion::close, content,
+                titleModifier = Modifier.focusRequester(heading).focusProperties { previous = close }.focusable(),
+                closeModifier = Modifier.focusRequester(close).focusProperties { next = heading })
         }
     }
 
@@ -484,17 +528,28 @@ private fun ConsoleText(value: String, height: Int) {
 private fun ModuleDialog(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     AnimatedGlassDialog(onDismissRequest = dismiss) { entrance, closeDialog ->
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
-            FixedDialogLayout(
-                padding = 20.dp, spacing = 12.dp,
-                header = {
-                    Label(title, 20, weight = FontWeight.Bold)
-                },
-                footer = {
-                    DismissAction(click = closeDialog)
-                },
-            ) {
-                content()
-            }
+            ModuleDialogBody(title, closeDialog, content)
         }
+    }
+}
+
+@Composable
+private fun ModuleDialogBody(
+    title: String,
+    closeDialog: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+    titleModifier: Modifier = Modifier,
+    closeModifier: Modifier = Modifier,
+) {
+    FixedDialogLayout(
+        padding = 20.dp, spacing = 12.dp,
+        header = {
+            Label(title, 20, weight = FontWeight.Bold, modifier = titleModifier.semantics { paneTitle = title })
+        },
+        footer = {
+            Box(closeModifier) { DismissAction(click = closeDialog) }
+        },
+    ) {
+        content()
     }
 }

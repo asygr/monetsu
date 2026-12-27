@@ -22,7 +22,6 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.*
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
@@ -30,13 +29,11 @@ import androidx.compose.foundation.selection.toggleable
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import io.github.neoruaa.glasmio.ui.GlasmioTextField
-import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 import io.github.neoruaa.glasmio.ui.glasmioGroupedListBackground
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
@@ -47,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -562,11 +558,13 @@ class MainActivity : LocalizedActivity() {
 
     @Composable private fun Screen() {
         val detail = detailPage
+        val moduleVisible = tab == 3 && tools.hasModuleSelection && detail == null
+        val modal = detail != null || moduleVisible
         val titles = listOf(R.string.app_name, R.string.ms_authorization, R.string.ms_settings,
             R.string.ms_tools_addons, R.string.ms_tools_terminal)
         val guides = listOf(R.string.ms_guide_home, R.string.ms_guide_apps, R.string.ms_guide_settings,
             R.string.ms_tools_modules_hint, R.string.ms_guide_terminal)
-        ShakeGuide(lifecycle, titles[tab], guides[tab], available = detail == null)
+        ShakeGuide(lifecycle, titles[tab], guides[tab], available = !modal)
         val lists = titles.map { rememberLazyListState() }
         val shellAvailable = service?.uid == SHELL_UID
         val dockTabs = remember(hiddenDockTabs) {
@@ -605,13 +603,15 @@ class MainActivity : LocalizedActivity() {
         val dialogBackdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
             // A released control should remain behind the new sheet and its dim layer.
-            LiftedControlHost(if (detail == null) Modifier.fillMaxSize()
-                else Modifier.fillMaxSize().layerBackdrop(dialogBackdrop, reuseContent = true)
-                    .trackBackdropPosition(dialogBackdrop)
-                    // Both the visible page and the moving glass sample this same layer.
-                    // Avoid replaying the dock, list controls and blur passes on every frame.
-                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                    .semantics { hideFromAccessibility() }) {
+            // Keep the same layer owner and coordinates across the first frame of a dialog.
+            // Capture the live, flattened page only while a modal needs it.
+            LiftedControlHost(Modifier.fillMaxSize()
+                .conditionalLayerBackdrop(dialogBackdrop, captureEnabled = modal, reuseContent = true)
+                .trackBackdropPosition(dialogBackdrop)
+                .graphicsLayer {
+                    compositingStrategy = if (modal) CompositingStrategy.Offscreen else CompositingStrategy.Auto
+                }
+                .behindModal(modal)) {
                 ScrollViewport(
                     dock = { backdrop, bottom ->
                         Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
@@ -669,16 +669,8 @@ class MainActivity : LocalizedActivity() {
                     }
                 }
             }
-            if (detail != null) key(detail) {
-                val visibility = remember(detail) {
-                    derivedStateOf { detail.back.entrance * (1f - detail.back.progress) }
-                }
-                CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
-                    LocalDialogVisibility provides visibility) {
-                    Detail(detail, dialogBackdrop)
-                }
-            }
-            if (tab == 3 && detail == null) tools.ModuleDetails(shellAvailable)
+            if (detail != null) Detail(detail, dialogBackdrop)
+            if (moduleVisible) tools.ModuleDetails(shellAvailable, dialogBackdrop)
         }
     }
 
@@ -2339,38 +2331,10 @@ class MainActivity : LocalizedActivity() {
         val detailBack = page.back
         val menu = current.usesMenu
         val drag = remember(page) { MenuDrag() }
-        LaunchedEffect(detailBack) { detailBack.enter() }
         val close = detailBack::close
-        Box(Modifier.fillMaxSize().blockWhileClosing { detailBack.isClosing }) {
-            Box(Modifier.matchParentSize()
-                .drawBehind {
-                    val dim = if (page.replacesDialog) 1f else detailBack.entrance
-                    val opacity = DIALOG_DIM * dim * if (document != null) 1f else (1f - detailBack.progress)
-                    drawRect(Color.Black, alpha = opacity)
-                }
-                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = close)
-                .semantics { hideFromAccessibility() })
-            GlasmioAlertSurface(
-                title = "",
-                backdrop = dialogBackdrop,
-                modifier = Modifier.align(if (menu) Alignment.BottomCenter else Alignment.Center)
-                    .systemBarsPadding().imePadding().padding(if (menu) 10.dp else 24.dp)
-                    .widthIn(max = if (menu) sheetWidth else 300.dp).fillMaxWidth()
-                    .then(if (menu) Modifier.menuMotion(drag) else Modifier)
-                    .graphicsLayer {
-                        val progress = detailBack.progress
-                        if (menu) {
-                            translationY = size.height * (1f - detailBack.entrance + progress)
-                            alpha = detailBack.entrance
-                        } else {
-                            applyDialogEntrance(detailBack.entrance)
-                            translationX = 22.dp.toPx() * detailBack.offset
-                            scaleX *= 1f - .08f * kotlin.math.abs(detailBack.offset)
-                            scaleY = scaleX
-                        }
-                        alpha *= 1f - progress
-                    }.consumePanelTaps()
-            ) {
+        key(page) {
+            PageGlassDialog(dialogBackdrop, detailBack, if (menu) drag else null,
+                replacing = page.replacesDialog, keepDim = document != null) {
                 FixedDialogLayout(
                     padding = if (menu) 15.dp else 22.dp, spacing = 15.dp,
                     header = {
