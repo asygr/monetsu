@@ -29,7 +29,7 @@ internal object SettingsBackup {
     private const val GENDER_KEY = "service_subject_gender"
     private val boolKeys = setOf(
         InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.FPS,
-        MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
+        MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_SLIDERS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
         MonetSUSettings.HIDE_FROM_RECENTS, "runtime_logging_enabled", UpdateFeed.AUTO,
     )
     private val dockIds = DockTab.entries.filter { it != DockTab.SETTINGS }.map { it.name }.toSet()

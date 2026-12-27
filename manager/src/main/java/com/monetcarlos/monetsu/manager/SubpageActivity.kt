@@ -33,6 +33,7 @@ import androidx.core.animation.doOnEnd
 import com.kyant.shapes.RoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.GlassHdr
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
+import com.monetcarlos.monetsu.manager.glass.LocalSliderHdr
 import kotlin.math.roundToInt
 
 private val pageShape = RoundedRectangle(32.dp)
@@ -90,7 +91,7 @@ internal class BackMotion(
         if (progress == 0f) direction = defaultDirection
         val ordinaryAlertDismiss = animateEntrance && progress == 0f
         animate(1f, if (ordinaryAlertDismiss) 0f else direction,
-            ((1f - progress) * if (animateEntrance) IosAlertMotion.DurationMillis else 250).roundToInt().coerceAtLeast(90),
+            ((1f - progress) * if (animateEntrance) DIALOG_EXIT_MS else 250).roundToInt().coerceAtLeast(90),
             complete = onClose)
     }
 
@@ -118,8 +119,11 @@ internal class BackMotion(
         val fromEntrance = entrance
         val transition = ValueAnimator.ofFloat(0f, 1f).apply {
             this.duration = duration.toLong()
-            interpolator = if (animateEntrance && (targetEntrance > fromEntrance || target == 1f))
-                TimeInterpolator { IosAlertMotion.Timing.transform(it) } else PathInterpolator(.4f, 0f, .2f, 1f)
+            interpolator = when {
+                animateEntrance && target == 1f -> TimeInterpolator { dialogExitEasing.transform(it) }
+                animateEntrance && targetEntrance > fromEntrance -> TimeInterpolator { IosAlertMotion.Timing.transform(it) }
+                else -> PathInterpolator(.4f, 0f, .2f, 1f)
+            }
             addUpdateListener {
                 val fraction = it.animatedValue as Float
                 progress = interpolate(fromProgress, target, fraction)
@@ -185,7 +189,7 @@ abstract class SubpageActivity : LocalizedActivity() {
                     clip = progress > 0f
                     shadowElevation = if (progress > 0f) 10.dp.toPx() else 0f
                 }.background(canvasColor())) {
-                    CompositionLocalProvider(LocalGlassHdr provides hdr) { MonetScreen(content) }
+                    CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen(content) }
                 }
             }
         } })

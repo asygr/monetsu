@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -118,8 +117,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                     }
                 }
                 confirmRemoval?.let { role ->
-                    Dialog(onDismissRequest = { confirmRemoval = null }) {
-                        val entrance = rememberDialogEntrance()
+                    AnimatedGlassDialog(onDismissRequest = { confirmRemoval = null }) { entrance, closeDialog ->
                         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                             FixedDialogLayout(
                                 padding = 18.dp, spacing = 12.dp,
@@ -131,9 +129,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                                         confirmRemoval = null
                                         removeOwnAdmin(role)
                                     }
-                                    DismissAction {
-                                        confirmRemoval = null
-                                    }
+                                    DismissAction(click = closeDialog)
                                 },
                             ) {
                                 Label(stringResource(R.string.ms_owner_remove_detail), 15)

@@ -26,7 +26,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.ui.GlasmioIconButton
@@ -76,13 +75,12 @@ internal fun Modifier.consumePanelTaps(): Modifier = pointerInput(Unit) {
 /** Option pickers use the same material and fixed actions as confirmation alerts. */
 @Composable
 internal fun GlassMenuSheet(title: String, dismiss: () -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    Dialog(onDismissRequest = dismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        val entrance = rememberDialogEntrance()
+    AnimatedGlassDialog(onDismissRequest = dismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) { entrance, closeDialog ->
         val drag = remember { MenuDrag() }
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.matchParentSize()
-                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = dismiss)
+                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = closeDialog)
                 .semantics { hideFromAccessibility() })
             Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().imePadding()
                 .padding(horizontal = 10.dp, vertical = 8.dp).widthIn(max = sheetWidth)) {
@@ -95,8 +93,8 @@ internal fun GlassMenuSheet(title: String, dismiss: () -> Unit, body: @Composabl
                 ) {
                     FixedDialogLayout(
                         padding = 15.dp, spacing = 14.dp,
-                        header = { MenuHeading(title, drag, dismiss) },
-                        footer = { DismissAction(click = dismiss) },
+                        header = { MenuHeading(title, drag, closeDialog) },
+                        footer = { DismissAction(click = closeDialog) },
                         content = body,
                     )
                 }

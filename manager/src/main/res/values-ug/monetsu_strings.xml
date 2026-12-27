@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">HDR ئەينەك يارقىن نۇرى</string>
     <string name="ms_hdr_glass_hint">ئاستىدىكى بالداقنى سۆرىگەندە ئەينەك گىرۋەك ۋە ئەكس نۇرنى يورۇتۇش</string>
     <string name="ms_hdr_unavailable">HDR يارقىن نۇرىغا ماس ئېكران ۋە Android 14 ياكى ئۇنىڭدىن يۇقىرى نەشر كېرەك</string>
+    <string name="ms_hdr_sliders">HDR سۈرگۈچ</string>
+    <string name="ms_hdr_sliders_hint">سۈرگۈچ، ئۈزچات ۋە بۆلەكلىك تىزگىنلەش قوراللىرىدىكى ئاق سۈرگۈچكە يۇمشاق يورۇقلۇق قوشىدۇ</string>
     <string name="ms_hdr_options">HDR تاللانما تەگلىكى</string>
     <string name="ms_hdr_options_hint">ئاق تاللانما تەگلىكىگە يۇمشاق HDR يارقىن نۇرى قوشۇش</string>
     <string name="ms_app_icon">ئەپ سىنبەلگىسى</string>

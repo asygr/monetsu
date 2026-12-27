@@ -31,7 +31,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.Lifecycle
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
@@ -483,8 +482,7 @@ private fun ConsoleText(value: String, height: Int) {
 
 @Composable
 private fun ModuleDialog(title: String, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Dialog(onDismissRequest = dismiss) {
-        val entrance = rememberDialogEntrance()
+    AnimatedGlassDialog(onDismissRequest = dismiss) { entrance, closeDialog ->
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
             FixedDialogLayout(
                 padding = 20.dp, spacing = 12.dp,
@@ -492,7 +490,7 @@ private fun ModuleDialog(title: String, dismiss: () -> Unit, content: @Composabl
                     Label(title, 20, weight = FontWeight.Bold)
                 },
                 footer = {
-                    DismissAction(click = dismiss)
+                    DismissAction(click = closeDialog)
                 },
             ) {
                 content()

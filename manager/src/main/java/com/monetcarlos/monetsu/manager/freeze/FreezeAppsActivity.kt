@@ -27,7 +27,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.manager.*
@@ -266,8 +265,7 @@ private fun FreezeCodeInput(value: String, onValueChange: (String) -> Unit) {
 private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onConfirm: () -> Unit) {
     val code = remember(apps) { Random.nextInt(1_000, 10_000).toString() }
     var input by remember(code) { mutableStateOf("") }
-    Dialog(onDismissRequest = onDismiss) {
-        val entrance = rememberDialogEntrance()
+    AnimatedGlassDialog(onDismissRequest = onDismiss) { entrance, closeDialog ->
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
             FixedDialogLayout(
                 padding = 18.dp, spacing = 12.dp,
@@ -279,7 +277,7 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
                         Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true,
                             click = onConfirm)
                     }
-                    DismissAction(click = onDismiss)
+                    DismissAction(click = closeDialog)
                 },
             ) {
                 Column(Modifier.heightIn(max = 112.dp).verticalScroll(rememberScrollState())) {

@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.manager.GlassDialogPanel
 import com.monetcarlos.monetsu.manager.FixedDialogLayout
@@ -19,7 +18,7 @@ import com.monetcarlos.monetsu.manager.Action
 import com.monetcarlos.monetsu.manager.DismissAction
 import com.monetcarlos.monetsu.manager.Label
 import com.monetcarlos.monetsu.manager.dialogEntrance
-import com.monetcarlos.monetsu.manager.rememberDialogEntrance
+import com.monetcarlos.monetsu.manager.AnimatedGlassDialog
 import com.monetcarlos.monetsu.manager.SubpageActivity
 import com.monetcarlos.monetsu.manager.R
 import kotlinx.coroutines.Dispatchers
@@ -72,8 +71,7 @@ abstract class LogExportActivity : SubpageActivity() {
 
 @Composable
 internal fun ClearLogDialog(onDismiss: () -> Unit, onClear: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss) {
-        val entrance = rememberDialogEntrance()
+    AnimatedGlassDialog(onDismissRequest = onDismiss) { entrance, closeDialog ->
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
             FixedDialogLayout(
                 padding = 18.dp, spacing = 12.dp,
@@ -85,7 +83,7 @@ internal fun ClearLogDialog(onDismiss: () -> Unit, onClear: () -> Unit) {
                         onDismiss()
                         onClear()
                     }
-                    DismissAction(click = onDismiss)
+                    DismissAction(click = closeDialog)
                 },
             ) {
                 Label(stringResource(R.string.ms_clear_logs_detail), 15)

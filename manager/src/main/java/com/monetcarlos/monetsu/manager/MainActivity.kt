@@ -52,7 +52,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -447,7 +446,7 @@ class MainActivity : LocalizedActivity() {
             }
         }
         setContentView(ComposeView(this).apply { setContent {
-            CompositionLocalProvider(LocalGlassHdr provides hdr) { MonetScreen { Screen() } }
+            CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen { Screen() } }
         } })
         MonetSU.addBinderReceivedListenerSticky(connected)
         MonetSU.addBinderDeadListener(disconnected)
@@ -1609,6 +1608,10 @@ class MainActivity : LocalizedActivity() {
             setting(R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint) {
                 PreferenceFlag(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true, R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, hdr::applyPreferences)
             }
+            setting(R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint) {
+                PreferenceFlag(MonetSUSettings.HDR_SLIDERS, MonetSUSettings.DEFAULT_HDR_SLIDERS,
+                    R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint, hdr::applyPreferences)
+            }
             setting(R.string.ms_hdr_options, R.string.ms_hdr_options_hint) {
                 PreferenceFlag(MonetSUSettings.HDR_OPTION_BACKGROUNDS, MonetSUSettings.DEFAULT_HDR_OPTION_BACKGROUNDS,
                     R.string.ms_hdr_options, R.string.ms_hdr_options_hint, hdr::applyPreferences)
@@ -2173,8 +2176,7 @@ class MainActivity : LocalizedActivity() {
                 }
             }
         }
-        if (action != 0) Dialog(onDismissRequest = { action = 0 }) {
-            val entrance = rememberDialogEntrance()
+        if (action != 0) AnimatedGlassDialog(onDismissRequest = { action = 0 }) { entrance, closeDialog ->
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                 FixedDialogLayout(
                     header = {
@@ -2192,7 +2194,7 @@ class MainActivity : LocalizedActivity() {
                             val which = action
                             identity.run { perform(which) }
                         }
-                        DismissAction { action = 0 }
+                        DismissAction(click = closeDialog)
                     },
                 ) {
                     Label(stringResource(when (action) {
@@ -2316,7 +2318,7 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(detailBack) { detailBack.enter() }
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         val close = { detailBack.close(if (rtl) -1f else 1f) }
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().blockWhileClosing { detailBack.isClosing }) {
             Box(Modifier.matchParentSize()
                 .drawBehind {
                     val dim = if (page.replacesDialog) 1f else detailBack.entrance

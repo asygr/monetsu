@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
@@ -74,8 +73,7 @@ internal fun ShakeGuide(lifecycle: Lifecycle, @StringRes page: Int, @StringRes i
     }
 
     if (open && enabled && available) {
-        Dialog(onDismissRequest = { open = false }) {
-            val entrance = rememberDialogEntrance()
+        AnimatedGlassDialog(onDismissRequest = { open = false }) { entrance, closeDialog ->
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                 FixedDialogLayout(
                     padding = 20.dp, spacing = 14.dp,
@@ -83,7 +81,7 @@ internal fun ShakeGuide(lifecycle: Lifecycle, @StringRes page: Int, @StringRes i
                         Label(stringResource(R.string.ms_current_screen_guide), 21, weight = FontWeight.Bold)
                     },
                     footer = {
-                        DismissAction { open = false }
+                        DismissAction(click = closeDialog)
                     },
                 ) {
                     Label(stringResource(page), 17, weight = FontWeight.Medium)

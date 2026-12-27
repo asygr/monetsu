@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">HDR ガラスのハイライト</string>
     <string name="ms_hdr_glass_hint">下部バーのスライダーをドラッグしている間、ガラスの輪郭と反射を明るくする</string>
     <string name="ms_hdr_unavailable">HDR ハイライトには対応ディスプレイと Android 14 以降が必要です</string>
+    <string name="ms_hdr_sliders">HDR スライダー</string>
+    <string name="ms_hdr_sliders_hint">スライダー、スイッチ、セグメントの白いつまみに柔らかな光沢を加えます</string>
     <string name="ms_hdr_options">HDR オプション背景</string>
     <string name="ms_hdr_options_hint">白いオプション背景に柔らかい HDR ハイライトを追加します</string>
     <string name="ms_app_icon">アプリアイコン</string>

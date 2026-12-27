@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
@@ -51,8 +50,7 @@ class BackupActivity : SubpageActivity() {
                 if (busy) Label(stringResource(R.string.ms_backup_working), 15, muted())
             }
             restoreFile?.let { uri ->
-                Dialog(onDismissRequest = { restoreFile = null }) {
-                    val entrance = rememberDialogEntrance()
+                AnimatedGlassDialog(onDismissRequest = { restoreFile = null }) { entrance, closeDialog ->
                     GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                         FixedDialogLayout(
                             padding = 20.dp, spacing = 14.dp,
@@ -71,7 +69,7 @@ class BackupActivity : SubpageActivity() {
                                         finish()
                                     }
                                 }
-                                DismissAction { restoreFile = null }
+                                DismissAction(click = closeDialog)
                             },
                         ) {
                             Label(stringResource(R.string.ms_backup_confirm), 15, muted())

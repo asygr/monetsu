@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">HDR-блики на стекле</string>
     <string name="ms_hdr_glass_hint">При перетаскивании ползунка нижней панели края стекла и отражения становятся ярче</string>
     <string name="ms_hdr_unavailable">Для HDR-бликов нужен совместимый дисплей и Android 14 или новее</string>
+    <string name="ms_hdr_sliders">HDR для ползунков</string>
+    <string name="ms_hdr_sliders_hint">Мягкая подсветка белых бегунков на шкалах, переключателях и сегментах</string>
     <string name="ms_hdr_options">HDR-фон настроек</string>
     <string name="ms_hdr_options_hint">Добавляет мягкие HDR-блики на белый фон настроек</string>
     <string name="ms_app_icon">Значок приложения</string>

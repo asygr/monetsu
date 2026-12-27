@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">HDRཤེལ་གྱི་འོད་མདངས་གསལ་བ།</string>
     <string name="ms_hdr_glass_hint">གཤམ་གྱི་ཕྲ་རིང་བཤུད་སྒྲིལ་འདྲུད་སྐབས་ཤེལ་གྱི་མཐའ་མཚམས་དང་འོད་མདངས་འཚེར་བར་བྱེད།</string>
     <string name="ms_hdr_unavailable">HDR འོད་མདངས་ལ་མཐུན་པའི་བརྙན་ཤེལ་དགོས་པ་དང་། Android 14 ཡང་ན་དེ་ལས་མང་བ་དགོས།</string>
+    <string name="ms_hdr_sliders">HDR འདྲེད་རྡེབ།</string>
+    <string name="ms_hdr_sliders_hint">འདྲེད་ཐིག་དང་ཁ་འབྱེད་སྒོ་རྒྱག དུམ་བགོས་ཚོད་འཛིན་བཅས་ཀྱི་འདྲེད་རྡེབ་དཀར་པོར་འོད་འཇམ་པོ་སྣོན།</string>
     <string name="ms_hdr_options">HDR གདམ་ཁའི་རྒྱབ་ལྗོངས།</string>
     <string name="ms_hdr_options_hint">དཀར་པོའི་གདམ་གའི་རྒྱབ་ལྗོངས་ལ་འཇམ་པོ་HDRའོད་འཕྲོ་ཁ་སྣོན་བྱེད།</string>
     <string name="ms_app_icon">མཉེན་ཆས་རི་མོ།</string>

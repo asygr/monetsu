@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.monetcarlos.monetsu.manager.LocalDialogFooter
 import io.github.neoruaa.glasmio.ui.ControlLensOverlayHost
 import io.github.neoruaa.glasmio.ui.LocalSheetLensHost
 import io.github.neoruaa.glasmio.ui.rememberSheetControlLensOverlay
@@ -33,6 +34,8 @@ internal fun LiftedControlHost(modifier: Modifier = Modifier, content: @Composab
 /** Keep hit testing in the original row. Only the pressed visual escapes its ancestors' clips. */
 @Composable
 internal fun Modifier.liftPressedButton(progress: State<Float>): Modifier {
+    // A fixed footer has no scroll clip. Keep its feedback inside the moving, fading sheet.
+    if (LocalDialogFooter.current) return this
     val overlay = rememberSheetControlLensOverlay() ?: return this
     val lifted by remember(progress) { derivedStateOf { progress.value > .001f } }
     val layer = rememberGraphicsLayer()

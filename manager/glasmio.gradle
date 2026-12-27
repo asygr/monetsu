@@ -61,6 +61,11 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     filesMatching('**/IosAlerts.kt') {
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.LocalDialogPage\nimport com.monetcarlos.monetsu.manager.alertCoating'
+            // MonetSU animates the window dim separately. Only child controls should
+            // react to a press, otherwise a close tap also scales the entire panel.
+            if (line.trim().startsWith('dialogWindow?.setDimAmount(')) return '        if (dimAmount != null) dialogWindow?.setDimAmount(dimAmount.coerceIn(0f, 1f))'
+            if (line.trim() == '.then(interactiveHighlight.gestureModifier)' ||
+                line.trim() == '.then(interactiveHighlight.modifier)') return null
             if (line.trim() == 'sourceView = LocalView.current,')
                 return '    sourceView = LocalDialogPage.current?.view ?: LocalView.current,'
             if (line.trim() == 'val alertShape = ContinuousRoundedRectangle(34.dp)')
@@ -89,6 +94,11 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     // Requests that need a confirmation must reflect the last confirmed value on release.
     filesMatching('**/GlassControls.kt') {
         filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
+            if (line.trim().startsWith('.then(if (appearance.usesRefraction && isLifted) thumbGlassModifier'))
+                return '                    .hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f }\n' + line
+            if (line.trim() == '.background(indicatorColor, Capsule()))')
+                return '                .then(if (isLight) Modifier.hdrSliderFill() else Modifier)\n' + line
             if (line.trim() == 'onTintColor: Color = Color.Unspecified,') return line + '\n    optimistic: Boolean = true,'
             if (line.trim() == 'val currentChecked by rememberUpdatedState(checked)') return line + '\n    val optimisticChange by rememberUpdatedState(optimistic)'
             if (line.trim() == 'currentOnCheckedChange(fraction == 1f)') return line + '''
@@ -97,6 +107,49 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     updateValue(fraction)
                 }'''
             line
+        }
+    }
+    // The stock slider samples a straight track. Refract the actual track and ticks
+    // inside the moving lens, tapering displacement to zero at the capsule boundary.
+    filesMatching('**/NativeControlLens.kt') {
+        filter { line ->
+            if (line.trim() == 'uniform float lensBelowAmount;') return line + '\nuniform float lensSliderZoom;'
+            if (line.trim() == 'shader.setFloatUniform("lensBelowAmount", belowAmount)')
+                return line + '\n        shader.setFloatUniform("lensSliderZoom", if (style == NativeControlLensStyle.SliderThumb) materialOpacity else 0f)'
+            if (line.trim().startsWith('float4 warped = lensSmall >')) return '''
+    float2 samplePoint = p;
+    if (lensSliderZoom > 0.0) {
+        float depth = smoothstep(0.0, .45 * size.y, -field.x);
+        samplePoint -= (p - size * .5) * float2(.28, .56) * depth * lensSliderZoom;
+    }
+    float4 warped = lensSmall > .5 && lensHasBlur > .5 ? nativeControlNatural(samplePoint, true)'''
+            line.replace(': nativeControlNatural(p + map.rg * lensBelowAmount, false)',
+                         ': nativeControlNatural(samplePoint + map.rg * lensBelowAmount, false)')
+        }
+    }
+    filesMatching('**/GlasmioSlider.kt') {
+        filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
+            if (line == 'import androidx.compose.ui.Modifier') return line + '\nimport androidx.compose.ui.graphics.graphicsLayer'
+            if (line.trim() == '.then(thumbGlassModifier),')
+                return '                            .then(if (thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
+            // The overlay and the inline track must read the same live state. A captured
+            // progress float can remain stale in the overlay until its next composition.
+            if (line.trim().startsWith('val drawnProgress = {')) return '''
+    val drawnProgress = {
+        animatedProgress?.value?.coerceIn(0f, 1f) ?: scale.progress(if (dragging) dragValue else currentValue)
+    }'''
+            // The optical pass keeps its measured lift size. Speed changes only the
+            // final layer transform instead of resizing the render targets on every move.
+            if (line.trim() == '.size(width = 37.dp, height = 24.dp)') return line + '''
+                            .graphicsLayer {
+                                val stretch = animation.pressProgress * lensStretch
+                                scaleX = 1f + .17f * stretch
+                                scaleY = 1f - .12f * stretch
+                            }'''
+            line.replace('1.dp.toPx() * elapsed', '.42.dp.toPx() * elapsed')
+                .replace(' * (1f + .17f * lensStretch)', '')
+                .replace(' * (1f - .17f * lensStretch)', '')
         }
     }
     // Keep the optical edge soft against MonetSU's flat page colors. Button hit targets
@@ -109,9 +162,9 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
             if (line.trim() == 'fun GlassSurface(') return line + '\n    buttonSurface: Boolean = false,'
             if (line.trim() == 'containerAlphaMultiplier = navigationSurfaceAlphaMultiplier,')
-                return line + '\n                innerShadowAlpha = if (buttonSurface) .24f else 1f,'
+                return line + '\n                innerShadowAlpha = if (buttonSurface) .24f else 1f,\n                highlightAlphaMultiplier = if (buttonSurface) .62f else 1f,'
             if (line.trim() == 'modifier = surfaceModifier')
-                return line + '\n                .then(if (buttonSurface && enabled) Modifier.monetGlassHighlight() else Modifier)'
+                return line + '\n                .then(if (buttonSurface && enabled) Modifier.monetGlassHighlight(button = true) else Modifier)'
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
         }

@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">HDR 유리 하이라이트</string>
     <string name="ms_hdr_glass_hint">하단 바 슬라이더를 드래그할 때 유리 가장자리와 반사를 밝게 표현합니다</string>
     <string name="ms_hdr_unavailable">HDR 하이라이트는 호환되는 디스플레이 및 Android 14 이상이 필요합니다</string>
+    <string name="ms_hdr_sliders">HDR 슬라이더</string>
+    <string name="ms_hdr_sliders_hint">슬라이더, 스위치, 분할 컨트롤의 흰색 손잡이에 은은한 광택을 더합니다</string>
     <string name="ms_hdr_options">HDR 옵션 배경</string>
     <string name="ms_hdr_options_hint">흰색 옵션 배경에 은은한 HDR 하이라이트를 추가합니다</string>
     <string name="ms_app_icon">앱 아이콘</string>

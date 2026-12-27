@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
 
@@ -187,8 +186,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                 }
             }
             pendingEnable?.let { service ->
-                Dialog(onDismissRequest = { pendingEnable = null }) {
-                    val entrance = rememberDialogEntrance()
+                AnimatedGlassDialog(onDismissRequest = { pendingEnable = null }) { entrance, closeDialog ->
                     GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                         FixedDialogLayout(
                             padding = 20.dp, spacing = 12.dp,
@@ -203,7 +201,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                                         refresh()
                                     }
                                 }
-                                DismissAction { pendingEnable = null }
+                                DismissAction(click = closeDialog)
                             },
                         ) {
                             Label(stringResource(R.string.ms_access_watch_enable_confirm), 14, muted())

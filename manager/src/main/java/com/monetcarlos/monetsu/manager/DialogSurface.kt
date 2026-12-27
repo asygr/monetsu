@@ -37,6 +37,7 @@ import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 
 internal const val DIALOG_DIM = .32f
+internal val LocalDialogFooter = staticCompositionLocalOf { false }
 internal val LocalDialogContent = staticCompositionLocalOf { false }
 private val dialogRadius = 34.dp
 internal val dialogShape = ContinuousRoundedRectangle(dialogRadius)
@@ -92,14 +93,21 @@ internal fun GlassDialogPanel(
             if (page != null && transparent) page.consumers++
             onDispose { if (page != null && transparent) page.consumers-- }
         }
-        DisposableEffect(window, density, systemBlur) {
+        val visibility = LocalDialogVisibility.current
+        LaunchedEffect(window, visibility) {
+            if (visibility != null && window != null) {
+                snapshotFlow { visibility.value }.collect { window.setDimAmount(DIALOG_DIM * it.coerceIn(0f, 1f)) }
+            }
+        }
+        DisposableEffect(window, density, systemBlur, visibility) {
             val original = window?.decorView?.background
             val originalDim = window?.attributes?.dimAmount
             val dimFlag = WindowManager.LayoutParams.FLAG_DIM_BEHIND
             val addedDim = (window?.attributes?.flags ?: 0) and dimFlag == 0
             if (window != null) {
                 window.addFlags(dimFlag)
-                window.setDimAmount(DIALOG_DIM)
+                if (visibility != null) window.setWindowAnimations(0)
+                window.setDimAmount(DIALOG_DIM * (visibility?.value ?: 1f))
                 window.setBackgroundDrawable(GradientDrawable().apply {
                     cornerRadius = with(density) { dialogRadius.toPx() }
                     setColor(android.graphics.Color.TRANSPARENT)
@@ -107,7 +115,7 @@ internal fun GlassDialogPanel(
                 if (systemBlur) window.setBackgroundBlurRadius(with(density) { 24.dp.roundToPx() }.coerceAtMost(120))
             }
             onDispose {
-                if (window != null) {
+                if (window != null && visibility == null) {
                     if (systemBlur) window.setBackgroundBlurRadius(0)
                     window.setBackgroundDrawable(original)
                     originalDim?.let(window::setDimAmount)
@@ -124,7 +132,7 @@ internal fun GlassDialogPanel(
         CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
             LiftedControlHost {
                 GlasmioAlertSurface(modifier.widthIn(max = maxWidth).fillMaxWidth(), title = "",
-                    backdrop = source, dimAmount = DIALOG_DIM, content = content)
+                    backdrop = source, dimAmount = if (visibility == null) DIALOG_DIM else null, content = content)
             }
         }
     }
@@ -155,6 +163,8 @@ internal fun FixedDialogLayout(
             verticalArrangement = Arrangement.spacedBy(spacing),
             content = content,
         )
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = footer)
+        CompositionLocalProvider(LocalDialogFooter provides true) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = footer)
+        }
     }
 }

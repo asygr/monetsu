@@ -202,6 +202,8 @@
     <string name="ms_hdr_glass">Sorotan kaca HDR</string>
     <string name="ms_hdr_glass_hint">Mencerahkan tepi kaca dan pantulan saat penggeser bilah bawah digeser</string>
     <string name="ms_hdr_unavailable">Sorotan HDR memerlukan layar yang kompatibel dan Android 14 atau lebih baru</string>
+    <string name="ms_hdr_sliders">Penggeser HDR</string>
+    <string name="ms_hdr_sliders_hint">Tambahkan kilau lembut pada kenop putih penggeser, sakelar, dan kontrol bersegmen</string>
     <string name="ms_hdr_options">Latar opsi HDR</string>
     <string name="ms_hdr_options_hint">Menambahkan sorotan HDR lembut ke latar putih opsi</string>
     <string name="ms_app_icon">Ikon aplikasi</string>

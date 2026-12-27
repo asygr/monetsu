@@ -141,8 +141,13 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 }
 
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val surface = if (LocalDialogContent.current) colorResource(R.color.soft) else GlasmioTheme.colors.elevatedBackground
-    val opacity = if (LocalDialogContent.current && LocalGlassAppearance.current.usesBackdrop) .43f else 1f
+    val dialog = LocalDialogContent.current
+    val surface = when {
+        !dialog -> GlasmioTheme.colors.elevatedBackground
+        GlasmioTheme.colors.isDark -> Color(0xFF4A4953)
+        else -> Color(0xFFD5D5DC)
+    }
+    val opacity = if (dialog && LocalGlassAppearance.current.usesBackdrop) .73f else 1f
     CompositionLocalProvider(
         LocalGlassColors provides GlasmioTheme.colors.copy(elevatedBackground = surface),
         LocalGroupedListBackgroundAlpha provides opacity,
@@ -280,8 +285,9 @@ internal fun MonetButton(
         val gray = if (GlasmioTheme.colors.isDark) Color(0x52787880) else Color(0x28787880)
         val tint = when {
             !LocalDialogContent.current -> gray
-            GlasmioTheme.colors.isDark -> Color.White.copy(alpha = .15f)
-            else -> Color.Black.copy(alpha = .125f)
+            GlasmioTheme.colors.isDark -> Color.White.copy(alpha = if (tone == ButtonTone.Secondary) .105f else .15f)
+            tone == ButtonTone.Secondary -> Color.Black.copy(alpha = .072f)
+            else -> Color.Black.copy(alpha = .115f)
         }
         if (LocalGlassAppearance.current.reduceTransparency) tint.compositeOver(paper()) else tint
     } else null

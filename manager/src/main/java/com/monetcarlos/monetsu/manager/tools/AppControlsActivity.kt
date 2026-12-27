@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.manager.*
@@ -180,8 +179,7 @@ class AppControlsActivity : SubpageActivity() {
         val rule = denied
         val editable = canControlNetworking(app.info)
         val shared = editable && apps.count { it.info.applicationInfo?.uid == app.info.applicationInfo?.uid } > 1
-        Dialog(onDismissRequest = ::back) {
-            val entrance = rememberDialogEntrance()
+        AnimatedGlassDialog(onDismissRequest = ::back) { entrance, closeDialog ->
             GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
                 FixedDialogLayout(
                     padding = 20.dp, spacing = 14.dp,
@@ -220,7 +218,7 @@ class AppControlsActivity : SubpageActivity() {
                                 }
                             }
                         }
-                        DismissAction(click = ::back)
+                        DismissAction(click = closeDialog)
                     },
                 ) {
                     val status = when {
