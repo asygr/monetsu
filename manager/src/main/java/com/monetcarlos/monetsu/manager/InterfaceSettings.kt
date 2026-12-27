@@ -99,6 +99,7 @@ internal fun GlassDiffusionSetting() {
         }
         GlasmioSlider(
             value = preview,
+            minimumTrackTintColor = trackColor(),
             onValueChange = { preview = it },
             onValueChangeFinished = {
                 // Keep pointer updates local. Apply the new material once, on release.
@@ -160,7 +161,7 @@ internal fun HdrBrightnessSetting(
                 onValueChangeFinished = brightness::save,
                 enabled = enabled,
                 thumbTintColor = if (enabled) Color.Unspecified else Color.White,
-                minimumTrackTintColor = if (enabled) Color.Unspecified else muted().copy(alpha = .5f),
+                minimumTrackTintColor = if (enabled) trackColor() else muted().copy(alpha = .5f),
                 modifier = Modifier.fillMaxWidth().semantics {
                     contentDescription = title
                     stateDescription = label

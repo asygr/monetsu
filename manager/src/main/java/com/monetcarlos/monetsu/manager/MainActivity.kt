@@ -154,6 +154,7 @@ private enum class ServiceSubjectGender(@StringRes val label: Int) {
 private enum class Sheet(@StringRes val title: Int) {
     APPEARANCE(R.string.ms_appearance),
     ACCENT_COLOR(R.string.ms_accent_color),
+    TRACK_COLOR(R.string.ms_track_color),
     APP_ICON(R.string.ms_app_icon),
     APP_ICON_PIN(R.string.ms_app_icon_pin_title),
     UPDATES(R.string.ms_update_title),
@@ -187,6 +188,8 @@ private val CompatibilityPlugin.State.label: Int get() = when (this) {
     CompatibilityPlugin.State.INSTALLED -> R.string.ms_shizuku_compat_installed
     CompatibilityPlugin.State.CONFLICT -> R.string.ms_shizuku_compat_conflict
 }
+
+private val Sheet.isColorPicker get() = this == Sheet.ACCENT_COLOR || this == Sheet.TRACK_COLOR
 
 private class DetailPage(
     val sheet: Sheet,
@@ -1570,15 +1573,14 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
-            setting(R.string.ms_appearance, R.string.ms_settings_appearance_hint, extra = getString(appearance.label)) {
+            setting(
+                R.string.ms_appearance, R.string.ms_settings_appearance_hint, appearance.label,
+                R.string.ms_accent_color, R.string.ms_accent_hint,
+                R.string.ms_track_color, R.string.ms_track_color_hint,
+                extra = AccentPreference.entries.joinToString(" ") { it.hex.orEmpty() },
+            ) {
                 Line(stringResource(R.string.ms_appearance), stringResource(R.string.ms_settings_appearance_hint),
                     value = stringResource(appearance.label)) { openSheet(Sheet.APPEARANCE) }
-            }
-            setting(R.string.ms_accent_color, R.string.ms_accent_hint, extra = AccentPreference.hex ?: getString(R.string.ms_accent_default)) {
-                Line(stringResource(R.string.ms_accent_color), stringResource(R.string.ms_accent_hint),
-                    value = AccentPreference.hex ?: stringResource(R.string.ms_accent_default)) {
-                    openSheet(Sheet.ACCENT_COLOR)
-                }
             }
             setting(R.string.ms_app_icon, R.string.ms_settings_app_icon_hint, extra = getString(iconStyle.label)) {
                 Line(stringResource(R.string.ms_app_icon), stringResource(R.string.ms_settings_app_icon_hint),
@@ -1630,12 +1632,18 @@ class MainActivity : LocalizedActivity() {
             setting(R.string.ms_hdr_header_brightness) {
                 HdrBrightnessSetting(stringResource(R.string.ms_hdr_header_brightness), hdr.header, hdr.highlightsEnabled)
             }
+            setting(R.string.ms_hdr_header_edge_brightness) {
+                HdrBrightnessSetting(stringResource(R.string.ms_hdr_header_edge_brightness), hdr.headerEdge, hdr.highlightsEnabled)
+            }
             setting(R.string.ms_hdr_dock_brightness) {
                 HdrBrightnessSetting(stringResource(R.string.ms_hdr_dock_brightness), hdr.dock, hdr.highlightsEnabled, expandDock)
             }
             setting(R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint) {
                 PreferenceFlag(MonetSUSettings.HDR_SLIDERS, MonetSUSettings.DEFAULT_HDR_SLIDERS,
                     R.string.ms_hdr_sliders, R.string.ms_hdr_sliders_hint, hdr::applyPreferences)
+            }
+            setting(R.string.ms_hdr_slider_brightness) {
+                HdrBrightnessSetting(stringResource(R.string.ms_hdr_slider_brightness), hdr.slider, hdr.slidersEnabled)
             }
             setting(R.string.ms_hdr_options, R.string.ms_hdr_options_hint) {
                 PreferenceFlag(MonetSUSettings.HDR_OPTION_BACKGROUNDS, MonetSUSettings.DEFAULT_HDR_OPTION_BACKGROUNDS,
@@ -2037,7 +2045,11 @@ class MainActivity : LocalizedActivity() {
         detailPage?.back?.dispose()
         // Register as soon as the dialog opens, including a swipe before its first frame.
         val back = BackMotion(animateEntrance = true) {
-            if (document == null) dismissSheet() else openSheet(sheet)
+            when {
+                document != null -> openSheet(sheet)
+                sheet.isColorPicker -> openSheet(Sheet.APPEARANCE)
+                else -> dismissSheet()
+            }
         }
         detailPage = DetailPage(sheet, document, replacesDialog, back, app)
         onBackPressedDispatcher.addCallback(this, back)
@@ -2350,7 +2362,7 @@ class MainActivity : LocalizedActivity() {
         val close = detailBack::close
         key(page) {
             PageGlassDialog(dialogBackdrop, detailBack,
-                replacing = page.replacesDialog, keepDim = document != null) {
+                replacing = page.replacesDialog, keepDim = document != null || current.isColorPicker) {
                 FixedDialogLayout(
                     padding = 20.dp, spacing = 15.dp,
                     header = { DialogHeading(document ?: stringResource(current.title)) },
@@ -2408,7 +2420,11 @@ class MainActivity : LocalizedActivity() {
                             else -> Unit
                         }
                         DismissAction(
-                            stringResource(if (current == Sheet.ADB_STOP) R.string.ms_adb_service_keep else R.string.ms_close),
+                            stringResource(when {
+                                current == Sheet.ADB_STOP -> R.string.ms_adb_service_keep
+                                current.isColorPicker -> R.string.ms_back
+                                else -> R.string.ms_close
+                            }),
                             click = close,
                         )
                     },
@@ -2567,23 +2583,39 @@ class MainActivity : LocalizedActivity() {
                         Sheet.BATCH_REVOKE -> {
                             Label(stringResource(R.string.ms_batch_revoke_hint, selection.orEmpty().size), 15, muted())
                         }
-                        Sheet.APPEARANCE -> MenuShortcuts(
-                            Appearance.entries, appearance, label = { stringResource(it.label) },
-                            icon = { choice ->
-                                Glyph(when (choice) {
-                                    Appearance.LIGHT -> "sun"
-                                    Appearance.DARK -> "moon"
-                                    Appearance.SYSTEM -> "theme"
-                                }, accent())
-                            },
-                        ) { option ->
-                            dismissSheet()
-                            if (option != appearance) {
-                                appearance = option
-                                MonetSUSettings.setNightMode(this@MainActivity, option.nightMode)
+                        Sheet.APPEARANCE -> {
+                            MenuShortcuts(
+                                Appearance.entries, appearance, label = { stringResource(it.label) },
+                                icon = { choice ->
+                                    Glyph(when (choice) {
+                                        Appearance.LIGHT -> "sun"
+                                        Appearance.DARK -> "moon"
+                                        Appearance.SYSTEM -> "theme"
+                                    }, accent())
+                                },
+                            ) { option ->
+                                dismissSheet()
+                                if (option != appearance) {
+                                    appearance = option
+                                    MonetSUSettings.setNightMode(this@MainActivity, option.nightMode)
+                                }
+                            }
+                            Block {
+                                Line(stringResource(R.string.ms_accent_color), stringResource(R.string.ms_accent_hint),
+                                    value = AccentPreference.Interface.hex ?: stringResource(R.string.ms_glass_default),
+                                    trailing = { AccentSample(accent()) }) {
+                                    openSheet(Sheet.ACCENT_COLOR)
+                                }
+                                Rule()
+                                Line(stringResource(R.string.ms_track_color), stringResource(R.string.ms_track_color_hint),
+                                    value = AccentPreference.Tracks.hex ?: stringResource(R.string.ms_glass_default),
+                                    trailing = { AccentSample(trackColor()) }) {
+                                    openSheet(Sheet.TRACK_COLOR)
+                                }
                             }
                         }
-                        Sheet.ACCENT_COLOR -> AccentColorOptions(::dismissSheet)
+                        Sheet.ACCENT_COLOR -> AccentColorOptions(AccentPreference.Interface, close)
+                        Sheet.TRACK_COLOR -> AccentColorOptions(AccentPreference.Tracks, close)
                         Sheet.LANGUAGE -> {
                             val current = AppLanguage.current(this@MainActivity)
                             ChoiceOptions(AppLanguage.entries, current, { it.displayName(stringResource(R.string.ms_follow_system)) }) { option ->

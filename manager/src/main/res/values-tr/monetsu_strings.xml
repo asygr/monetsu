@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">HDR vurguları için uyumlu bir ekran ve Android 14 veya üzeri gerekir</string>
     <string name="ms_hdr_button_brightness">Düğme HDR parlaklığı</string>
     <string name="ms_hdr_header_brightness">Üst çubuk HDR parlaklığı</string>
+    <string name="ms_hdr_header_edge_brightness">Üst düğme kenarlarının HDR parlaklığı</string>
+    <string name="ms_hdr_slider_brightness">Beyaz tutamaçların HDR parlaklığı</string>
     <string name="ms_hdr_dock_brightness">Alt çubuk HDR parlaklığı</string>
     <string name="ms_hdr_reset">Sıfırla</string>
     <string name="ms_hdr_sliders">HDR kaydırıcılar</string>
@@ -404,7 +406,7 @@
     <string name="ms_accessibility_authorization_hint">Uygulama erişimini yönetmek için ADB veya Root hizmetini başlatın</string>
     <string name="ms_automation_choose_action">İşlem seç</string>
     <string name="ms_firewall_checking">Ağ erişimi kontrol ediliyor…</string>
-    <string name="ms_settings_appearance_hint">Açık, koyu veya sistem görünümünü kullanın</string>
+    <string name="ms_settings_appearance_hint">Tema, vurgu, kaydırıcı ve anahtar renklerini seçin</string>
     <string name="ms_settings_app_icon_hint">Ana ekran simgesini değiştirin veya fotoğrafla kısayol oluşturun</string>
     <string name="ms_settings_dock_tabs_hint">Alt çubukta görünecek sayfaları seçin</string>
     <string name="ms_settings_language_hint">MonetSU arayüzünün dilini değiştirin</string>
@@ -454,6 +456,8 @@
     <string name="ms_clear_search">Arama metnini temizle</string>
     <string name="ms_accent_color">Vurgu rengi</string>
     <string name="ms_accent_hint">Düğmelerin, bağlantıların ve seçili öğelerin rengini özelleştirin</string>
+    <string name="ms_track_color">Kaydırıcı ve anahtar rengi</string>
+    <string name="ms_track_color_hint">Kaydırıcıların dolu kısmı ve açık anahtarlar için renk seçin</string>
     <string name="ms_accent_hex_hint">Bir renk seçin veya altı basamaklı onaltılık kod girin</string>
     <string name="ms_accent_default">Varsayılan rengi geri yükle</string>
     <string name="ms_accent_apply">Rengi uygula</string>

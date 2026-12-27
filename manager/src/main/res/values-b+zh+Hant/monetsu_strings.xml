@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">HDR 玻璃高光需要支援 HDR 的螢幕和 Android 14 或更新版本</string>
     <string name="ms_hdr_button_brightness">按鈕 HDR 亮度</string>
     <string name="ms_hdr_header_brightness">頂欄 HDR 亮度</string>
+    <string name="ms_hdr_header_edge_brightness">頂欄上下高光 HDR 亮度</string>
+    <string name="ms_hdr_slider_brightness">白色滑塊 HDR 亮度</string>
     <string name="ms_hdr_dock_brightness">底欄 HDR 亮度</string>
     <string name="ms_hdr_reset">重設</string>
     <string name="ms_hdr_sliders">HDR 滑塊</string>
@@ -404,7 +406,7 @@
     <string name="ms_accessibility_authorization_hint">啟動 ADB 或 Root 服務後可管理應用程式授權</string>
     <string name="ms_automation_choose_action">選擇操作</string>
     <string name="ms_firewall_checking">正在檢查網路存取狀態…</string>
-    <string name="ms_settings_appearance_hint">切換淺色、深色或跟隨系統</string>
+    <string name="ms_settings_appearance_hint">切換顯示模式，自訂醒目色、滑桿和開關顏色</string>
     <string name="ms_settings_app_icon_hint">更換桌面圖示，或使用相簿照片建立捷徑</string>
     <string name="ms_settings_dock_tabs_hint">選擇底部導覽列顯示的頁面</string>
     <string name="ms_settings_language_hint">切換 MonetSU 的介面語言</string>
@@ -454,6 +456,8 @@
     <string name="ms_clear_search">清除搜尋文字</string>
     <string name="ms_accent_color">醒目色</string>
     <string name="ms_accent_hint">自訂按鈕、連結和選取項目的顏色</string>
+    <string name="ms_track_color">滑桿與開關顏色</string>
+    <string name="ms_track_color_hint">設定滑桿填滿部分和開關開啟時的顏色</string>
     <string name="ms_accent_hex_hint">選擇預設顏色，或輸入六位十六進位色碼</string>
     <string name="ms_accent_default">還原預設配色</string>
     <string name="ms_accent_apply">套用顏色</string>

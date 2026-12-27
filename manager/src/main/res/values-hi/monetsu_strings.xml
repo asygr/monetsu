@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">HDR हाइलाइट के लिए संगत डिस्प्ले और Android 14 या बाद के संस्करण की आवश्यकता है</string>
     <string name="ms_hdr_button_brightness">बटन की HDR चमक</string>
     <string name="ms_hdr_header_brightness">ऊपरी पट्टी की HDR चमक</string>
+    <string name="ms_hdr_header_edge_brightness">ऊपरी बटन के किनारों की HDR चमक</string>
+    <string name="ms_hdr_slider_brightness">सफ़ेद स्लाइडर नॉब की HDR चमक</string>
     <string name="ms_hdr_dock_brightness">निचली पट्टी की HDR चमक</string>
     <string name="ms_hdr_reset">रीसेट</string>
     <string name="ms_hdr_sliders">HDR स्लाइडर</string>
@@ -405,7 +407,7 @@
     <string name="ms_accessibility_authorization_hint">ऐप एक्सेस प्रबंधित करने के लिए ADB या Root शुरू करें</string>
     <string name="ms_automation_choose_action">ऐक्शन चुनें</string>
     <string name="ms_firewall_checking">नेटवर्क एक्सेस जाँचा जा रहा है…</string>
-    <string name="ms_settings_appearance_hint">हल्का, गहरा या सिस्टम जैसा रूप इस्तेमाल करें</string>
+    <string name="ms_settings_appearance_hint">थीम, एक्सेंट का रंग और स्लाइडर व स्विच का रंग चुनें</string>
     <string name="ms_settings_app_icon_hint">होम स्क्रीन का आइकन बदलें या फ़ोटो के साथ शॉर्टकट बनाएँ</string>
     <string name="ms_settings_dock_tabs_hint">निचली बार पर दिखने वाले पेज चुनें</string>
     <string name="ms_settings_language_hint">MonetSU में इस्तेमाल होने वाली भाषा बदलें</string>
@@ -455,6 +457,8 @@
     <string name="ms_clear_search">खोज साफ़ करें</string>
     <string name="ms_accent_color">एक्सेंट रंग</string>
     <string name="ms_accent_hint">बटन, लिंक और चुने हुए आइटम का रंग कस्टमाइज़ करें</string>
+    <string name="ms_track_color">स्लाइडर और स्विच का रंग</string>
+    <string name="ms_track_color_hint">स्लाइडर के भरे हुए हिस्से और चालू स्विच का रंग चुनें</string>
     <string name="ms_accent_hex_hint">रंग चुनें या छह अंकों का हेक्स मान डालें</string>
     <string name="ms_accent_default">डिफ़ॉल्ट रंग बहाल करें</string>
     <string name="ms_accent_apply">रंग लागू करें</string>

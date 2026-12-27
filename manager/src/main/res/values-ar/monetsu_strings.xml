@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">يتطلب لمعان HDR شاشة متوافقة وإصدار Android 14 أو أحدث</string>
     <string name="ms_hdr_button_brightness">سطوع HDR للأزرار</string>
     <string name="ms_hdr_header_brightness">سطوع HDR للشريط العلوي</string>
+    <string name="ms_hdr_header_edge_brightness">سطوع HDR لحواف أزرار الشريط العلوي</string>
+    <string name="ms_hdr_slider_brightness">سطوع HDR للمقابض البيضاء</string>
     <string name="ms_hdr_dock_brightness">سطوع HDR للشريط السفلي</string>
     <string name="ms_hdr_reset">إعادة ضبط</string>
     <string name="ms_hdr_sliders">مقابض HDR</string>
@@ -404,7 +406,7 @@
     <string name="ms_accessibility_authorization_hint">شغّل خدمة ADB أو Root لإدارة أذونات التطبيقات</string>
     <string name="ms_automation_choose_action">اختيار إجراء</string>
     <string name="ms_firewall_checking">جارٍ التحقق من الوصول إلى الشبكة…</string>
-    <string name="ms_settings_appearance_hint">استخدم المظهر الفاتح أو الداكن أو مظهر النظام</string>
+    <string name="ms_settings_appearance_hint">اختر المظهر ولون التمييز ولون أشرطة التمرير والمفاتيح</string>
     <string name="ms_settings_app_icon_hint">غيّر أيقونة الشاشة الرئيسية أو أنشئ اختصارًا باستخدام صورة</string>
     <string name="ms_settings_dock_tabs_hint">اختر الصفحات التي تظهر في الشريط السفلي</string>
     <string name="ms_settings_language_hint">غيّر لغة واجهة MonetSU</string>
@@ -454,6 +456,8 @@
     <string name="ms_clear_search">مسح نص البحث</string>
     <string name="ms_accent_color">لون التمييز</string>
     <string name="ms_accent_hint">خصّص لون الأزرار والروابط والعناصر المحددة</string>
+    <string name="ms_track_color">لون أشرطة التمرير والمفاتيح</string>
+    <string name="ms_track_color_hint">اختر لون الجزء الممتلئ من شريط التمرير والمفاتيح عند تشغيلها</string>
     <string name="ms_accent_hex_hint">اختر لونًا أو أدخل رمزًا سداسيًا من ست خانات</string>
     <string name="ms_accent_default">استعادة اللون الافتراضي</string>
     <string name="ms_accent_apply">تطبيق اللون</string>

@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">Для HDR-бликов нужен совместимый дисплей и Android 14 или новее</string>
     <string name="ms_hdr_button_brightness">Яркость HDR кнопок</string>
     <string name="ms_hdr_header_brightness">Яркость HDR верхней панели</string>
+    <string name="ms_hdr_header_edge_brightness">Яркость HDR по краям верхних кнопок</string>
+    <string name="ms_hdr_slider_brightness">Яркость HDR белых бегунков</string>
     <string name="ms_hdr_dock_brightness">Яркость HDR нижней панели</string>
     <string name="ms_hdr_reset">Сбросить</string>
     <string name="ms_hdr_sliders">HDR для ползунков</string>
@@ -407,7 +409,7 @@
     <string name="ms_accessibility_authorization_hint">Запустите службу ADB или Root для управления доступом приложений</string>
     <string name="ms_automation_choose_action">Выбрать действие</string>
     <string name="ms_firewall_checking">Проверка доступа к сети…</string>
-    <string name="ms_settings_appearance_hint">Выберите светлую, тёмную или системную тему</string>
+    <string name="ms_settings_appearance_hint">Выберите тему, цвет акцента, ползунков и переключателей</string>
     <string name="ms_settings_app_icon_hint">Измените значок на главном экране или создайте ярлык с фотографией</string>
     <string name="ms_settings_dock_tabs_hint">Выберите страницы, которые будут видны на нижней панели</string>
     <string name="ms_settings_language_hint">Измените язык интерфейса MonetSU</string>
@@ -457,6 +459,8 @@
     <string name="ms_clear_search">Очистить поиск</string>
     <string name="ms_accent_color">Цвет акцента</string>
     <string name="ms_accent_hint">Настройте цвет кнопок, ссылок и выбранных элементов</string>
+    <string name="ms_track_color">Цвет ползунков и переключателей</string>
+    <string name="ms_track_color_hint">Выберите цвет заполненной части шкалы и включённых переключателей</string>
     <string name="ms_accent_hex_hint">Выберите цвет или введите шестизначный HEX-код</string>
     <string name="ms_accent_default">Восстановить цвет по умолчанию</string>
     <string name="ms_accent_apply">Применить цвет</string>

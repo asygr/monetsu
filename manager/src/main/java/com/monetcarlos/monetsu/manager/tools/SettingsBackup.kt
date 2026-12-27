@@ -30,6 +30,8 @@ internal object SettingsBackup {
     private val brightnessDefaults = mapOf(
         MonetSUSettings.HDR_BUTTON_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_BUTTON_BRIGHTNESS,
         MonetSUSettings.HDR_HEADER_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_HEADER_BRIGHTNESS,
+        MonetSUSettings.HDR_HEADER_EDGE_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_HEADER_EDGE_BRIGHTNESS,
+        MonetSUSettings.HDR_SLIDER_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_SLIDER_BRIGHTNESS,
         MonetSUSettings.HDR_DOCK_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS,
     )
     private val boolKeys = setOf(
@@ -49,7 +51,7 @@ internal object SettingsBackup {
             put(MonetSUSettings.NIGHT_MODE, MonetSUSettings.getNightMode())
             put(InterfaceSettings.DIFFUSION, preferences.getInt(InterfaceSettings.DIFFUSION, 50))
             for ((key, default) in brightnessDefaults) put(key, preferences.getInt(key, default))
-            put(AccentPreference.KEY, preferences.getString(AccentPreference.KEY, "").orEmpty())
+            for (color in AccentPreference.entries) put(color.key, preferences.getString(color.key, "").orEmpty())
             put(MonetSUSettings.LANGUAGE, AppLanguage.current(context).tag)
             put(GENDER_KEY, preferences.getString(GENDER_KEY, "UNSET"))
             put(DOCK_KEY, JSONArray(preferences.getStringSet(DOCK_KEY, emptySet()).orEmpty().toList()))
@@ -127,19 +129,15 @@ internal object SettingsBackup {
                 .putStringSet(DOCK_KEY, dock)
                 .putString(UpdateFeed.CHANNEL, update)
             for ((key, default) in brightnessDefaults) {
-                val percent = when {
-                    configuration.has(key) -> configuration.getInt(key)
-                    key == MonetSUSettings.HDR_HEADER_BRIGHTNESS ->
-                        configuration.optInt(MonetSUSettings.HDR_DOCK_BRIGHTNESS, default)
-                    else -> default
-                }
+                val percent = if (configuration.has(key)) configuration.getInt(key) else default
                 require(percent in 0..100)
                 editor.putInt(key, percent)
             }
-            if (configuration.has(AccentPreference.KEY)) {
-                val hex = configuration.getString(AccentPreference.KEY)
+            for (color in AccentPreference.entries) {
+                if (!configuration.has(color.key)) continue
+                val hex = configuration.getString(color.key)
                 require(hex.isEmpty() || AccentPreference.parse(hex) != null)
-                editor.putString(AccentPreference.KEY, hex.ifEmpty { null })
+                editor.putString(color.key, hex.ifEmpty { null })
             }
             for (key in boolKeys) {
                 if (configuration.has(key)) editor.putBoolean(key, configuration.getBoolean(key))

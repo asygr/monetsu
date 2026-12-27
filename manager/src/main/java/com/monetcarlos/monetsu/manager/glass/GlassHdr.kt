@@ -11,6 +11,7 @@ import android.graphics.Gainmap
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import android.graphics.Shader
 import android.os.Build
@@ -75,6 +76,8 @@ internal class HdrBrightness(private val key: String, private val defaultPercent
 class GlassHdr(private val activity: Activity) {
     internal val buttons = HdrBrightness(MonetSUSettings.HDR_BUTTON_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_BUTTON_BRIGHTNESS)
     internal val header = HdrBrightness(MonetSUSettings.HDR_HEADER_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_HEADER_BRIGHTNESS)
+    internal val headerEdge = HdrBrightness(MonetSUSettings.HDR_HEADER_EDGE_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_HEADER_EDGE_BRIGHTNESS)
+    internal val slider = HdrBrightness(MonetSUSettings.HDR_SLIDER_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_SLIDER_BRIGHTNESS)
     internal val dock = HdrBrightness(MonetSUSettings.HDR_DOCK_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS)
     internal val highlightsEnabled: Boolean get() = glassOn.value
     private val headroom = mutableStateOf(false)
@@ -85,7 +88,8 @@ class GlassHdr(private val activity: Activity) {
     private val optionBackgrounds = WeakHashMap<Drawable, Unit>()
     internal val hasHeadroom: Boolean get() = headroom.value
     internal val optionBackgroundsEnabled: Boolean get() = optionOn.value
-    internal val canDrawSliders: Boolean get() = sliderOn.value && hasHeadroom
+    internal val slidersEnabled: Boolean get() = sliderOn.value
+    internal val canDrawSliders: Boolean get() = slidersEnabled && hasHeadroom
     internal val canDrawOptions: Boolean get() = optionOn.value && hasHeadroom
     internal val glintOpacity: Float get() = if (darkMode.value) DARK_GLINT_OPACITY else 1f
 
@@ -116,12 +120,9 @@ class GlassHdr(private val activity: Activity) {
         val preferences = MonetSUSettings.getPreferences()
         buttons.load(preferences)
         dock.load(preferences)
-        // Seed exactly once, including a fresh installation. A later dock change must
-        // never become the header default when the activity next resumes.
-        if (!preferences.contains(MonetSUSettings.HDR_HEADER_BRIGHTNESS)) {
-            preferences.edit().putInt(MonetSUSettings.HDR_HEADER_BRIGHTNESS, dock.percent).apply()
-        }
         header.load(preferences)
+        headerEdge.load(preferences)
+        slider.load(preferences)
         val glassEnabled = !preferences.getBoolean(InterfaceSettings.REDUCE, false) &&
             preferences.getBoolean(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true)
         darkMode.value = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -197,9 +198,18 @@ internal fun Modifier.monetGlassHighlight(
         // The joined toolbar owns one highlight, including the neck between two controls.
         val shape = contour?.invoke() ?: com.kyant.shapes.Capsule()
         val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
-        val bounds = Rect(0, 0, ceil(size.width).toInt(), ceil(size.height).toInt())
+        // Contact surfaces include extra space for dragging. Anchor both light
+        // profiles to the moving outline, otherwise the brightest pixels miss it.
+        val bounds = if (surface == HdrSurface.Header) {
+            val region = clip.getBounds()
+            RectF(region.left, region.top, region.right, region.bottom)
+        } else RectF(0f, 0f, size.width, size.height)
         val paint = Paint(Paint.FILTER_BITMAP_FLAG)
-        val strip = if (dragProgress == null) GlassGlintGainmap.face else GlassGlintGainmap.lens
+        val strip = when {
+            surface == HdrSurface.Header -> GlassGlintGainmap.header
+            dragProgress != null -> GlassGlintGainmap.lens
+            else -> GlassGlintGainmap.face
+        }
         onDrawBehind {
             // Read the level at draw time. Never change the window headroom during a drag.
             val lift = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
@@ -207,9 +217,20 @@ internal fun Modifier.monetGlassHighlight(
             val strength = if (surface == HdrSurface.Button) levelFraction * levelFraction else levelFraction
             // A display with no available headroom still shows the SDR part of the reflection.
             val opacity = if (hdr.hasHeadroom) hdr.glintOpacity else hdr.glintOpacity * .60f
-            paint.alpha = (255f * lift * strength * opacity).roundToInt()
-            if (paint.alpha > 0) clipPath(clip) {
-                drawIntoCanvas { it.nativeCanvas.drawBitmap(strip, null, bounds, paint) }
+            val alpha = (255f * lift * strength * opacity).roundToInt()
+            val edgeAlpha = if (surface == HdrSurface.Header)
+                (255f * opacity * hdr.headerEdge.fraction).roundToInt() else 0
+            if (alpha > 0 || edgeAlpha > 0) clipPath(clip) {
+                drawIntoCanvas { canvas ->
+                    if (alpha > 0) {
+                        paint.alpha = alpha
+                        canvas.nativeCanvas.drawBitmap(strip, null, bounds, paint)
+                    }
+                    if (edgeAlpha > 0) {
+                        paint.alpha = edgeAlpha
+                        canvas.nativeCanvas.drawBitmap(GlassGlintGainmap.headerEdge, null, bounds, paint)
+                    }
+                }
             }
         }
     }
@@ -219,12 +240,12 @@ internal fun Modifier.monetGlassHighlight(
 private object GlassGlintGainmap {
     private val white = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
     // A narrow core and broad, low-opacity falloff stay visible on a white card.
-    // Reuse two small strips at every size, including while the control deforms.
-    private fun glint(horizontal: Boolean): Bitmap {
+    // Cache small gain maps. Dragging only changes the paint opacity.
+    private fun glint(horizontal: Boolean, edge: Int, shoulder: Int, inner: Int, center: Int): Bitmap {
         val width = if (horizontal) 256 else 1
         val height = if (horizontal) 1 else 256
-        val ramp = intArrayOf(0xE6FFFFFF.toInt(), 0x70FFFFFF, 0x36FFFFFF, 0x1CFFFFFF,
-            0x1CFFFFFF, 0x36FFFFFF, 0x70FFFFFF, 0xE6FFFFFF.toInt())
+        val ramp = intArrayOf(edge, shoulder, inner, center, center, inner, shoulder, edge)
+        for (i in ramp.indices) ramp[i] = Color.argb(ramp[i], 255, 255, 255)
         val stops = floatArrayOf(0f, .045f, .14f, .36f, .64f, .86f, .955f, 1f)
         val paint = Paint().apply {
             shader = LinearGradient(0f, 0f, (width - 1).toFloat(), (height - 1).toFloat(),
@@ -235,8 +256,10 @@ private object GlassGlintGainmap {
             setGainmap(sdrGainmap(white, GLASS_HEADROOM))
         }
     }
-    val face = glint(horizontal = false)
-    val lens = glint(horizontal = true)
+    val face = glint(false, 230, 112, 54, 28)
+    val lens = glint(true, 230, 112, 54, 28)
+    val header = glint(false, 0, 6, 32, 58)
+    val headerEdge = glint(false, 230, 112, 22, 0)
     val slider = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply {
         eraseColor(Color.WHITE)
         setGainmap(sdrGainmap(white, SLIDER_HEADROOM))
@@ -255,9 +278,9 @@ internal fun Modifier.hdrSliderFill(lift: () -> Float = { 0f }): Modifier {
         val paint = Paint()
         onDrawWithContent {
             drawContent()
-            val opacity = 1f - lift().coerceIn(0f, 1f)
+            val opacity = hdr.slider.fraction * (1f - lift().coerceIn(0f, 1f))
             if (opacity > 0f) clipPath(outline) {
-                paint.alpha = (opacity * 156f).toInt()
+                paint.alpha = (opacity * 255f).roundToInt()
                 drawIntoCanvas {
                     if (it.nativeCanvas.isHardwareAccelerated) {
                         it.nativeCanvas.drawBitmap(GlassGlintGainmap.slider, null, bounds, paint)

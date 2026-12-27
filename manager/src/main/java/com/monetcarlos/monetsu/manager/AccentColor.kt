@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.ui.GlasmioTextField
 import io.github.neoruaa.glasmio.ui.GlasmioIconButton
 import androidx.compose.runtime.*
@@ -21,17 +22,25 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-internal object AccentPreference {
-    const val KEY = "accent_color_hex"
-    private val format = Regex("[0-9a-fA-F]{6}")
+internal enum class AccentPreference(val key: String) {
+    Interface("accent_color_hex"),
+    Tracks("track_color_hex");
+
+    companion object {
+        private val format = Regex("[0-9a-fA-F]{6}")
+        fun parse(value: String): Color? =
+            value.removePrefix("#").takeIf { it.matches(format) }
+                ?.toInt(16)?.let { Color(it or 0xff000000.toInt()) }
+    }
+
     private val preferences by lazy { MonetSUSettings.getPreferences() }
     private var stored by mutableStateOf<String?>(null)
-    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
-        if (key == KEY || key == null) stored = prefs.getString(KEY, null)
+    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, changed ->
+        if (changed == key || changed == null) stored = prefs.getString(key, null)
     }
     private val initialized by lazy {
         preferences.registerOnSharedPreferenceChangeListener(listener)
-        stored = preferences.getString(KEY, null)
+        stored = preferences.getString(key, null)
     }
 
     val hex: String?
@@ -40,15 +49,24 @@ internal object AccentPreference {
             return stored
         }
 
-    val color: Color? get() = hex?.let(::parse)
-
-    fun parse(value: String): Color? =
-        value.removePrefix("#").takeIf { it.matches(format) }
-            ?.toInt(16)?.let { Color(it or 0xff000000.toInt()) }
+    val color: Color? get() = hex?.let { parse(it) }
 
     fun set(value: String?) {
-        preferences.edit().putString(KEY, value).apply()
+        preferences.edit().putString(key, value).apply()
     }
+}
+
+@Composable
+internal fun trackColor(): Color = AccentPreference.Tracks.color ?: defaultTrackColor()
+
+@Composable
+private fun defaultTrackColor() =
+    if (GlasmioTheme.colors.isDark) Color(0xFF30D158) else Color(0xFF34C759)
+
+@Composable
+internal fun AccentSample(color: Color) {
+    Box(Modifier.size(20.dp).background(color, CircleShape)
+        .border(1.dp, ink().copy(alpha = .12f), CircleShape))
 }
 
 internal fun readableColor(color: Color, background: Color): Color {
@@ -72,8 +90,9 @@ private fun contrast(first: Color, second: Color): Float {
 private val swatches = listOf("#1668CD", "#00845D", "#8752CF", "#B63F70", "#AF521F")
 
 @Composable
-internal fun AccentColorOptions(close: () -> Unit) {
-    var input by rememberSaveable { mutableStateOf(AccentPreference.hex.orEmpty()) }
+internal fun AccentColorOptions(preference: AccentPreference, close: () -> Unit) {
+    val tracks = preference == AccentPreference.Tracks
+    var input by rememberSaveable(preference) { mutableStateOf(preference.hex.orEmpty()) }
     val custom = AccentPreference.parse(input)
     val hint = stringResource(R.string.ms_accent_hex_hint)
     Label(hint, 14, muted())
@@ -100,24 +119,23 @@ internal fun AccentColorOptions(close: () -> Unit) {
         GlasmioTextField(
             value = input, onValueChange = { input = it },
             modifier = Modifier.semantics { contentDescription = hint },
-            placeholder = "#1668CD",
+            placeholder = if (tracks) (if (GlasmioTheme.colors.isDark) "#30D158" else "#34C759") else "#1668CD",
             trailing = {
-                Box(Modifier.size(24.dp).background(custom ?: accent(), CircleShape)
-                    .border(1.dp, ink().copy(alpha = .15f), CircleShape))
+                AccentSample(custom ?: if (tracks) defaultTrackColor() else accent())
             },
         )
     }
     if (custom != null) {
         Action(stringResource(R.string.ms_accent_apply), Modifier.fillMaxWidth(), primary = true) {
-            AccentPreference.set("#" + input.removePrefix("#").uppercase())
+            preference.set("#" + input.removePrefix("#").uppercase())
             close()
         }
     } else if (input.isNotEmpty()) {
         Label(stringResource(R.string.ms_accent_invalid), 13, muted())
     }
-    if (AccentPreference.hex != null) {
+    if (preference.hex != null) {
         Action(stringResource(R.string.ms_accent_default), Modifier.fillMaxWidth()) {
-            AccentPreference.set(null)
+            preference.set(null)
             close()
         }
     }

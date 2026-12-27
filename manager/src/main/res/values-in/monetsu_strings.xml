@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">Sorotan HDR memerlukan layar yang kompatibel dan Android 14 atau lebih baru</string>
     <string name="ms_hdr_button_brightness">Kecerahan HDR tombol</string>
     <string name="ms_hdr_header_brightness">Kecerahan HDR bilah atas</string>
+    <string name="ms_hdr_header_edge_brightness">Kecerahan HDR tepi tombol atas</string>
+    <string name="ms_hdr_slider_brightness">Kecerahan HDR kenop putih</string>
     <string name="ms_hdr_dock_brightness">Kecerahan HDR bilah bawah</string>
     <string name="ms_hdr_reset">Atur ulang</string>
     <string name="ms_hdr_sliders">Penggeser HDR</string>
@@ -404,7 +406,7 @@
     <string name="ms_accessibility_authorization_hint">Mulai layanan ADB atau Root untuk mengelola akses aplikasi</string>
     <string name="ms_automation_choose_action">Pilih tindakan</string>
     <string name="ms_firewall_checking">Memeriksa akses jaringan…</string>
-    <string name="ms_settings_appearance_hint">Gunakan tema terang, gelap, atau ikuti sistem</string>
+    <string name="ms_settings_appearance_hint">Pilih tema, warna aksen, serta warna penggeser dan sakelar</string>
     <string name="ms_settings_app_icon_hint">Ubah ikon layar utama atau buat pintasan dengan foto</string>
     <string name="ms_settings_dock_tabs_hint">Pilih halaman yang muncul di bilah bawah</string>
     <string name="ms_settings_language_hint">Ubah bahasa antarmuka MonetSU</string>
@@ -454,6 +456,8 @@
     <string name="ms_clear_search">Hapus teks pencarian</string>
     <string name="ms_accent_color">Warna aksen</string>
     <string name="ms_accent_hint">Sesuaikan warna tombol, tautan, dan pilihan</string>
+    <string name="ms_track_color">Warna penggeser dan sakelar</string>
+    <string name="ms_track_color_hint">Atur warna bagian penggeser yang terisi dan sakelar yang aktif</string>
     <string name="ms_accent_hex_hint">Pilih warna atau masukkan kode heksadesimal enam digit</string>
     <string name="ms_accent_default">Pulihkan warna bawaan</string>
     <string name="ms_accent_apply">Terapkan warna</string>

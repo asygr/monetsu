@@ -42,7 +42,7 @@ import kotlinx.coroutines.withContext
 @Composable internal fun ink() = colorResource(R.color.ink)
 @Composable internal fun muted() = colorResource(R.color.muted)
 @Composable internal fun accent(): Color {
-    val custom = AccentPreference.color ?: return colorResource(R.color.link)
+    val custom = AccentPreference.Interface.color ?: return colorResource(R.color.link)
     val background = colorResource(R.color.soft)
     return remember(custom, background) { readableColor(custom, background) }
 }
@@ -57,7 +57,7 @@ internal val optionShape = RoundedRectangle(14.dp)
 @Composable
 internal fun MonetTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    val tint = if (AccentPreference.color != null) accent()
+    val tint = if (AccentPreference.Interface.color != null) accent()
         else if (dark) Color(0xFF0091FF) else Color(0xFF0088FF)
     val scheme = remember(dark, tint) { glasmioColorScheme(dark, tint) }
     val settings = rememberInterfaceSettings()
@@ -323,7 +323,7 @@ private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
     ButtonTone.Dismiss, ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
     ButtonTone.Primary -> {
-        val custom = AccentPreference.color
+        val custom = AccentPreference.Interface.color
         if (custom == null) colorResource(R.color.primary_button)
         else remember(custom) { readableColor(custom, Color.White) }
     }
@@ -379,7 +379,7 @@ internal fun Switch(value: Boolean, title: String, optimistic: Boolean = true, t
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.semantics { contentDescription = title },
-        onTintColor = if (AccentPreference.hex != null) GlasmioTheme.colors.accent else Color.Unspecified,
+        onTintColor = trackColor(),
         optimistic = optimistic,
         onCheckedChange = { next ->
             if (next != value) {

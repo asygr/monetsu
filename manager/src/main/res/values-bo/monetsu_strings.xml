@@ -204,6 +204,8 @@
     <string name="ms_hdr_unavailable">HDR འོད་མདངས་ལ་མཐུན་པའི་བརྙན་ཤེལ་དགོས་པ་དང་། Android 14 ཡང་ན་དེ་ལས་མང་བ་དགོས།</string>
     <string name="ms_hdr_button_brightness">མཐེབ་གཞོང་གི་ HDR གསལ་ཚད།</string>
     <string name="ms_hdr_header_brightness">སྟེང་བྱང་གི་ HDR གསལ་ཚད།</string>
+    <string name="ms_hdr_header_edge_brightness">སྟེང་གི་མཐེབ་གནོན་མཐའི་ HDR གསལ་ཚད།</string>
+    <string name="ms_hdr_slider_brightness">འདྲུད་རྡེའུ་དཀར་པོའི་ HDR གསལ་ཚད།</string>
     <string name="ms_hdr_dock_brightness">མཐིལ་བྱང་གི་ HDR གསལ་ཚད།</string>
     <string name="ms_hdr_reset">སླར་སྒྲིག</string>
     <string name="ms_hdr_sliders">HDR འདྲེད་རྡེབ།</string>
@@ -404,7 +406,7 @@
     <string name="ms_accessibility_authorization_hint">མཉེན་ཆས་འཛུལ་སྤྱོད་དོ་དམ་བྱེད་པར་ADB ཡང་ན་ Root འགོ་བཙུགས།</string>
     <string name="ms_automation_choose_action">བྱ་བ་འདེམས།</string>
     <string name="ms_firewall_checking">དྲ་རྒྱའི་འཛུལ་སྤྱོད་ཞིབ་བཤེར་བྱེད་བཞིན་ཡོད།</string>
-    <string name="ms_settings_appearance_hint">འོད་མུན་ནག་ཡང་ན་མ་ལག་གི་རྣམ་པ་བེད་སྤྱོད་བྱེད།</string>
+    <string name="ms_settings_appearance_hint">འཆར་སྣང་དང་མངོན་གསལ་གྱི་ཁ་དོག འདྲུད་ཐིག་དང་ཁ་འབྱེད་སྒོ་རྒྱག་གི་ཁ་དོག་འདེམས།</string>
     <string name="ms_settings_app_icon_hint">གཙོ་སྒྲོམ་གྱི་རི་མོ་བརྗེ་སྒྱུར་བྱེད་པའམ་ཡང་ན་པར་རིས་ཡོད་པའི་མགྱོགས་ཐབས་བཟོས།</string>
     <string name="ms_settings_dock_tabs_hint">གཤམ་གྱི་ཕྲ་རིང་ནང་ཤོག་ངོས་གང་ཞིག་འཆར་མིན་འདེམས།</string>
     <string name="ms_settings_language_hint">MonetSU ནང་བེད་སྤྱོད་བྱེད་པའི་སྐད་ཡིག་བསྒྱུར་དགོས།</string>
@@ -454,6 +456,8 @@
     <string name="ms_clear_search">འཚོལ་ཚིག་བསུབ།</string>
     <string name="ms_accent_color">མངོན་གསལ་གྱི་ཁ་དོག</string>
     <string name="ms_accent_hint">མཐེབ་དང་། སྦྲེལ་ཐག འདེམས་ཟིན་པའི་རྣམ་གྲངས་ཀྱི་ཁ་དོག་སྒྲིག</string>
+    <string name="ms_track_color">འདྲུད་ཐིག་དང་ཁ་འབྱེད་སྒོ་རྒྱག་གི་ཁ་དོག</string>
+    <string name="ms_track_color_hint">འདྲུད་ཐིག་གི་བཀང་ཟིན་པའི་ཆ་དང་ཁ་ཕྱེ་བའི་སྐབས་ཀྱི་ཁ་དོག་འདེམས།</string>
     <string name="ms_accent_hex_hint">ཁ་དོག་ཅིག་འདེམས་པའམ་གནས་དྲུག་གི་ HEX ཨང་བྲིས།</string>
     <string name="ms_accent_default">སྔོན་སྒྲིག་ཁ་དོག་སླར་གསོ།</string>
     <string name="ms_accent_apply">ཁ་དོག་སྤྱོད།</string>
