@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.compose.foundation.background
-import io.github.neoruaa.glasmio.ui.GlasmioButton
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
@@ -84,10 +83,10 @@ class RuntimeLogsActivity : LogExportActivity() {
         retention = Diagnostics.retention()
         showSubpage {
             ScrollViewport(header = {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                SearchHeader(
+                    query, { query = it.take(256) },
+                    modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
+                    placeholder = R.string.ms_console_search, searchable = tab != Tab.SAVED,
                 ) {
                     PageBackButton(::returnToParent)
                     Label(stringResource(R.string.ms_console_title), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -107,9 +106,6 @@ class RuntimeLogsActivity : LogExportActivity() {
                         }
                     }
                     if (tab != Tab.SAVED) {
-                        item {
-                            AppSearchField(query, R.string.ms_console_search) { query = it.take(256) }
-                        }
                         item {
                             Row(
                                 Modifier.fillMaxWidth(),
@@ -337,12 +333,12 @@ class RuntimeLogsActivity : LogExportActivity() {
     @Composable
     private fun FilterCell(title: String, value: String, active: Boolean, modifier: Modifier, select: () -> Unit) {
         val height = with(LocalDensity.current) { 51.sp.toDp() }.coerceAtLeast(56.dp)
-        GlasmioButton(onClick = select, modifier = modifier.height(height), size = GlasmioButtonSize.Small) {
+        MonetButton(onClick = select, modifier = modifier.height(height), size = GlasmioButtonSize.Small) {
             Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Label(title, 11, muted(), lines = 1)
-                Label(value, 13, if (active) accent() else ink(), FontWeight.Medium, lines = 2)
+                Label(value, 13, if (active) accent() else ink(), FontWeight.SemiBold, lines = 2)
             }
-            Glyph("chevron_down", muted(), 12)
+            Glyph("chevron_down", if (active) accent() else muted(), 12)
         }
     }
 
@@ -362,7 +358,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                 showClearConfirmation = true
             },
         )
-        val style = TextStyle(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
+        val style = TextStyle(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center)
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
@@ -381,10 +377,11 @@ class RuntimeLogsActivity : LogExportActivity() {
                 actions.chunked(columns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
                         row.forEach { action ->
-                            val color = if (action.danger) Color(0xFFD63C35) else accent()
-                            GlasmioButton(
+                            val tone = if (action.danger) ButtonTone.Destructive else ButtonTone.Neutral
+                            val color = if (action.enabled) tone.labelColor() else muted()
+                            MonetButton(
                                 onClick = action.click, modifier = Modifier.weight(1f).height(height),
-                                enabled = action.enabled, destructive = action.danger, size = GlasmioButtonSize.Small,
+                                enabled = action.enabled, tone = tone, size = GlasmioButtonSize.Small,
                             ) {
                                 BasicText(action.title, style = style.copy(color = color.copy(
                                     alpha = if (action.enabled) 1f else .45f)))

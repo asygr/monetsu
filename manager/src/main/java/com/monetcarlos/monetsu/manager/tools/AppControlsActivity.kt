@@ -90,9 +90,12 @@ class AppControlsActivity : SubpageActivity() {
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item {
-                        PageBackButton(::back)
-                        Spacer(Modifier.height(12.dp))
                         val detail = app?.takeUnless { firewall }
+                        SearchHeader(query, { query = it }, searchable = detail == null) {
+                            PageBackButton(::back)
+                            Spacer(Modifier.weight(1f))
+                        }
+                        Spacer(Modifier.height(12.dp))
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -113,9 +116,6 @@ class AppControlsActivity : SubpageActivity() {
                                     identity.run { enableFirewall() }
                                 }
                             }
-                        }
-                        item {
-                            AppSearchField(query) { query = it }
                         }
                         item {
                             SegmentedOptions(AppScope.entries, scope, { stringResource(it.label) }) { scope = it }

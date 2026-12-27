@@ -122,8 +122,9 @@ class AccessibilityManagerActivity : SubpageActivity() {
                 Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
                     openAccessibilitySettings()
                 }
-                AppSearchField(query, placeholder = R.string.ms_accessibility_search) { query = it }
-                Label(stringResource(R.string.ms_accessibility_count, visible.size), 18)
+                SearchHeader(query, { query = it }, placeholder = R.string.ms_accessibility_search) {
+                    Label(stringResource(R.string.ms_accessibility_count, visible.size), 18, modifier = Modifier.weight(1f))
+                }
                 if (services.isEmpty()) Label(stringResource(R.string.ms_accessibility_empty), 15, muted())
                 else if (visible.isEmpty()) Label(stringResource(R.string.ms_accessibility_search_empty), 15, muted())
                 if (visible.isNotEmpty()) Block {
@@ -158,7 +159,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                             }
                             if (service.granted && readableGrantState) {
                                 val lockLabel = stringResource(if (selected) R.string.ms_access_watch_unlock else R.string.ms_access_watch_lock, service.name)
-                                PageHeaderIconButton(lockLabel, if (selected) "lock" else "unlock", color = if (selected) accent() else muted(), onClick = {
+                                PageHeaderIconButton(lockLabel, if (selected) "lock" else "unlock", onClick = {
                                     if (selected) {
                                         if (!AccessibilityWatch.unlock(key))
                                             Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()

@@ -15,6 +15,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -84,15 +85,17 @@ internal fun GlassDiffusionSetting() {
     // Keep the slider node mounted as it crosses a detent. Publish the localized
     // tick description on the stable outer semantics node instead of swapping titles.
     val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
-    val percentLabel = "${(preview * 100).roundToInt()}%"
-    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    val percentLabel by remember(glass) { derivedStateOf { "${(preview * 100).roundToInt()}%" } }
+    Column(Modifier.fillMaxWidth().graphicsLayer().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Label(title, 17, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            Label(percentLabel, 14, muted())
+            Box(Modifier.widthIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
+                Label(percentLabel, 14, muted())
+            }
         }
         GlasmioSlider(
-            value = preview,
-            onValueChange = { preview = if (it in 0.48f..0.52f) .5f else it },
+            value = glass.resolvedGlassDiffusion,
+            onValueChange = { preview = it },
             onValueChangeFinished = {
                 // Keep pointer updates local. Apply the new material once, on release.
                 val percent = (preview * 100).roundToInt()

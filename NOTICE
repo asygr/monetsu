@@ -17,6 +17,7 @@ Glasmio v0.1.7, Copyright 2026 NEORUAA and contributors, Apache License 2.0.
 https://github.com/NEORUAA/Glasmio, revision 43e47b599e5d5765185e427be29cb29784381142.
 MonetSU builds Glasmio core, glass and selected UI components from the pinned
 Apache-2.0 source artifacts. Changes include Compose compatibility, controlled
-switches, fixed alert content and a MonetSU icon adapter.
+switches, fixed alert content, button and lens overlays, HDR highlights,
+slider rendering adjustments and a MonetSU icon adapter.
 No Glasmio demo artwork, Apple fonts, SF Symbols geometry, or icons are included.
 Existing Kyant and AndroidX notices remain applicable.

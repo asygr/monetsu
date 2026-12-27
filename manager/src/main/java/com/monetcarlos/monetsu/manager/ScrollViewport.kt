@@ -44,7 +44,7 @@ internal fun ScrollViewport(
             .windowInsetsPadding(safeDrawing.only(WindowInsetsSides.Horizontal))
             .imePadding()
     ) {
-        Box(Modifier.matchParentSize().layerBackdrop(backdrop).background(scene)) {
+        Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true).background(scene)) {
             content(topPadding, bottom + if (dockVisible) 116.dp else 18.dp)
         }
         Box(

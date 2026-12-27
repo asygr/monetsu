@@ -15,6 +15,7 @@ import android.graphics.Shader
 import android.os.Build
 import android.view.Display
 import androidx.annotation.RequiresApi
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -34,8 +35,9 @@ import java.util.WeakHashMap
 import java.util.function.Consumer
 import kotlin.math.ceil
 
-private const val GLASS_HEADROOM = 1.6f
-private const val DARK_GLASS_HEADROOM = 1.3f
+private const val GLASS_HEADROOM = 2f
+private const val OPTION_HEADROOM = 1.55f
+private const val DARK_GLASS_HEADROOM = 1.45f
 private const val DARK_GLINT_OPACITY = .68f
 internal val LocalGlassHdr = staticCompositionLocalOf<GlassHdr?> { null }
 
@@ -96,6 +98,7 @@ class GlassHdr(private val activity: Activity) {
         if (Build.VERSION.SDK_INT >= 35) {
             val requested = when {
                 !useHdr -> 0f
+                !glassEnabled -> OPTION_HEADROOM
                 darkMode.value -> DARK_GLASS_HEADROOM
                 else -> GLASS_HEADROOM
             }
@@ -126,21 +129,18 @@ class GlassHdr(private val activity: Activity) {
     }
 }
 
-internal fun Modifier.hdrGlassHighlight(
-    hdr: GlassHdr?,
-    intensity: Float = 1f,
-    foreground: Boolean = false,
-    dragProgress: (() -> Float)? = null,
-): Modifier {
-    if (hdr == null || Build.VERSION.SDK_INT < 34) return this
+/** Draw inside the actual transformed surface, including the moving navigation lens. */
+@Composable
+internal fun Modifier.monetGlassHighlight(dragProgress: (() -> Float)? = null): Modifier {
+    val hdr = LocalGlassHdr.current ?: return this
+    if (Build.VERSION.SDK_INT < 34) return this
     return drawWithCache {
-        if (!hdr.canDraw || size.minDimension <= 3.dp.toPx()) return@drawWithCache onDrawBehind {}
+        if (!hdr.canDraw || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}
         val glint = glassGlint(dragProgress != null).asImageBitmap()
         onDrawWithContent {
-            if (foreground) drawContent()
-            val alpha = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
-            if (alpha > 0f) drawImage(glint, alpha = alpha * intensity * hdr.glintOpacity)
-            if (!foreground) drawContent()
+            drawContent()
+            val amount = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
+            if (amount > 0f) drawImage(glint, alpha = amount * hdr.glintOpacity)
         }
     }
 }
@@ -148,24 +148,28 @@ internal fun Modifier.hdrGlassHighlight(
 @RequiresApi(34)
 private fun CacheDrawScope.glassGlint(refracted: Boolean): Bitmap {
     val bitmap = Bitmap.createBitmap(ceil(size.width).toInt(), ceil(size.height).toInt(), Bitmap.Config.ARGB_8888)
-    val inset = if (refracted) 1.35.dp.toPx() else .55.dp.toPx()
-    val outline = com.kyant.shapes.Capsule().createOutline(Size(size.width - 2 * inset, size.height - 2 * inset), layoutDirection, this)
-    val rim = Path().apply { addOutline(outline) }.asAndroidPath().apply { offset(inset, inset) }
-
-    val clear = Color.TRANSPARENT
-    val bright = if (refracted) 0xAAFFFFFF.toInt() else 0x91FFFFFF.toInt()
+    val canvas = Canvas(bitmap)
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        strokeWidth = if (refracted) 1.15.dp.toPx() else .65.dp.toPx()
-        shader = if (refracted) {
-            LinearGradient(0f, 0f, size.width, 0f,
-                intArrayOf(bright, clear, clear, bright), floatArrayOf(0f, .21f, .79f, 1f), Shader.TileMode.CLAMP)
-        } else {
-            LinearGradient(0f, 0f, 0f, size.height,
-                intArrayOf(bright, clear, clear, bright), floatArrayOf(0f, .26f, .74f, 1f), Shader.TileMode.CLAMP)
-        }
+        // Fade to transparent white to avoid a dark interpolation fringe on the sides.
+        val ramp = intArrayOf(Color.WHITE, 0x00FFFFFF, 0x00FFFFFF, Color.WHITE)
+        val stops = floatArrayOf(0f, .32f, .68f, 1f)
+        shader = if (refracted) LinearGradient(0f, 0f, size.width, 0f, ramp, stops, Shader.TileMode.CLAMP)
+            else LinearGradient(0f, 0f, 0f, size.height, ramp, stops, Shader.TileMode.CLAMP)
     }
-    Canvas(bitmap).drawPath(rim, paint)
+    // Overlap a broad, feathered reflection with a narrow core instead of outlining the edge.
+    fun reflection(width: Float, opacity: Int) {
+        paint.strokeWidth = width.dp.toPx()
+        paint.alpha = opacity
+        val inset = .28.dp.toPx() + paint.strokeWidth / 2
+        val outline = com.kyant.shapes.Capsule().createOutline(
+            Size(size.width - 2 * inset, size.height - 2 * inset), layoutDirection, this)
+        val rim = Path().apply { addOutline(outline) }.asAndroidPath().apply { offset(inset, inset) }
+        canvas.drawPath(rim, paint)
+    }
+    reflection(3.6f, 32)
+    reflection(2.1f, 61)
+    reflection(if (refracted) 1.35f else .96f, if (refracted) 214 else 166)
     bitmap.setGainmap(GlassGlintGainmap.value)
     return bitmap
 }
@@ -180,7 +184,7 @@ private object GlassGlintGainmap {
 internal fun Modifier.hdrOptionFill(hdr: GlassHdr?): Modifier = drawWithCache {
     if (Build.VERSION.SDK_INT < 34 || hdr?.canDrawOptions != true) return@drawWithCache onDrawBehind {}
     val bounds = Rect(0, 0, ceil(size.width).toInt(), ceil(size.height).toInt())
-    val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 86 }
+    val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 160 }
     onDrawBehind {
         drawIntoCanvas { canvas ->
             if (canvas.nativeCanvas.isHardwareAccelerated) HdrOptionFill.draw(canvas.nativeCanvas, bounds, paint)
@@ -195,11 +199,11 @@ internal object HdrOptionFill {
         val gain = Bitmap.createBitmap(1, height, Bitmap.Config.ARGB_8888)
         for (y in 0 until height) {
             val fraction = y.toFloat() / (height - 1)
-            val fade = (1f - fraction / .38f).coerceAtLeast(0f)
-            val gray = (50f + 185f * fade * fade).toInt()
+            val fade = 1f - fraction
+            val gray = (56f + 199f * fade * fade).toInt()
             gain.setPixel(0, y, Color.rgb(gray, gray, gray))
         }
-        setGainmap(sdrGainmap(gain, 1.20f))
+        setGainmap(sdrGainmap(gain, OPTION_HEADROOM))
     }
 
     fun draw(canvas: Canvas, bounds: Rect, paint: Paint) {
@@ -215,5 +219,5 @@ private fun sdrGainmap(gain: Bitmap, ratio: Float) = Gainmap(gain).apply {
     setEpsilonSdr(0f, 0f, 0f)
     setEpsilonHdr(0f, 0f, 0f)
     setMinDisplayRatioForHdrTransition(1f)
-    setDisplayRatioForFullHdr(GLASS_HEADROOM)
+    setDisplayRatioForFullHdr(ratio)
 }

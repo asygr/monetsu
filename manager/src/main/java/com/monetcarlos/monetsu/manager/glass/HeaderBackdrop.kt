@@ -38,7 +38,11 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
         }
     }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        return tinted.drawPlainBackdrop(backdrop, { RectangleShape }, effects = { progressiveBlur(bottom) })
+        // Sample only the blur at reduced resolution. The tint ramp, controls and
+        // text stay at display resolution while the slider or lists are moving.
+        return tinted.drawPlainBackdrop(backdrop, { RectangleShape },
+            effects = { progressiveBlur(bottom) },
+            samplingScale = { _, density -> (1.25f / density.density).coerceIn(.5f, 1f) })
     }
     val mask = if (bottom) Brush.verticalGradient(0f to Color.Transparent, .70f to Color.Black)
         else Brush.verticalGradient(.30f to Color.Black, 1f to Color.Transparent)

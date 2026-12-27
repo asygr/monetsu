@@ -29,7 +29,6 @@ import androidx.compose.foundation.shape.*
 import androidx.compose.foundation.selection.toggleable
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
-import io.github.neoruaa.glasmio.ui.GlasmioButton
 import io.github.neoruaa.glasmio.ui.GlasmioTextField
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 import io.github.neoruaa.glasmio.ui.glasmioGroupedListBackground
@@ -289,6 +288,7 @@ class MainActivity : LocalizedActivity() {
     private var clientLoadError by mutableStateOf<Int?>(null)
     private var loadingClients by mutableStateOf(false)
     private var query by mutableStateOf("")
+    private var settingsQuery by mutableStateOf("")
     private var appScope by mutableStateOf(AppScope.SUPPORTED)
     private var appFilter by mutableStateOf(AppFilter.ALL)
     private var selection by mutableStateOf<Set<Int>?>(null)
@@ -618,26 +618,27 @@ class MainActivity : LocalizedActivity() {
                             verticalArrangement = Arrangement.spacedBy(15.dp)
                         ) {
                             item {
-                                Row(Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 3.dp),
-                                    verticalAlignment = Alignment.CenterVertically) {
+                                SearchHeader(
+                                    query = if (page == 2) settingsQuery else query,
+                                    onQueryChange = { if (page == 2) settingsQuery = it else query = it },
+                                    modifier = Modifier.padding(start = 4.dp, bottom = 3.dp),
+                                    placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
+                                    searchable = page == 2 || (page == 1 && service != null),
+                                ) {
                                     Label(stringResource(titles[page]),
                                         34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                                     if (page == 1) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
-                                            if (service != null) {
-                                                val selecting = selection != null
-                                                PageHeaderIconButton(
-                                                    label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
-                                                    icon = if (selecting) "close" else "filter",
-                                                    color = if (selecting) accent() else ink(),
-                                                    onClick = {
-                                                        if (selection != null) selection = null
-                                                        else if (!updatingPermissions) selection = emptySet()
-                                                    },
-                                                )
+                                        if (service != null) {
+                                            val selecting = selection != null
+                                            PageHeaderIconButton(
+                                                label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
+                                                icon = if (selecting) "close" else "filter",
+                                            ) {
+                                                if (selection != null) selection = null
+                                                else if (!updatingPermissions) selection = emptySet()
                                             }
-                                            RefreshIconButton(::reload)
                                         }
+                                        RefreshIconButton(::reload)
                                     }
                                 }
                             }
@@ -1075,9 +1076,6 @@ class MainActivity : LocalizedActivity() {
             }
             return
         }
-        item {
-            AppSearchField(query) { query = it }
-        }
         item { AppScopeSelector() }
         val scoped = clients.filter(appScope::includes)
         val list = scoped.filter {
@@ -1096,9 +1094,9 @@ class MainActivity : LocalizedActivity() {
                 } else {
                     val summary = clientLoadError?.let { stringResource(it) }
                         ?: stringResource(R.string.ms_authorization_summary, scoped.count { it.hasActiveAccess }, scoped.size)
-                    GlasmioButton(onClick = ::reload, modifier = Modifier.weight(1f, fill = false),
+                    MonetButton(onClick = ::reload, modifier = Modifier.weight(1f, fill = false),
                         size = GlasmioButtonSize.Medium) {
-                        Label(summary, 14, muted(), lines = 2)
+                        Label(summary, 14, ink(), FontWeight.Medium, lines = 2)
                     }
                 }
                 AppStatusFilterButton()
@@ -1171,7 +1169,7 @@ class MainActivity : LocalizedActivity() {
                 if (!c.supportsAuthorization) {
                     if (selected == null) {
                         val color = if (updatingPermissions) muted() else accent()
-                        GlasmioButton(
+                        MonetButton(
                             onClick = { setAppAccess(c, true) },
                             enabled = !updatingPermissions,
                             modifier = Modifier.widthIn(max = 136.dp),
@@ -1530,7 +1528,6 @@ class MainActivity : LocalizedActivity() {
         var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
         var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
 
-        var query by remember { mutableStateOf("") }
         val currentCacheLabel = cacheSizeLabel()
         val groups = mutableListOf<SettingsSearchGroup>()
         fun group(standalone: Boolean = false, build: MutableList<SettingsSearchEntry>.() -> Unit) {
@@ -1543,7 +1540,7 @@ class MainActivity : LocalizedActivity() {
         ) {
             add(SettingsSearchEntry(labels.first(), labels.map { getString(it) } + extra, content))
         }
-        val terms = query.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val terms = settingsQuery.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         group {
             setting(R.string.ms_shake_guide, R.string.ms_shake_guide_hint) {
                 PreferenceFlag(SHAKE_GUIDE_KEY, false, R.string.ms_shake_guide, R.string.ms_shake_guide_hint)
@@ -1929,7 +1926,6 @@ class MainActivity : LocalizedActivity() {
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            AppSearchField(query, R.string.ms_settings_search) { query = it }
             var hasResults = false
             groups.forEach { group ->
                 val visible = group.entries.filter { entry ->

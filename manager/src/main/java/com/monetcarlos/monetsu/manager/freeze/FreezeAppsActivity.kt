@@ -138,9 +138,9 @@ class FreezeAppsActivity : SubpageActivity() {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SearchHeader(search, { search = it; selected = emptySet() },
+                            searchable = liveBinder != null && error == null) {
                             PageBackButton(::returnToParent)
-                            Spacer(Modifier.width(14.dp))
                             Label(stringResource(R.string.ms_freeze_apps), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                             if (liveBinder != null && !working) {
                                 RefreshIconButton { if (!loading) refresh++ }
@@ -150,12 +150,6 @@ class FreezeAppsActivity : SubpageActivity() {
                     if (liveBinder == null || error != null) {
                         item { Label(stringResource(if (liveBinder == null) R.string.ms_stopped else checkNotNull(error)), 15, muted()) }
                     } else {
-                        item {
-                            AppSearchField(search) {
-                                search = it
-                                selected = emptySet()
-                            }
-                        }
                         item {
                             SegmentedOptions(Scope.entries, scope, { stringResource(it.label) }) { option ->
                                 if (option != scope) {

@@ -77,7 +77,7 @@ internal fun MonetScreen(content: @Composable () -> Unit) = MonetTheme {
             collapsed = stringResource(R.string.ms_details),
         ),
     ) {
-        Box(Modifier.fillMaxSize()) {
+        LiftedControlHost(Modifier.fillMaxSize()) {
             content()
             if (LocalInterfaceSettings.current.fps) FrameCounter()
         }
@@ -163,12 +163,13 @@ internal fun <T> FilterOptions(
         horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
         options.forEach { option ->
             val active = option == selected
-            GlasmioButton(
+            MonetButton(
                 onClick = { onSelect(option) },
                 modifier = Modifier.semantics { this.selected = active },
-                emphasis = if (active) GlassEmphasis.Prominent else GlassEmphasis.Regular,
                 size = GlasmioButtonSize.Medium,
-            ) { Label(label(option), 14, if (active) Color.White else ink(), lines = 1) }
+            ) {
+                Label(label(option), 14, if (active) accent() else ink(), FontWeight.SemiBold, lines = 1)
+            }
         }
     }
 }
@@ -192,16 +193,15 @@ internal fun <T> SegmentedOptions(
 
 @Composable
 internal fun StatusFilterButton(label: String, active: Boolean, description: String? = null, onClick: () -> Unit) {
-    val color = if (active) Color.White else ink()
-    GlasmioButton(
+    val color = if (active) accent() else ink()
+    MonetButton(
         onClick = onClick,
         modifier = Modifier.widthIn(max = 160.dp).semantics {
             if (description != null) contentDescription = description
         },
-        emphasis = if (active) GlassEmphasis.Prominent else GlassEmphasis.Regular,
         size = GlasmioButtonSize.Medium,
     ) {
-        Label(label, 13, color, FontWeight.Medium, Modifier.weight(1f, fill = false), lines = 2)
+        Label(label, 13, color, FontWeight.SemiBold, Modifier.weight(1f, fill = false), lines = 2)
         Glyph("chevron_down", color, 14)
     }
 }
@@ -240,30 +240,50 @@ internal fun Line(
     )
 }
 
+internal enum class ButtonTone { Glass, Neutral, Primary, Destructive }
+
+@Composable
+internal fun ButtonTone.labelColor() = when (this) {
+    ButtonTone.Primary -> Color.White
+    ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
+    else -> ink()
+}
+
+/** Use Glasmio's alert gray over the panel itself, retaining the normal button press motion. */
+@Composable
+internal fun MonetButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    tone: ButtonTone = ButtonTone.Glass,
+    size: GlasmioButtonSize? = null,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val tinted = tone == ButtonTone.Neutral || tone == ButtonTone.Destructive
+    val fill = if (tinted) {
+        val gray = if (GlasmioTheme.colors.isDark) Color(0x52787880) else Color(0x28787880)
+        val tint = gray.copy(alpha = gray.alpha * if (LocalDialogContent.current) 1.35f else 1f)
+        if (LocalGlassAppearance.current.reduceTransparency) tint.compositeOver(paper()) else tint
+    } else null
+    GlasmioButton(
+        onClick = onClick, modifier = modifier, enabled = enabled, size = size,
+        emphasis = if (tone == ButtonTone.Primary) GlassEmphasis.Prominent else GlassEmphasis.Regular,
+        navigationSurfaceColor = fill, navigationSurfaceAlphaMultiplier = if (tinted) 1f else 1.25f,
+        sampleBackdrop = !tinted, destructive = tone == ButtonTone.Destructive, content = content,
+    )
+}
+
 @Composable internal fun Action(text: String, modifier: Modifier = Modifier, primary: Boolean = false,
     danger: Boolean = false, click: () -> Unit) {
-    if (LocalDialogContent.current) {
-        val role = when {
-            danger -> GlasmioAlertButtonRole.Destructive
-            primary -> GlasmioAlertButtonRole.Default
-            else -> GlasmioAlertButtonRole.Cancel
-        }
-        GlasmioAlertButton(text, click, modifier, role) {
-            val color = when {
-                danger -> GlasmioTheme.colors.destructive
-                primary -> Color.White
-                else -> GlasmioTheme.colors.content
-            }
-            Label(text, 16, color, FontWeight.SemiBold, lines = 2)
-        }
-    } else {
-        GlasmioButton(
-            onClick = click, modifier = modifier.hdrGlassHighlight(LocalGlassHdr.current),
-            emphasis = if (primary || danger) GlassEmphasis.Prominent else GlassEmphasis.Regular,
-            destructive = danger,
-        ) {
-            Label(text, 16, if (primary || danger) Color.White else accent(), FontWeight.SemiBold, lines = 2)
-        }
+    val tone = when {
+        danger -> ButtonTone.Destructive
+        primary && !LocalDialogContent.current -> ButtonTone.Primary
+        else -> ButtonTone.Neutral
+    }
+    MonetButton(onClick = click, modifier = modifier, tone = tone) {
+        BasicText(text, style = TextStyle(color = tone.labelColor(), fontSize = 16.sp, lineHeight = 20.sp,
+            textAlign = TextAlign.Center, fontWeight = if (primary || danger) FontWeight.SemiBold else FontWeight.Medium),
+            maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -300,14 +320,14 @@ internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
         onExpand = scroll::expand,
         compactProgress = scroll.compactProgress,
         compactSize = CompactBottomControlSize,
-        modifier = modifier.hdrGlassHighlight(LocalGlassHdr.current),
+        modifier = modifier,
         backdrop = back,
     )
 }
 
 @Composable
 internal fun PageBackButton(back: () -> Unit) {
-    PageHeaderIconButton(stringResource(R.string.ms_back), "back", back, hdrForeground = true)
+    PageHeaderIconButton(stringResource(R.string.ms_back), "back", back)
 }
 
 @Composable
@@ -316,14 +336,12 @@ internal fun RefreshIconButton(onClick: () -> Unit) {
 }
 
 @Composable
-internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit,
-    hdrForeground: Boolean = false, color: Color = ink()) {
+internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit) {
     GlasmioIconButton(
         onClick = onClick,
-        modifier = Modifier.semantics { contentDescription = label }
-            .hdrGlassHighlight(LocalGlassHdr.current, foreground = hdrForeground),
+        modifier = Modifier.semantics { contentDescription = label },
         nativeNavigationFlex = true,
-    ) { Glyph(icon, color) }
+    ) { Glyph(icon, ink()) }
 }
 
 @Composable

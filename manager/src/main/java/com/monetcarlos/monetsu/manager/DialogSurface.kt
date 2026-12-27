@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.kyant.capsule.ContinuousRoundedRectangle
+import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 
 internal const val DIALOG_DIM = .32f
@@ -67,8 +68,10 @@ internal fun GlassDialogPanel(
     }
     MonetTheme {
         CompositionLocalProvider(LocalDialogContent provides true) {
-            GlasmioAlertSurface(modifier.widthIn(max = 300.dp).fillMaxWidth(), title = "",
-                dimAmount = DIALOG_DIM, content = content)
+            LiftedControlHost {
+                GlasmioAlertSurface(modifier.widthIn(max = 300.dp).fillMaxWidth(), title = "",
+                    dimAmount = DIALOG_DIM, content = content)
+            }
         }
     }
 }
