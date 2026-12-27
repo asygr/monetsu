@@ -53,7 +53,7 @@ import kotlinx.coroutines.withContext
 @Composable internal fun canvasColor() = colorResource(R.color.page)
 internal val ControlGap = 10.dp
 // Match GlasmioOptionRow for custom content inside grouped cards.
-internal val ListRowInset = 20.dp
+internal val ListRowInset: Dp get() = if (useGlassCompatibility) 16.dp else 20.dp
 internal val cardShape = RoundedRectangle(26.dp)
 internal val optionShape = RoundedRectangle(14.dp)
 
@@ -134,7 +134,7 @@ internal fun AppListProgress(modifier: Modifier = Modifier, @StringRes message: 
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         GlasmioProgressIndicator(color = muted(), size = 20.dp)
-        Label(stringResource(message), 14, muted())
+        Description(stringResource(message))
     }
 }
 
@@ -180,6 +180,7 @@ private fun groupAndActionFill(): Color {
 }
 
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    if (useGlassCompatibility) return ClassicBlock(modifier, content)
     val dialog = LocalDialogContent.current
     val colors = GlasmioTheme.colors
     val fill = if (dialog) groupAndActionFill() else colors.elevatedBackground
@@ -204,11 +205,17 @@ private fun groupAndActionFill(): Color {
 
 /** Group descriptions share the content inset of the rows and separators. */
 @Composable
-internal fun OptionNote(text: String, size: Int = 14) {
-    Label(text, size, muted(), modifier = Modifier.fillMaxWidth().padding(horizontal = ListRowInset))
+internal fun Description(
+    text: String, modifier: Modifier = Modifier, color: Color = muted(), lines: Int = Int.MAX_VALUE,
+) = Label(text, 14, color, modifier = modifier, lines = lines)
+
+@Composable
+internal fun OptionNote(text: String) {
+    Description(text, Modifier.fillMaxWidth().padding(horizontal = ListRowInset))
 }
 
 @Composable internal fun Rule() {
+    if (useGlassCompatibility) return ClassicRule()
     Box(Modifier.fillMaxWidth().height(1.dp)
         .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = ListRowInset))
 }
@@ -238,6 +245,7 @@ internal fun <T> FilterOptions(
 internal fun <T> SegmentedOptions(
     options: List<T>, selection: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
+    if (useGlassCompatibility) return ClassicSegmentedOptions(options, selection, label, onSelect)
     if (options.isEmpty()) return
     val labels = options.map { it to label(it) }
     GlasmioSegmentedControl(
@@ -254,11 +262,13 @@ internal fun <T> SegmentedOptions(
 /** Share one header material and contact contour without changing the filter hit targets. */
 @Composable
 internal fun GlassFilterRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    if (useGlassCompatibility) return Row(modifier, Arrangement.spacedBy(ControlGap), Alignment.CenterVertically, content)
     GlasmioToolbarContactRow(modifier, horizontalArrangement = Arrangement.spacedBy(ControlGap), content = content)
 }
 
 @Composable
 internal fun StatusFilterButton(label: String, active: Boolean, description: String? = null, onClick: () -> Unit) {
+    if (useGlassCompatibility) return ClassicStatusFilterButton(label, active, description, onClick)
     val color = if (active) accent() else ink()
     MonetButton(
         onClick = onClick,
@@ -276,6 +286,7 @@ internal fun StatusFilterButton(label: String, active: Boolean, description: Str
 internal fun <T> ChoiceOptions(
     options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
+    if (useGlassCompatibility) return ClassicChoiceOptions(options, selected, label, onSelect)
     Block(Modifier.selectableGroup()) {
         options.forEachIndexed { index, option ->
             val active = option == selected
@@ -294,9 +305,10 @@ internal fun Line(
     title: String, detail: String = "", leading: (@Composable () -> Unit)? = null,
     value: String? = null, trailing: (@Composable () -> Unit)? = null, click: (() -> Unit)? = null,
 ) {
+    if (useGlassCompatibility) return ClassicLine(title, detail, leading, value, trailing, click)
     val secondary: (@Composable () -> Unit)? = if (detail.isBlank() && value.isNullOrBlank()) null else {
         {
-            if (detail.isNotBlank()) GlasmioListRowText(detail, Modifier.fillMaxWidth(), secondary = true, maxLines = Int.MAX_VALUE)
+            if (detail.isNotBlank()) Description(detail, Modifier.fillMaxWidth())
             if (!value.isNullOrBlank()) Label(value, 12, accent(), modifier = Modifier.padding(top = 3.dp))
         }
     }
@@ -345,7 +357,8 @@ private fun inputFill(): Color {
 internal fun InputFrame(content: @Composable () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val dark = GlasmioTheme.colors.isDark
-    val fill = inputFill()
+    val inputShape = if (useGlassCompatibility) RoundedRectangle(12.dp) else inputShape
+    val fill = if (useGlassCompatibility) colorResource(R.color.soft) else inputFill()
     val outline = if (focused) accent() else if (dark) Color(0x30FFFFFF) else Color(0x20343440)
     // Keep the resting stroke one physical pixel thick even on high-density screens.
     Box(Modifier.fillMaxWidth().background(fill, inputShape)
@@ -364,14 +377,15 @@ internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary, ButtonTone.DestructivePrimary -> Color.White
-    ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
+    ButtonTone.Destructive -> if (useGlassCompatibility) Color.White else if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
     ButtonTone.Secondary, ButtonTone.Dismiss -> accent()
-    ButtonTone.Glass, ButtonTone.Neutral -> ink()
+    ButtonTone.Glass -> ink()
+    ButtonTone.Neutral -> if (useGlassCompatibility) accent() else ink()
 }
 
 /** Keep the original MonetSU action palette on the Glasmio press surface. */
 @Composable
-private fun actionFill(tone: ButtonTone): Color? = when (tone) {
+internal fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
     ButtonTone.DestructivePrimary -> Color(0xFFD82330)
     ButtonTone.Dismiss, ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
@@ -391,6 +405,9 @@ internal fun MonetButton(
     size: GlasmioButtonSize? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
+    if (useGlassCompatibility) return ClassicButton(
+        onClick, modifier, enabled, tone, size == GlasmioButtonSize.Medium, content,
+    )
     val fill = actionFill(tone)
     val prominent = tone == ButtonTone.Primary || tone == ButtonTone.DestructivePrimary
     val destructive = tone == ButtonTone.Destructive || tone == ButtonTone.DestructivePrimary
@@ -435,6 +452,7 @@ internal fun Switch(
     value: Boolean, title: String, optimistic: Boolean = true,
     pendingChecked: Boolean? = null, toggle: (Boolean) -> Unit,
 ) {
+    if (useGlassCompatibility) return ClassicSwitch(pendingChecked ?: value, title, optimistic, toggle)
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.semantics { contentDescription = title },
@@ -480,6 +498,16 @@ internal fun BoxScope.PageDock(
 @Composable private fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop,
     scroll: GlasmioNavigationScrollState, modifier: Modifier) {
     if (tabs.isEmpty()) return
+    if (useGlassCompatibility) {
+        val compact by remember(scroll) { derivedStateOf { scroll.compactProgress.value >= .5f } }
+        val selected = tabs.firstOrNull { it.page == tab }
+        if (compact && selected != null) {
+            Box(modifier, contentAlignment = Alignment.Center) {
+                ClassicPageHeaderIconButton(stringResource(selected.label), selected.icon, scroll::expand)
+            }
+        } else ClassicDock(tab, tabs, choose, back.classicBackdrop(), modifier)
+        return
+    }
     GlasmioNavigationBar(
         items = tabs.map { GlasmioTabItem(it.page, stringResource(it.label), SfSymbol(it.icon)) },
         selectedKey = tab,
@@ -504,6 +532,7 @@ internal fun RefreshIconButton(onClick: () -> Unit) {
 
 @Composable
 internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit) {
+    if (useGlassCompatibility) return ClassicPageHeaderIconButton(label, icon, onClick, hdrForeground = icon == "back")
     if (LocalBottomControlContact.current == null) {
         GlasmioToolbarContactRow { HeaderIcon(label, icon, onClick) }
     } else HeaderIcon(label, icon, onClick)

@@ -466,6 +466,12 @@
     <string name="ms_tools_module_waiting_adb">ADB ཞབས་ཞུར་སྒུག་བཞིན་ཡོད།</string>
     <string name="ms_tools_module_count">ནང་འདྲེན་བྱས་པའི་ཕྱི་སྦྱོར · %1$d</string>
     <string name="ms_tools_modules_empty">ཕྱི་སྦྱོར་ནང་འདྲེན་བྱས་མེད།</string>
+    <string name="ms_setup_title">MonetSU རང་མོས་སྒྲིག་བཀོད།</string>
+    <string name="ms_display_mode">འཆར་སྟངས།</string>
+    <string name="ms_mode_normal">རྒྱུན་ལྡན།</string>
+    <string name="ms_mode_compatible">མཐུན་སྒྲིག</string>
+    <string name="ms_display_mode_hint">མཐིལ་སྡེ་དང་འདྲེད་སྡེ་ནག་པོར་འཚེར་བའམ་ཤེལ་མཐའ་སྐྱ་བོར་སྣང་ན་མཐུན་སྒྲིག་འདེམས། སྒྲིག་སྟངས། → མངོན་ཚུལ། ནང་བརྗེ་ཐུབ།</string>
+    <string name="ms_setup_done">གྲུབ།</string>
     <string name="ms_gender_first_title">ཕོ་མོའི་དབྱེ་བ་འདེམས།</string>
     <string name="ms_gender_first_hint">མདུན་ཤོག་སྒེར་སྒྲིག་བྱེད་པར་སྤྱོད། རྗེས་སུ་སྒྲིག་སྟངས་ནང་བསྒྱུར་ཆོག</string>
     <string name="ms_clear_search">འཚོལ་ཚིག་བསུབ།</string>
@@ -473,6 +479,9 @@
     <string name="ms_accent_hint">མཐེབ་དང་། སྦྲེལ་ཐག འདེམས་ཟིན་པའི་རྣམ་གྲངས་ཀྱི་ཁ་དོག་སྒྲིག</string>
     <string name="ms_bold_text">ཡིག་གཟུགས་སྦོམ་པོ།</string>
     <string name="ms_bold_text_hint">MonetSU ནང་གི་ཡི་གེ་སྦོམ་པོར་སྟོན་པ།</string>
+    <string name="ms_glass_compatibility">ཤེལ་གྱི་མཐུན་སྒྲིག་རྣམ་པ།</string>
+    <string name="ms_glass_compatibility_hint">འོག་གི་སྡེ་ཚན་ནམ་འདྲེད་མཐེབ་མནན་སྐབས་ནག་པོར་འགྱུར་བའམ་ཤེལ་གྱི་མཐའ་སྐྱ་བོ་མངོན་ན་ཁ་ཕྱེ། འོད་ཀྱི་འཁྱོག་འཕྲོ་སོར་འཇོག་བྱེད།</string>
+    <string name="ms_glass_restore_auto">འགོ་འཛུགས་སྐབས་ཀྱི་རང་འགུལ་ཞིབ་བཤེར་སླར་གསོ།</string>
     <string name="ms_track_color">འདྲུད་ཐིག་དང་ཁ་འབྱེད་སྒོ་རྒྱག་གི་ཁ་དོག</string>
     <string name="ms_track_color_hint">འདྲུད་ཐིག་གི་བཀང་ཟིན་པའི་ཆ་དང་ཁ་ཕྱེ་བའི་སྐབས་ཀྱི་ཁ་དོག་འདེམས།</string>
     <string name="ms_accent_hex_hint">ཁ་དོག་ཅིག་འདེམས་པའམ་གནས་དྲུག་གི་ HEX ཨང་བྲིས།</string>
@@ -489,7 +498,7 @@
     <string name="ms_gestures">ལག་བརྡའི་སྒྲིག་འགོད།</string>
     <string name="ms_gestures_hint">གཡུག་ནས་ལམ་སྟོན་ལ་ལྟ་བ་དང་ཕྱིར་ལོག་སྔོན་ལྟ།</string>
     <string name="ms_predictive_back">ཕྱིར་ལོག་སྔོན་ལྟའི་ལག་བརྡ།</string>
-    <string name="ms_predictive_back_hint">Android 14 དང་དེ་ལས་མཐོ་བའི་པར་གཞིར། ཤོག་ངོས་ནང་གཡས་སུ་འདྲུད་པའི་ཚབ་ཏུ་བརྙན་ཡོལ་གྱི་མཐའ་ནས་འདྲུད་དེ་ཤོག་ངོས་སྔ་མར་སྔོན་ལྟ་བྱེད།</string>
+    <string name="ms_predictive_back_hint">Android 14 དང་དེ་ལས་མཐོ་བའི་པར་གཞིར་ཤོག་ངོས་ཡན་ལག་ནས་ཕྱིར་ལོག་སྐབས་མ་ལག་གི་འགུལ་རིས་སྤྱོད། སྒོ་བརྒྱབ་ཀྱང་གཡས་གཡོན་གྱི་མཐའ་ནས་འདྲུད་ན་MonetSU ཡིས་སྔོན་ལྟ་སྟོན། རྟག་ཏུ་ཤོག་ངོས་ནང་གཡས་སུ་འདྲུད་དེ་ཕྱིར་ལོག་ཐུབ།</string>
     <string name="ms_shake_guide">གཡུག་ནས་ལམ་སྟོན་ལ་ལྟ།</string>
     <string name="ms_shake_guide_hint">MonetSU སྤྱོད་སྐབས་ཁ་པར་གཡུག་ནས་ད་ལྟའི་ངོས་ཀྱི་ལམ་སྟོན་ཁ་ཕྱེ།</string>
     <string name="ms_security">བདེ་འཇགས།</string>

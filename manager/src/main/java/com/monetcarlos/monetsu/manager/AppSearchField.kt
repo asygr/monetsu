@@ -1,6 +1,7 @@
 package com.monetcarlos.monetsu.manager
 
 import androidx.annotation.StringRes
+import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
@@ -44,6 +45,23 @@ internal fun SearchHeader(
     var expanded by remember(searchable) { mutableStateOf(query.isNotEmpty()) }
     val hint = stringResource(placeholder)
     val opening = searchable && expanded
+    if (useGlassCompatibility) {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            if (opening) {
+                ClassicSearchField(query, placeholder, onQueryChange) {
+                    expanded = false
+                    focus.clearFocus()
+                    keyboard?.hide()
+                }
+            } else {
+                header()
+                actions?.invoke(this)
+                if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+            }
+        }
+        return
+    }
     val transition = updateTransition(opening, label = "Search header")
     val reveal = transition.animateFloat(
         transitionSpec = { tween(if (targetState) 470 else 335, easing = LinearEasing) },

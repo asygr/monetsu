@@ -3,7 +3,9 @@ package com.monetcarlos.monetsu.manager
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -17,6 +19,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import io.github.neoruaa.glasmio.core.GlasmioSwipeBackExclusionRegistry
 import io.github.neoruaa.glasmio.core.LocalGlasmioSwipeBackExclusions
@@ -38,15 +41,22 @@ internal fun PageSwipeBack(
     val excluded = remember { GlasmioSwipeBackExclusionRegistry() }
     val bounds = remember { PageBounds() }
     val commit = rememberUpdatedState(onBack)
+    // Never start a second drag when Android owns a predictive edge gesture.
+    val edges = WindowInsets.systemGestures
+    val direction = LocalLayoutDirection.current
     // A nested detail page owns the whole hit region in the parent's registry.
     Box(Modifier.fillMaxSize().clipToBounds().swipeBackExcluded().onGloballyPositioned { bounds.coordinates = it }
-        .pointerInput(enabled, motion) {
+        .pointerInput(enabled, motion, edges, direction) {
             if (!enabled) return@pointerInput
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
                 if (down.type != PointerType.Touch || motion?.isClosing == true) return@awaitEachGesture
                 val coordinates = bounds.coordinates?.takeIf { it.isAttached } ?: return@awaitEachGesture
-                if (excluded.hitTest(coordinates.localToWindow(down.position))) return@awaitEachGesture
+                val position = coordinates.localToWindow(down.position)
+                if (position.x < edges.getLeft(this, direction) ||
+                    position.x >= size.width - edges.getRight(this, direction)
+                ) return@awaitEachGesture
+                if (excluded.hitTest(position)) return@awaitEachGesture
                 val slop = viewConfiguration.touchSlop
                 val width = size.width.coerceAtLeast(1).toFloat()
                 val velocity = VelocityTracker()

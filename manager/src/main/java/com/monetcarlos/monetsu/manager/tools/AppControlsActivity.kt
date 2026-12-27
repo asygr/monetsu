@@ -113,11 +113,11 @@ class AppControlsActivity : SubpageActivity() {
                         verticalArrangement = appListArrangement(loadingApps && visible.isEmpty())
                     ) {
                         if ((error != 0 && app == null) || appLoadFailed) item {
-                            if (error != 0 && app == null) Label(stringResource(error), 15, muted())
-                            if (appLoadFailed) Label(stringResource(R.string.ms_load_failed), 15, muted())
+                            if (error != 0 && app == null) Description(stringResource(error))
+                            if (appLoadFailed) Description(stringResource(R.string.ms_load_failed))
                         }
                         item {
-                            Label(stringResource(if (firewall) R.string.ms_firewall_hint else R.string.ms_runtime_permissions_hint), 15, muted())
+                            Description(stringResource(if (firewall) R.string.ms_firewall_hint else R.string.ms_runtime_permissions_hint))
                             if (firewall && chain == false) {
                                 Spacer(Modifier.height(ControlGap))
                                 Action(stringResource(R.string.ms_firewall_enable), Modifier.fillMaxWidth(), primary = true) {
@@ -130,7 +130,7 @@ class AppControlsActivity : SubpageActivity() {
                         }
                         if (loadingApps) item { AppListProgress() }
                         if (!loadingApps && !appLoadFailed && visible.isEmpty()) item {
-                            Label(stringResource(R.string.ms_search_empty), 15, muted())
+                            Description(stringResource(R.string.ms_search_empty))
                         }
                         items(visible, key = { it.info.packageName }) { entry ->
                             Block {
@@ -199,7 +199,7 @@ class AppControlsActivity : SubpageActivity() {
                 if (rows == null) item {
                     AppListProgress()
                 } else if (rows.isEmpty()) item {
-                    Label(stringResource(R.string.ms_no_runtime_permissions), 15, muted())
+                    Description(stringResource(R.string.ms_no_runtime_permissions))
                 }
                 items(rows.orEmpty(), key = { it.second }) { permission ->
                     Block {
@@ -220,8 +220,8 @@ class AppControlsActivity : SubpageActivity() {
                                     if (!busy) identity.run { changeRuntimePermission(app.info, permission.second, grant) }
                                 }
                             } else {
-                                Label(stringResource(if (permission.third) R.string.ms_filter_granted
-                                    else R.string.ms_filter_not_granted), 13, muted())
+                                Description(stringResource(if (permission.third) R.string.ms_filter_granted
+                                    else R.string.ms_filter_not_granted))
                             }
                         }
                     }
@@ -286,8 +286,8 @@ class AppControlsActivity : SubpageActivity() {
                         chain == false -> R.string.ms_firewall_hint
                         else -> R.string.ms_firewall_unavailable
                     }
-                    Label(stringResource(status), 15, muted())
-                    if (shared) Label(stringResource(R.string.ms_firewall_shared_uid), 13, muted())
+                    Description(stringResource(status))
+                    if (shared) Description(stringResource(R.string.ms_firewall_shared_uid))
                 }
             }
         }

@@ -466,6 +466,12 @@
     <string name="ms_tools_module_waiting_adb">等待 ADB 服务</string>
     <string name="ms_tools_module_count">已导入 %1$d 个插件</string>
     <string name="ms_tools_modules_empty">尚未导入插件</string>
+    <string name="ms_setup_title">个性化设置</string>
+    <string name="ms_display_mode">显示模式</string>
+    <string name="ms_mode_normal">正常模式</string>
+    <string name="ms_mode_compatible">兼容模式</string>
+    <string name="ms_display_mode_hint">如果底栏或滑块闪黑、玻璃边缘发灰，请选兼容模式。可在「设置 → 外观」中切换</string>
+    <string name="ms_setup_done">完成</string>
     <string name="ms_gender_first_title">选择性别</string>
     <string name="ms_gender_first_hint">用于首页个性化，可随时在设置中更改</string>
     <string name="ms_clear_search">清空搜索词</string>
@@ -473,6 +479,9 @@
     <string name="ms_accent_hint">自定义按钮、链接和选中项的颜色</string>
     <string name="ms_bold_text">字体加粗</string>
     <string name="ms_bold_text_hint">加粗 MonetSU 内的文字</string>
+    <string name="ms_glass_compatibility">玻璃兼容模式</string>
+    <string name="ms_glass_compatibility_hint">点按或长按底栏、滑块时闪黑，或弹窗、按钮出现异常灰边时开启。保留玻璃折射效果</string>
+    <string name="ms_glass_restore_auto">恢复启动时自动检测</string>
     <string name="ms_track_color">滑条与开关颜色</string>
     <string name="ms_track_color_hint">设置滑条已填充部分和开关开启时的颜色</string>
     <string name="ms_accent_hex_hint">选择预设颜色，或输入六位十六进制颜色值</string>
@@ -489,7 +498,7 @@
     <string name="ms_gestures">手势设置</string>
     <string name="ms_gestures_hint">摇一摇查看指南、预测性返回手势</string>
     <string name="ms_predictive_back">预测性返回手势</string>
-    <string name="ms_predictive_back_hint">在 Android 14 及以上版本，使用系统边缘手势预览上一页，替代页内右滑返回</string>
+    <string name="ms_predictive_back_hint">在 Android 14 及以上版本，开启后从子页面返回时使用系统动画。关闭后，从左右边缘滑动仍有 MonetSU 跟手预览。页内右滑始终可用</string>
     <string name="ms_shake_guide">摇一摇查看指南</string>
     <string name="ms_shake_guide_hint">在 MonetSU 内摇动手机，打开当前页面的指南</string>
     <string name="ms_security">安全</string>

@@ -65,7 +65,7 @@ class RequestPermissionActivity : LocalizedActivity() {
                             },
                         ) {
                             Label(ai.packageName,13,muted())
-                            Label(stringResource(R.string.ms_allow_details, mode),15)
+                            Description(stringResource(R.string.ms_allow_details, mode), color = ink())
                         }
                     }
                 }

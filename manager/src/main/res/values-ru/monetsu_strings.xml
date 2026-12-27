@@ -469,6 +469,12 @@
     <string name="ms_tools_module_waiting_adb">Ожидание службы ADB</string>
     <string name="ms_tools_module_count">Импортировано модулей · %1$d</string>
     <string name="ms_tools_modules_empty">Модули ещё не импортированы</string>
+    <string name="ms_setup_title">Настройка MonetSU</string>
+    <string name="ms_display_mode">Режим отображения</string>
+    <string name="ms_mode_normal">Обычный</string>
+    <string name="ms_mode_compatible">Совместимость</string>
+    <string name="ms_display_mode_hint">Если нижняя панель или ползунки мигают чёрным либо края стекла сереют, выберите «Совместимость». Сменить режим можно в разделе «Настройки → Оформление».</string>
+    <string name="ms_setup_done">Готово</string>
     <string name="ms_gender_first_title">Выберите пол</string>
     <string name="ms_gender_first_hint">Используется для персонализации главного экрана. Вы можете изменить выбор в настройках.</string>
     <string name="ms_clear_search">Очистить поиск</string>
@@ -476,6 +482,9 @@
     <string name="ms_accent_hint">Настройте цвет кнопок, ссылок и выбранных элементов</string>
     <string name="ms_bold_text">Жирный шрифт</string>
     <string name="ms_bold_text_hint">Использовать более жирный шрифт в MonetSU</string>
+    <string name="ms_glass_compatibility">Режим совместимости стекла</string>
+    <string name="ms_glass_compatibility_hint">Включите, если при нажатии нижняя панель или ползунок чернеют либо у стекла появляются серые края. Преломление сохраняется.</string>
+    <string name="ms_glass_restore_auto">Вернуть автопроверку при запуске</string>
     <string name="ms_track_color">Цвет ползунков и переключателей</string>
     <string name="ms_track_color_hint">Выберите цвет заполненной части шкалы и включённых переключателей</string>
     <string name="ms_accent_hex_hint">Выберите цвет или введите шестизначный HEX-код</string>
@@ -492,7 +501,7 @@
     <string name="ms_gestures">Настройки жестов</string>
     <string name="ms_gestures_hint">Встряхивание для вызова справки и предпросмотр при возврате</string>
     <string name="ms_predictive_back">Предиктивный жест «Назад»</string>
-    <string name="ms_predictive_back_hint">На Android 14 и новее вместо смахивания вправо внутри страницы проведите от края экрана, чтобы увидеть предыдущую страницу</string>
+    <string name="ms_predictive_back_hint">В Android 14 и новее при возврате с вложенной страницы используется системная анимация. Если отключить опцию, MonetSU покажет предыдущую страницу при смахивании с любого края. Смахивание вправо внутри страницы работает всегда.</string>
     <string name="ms_shake_guide">Встряхнуть для справки</string>
     <string name="ms_shake_guide_hint">Встряхните устройство в MonetSU, чтобы открыть справку по текущему экрану</string>
     <string name="ms_security">Безопасность</string>

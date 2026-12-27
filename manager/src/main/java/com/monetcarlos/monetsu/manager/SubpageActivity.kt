@@ -61,7 +61,8 @@ internal class BackMotion(
     }
 
     override fun handleOnBackStarted(backEvent: BackEventCompat) {
-        if (InterfaceSettings.useSystemBack()) beginGesture()
+        // Android delivers progress from either edge even for an app-drawn transition.
+        beginGesture()
     }
 
     fun beginGesture() {
@@ -190,7 +191,19 @@ abstract class SubpageActivity : LocalizedActivity() {
         setContentView(ComposeView(this).apply { setContent {
             CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) {
                 if (systemBack) {
-                    Box(Modifier.fillMaxSize().background(canvasColor())) { MonetScreen(content) }
+                    Box(Modifier.fillMaxSize().background(canvasColor())) {
+                        MonetScreen {
+                            // Leave the window transition to Android. An interior swipe
+                            // still goes through the topmost back handler on this page.
+                            PageSwipeBack(onBack = {
+                                if (onBackPressedDispatcher.hasEnabledCallbacks()) {
+                                    onBackPressedDispatcher.onBackPressed()
+                                } else {
+                                    returnToParent()
+                                }
+                            }, content = content)
+                        }
+                    }
                 } else {
                     SlidingPage(backMotion, animateEntry) { MonetScreen(content) }
                 }
@@ -224,7 +237,7 @@ internal fun SlidingPage(backMotion: BackMotion, animateEntry: Boolean, content:
     LaunchedEffect(entry) {
         if (entry.value != 0f) entry.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
     }
-    PageSwipeBack(enabled = !LocalInterfaceSettings.current.predictiveBack, motion = backMotion, onBack = backMotion::close) {
+    PageSwipeBack(motion = backMotion, onBack = backMotion::close) {
         Box(Modifier.fillMaxSize().graphicsLayer {
             val progress = maxOf(backMotion.progress, entry.value)
             val offset = entry.value * direction * (1f - backMotion.progress) + backMotion.offset

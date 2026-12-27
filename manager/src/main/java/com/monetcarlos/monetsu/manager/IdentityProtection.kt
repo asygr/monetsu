@@ -209,7 +209,7 @@ class SecurityActivity : SubpageActivity() {
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Label(stringResource(R.string.ms_identity_required), 17, weight = FontWeight.Medium)
-                            Label(stringResource(R.string.ms_identity_hint), 13, muted())
+                            Description(stringResource(R.string.ms_identity_hint))
                         }
                         Switch(enabled, stringResource(R.string.ms_identity_required), optimistic = false) { value ->
                             identity.run(required = true) {
@@ -224,7 +224,7 @@ class SecurityActivity : SubpageActivity() {
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Label(stringResource(R.string.ms_identity_credential_only), 17, weight = FontWeight.Medium)
-                            Label(stringResource(R.string.ms_identity_credential_only_hint), 13, muted())
+                            Description(stringResource(R.string.ms_identity_credential_only_hint))
                         }
                         Switch(credentialOnly, stringResource(R.string.ms_identity_credential_only)) { value ->
                             IdentityProtection.setCredentialOnly(value)
@@ -238,7 +238,7 @@ class SecurityActivity : SubpageActivity() {
                             .onFailure { Toast.makeText(this@SecurityActivity, R.string.ms_identity_unavailable, Toast.LENGTH_LONG).show() }
                     }
                 }
-                OptionNote(stringResource(R.string.ms_identity_scope_hint), 13)
+                OptionNote(stringResource(R.string.ms_identity_scope_hint))
             }
         }
     }

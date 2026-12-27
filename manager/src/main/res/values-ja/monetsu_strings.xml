@@ -47,7 +47,7 @@
     <string name="ms_hide_details">詳細を非表示</string>
     <string name="ms_home">ホーム</string>
     <string name="ms_language">言語</string>
-    <string name="ms_license_intro">MonetCarlos の MonetSU iOS 27 リキッドグラスコントロールと、Kyant0 の AndroidLiquidGlass コントロールを組み合わせて作成しました。</string>
+    <string name="ms_license_intro">MonetCarlos の MonetSU iOS 27 リキッドグラスコントロールと、Kyant0 の AndroidLiquidGlass コントロールを組み合わせて作成しました</string>
     <string name="ms_licenses">オープンソースライセンス</string>
     <string name="ms_light">ライト</string>
     <string name="ms_load_failed">アプリを読み込めませんでした。タップして再試行してください</string>
@@ -467,6 +467,12 @@
     <string name="ms_tools_module_waiting_adb">ADB サービスを待機中</string>
     <string name="ms_tools_module_count">インポート済みモジュール · %1$d 件</string>
     <string name="ms_tools_modules_empty">インポート済みモジュールがありません</string>
+    <string name="ms_setup_title">MonetSU をカスタマイズ</string>
+    <string name="ms_display_mode">表示モード</string>
+    <string name="ms_mode_normal">通常モード</string>
+    <string name="ms_mode_compatible">互換モード</string>
+    <string name="ms_display_mode_hint">下部バーやスライダーが黒くちらついたり、ガラスの縁が灰色に見えたりする場合は互換モードを選んでください。「設定 → 外観」で切り替えられます</string>
+    <string name="ms_setup_done">完了</string>
     <string name="ms_gender_first_title">性別を選択</string>
     <string name="ms_gender_first_hint">ホーム画面のパーソナライズに使用します。後から設定で変更できます</string>
     <string name="ms_clear_search">検索をクリア</string>
@@ -474,6 +480,9 @@
     <string name="ms_accent_hint">ボタン、リンク、選択項目の色をカスタマイズ</string>
     <string name="ms_bold_text">文字を太くする</string>
     <string name="ms_bold_text_hint">MonetSU 内の文字を太字で表示</string>
+    <string name="ms_glass_compatibility">ガラス互換モード</string>
+    <string name="ms_glass_compatibility_hint">下部バーやスライダーを押すと黒くちらついたり、ガラスに灰色の縁が出たりする場合にオンにします。屈折効果は維持されます</string>
+    <string name="ms_glass_restore_auto">起動時の自動検出に戻す</string>
     <string name="ms_track_color">スライダーとスイッチの色</string>
     <string name="ms_track_color_hint">スライダーの塗りつぶし部分とオンのスイッチの色を設定します</string>
     <string name="ms_accent_hex_hint">色を選択するか、6桁の16進数を入力してください</string>
@@ -490,7 +499,7 @@
     <string name="ms_gestures">ジェスチャー設定</string>
     <string name="ms_gestures_hint">シェイクでガイドを表示、予測型「戻る」ジェスチャー</string>
     <string name="ms_predictive_back">予測型「戻る」ジェスチャー</string>
-    <string name="ms_predictive_back_hint">Android 14 以降では、ページ内の右スワイプに代えて、画面の端からスワイプして前のページをプレビューします</string>
+    <string name="ms_predictive_back_hint">Android 14 以降では、サブページから戻るときにシステムのアニメーションを使います。オフでも左右の端からスワイプすると MonetSU が前のページをプレビューします。ページ内の右スワイプは常に使えます</string>
     <string name="ms_shake_guide">振ってガイドを表示</string>
     <string name="ms_shake_guide_hint">MonetSU の使用中に端末を振ると、現在の画面のガイドを開きます</string>
     <string name="ms_security">セキュリティ</string>

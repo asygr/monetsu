@@ -467,6 +467,12 @@
     <string name="ms_tools_module_waiting_adb">ADB 서비스 대기 중</string>
     <string name="ms_tools_module_count">가져온 모듈 · %1$d개</string>
     <string name="ms_tools_modules_empty">가져온 모듈이 없습니다</string>
+    <string name="ms_setup_title">MonetSU 맞춤 설정</string>
+    <string name="ms_display_mode">표시 모드</string>
+    <string name="ms_mode_normal">일반 모드</string>
+    <string name="ms_mode_compatible">호환 모드</string>
+    <string name="ms_display_mode_hint">하단 바나 슬라이더가 검게 깜박이거나 유리 테두리가 회색으로 보이면 호환 모드를 선택하세요. 설정 → 화면 설정에서 변경할 수 있습니다.</string>
+    <string name="ms_setup_done">완료</string>
     <string name="ms_gender_first_title">성별 선택</string>
     <string name="ms_gender_first_hint">홈 화면을 개인화하는 데 사용합니다. 나중에 설정에서 변경할 수 있습니다.</string>
     <string name="ms_clear_search">검색 지우기</string>
@@ -474,6 +480,9 @@
     <string name="ms_accent_hint">버튼, 링크 및 선택 항목 사용자 지정</string>
     <string name="ms_bold_text">굵은 글씨</string>
     <string name="ms_bold_text_hint">MonetSU에서 더 굵은 글씨 사용</string>
+    <string name="ms_glass_compatibility">유리 호환 모드</string>
+    <string name="ms_glass_compatibility_hint">하단 바나 슬라이더를 누를 때 검게 깜박이거나 유리에 회색 테두리가 생기면 켜세요. 굴절 효과는 유지됩니다.</string>
+    <string name="ms_glass_restore_auto">시작 시 자동 감지 복원</string>
     <string name="ms_track_color">슬라이더 및 스위치 색상</string>
     <string name="ms_track_color_hint">슬라이더의 채워진 부분과 켜진 스위치의 색상을 설정합니다</string>
     <string name="ms_accent_hex_hint">색상을 선택하거나 6자리 16진수 값을 입력하세요</string>
@@ -490,7 +499,7 @@
     <string name="ms_gestures">제스처 설정</string>
     <string name="ms_gestures_hint">흔들어서 안내 보기 및 뒤로 가기 미리보기</string>
     <string name="ms_predictive_back">예측 뒤로 가기 제스처</string>
-    <string name="ms_predictive_back_hint">Android 14 이상에서는 페이지 안에서 오른쪽으로 미는 대신 화면 가장자리에서 스와이프하여 이전 페이지를 미리 봅니다</string>
+    <string name="ms_predictive_back_hint">Android 14 이상에서 하위 페이지를 나갈 때 시스템 애니메이션을 사용합니다. 꺼도 양쪽 가장자리에서 스와이프하면 MonetSU가 이전 페이지를 미리 보여 줍니다. 페이지 내 오른쪽 스와이프는 항상 사용할 수 있습니다.</string>
     <string name="ms_shake_guide">흔들어서 안내 보기</string>
     <string name="ms_shake_guide_hint">MonetSU 사용 중 기기를 흔들면 현재 화면 안내가 열립니다</string>
     <string name="ms_security">보안</string>

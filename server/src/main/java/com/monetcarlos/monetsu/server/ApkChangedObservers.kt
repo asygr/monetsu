@@ -4,31 +4,33 @@ package com.monetcarlos.monetsu.server
 import android.os.FileObserver
 import android.util.Log
 import java.io.File
-import java.util.*
+import java.util.concurrent.CopyOnWriteArraySet
 
 interface ApkChangedListener {
     fun onApkChanged()
 }
 
-private val observers = Collections.synchronizedMap(HashMap<String, ApkChangedObserver>())
-
 object ApkChangedObservers {
+    private val observers = mutableMapOf<String, ApkChangedObserver>()
 
     @JvmStatic
+    @Synchronized
     fun start(apkPath: String, listener: ApkChangedListener) {
-        // inotify watchs inode, if the there are still processes holds the file, DELTE_SELF will not be triggered
-        // so we need to watch the parent folder
-
+        // The server holds the APK open. Watch its directory, including directory moves.
         val path = File(apkPath).parent!!
-        val observer = observers.getOrPut(path) {
-            ApkChangedObserver(path).apply {
-                startWatching()
-            }
+        val existing = observers[path]
+        if (existing != null) {
+            existing.addListener(listener)
+            return
         }
+        val observer = ApkChangedObserver(path)
         observer.addListener(listener)
+        observers[path] = observer
+        observer.startWatching()
     }
 
     @JvmStatic
+    @Synchronized
     fun stop(listener: ApkChangedListener) {
         val pathToRemove = mutableListOf<String>()
 
@@ -46,9 +48,10 @@ object ApkChangedObservers {
     }
 }
 
-class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) {
+class ApkChangedObserver(private val path: String) :
+    FileObserver(path, DELETE or MOVED_FROM or MOVED_TO or MOVE_SELF or DELETE_SELF) {
 
-    private val listeners = mutableSetOf<ApkChangedListener>()
+    private val listeners = CopyOnWriteArraySet<ApkChangedListener>()
 
     fun addListener(listener: ApkChangedListener): Boolean {
         return listeners.add(listener)
@@ -65,13 +68,11 @@ class ApkChangedObserver(private val path: String) : FileObserver(path, DELETE) 
     override fun onEvent(event: Int, path: String?) {
         Log.d("MonetSUServer", "onEvent: ${eventToString(event)} $path")
 
-        if ((event and 0x00008000 /* IN_IGNORED */) != 0 || path == null) {
-            return
-        }
-
-        if (path == "base.apk") {
-            stopWatching()
-            ArrayList(listeners).forEach { it.onApkChanged() }
+        // MOVE_SELF / DELETE_SELF events have no child path.
+        val directoryChanged = event and (MOVE_SELF or DELETE_SELF) != 0
+        val apkChanged = path == "base.apk" && event and (DELETE or MOVED_FROM or MOVED_TO) != 0
+        if (directoryChanged || apkChanged) {
+            listeners.forEach { it.onApkChanged() }
         }
     }
 

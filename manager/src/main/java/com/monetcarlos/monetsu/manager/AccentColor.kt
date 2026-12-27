@@ -131,7 +131,7 @@ internal fun AccentColorOptions(preference: AccentPreference, close: () -> Unit)
             close()
         }
     } else if (input.isNotEmpty()) {
-        Label(stringResource(R.string.ms_accent_invalid), 13, muted())
+        Description(stringResource(R.string.ms_accent_invalid))
     }
     if (preference.hex != null) {
         Action(stringResource(R.string.ms_accent_default), Modifier.fillMaxWidth()) {

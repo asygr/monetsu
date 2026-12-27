@@ -51,7 +51,7 @@ class DhizukuGrantActivity : LocalizedActivity() {
                         },
                     ) {
                         Label(client.packageName, 13, muted())
-                        Label(stringResource(R.string.ms_dhizuku_grant_hint), 15, muted())
+                        Description(stringResource(R.string.ms_dhizuku_grant_hint))
                     }
                 }
             }

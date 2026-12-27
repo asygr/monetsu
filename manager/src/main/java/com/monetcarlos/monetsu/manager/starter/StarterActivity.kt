@@ -88,10 +88,10 @@ class StarterActivity : SubpageActivity() {
                 }
                 Block {
                     Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Label(stringResource(method), 14, muted())
+                        Description(stringResource(method))
                         Label(stringResource(status), 23, weight = FontWeight.Bold)
-                        if (state.started) Label(stringResource(R.string.ms_started), 14, muted())
-                        if (failure != null) Label(stringResource(failure), 15, muted())
+                        if (state.started) Description(stringResource(R.string.ms_started))
+                        if (failure != null) Description(stringResource(failure))
                     }
                 }
                 Block {

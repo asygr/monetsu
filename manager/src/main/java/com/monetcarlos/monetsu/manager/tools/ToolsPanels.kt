@@ -149,8 +149,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                             else -> R.string.ms_stopped
                         }
                         Label(stringResource(title), 17, weight = FontWeight.SemiBold)
-                        Label(stringResource(R.string.ms_tools_module_count, modules.size), 14, muted())
-                        if (!shellAvailable) Label(stringResource(R.string.ms_tools_need_adb), 13, muted())
+                        Description(stringResource(R.string.ms_tools_module_count, modules.size))
+                        if (!shellAvailable) Description(stringResource(R.string.ms_tools_need_adb))
                     }
                 }
             }
@@ -161,7 +161,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 Block {
                     Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Label(stringResource(R.string.ms_tools_modules_empty), 17, weight = FontWeight.SemiBold)
-                        Label(stringResource(R.string.ms_tools_modules_hint), 14, muted())
+                        Description(stringResource(R.string.ms_tools_modules_hint))
                         if (!busy) {
                             Action(stringResource(R.string.ms_tools_import_zip), Modifier.fillMaxWidth(),
                                 primary = true, click = openPicker)
@@ -188,8 +188,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     modifier = Modifier.focusRequester(opener),
                     titleContent = { Label(module.name, 17, weight = FontWeight.SemiBold, lines = 1) },
                     subtitleContent = {
-                        if (details.isNotEmpty()) Label(details, 13, muted(), lines = 2)
-                        if (module.description.isNotEmpty()) Label(module.description, 13, muted(), lines = 2)
+                        if (details.isNotEmpty()) Description(details, lines = 2)
+                        if (module.description.isNotEmpty()) Description(module.description, lines = 2)
                     },
                     onClick = { restoreFocus = true; selectedModule = module },
                     showTopSeparator = false,
@@ -237,7 +237,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Label(stringResource(R.string.ms_module_background), 17)
-                        Label(stringResource(R.string.ms_module_background_hint), 13, muted())
+                        Description(stringResource(R.string.ms_module_background_hint))
                     }
                     Switch(ModuleAccessPolicy.backgroundPreference(), stringResource(R.string.ms_module_background), optimistic = false) { value ->
                         val change = { ModuleAccessPolicy.setBackground(value); policyChanged() }
@@ -249,7 +249,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Label(stringResource(R.string.ms_module_action_confirm), 17)
-                    Label(stringResource(R.string.ms_module_action_confirm_hint), 13, muted())
+                    Description(stringResource(R.string.ms_module_action_confirm_hint))
                 }
                 Switch(ModuleAccessPolicy.confirmAction(), stringResource(R.string.ms_module_action_confirm), optimistic = false) { value ->
                     if (value) { ModuleAccessPolicy.setConfirmAction(true); policyChanged() }
@@ -283,7 +283,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
         }
         pendingMode?.let { candidate ->
             ModuleDialog(stringResource(candidate.label), { pendingMode = null }) {
-                Label(stringResource(R.string.ms_module_risk), 15, muted())
+                Description(stringResource(R.string.ms_module_risk))
                 Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
                     context.identity.run {
                         ModuleAccessPolicy.setMode(candidate)
@@ -294,7 +294,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             }
         }
         if (confirmDisableAction) ModuleDialog(stringResource(R.string.ms_module_action_confirm), { confirmDisableAction = false }) {
-            Label(stringResource(R.string.ms_module_confirm_off_warning), 15, muted())
+            Description(stringResource(R.string.ms_module_confirm_off_warning))
             Action(stringResource(R.string.ms_continue_start), Modifier.fillMaxWidth(), primary = true) {
                 context.identity.run {
                     ModuleAccessPolicy.setConfirmAction(false)
@@ -345,7 +345,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 }
             }
             script != null -> ModuleDialog(module.name, { script = null }) {
-                Label(stringResource(R.string.ms_tools_script_confirm), 14, muted())
+                Description(stringResource(R.string.ms_tools_script_confirm))
                 val (entry, command) = checkNotNull(script)
                 Label(entry.path, 13, muted())
                 ConsoleText(command, 160)
@@ -377,8 +377,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             else -> ModuleOverview(module, backdrop) {
                 Label(module.id, 13, muted())
                 val details = moduleMetadata(module)
-                if (details.isNotEmpty()) Label(details, 13, muted())
-                if (module.description.isNotBlank()) Label(module.description, 14, muted())
+                if (details.isNotEmpty()) Description(details)
+                if (module.description.isNotBlank()) Description(module.description)
                 if (!busy) {
                     Action(stringResource(R.string.ms_tools_view_code), Modifier.fillMaxWidth()) {
                         changeModules { codeFiles = store.codeFiles(module) }
@@ -388,7 +388,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true, click = moduleProcess::stop)
                 } else if (shellAvailable && !busy && !moduleProcess.active) {
                     if (allowedEntries.isEmpty() && module.entries.isNotEmpty()) {
-                        Label(stringResource(R.string.ms_module_access_blocked), 14, muted())
+                        Description(stringResource(R.string.ms_module_access_blocked))
                     }
                     allowedEntries.forEach { entry ->
                         Action(stringResource(entry.label), Modifier.fillMaxWidth(), primary = allowedEntries.size == 1) {
@@ -482,9 +482,9 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Label(stringResource(R.string.ms_tools_output), 16, weight = FontWeight.SemiBold)
                 when {
-                    session.active -> Label(stringResource(R.string.ms_tools_running), 14, muted())
-                    session.failed -> Label(stringResource(R.string.ms_tools_run_failed), 14, muted())
-                    session.stopped -> Label(stringResource(R.string.ms_tools_ended), 14, muted())
+                    session.active -> Description(stringResource(R.string.ms_tools_running))
+                    session.failed -> Description(stringResource(R.string.ms_tools_run_failed))
+                    session.stopped -> Description(stringResource(R.string.ms_tools_ended))
                     else -> session.result?.let { result ->
                         if (result.output.isNotEmpty()) ConsoleText(result.output, 240)
                         val code = result.exitCode
@@ -494,7 +494,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                             else -> stringResource(R.string.ms_tools_timeout)
                         }
                         Label(status, 13, muted())
-                        if (result.truncated) Label(stringResource(R.string.ms_tools_truncated), 13, muted())
+                        if (result.truncated) Description(stringResource(R.string.ms_tools_truncated))
                         if (result.output.isNotEmpty()) {
                             Action(stringResource(R.string.ms_tools_copy), Modifier.fillMaxWidth()) {
                                 copyToClipboard(result.output)

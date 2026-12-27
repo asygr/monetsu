@@ -46,7 +46,6 @@ internal data class InterfaceSettings(
     val alwaysExpand: Boolean = true,
     val boldText: Boolean = false,
     val fps: Boolean = false,
-    val predictiveBack: Boolean = false,
 ) {
     companion object {
         const val DIFFUSION = "glass_diffusion"
@@ -56,7 +55,8 @@ internal data class InterfaceSettings(
         const val FPS = "show_fps"
         const val PREDICTIVE_BACK = "predictive_back"
 
-        // Android 14 introduced progress and cancellation events for in-app navigation.
+        // This setting selects the cross-activity transition. In-app pages always
+        // follow back progress when the system supplies it (Android 14+).
         fun useSystemBack(prefs: SharedPreferences = MonetSUSettings.getPreferences()): Boolean =
             Build.VERSION.SDK_INT >= 34 && prefs.getBoolean(PREDICTIVE_BACK, false)
 
@@ -68,7 +68,6 @@ internal data class InterfaceSettings(
             alwaysExpand = prefs.getBoolean(EXPAND, true),
             boldText = prefs.getBoolean(BOLD_TEXT, false),
             fps = prefs.getBoolean(FPS, false),
-            predictiveBack = useSystemBack(prefs),
         )
     }
 }
@@ -82,7 +81,7 @@ internal fun rememberInterfaceSettings(): InterfaceSettings {
     DisposableEffect(prefs) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
             when (key) {
-                null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE, InterfaceSettings.PREDICTIVE_BACK,
+                null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE,
                 InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
             }
         }

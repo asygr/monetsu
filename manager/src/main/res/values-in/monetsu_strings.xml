@@ -466,6 +466,12 @@
     <string name="ms_tools_module_waiting_adb">Menunggu layanan ADB</string>
     <string name="ms_tools_module_count">Modul yang diimpor · %1$d</string>
     <string name="ms_tools_modules_empty">Belum ada modul yang diimpor</string>
+    <string name="ms_setup_title">Personalisasi MonetSU</string>
+    <string name="ms_display_mode">Mode tampilan</string>
+    <string name="ms_mode_normal">Normal</string>
+    <string name="ms_mode_compatible">Kompatibilitas</string>
+    <string name="ms_display_mode_hint">Jika bilah bawah atau penggeser berkedip hitam atau tepian kaca tampak abu-abu, pilih Kompatibilitas. Ubah mode di Setelan → Tampilan.</string>
+    <string name="ms_setup_done">Selesai</string>
     <string name="ms_gender_first_title">Pilih gender</string>
     <string name="ms_gender_first_hint">Digunakan untuk mempersonalisasi beranda. Anda dapat mengubahnya nanti di Setelan.</string>
     <string name="ms_clear_search">Hapus teks pencarian</string>
@@ -473,6 +479,9 @@
     <string name="ms_accent_hint">Sesuaikan warna tombol, tautan, dan pilihan</string>
     <string name="ms_bold_text">Teks tebal</string>
     <string name="ms_bold_text_hint">Gunakan teks tebal di MonetSU</string>
+    <string name="ms_glass_compatibility">Mode kompatibilitas kaca</string>
+    <string name="ms_glass_compatibility_hint">Aktifkan jika bilah bawah atau penggeser berkedip hitam saat ditekan, atau tepi kaca tampak abu-abu. Efek pembiasan tetap ada.</string>
+    <string name="ms_glass_restore_auto">Pulihkan deteksi otomatis saat memulai</string>
     <string name="ms_track_color">Warna penggeser dan sakelar</string>
     <string name="ms_track_color_hint">Atur warna bagian penggeser yang terisi dan sakelar yang aktif</string>
     <string name="ms_accent_hex_hint">Pilih warna atau masukkan kode heksadesimal enam digit</string>
@@ -489,7 +498,7 @@
     <string name="ms_gestures">Setelan gestur</string>
     <string name="ms_gestures_hint">Goyang untuk panduan dan gestur kembali prediktif</string>
     <string name="ms_predictive_back">Gestur kembali prediktif</string>
-    <string name="ms_predictive_back_hint">Di Android 14 atau lebih baru, geser dari tepi layar untuk melihat pratinjau halaman sebelumnya sebagai pengganti geser ke kanan di dalam halaman</string>
+    <string name="ms_predictive_back_hint">Di Android 14 atau lebih baru, gunakan animasi sistem saat kembali dari subhalaman. Jika dinonaktifkan, MonetSU tetap menampilkan pratinjau saat Anda menggeser dari tepi kiri atau kanan. Geser ke kanan di dalam halaman selalu tersedia.</string>
     <string name="ms_shake_guide">Goyang untuk panduan</string>
     <string name="ms_shake_guide_hint">Goyangkan perangkat saat memakai MonetSU untuk membuka panduan layar saat ini</string>
     <string name="ms_security">Keamanan</string>

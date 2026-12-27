@@ -25,9 +25,9 @@ public class MonetSUSettings {
     public static final String KEEP_START_ON_BOOT = "start_on_boot";
     public static final String GLASS_HDR_HIGHLIGHTS = "glass_hdr_highlights";
     public static final String HDR_OPTION_BACKGROUNDS = "hdr_option_backgrounds";
-    public static final boolean DEFAULT_HDR_OPTION_BACKGROUNDS = false;
+    public static final boolean DEFAULT_HDR_OPTION_BACKGROUNDS = true;
     public static final String HDR_SLIDERS = "hdr_sliders";
-    public static final boolean DEFAULT_HDR_SLIDERS = false;
+    public static final boolean DEFAULT_HDR_SLIDERS = true;
     public static final String HDR_BUTTON_BRIGHTNESS = "hdr_button_brightness";
     public static final String HDR_HEADER_BRIGHTNESS = "hdr_header_brightness";
     public static final String HDR_HEADER_EDGE_BRIGHTNESS = "hdr_header_edge_brightness";

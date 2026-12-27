@@ -57,19 +57,19 @@ class DebugPauseActivity : SubpageActivity() {
                     verticalArrangement = appListArrangement(loading),
                 ) {
                     item {
-                        Label(stringResource(R.string.ms_debug_pause_warning), 15, muted())
+                        Description(stringResource(R.string.ms_debug_pause_warning))
                     }
                     item {
                         Block {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Label(stringResource(R.string.ms_debug_pause_permissions), 18, weight = FontWeight.SemiBold)
-                                Label(stringResource(if (usageAllowed) R.string.ms_debug_pause_usage_granted
-                                    else R.string.ms_debug_pause_usage_required), 14, muted())
+                                Description(stringResource(if (usageAllowed) R.string.ms_debug_pause_usage_granted
+                                    else R.string.ms_debug_pause_usage_required))
                                 if (!usageAllowed) Action(stringResource(R.string.ms_debug_pause_usage_settings), Modifier.fillMaxWidth()) {
                                     openSettings(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                                 }
-                                Label(stringResource(if (secureAllowed) R.string.ms_debug_pause_secure_granted
-                                    else R.string.ms_debug_pause_secure_required), 14, muted())
+                                Description(stringResource(if (secureAllowed) R.string.ms_debug_pause_secure_granted
+                                    else R.string.ms_debug_pause_secure_required))
                                 if (!secureAllowed) Action(stringResource(R.string.ms_debug_pause_copy_permission), Modifier.fillMaxWidth()) {
                                     val clipboard = getSystemService(ClipboardManager::class.java)
                                     clipboard.setPrimaryClip(ClipData.newPlainText("ADB",
@@ -77,14 +77,14 @@ class DebugPauseActivity : SubpageActivity() {
                                     Toast.makeText(this@DebugPauseActivity, R.string.ms_command_copied, Toast.LENGTH_SHORT).show()
                                 }
                                 if (!notificationAllowed) {
-                                    Label(stringResource(R.string.ms_debug_pause_notification_required), 14, muted())
+                                    Description(stringResource(R.string.ms_debug_pause_notification_required))
                                     Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
                                         openSettings(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
                                     }
                                 }
                                 if (pendingRestore && !monitoring) {
-                                    Label(stringResource(R.string.ms_debug_pause_restore_pending), 15, muted())
+                                    Description(stringResource(R.string.ms_debug_pause_restore_pending))
                                     Action(stringResource(R.string.ms_debug_pause_restore), Modifier.fillMaxWidth(), primary = true) {
                                         DebugPauseService.restorePending(this@DebugPauseActivity)
                                         refreshPermissions()
@@ -108,8 +108,8 @@ class DebugPauseActivity : SubpageActivity() {
                             Label(stringResource(R.string.ms_debug_pause_selected, selected.size), 18,
                                 modifier = Modifier.weight(1f))
                         }
-                        if (active) Label(stringResource(R.string.ms_debug_pause_stop_to_edit), 14, muted())
-                        if (!loading && visible.isEmpty()) Label(stringResource(R.string.ms_search_empty), 15, muted())
+                        if (active) Description(stringResource(R.string.ms_debug_pause_stop_to_edit))
+                        if (!loading && visible.isEmpty()) Description(stringResource(R.string.ms_search_empty))
                     }
                     if (loading) item { AppListProgress() }
                     items(visible, key = { it.info.packageName }) { app ->

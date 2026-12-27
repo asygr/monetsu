@@ -95,6 +95,7 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
     private final MonetSUClientManager clientManager;
     private final MonetSUConfigManager configManager;
     private final int managerAppId;
+    private final String installedApk;
     private final MainLooperWatchdog watchdog = new MainLooperWatchdog(mainHandler);
     private final AuthorizationDiagnostics authorizationDiagnostics = new AuthorizationDiagnostics();
     // Stable only for this live server, unlike a PID that Android may reuse.
@@ -123,17 +124,8 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
         configManager = getConfigManager();
         clientManager = getClientManager();
 
-        final String installedApk = ai.sourceDir;
-        ApkChangedObservers.start(installedApk, () -> {
-            ApplicationInfo manager = getManagerApplicationInfo();
-            if (manager == null) {
-                LOGGER.w("manager app is uninstalled in user 0, exiting...");
-                System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
-            } else if (!installedApk.equals(manager.sourceDir)) {
-                LOGGER.i("manager APK was replaced, exiting old service");
-                System.exit(0);
-            }
-        });
+        installedApk = ai.sourceDir;
+        ApkChangedObservers.start(installedApk, () -> checkManagerInstallation(true));
 
         BinderSender.register(this);
 
@@ -141,6 +133,20 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
             sendBinderToManager();
             sendBinderToClient();
         });
+    }
+
+    private void checkManagerInstallation(boolean apkChanged) {
+        ApplicationInfo current = getManagerApplicationInfo();
+        if (current == null) {
+            // A failed package lookup alone does not prove an uninstall.
+            if (apkChanged) {
+                LOGGER.w("manager app is uninstalled in user 0, exiting...");
+                System.exit(ServerConstants.MANAGER_APP_NOT_FOUND);
+            }
+        } else if (current.uid != managerAppId || !installedApk.equals(current.sourceDir)) {
+            LOGGER.i("manager installation changed, exiting old service");
+            System.exit(0);
+        }
     }
 
     @Override
@@ -210,6 +216,11 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
         }
 
         isManager = MANAGER_APPLICATION_ID.equals(requestPackageName);
+        if (isManager) {
+            // Some devices miss file events during replacement. Recheck only after
+            // verifying package ownership, and never adopt a new UID in this process.
+            checkManagerInstallation(false);
+        }
 
         clientRecord = clientManager.findClient(callingUid, callingPid);
         if (clientRecord == null) {

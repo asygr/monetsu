@@ -466,6 +466,12 @@
     <string name="ms_tools_module_waiting_adb">في انتظار خدمة ADB</string>
     <string name="ms_tools_module_count">الوحدات المستوردة · %1$d</string>
     <string name="ms_tools_modules_empty">لم تُستورد أي وحدات</string>
+    <string name="ms_setup_title">تخصيص MonetSU</string>
+    <string name="ms_display_mode">وضع العرض</string>
+    <string name="ms_mode_normal">عادي</string>
+    <string name="ms_mode_compatible">التوافق</string>
+    <string name="ms_display_mode_hint">إذا ومض الشريط السفلي أو أشرطة التمرير باللون الأسود أو ظهرت حواف رمادية للزجاج، فاختر وضع التوافق. يمكنك تغيير الوضع من الإعدادات ← المظهر.</string>
+    <string name="ms_setup_done">تم</string>
     <string name="ms_gender_first_title">اختر النوع الاجتماعي</string>
     <string name="ms_gender_first_hint">يُستخدم لتخصيص الشاشة الرئيسية. يمكنك تغييره لاحقًا في الإعدادات.</string>
     <string name="ms_clear_search">مسح نص البحث</string>
@@ -473,6 +479,9 @@
     <string name="ms_accent_hint">خصّص لون الأزرار والروابط والعناصر المحددة</string>
     <string name="ms_bold_text">نص عريض</string>
     <string name="ms_bold_text_hint">استخدام خط عريض في MonetSU</string>
+    <string name="ms_glass_compatibility">وضع توافق الزجاج</string>
+    <string name="ms_glass_compatibility_hint">فعّله إذا ومض الشريط السفلي أو شريط التمرير بالأسود عند الضغط، أو ظهرت حواف رمادية على الزجاج. يبقى تأثير الانكسار.</string>
+    <string name="ms_glass_restore_auto">استعادة الكشف التلقائي عند بدء التشغيل</string>
     <string name="ms_track_color">لون أشرطة التمرير والمفاتيح</string>
     <string name="ms_track_color_hint">اختر لون الجزء الممتلئ من شريط التمرير والمفاتيح عند تشغيلها</string>
     <string name="ms_accent_hex_hint">اختر لونًا أو أدخل رمزًا سداسيًا من ست خانات</string>
@@ -489,7 +498,7 @@
     <string name="ms_gestures">إعدادات الإيماءات</string>
     <string name="ms_gestures_hint">الهز لعرض الدليل والرجوع التنبؤي</string>
     <string name="ms_predictive_back">إيماءة الرجوع التنبؤي</string>
-    <string name="ms_predictive_back_hint">على Android 14 أو أحدث، اسحب من حافة الشاشة لمعاينة الصفحة السابقة بدلاً من السحب لليمين داخل الصفحة</string>
+    <string name="ms_predictive_back_hint">في Android 14 والإصدارات الأحدث، استخدم حركة النظام للرجوع من صفحة فرعية. عند إيقاف الخيار، يعرض MonetSU معاينة عند السحب من أي من الحافتين. يمكنك دائمًا السحب لليمين داخل الصفحة للرجوع</string>
     <string name="ms_shake_guide">هزّ الجهاز للدليل</string>
     <string name="ms_shake_guide_hint">هزّ الجهاز أثناء استخدام MonetSU لفتح دليل الشاشة الحالية</string>
     <string name="ms_security">الأمان</string>

@@ -70,17 +70,17 @@ class AccessibilityManagerActivity : SubpageActivity() {
                 }.sortedByDescending { it.component.flattenToString() in locked }
             }
             Page(stringResource(R.string.ms_accessibility_manager), ::returnToParent) {
-                OptionNote(stringResource(R.string.ms_access_watch_hint), 15)
+                OptionNote(stringResource(R.string.ms_access_watch_hint))
                 Block {
                     Column(Modifier.padding(horizontal = ListRowInset, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Label(stringResource(R.string.ms_access_watch), 18, weight = FontWeight.SemiBold)
-                                Label(stringResource(when {
+                                Description(stringResource(when {
                                     !AccessibilityWatchService.running.value -> R.string.ms_access_watch_inactive
                                     locked.isEmpty() -> R.string.ms_access_watch_waiting
                                     else -> R.string.ms_access_watch_active
-                                }), 14, muted())
+                                }))
                             }
                             Switch(keepalive, stringResource(R.string.ms_access_watch), optimistic = false) { value ->
                                 val change = {
@@ -96,7 +96,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Label(stringResource(R.string.ms_access_watch_boot), 17, weight = FontWeight.Medium)
-                                Label(stringResource(R.string.ms_access_watch_boot_hint), 13, muted())
+                                Description(stringResource(R.string.ms_access_watch_boot_hint))
                             }
                             Switch(boot, stringResource(R.string.ms_access_watch_boot), optimistic = false) { value ->
                                 val change = {
@@ -107,9 +107,9 @@ class AccessibilityManagerActivity : SubpageActivity() {
                             }
                         }
                         val missing = services.count { it.component.flattenToString() in locked && !it.reportedActive }
-                        Label(stringResource(R.string.ms_access_watch_counts, locked.size, missing), 14, muted())
+                        Description(stringResource(R.string.ms_access_watch_counts, locked.size, missing))
                         if (!notificationAllowed) {
-                            Label(stringResource(R.string.ms_access_watch_notice_required), 13, muted())
+                            Description(stringResource(R.string.ms_access_watch_notice_required))
                             Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
                                 runCatching { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                                     .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
@@ -117,15 +117,15 @@ class AccessibilityManagerActivity : SubpageActivity() {
                         }
                     }
                 }
-                OptionNote(stringResource(R.string.ms_access_watch_switch_hint), 15)
+                OptionNote(stringResource(R.string.ms_access_watch_switch_hint))
                 Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
                     openAccessibilitySettings()
                 }
                 SearchHeader(query, { query = it }, placeholder = R.string.ms_accessibility_search) {
                     Label(stringResource(R.string.ms_accessibility_count, visible.size), 18, modifier = Modifier.weight(1f))
                 }
-                if (services.isEmpty()) Label(stringResource(R.string.ms_accessibility_empty), 15, muted())
-                else if (visible.isEmpty()) Label(stringResource(R.string.ms_accessibility_search_empty), 15, muted())
+                if (services.isEmpty()) Description(stringResource(R.string.ms_accessibility_empty))
+                else if (visible.isEmpty()) Description(stringResource(R.string.ms_accessibility_search_empty))
                 if (visible.isNotEmpty()) Block {
                     visible.forEachIndexed { index, service ->
                         if (index > 0) Rule()
@@ -152,7 +152,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                                 AppRowIcon(service.app, accent())
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Label(service.name, 16, weight = FontWeight.Medium)
-                                    Label(state, 13, muted())
+                                    Description(state)
                                     Label(service.component.flattenToShortString(), 12, muted())
                                 }
                             }
@@ -204,7 +204,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
                                 DismissAction(click = closeDialog)
                             },
                         ) {
-                            Label(stringResource(R.string.ms_access_watch_enable_confirm), 14, muted())
+                            Description(stringResource(R.string.ms_access_watch_enable_confirm))
                         }
                     }
                 }

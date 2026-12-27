@@ -146,9 +146,9 @@ class OemStartupGuideActivity : SubpageActivity() {
             Page(stringResource(R.string.ms_oem_autostart), ::returnToParent) {
                 Block {
                     Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Label(stringResource(R.string.ms_device_manufacturer, Build.BRAND), 14, muted())
-                        Label(stringResource(family.guide), 16)
-                        Label(stringResource(R.string.ms_oem_guide_fallback), 13, muted())
+                        Description(stringResource(R.string.ms_device_manufacturer, Build.BRAND))
+                        Description(stringResource(family.guide), color = ink())
+                        Description(stringResource(R.string.ms_oem_guide_fallback))
                     }
                 }
                 Block {

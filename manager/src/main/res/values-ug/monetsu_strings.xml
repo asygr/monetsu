@@ -467,6 +467,12 @@
     <string name="ms_tools_module_waiting_adb">ADB مۇلازىمىتى كۈتۈلۈۋاتىدۇ</string>
     <string name="ms_tools_module_count">ئەكىرىلگەن مودۇللار · %1$d</string>
     <string name="ms_tools_modules_empty">مودۇل ئەكىرىلمىگەن</string>
+    <string name="ms_setup_title">MonetSU نى خاسلاشتۇرۇش</string>
+    <string name="ms_display_mode">كۆرسىتىش ھالىتى</string>
+    <string name="ms_mode_normal">نورمال ھالەت</string>
+    <string name="ms_mode_compatible">ماسلىشىش ھالىتى</string>
+    <string name="ms_display_mode_hint">ئاستى بالداق ياكى سۈرگۈچ قارا بولۇپ چاقنىسا ياكى ئەينەك چېتى كۈلرەڭ كۆرۈنسە، ماسلىشىش ھالىتىنى تاللاڭ. تەڭشەك ← كۆرۈنۈش ئارقىلىق ھالەتنى ئۆزگەرتەلەيسىز.</string>
+    <string name="ms_setup_done">تامام</string>
     <string name="ms_gender_first_title">جىنس تاللاش</string>
     <string name="ms_gender_first_hint">باش ئېكراننى خاسلاشتۇرۇشقا ئىشلىتىلىدۇ. كېيىن تەڭشەكتە ئۆزگەرتەلەيسىز</string>
     <string name="ms_clear_search">ئىزدەشنى تازىلاش</string>
@@ -474,6 +480,9 @@
     <string name="ms_accent_hint">كۇنۇپكىلار، ئۇلانمىلار ۋە تاللانغان تۈرلەرنى خاسلاشتۇرۇش</string>
     <string name="ms_bold_text">توم خەت</string>
     <string name="ms_bold_text_hint">MonetSU ئىچىدىكى خەتنى توم كۆرسىتىدۇ</string>
+    <string name="ms_glass_compatibility">ئەينەك ماسلىشىش ھالىتى</string>
+    <string name="ms_glass_compatibility_hint">ئاستى بالداق ياكى سۈرگۈچنى باسقاندا قارا چاقناش كۆرۈلسە ياكى ئەينەك گىرۋىكى كۈلرەڭ بولسا ئېچىڭ. نۇرنىڭ سۇنۇش ئۈنۈمى ساقلىنىدۇ.</string>
+    <string name="ms_glass_restore_auto">قوزغالغاندا ئاپتوماتىك تەكشۈرۈشنى ئەسلىگە كەلتۈرۈش</string>
     <string name="ms_track_color">سىيرىلغۇچ ۋە ئاچقۇچ رەڭگى</string>
     <string name="ms_track_color_hint">سىيرىلغۇچنىڭ تولغان قىسمى ۋە ئېچىلغان ئاچقۇچلارنىڭ رەڭگىنى بەلگىلەڭ</string>
     <string name="ms_accent_hex_hint">رەڭ تاللاڭ ياكى ئالتە خانىلىق ئون ئالتىلىق قىممەت كىرگۈزۈڭ</string>
@@ -490,7 +499,7 @@
     <string name="ms_gestures">قول ئىشارىتى تەڭشىكى</string>
     <string name="ms_gestures_hint">سىلكىپ قوللانمىنى ئېچىش ۋە قايتىشنى ئالدىن كۆرۈش</string>
     <string name="ms_predictive_back">ئالدىن كۆرۈپ قايتىش قول ئىشارىتى</string>
-    <string name="ms_predictive_back_hint">Android 14 ۋە ئۇنىڭدىن كېيىنكى نەشرىدە، بەت ئىچىدە ئوڭغا سىيرىشنىڭ ئورنىغا ئېكران چېتىدىن سىيرىپ ئالدىنقى بەتنى ئالدىن كۆرۈڭ</string>
+    <string name="ms_predictive_back_hint">Android 14 ۋە ئۇنىڭدىن كېيىنكى نەشرىدە تارماق بەتتىن قايتقاندا سىستېما جانلاندۇرۇشىنى ئىشلىتىدۇ. تاقالسىمۇ، ئىككى چەتنىڭ خالىغان بىرىدىن سىيرىغاندا MonetSU ئالدىنقى بەتنى ئالدىن كۆرسىتىدۇ. بەت ئىچىدە ھەر ۋاقىت ئوڭغا سىيرىپ قايتالايسىز</string>
     <string name="ms_shake_guide">سىلكىپ قوللانمىنى ئېچىش</string>
     <string name="ms_shake_guide_hint">MonetSU ئىشلىتىۋاتقاندا ئۈسكۈنىنى سىلكىپ نۆۋەتتىكى ئېكران قوللانمىسىنى ئېچىڭ</string>
     <string name="ms_security">بىخەتەرلىك</string>

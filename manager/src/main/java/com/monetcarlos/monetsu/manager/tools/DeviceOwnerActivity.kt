@@ -62,7 +62,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                         Label(stringResource(selected.label), 18, weight = FontWeight.SemiBold)
                         Label(owner ?: stringResource(if (ordinaryAdmin) R.string.ms_owner_admin_only
                             else R.string.ms_device_owner_none), 15)
-                        Label(stringResource(detail), 15, muted())
+                        Description(stringResource(detail))
                     }
                 }
                 if (isOwner && adminActive && !removing) {
@@ -71,7 +71,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Label(stringResource(R.string.ms_dhizuku_bridge), 17, weight = FontWeight.SemiBold)
-                                Label(stringResource(R.string.ms_dhizuku_bridge_scope), 13, muted())
+                                Description(stringResource(R.string.ms_dhizuku_bridge_scope))
                             }
                             Switch(bridgeEnabled, stringResource(R.string.ms_dhizuku_bridge), optimistic = false) { value ->
                                 identity.run { DhizukuBridge.setEnabled(value); bridgeEnabled = value }
@@ -80,14 +80,14 @@ class DeviceOwnerActivity : SubpageActivity() {
                     }
                 }
                 if (removing) {
-                    OptionNote(stringResource(R.string.ms_owner_removing), 15)
+                    OptionNote(stringResource(R.string.ms_owner_removing))
                 } else if (managedOwner) {
                     OptionNote(stringResource(R.string.ms_owner_managed_profile_notice))
                 } else if (isOwner || ordinaryAdmin) {
                     Block {
                         Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Label(stringResource(R.string.ms_owner_remove), 18, weight = FontWeight.SemiBold)
-                            Label(stringResource(R.string.ms_owner_remove_detail), 14, muted())
+                            Description(stringResource(R.string.ms_owner_remove_detail))
                             Action(stringResource(R.string.ms_owner_remove), Modifier.fillMaxWidth(), danger = true) {
                                 confirmRemoval = selected
                             }
@@ -106,7 +106,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                     }
                 }
                 removalMessage?.let { message ->
-                    Label(stringResource(message), 15, muted())
+                    Description(stringResource(message))
                     if (message == R.string.ms_owner_removed) {
                         Action(stringResource(R.string.ms_owner_open_app_info), Modifier.fillMaxWidth()) {
                             runCatching {
@@ -132,7 +132,7 @@ class DeviceOwnerActivity : SubpageActivity() {
                                     DismissAction(click = closeDialog)
                                 },
                             ) {
-                                Label(stringResource(R.string.ms_owner_remove_detail), 15)
+                                Description(stringResource(R.string.ms_owner_remove_detail), color = ink())
                             }
                         }
                     }

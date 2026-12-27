@@ -208,7 +208,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                             }
 ''' + line
             if (code == '.then(thumbGlassModifier),')
-                return '                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
+                return '                            .sliderOutlineShadow(appearance)\n                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
             if (code == '.size(width = 37.dp, height = 24.dp)') return line + '''
                             .graphicsLayer {
                                 if (appearance.usesRefraction) {
@@ -335,6 +335,61 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             if (line.trim() == '}.then(background))')
                 return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.headerFinish(shape, materialDark) else Modifier))')
             line
+        }
+    }
+    // Keep Glasmio's sampled material and its direct RuntimeXfermode draw
+    // mutually exclusive. Switching just the rim leaves a dark press pass.
+    ['GlassSurface', 'GlassMorphRenderer', 'NavigationMaterialRenderer', 'NavigationInnerShadows',
+     'PressHighlightRenderer', 'HighlightModifier'].each { renderer ->
+        filesMatching("**/${renderer}.kt") {
+            filter { line ->
+                if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.useGlassCompatibility'
+                // These checks size the backing texture, not the blend pass.
+                if (line.contains('val opticalInput =') || line.contains('val finalInputSize =')) return line
+                line.replace('Build.VERSION.SDK_INT >= 36', '(Build.VERSION.SDK_INT >= 36 && !useGlassCompatibility)')
+                    .replace('Build.VERSION.SDK_INT < 36', '(Build.VERSION.SDK_INT < 36 || useGlassCompatibility)')
+            }
+        }
+    }
+    // Bypass the multi-plane control shader in compatibility mode. The track
+    // and label layers are recorded before their lenses, with no page feedback.
+    ['GlassControls', 'GlasmioSlider', 'GlasmioTabBar'].each { control ->
+        filesMatching("**/${control}.kt") {
+            filter { line ->
+                def code = line.trim()
+                if (line.startsWith('package ')) return line + '''
+import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
+import com.monetcarlos.monetsu.manager.glass.compatControlThumb
+import com.monetcarlos.monetsu.manager.glass.sliderOutlineShadow
+import com.monetcarlos.monetsu.manager.glass.drawLensBase
+import io.github.neoruaa.glasmio.glass.render.effects.lens as sampledLens'''
+                if (code.startsWith('val thumbGlassModifier = remember(')) {
+                    def color = control == 'GlasmioSlider' ? 'thumbTint' : 'Color.White'
+                    return line + "\n            if (useGlassCompatibility && appearance.usesRefraction) return@remember " +
+                        "Modifier.compatControlThumb(trackBackdrop, colors.isDark, ${color}) { animation.pressProgress }"
+                }
+                if (code == 'backdrop = indicatorBackdrop,') return '''
+                            backdrop = if (useGlassCompatibility) tabsBackdrop else indicatorBackdrop,
+                            onDrawBehind = if (useGlassCompatibility) ({ drawLensBase(!isLight) }) else null,'''
+                if (code == 'backdrop = if (appearance.usesRefraction) indicatorBackdrop else emptyBackdrop(),') return '''
+                        backdrop = when {
+                            !appearance.usesRefraction -> emptyBackdrop()
+                            useGlassCompatibility -> labelsBackdrop
+                            else -> indicatorBackdrop
+                        },
+                        onDrawBehind = if (useGlassCompatibility && appearance.usesRefraction) ({ drawLensBase(colors.isDark) }) else null,'''
+                if (code == 'nativeControlLens(' && control == 'GlassControls' && line.startsWith('                                ')) return '''
+                                if (useGlassCompatibility) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
+                                else nativeControlLens('''
+                if (code == 'if (appearance.usesRefraction) nativeControlLens(') return '''
+                            if (useGlassCompatibility && appearance.usesRefraction) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
+                            else if (appearance.usesRefraction) nativeControlLens('''
+                line.replace('rememberControlLensSource(backdrop, active = appearance.usesRefraction',
+                             'rememberControlLensSource(backdrop, active = !useGlassCompatibility && appearance.usesRefraction')
+                    .replace('val lensOverlay = rememberSheetControlLensOverlay()', 'val lensOverlay = if (useGlassCompatibility) null else rememberSheetControlLensOverlay()')
+                    .replace('val lensOverlay = if (appearance.usesRefraction)', 'val lensOverlay = if (!useGlassCompatibility && appearance.usesRefraction)')
+                    .replace('if (selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())', 'if (!useGlassCompatibility && selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())')
+            }
         }
     }
     filesMatching('**/GlassBottomBar.kt') {

@@ -20,8 +20,8 @@ class AccessibilityModeActivity : SubpageActivity() {
             Page(stringResource(R.string.ms_accessibility_mode), ::returnToParent) {
                 Label(stringResource(if (service == null) R.string.ms_accessibility_disabled
                     else R.string.ms_running), 19)
-                Label(stringResource(R.string.ms_accessibility_mode_description), 15, muted())
-                Label(stringResource(R.string.ms_accessibility_mode_scope), 15, muted())
+                Description(stringResource(R.string.ms_accessibility_mode_description))
+                Description(stringResource(R.string.ms_accessibility_mode_scope))
                 if (service == null) {
                     Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
                         openAccessibilitySettings(ComponentName(this@AccessibilityModeActivity,

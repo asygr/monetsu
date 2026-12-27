@@ -16,7 +16,9 @@ import com.monetcarlos.monetsu.manager.GlassDialogPanel
 import com.monetcarlos.monetsu.manager.FixedDialogLayout
 import com.monetcarlos.monetsu.manager.Action
 import com.monetcarlos.monetsu.manager.DismissAction
+import com.monetcarlos.monetsu.manager.Description
 import com.monetcarlos.monetsu.manager.Label
+import com.monetcarlos.monetsu.manager.ink
 import com.monetcarlos.monetsu.manager.dialogEntrance
 import com.monetcarlos.monetsu.manager.AnimatedGlassDialog
 import com.monetcarlos.monetsu.manager.SubpageActivity
@@ -86,7 +88,7 @@ internal fun ClearLogDialog(onDismiss: () -> Unit, onClear: () -> Unit) {
                     DismissAction(click = closeDialog)
                 },
             ) {
-                Label(stringResource(R.string.ms_clear_logs_detail), 15)
+                Description(stringResource(R.string.ms_clear_logs_detail), color = ink())
             }
         }
     }

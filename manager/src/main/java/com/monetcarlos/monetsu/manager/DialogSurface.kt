@@ -67,6 +67,7 @@ import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
+import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
 
 internal const val DIALOG_DIM = .32f
 internal val LocalDialogFooter = staticCompositionLocalOf { false }
@@ -202,7 +203,10 @@ private fun PageDialogSurface(
 ) {
     val appearance = LocalGlassAppearance.current
     val colors = GlasmioTheme.colors
-    if (appearance.usesBackdrop) {
+    if (useGlassCompatibility) {
+        val source = if (appearance.usesBackdrop) backdrop.classicBackdrop() else null
+        Column(modifier.classicDialogGlass(source).padding(14.dp), content = content)
+    } else if (appearance.usesBackdrop) {
         val source = rememberSettledBackdrop(backdrop, LocalView.current) { visibility.value >= 1f }
         // Keep underlying text from competing with the heading on busy pages.
         val coating = alertCoating(!colors.isDark, false, appearance.resolvedGlassDiffusion).let {
@@ -300,7 +304,11 @@ internal fun GlassDialogPanel(
         }
         CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
             LiftedControlHost {
-                GlasmioAlertSurface(modifier.widthIn(max = dialogWidth).fillMaxWidth(), title = "",
+                if (useGlassCompatibility) {
+                    val classicSource = if (page != null && transparent) source.classicBackdrop() else null
+                    Column(modifier.widthIn(max = dialogWidth).fillMaxWidth()
+                        .classicDialogGlass(classicSource, systemBlur).padding(14.dp), content = content)
+                } else GlasmioAlertSurface(modifier.widthIn(max = dialogWidth).fillMaxWidth(), title = "",
                     backdrop = source, dimAmount = if (visibility == null) DIALOG_DIM else null, content = content)
             }
         }

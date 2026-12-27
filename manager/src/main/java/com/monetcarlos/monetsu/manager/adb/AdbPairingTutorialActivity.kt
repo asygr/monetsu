@@ -53,7 +53,7 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                     Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(13.dp)) {
                         if (!localNetworkGranted) {
                             Label(stringResource(R.string.ms_local_network_permission), 19, weight = FontWeight.SemiBold)
-                            Label(stringResource(R.string.ms_local_network_needed), 15, muted())
+                            Description(stringResource(R.string.ms_local_network_needed))
                             Action(stringResource(R.string.ms_local_network_request), Modifier.fillMaxWidth(), true) {
                                 if (MonetSUSettings.getPreferences().getBoolean(LocalNetworkAccess.REQUESTED, false) &&
                                     !shouldShowRequestPermissionRationale(LocalNetworkAccess.PERMISSION)) {
@@ -66,12 +66,12 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                             }
                         } else if (stage == PairingStatus.Phase.PAIRED) {
                             Label(stringResource(R.string.notification_adb_pairing_succeed_title), 19, weight = FontWeight.SemiBold)
-                            Label(stringResource(R.string.notification_adb_pairing_succeed_text), 15, muted())
+                            Description(stringResource(R.string.notification_adb_pairing_succeed_text))
                             Action(stringResource(R.string.ms_return_home), Modifier.fillMaxWidth(), true) { returnToParent() }
                             Action(stringResource(R.string.ms_pair_again), Modifier.fillMaxWidth()) { search() }
                         } else if (!ready) {
                             Label(stringResource(R.string.ms_allow_notifications),19,weight=FontWeight.SemiBold)
-                            Label(stringResource(R.string.ms_notification_hint),15,muted())
+                            Description(stringResource(R.string.ms_notification_hint))
                             Action(stringResource(R.string.ms_notification_settings),Modifier.fillMaxWidth(),true) {
                                 startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,packageName))
                             }
@@ -105,7 +105,7 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                         steps.forEachIndexed { index, step ->
                             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Label((index + 1).toString(), 15, accent(), FontWeight.SemiBold)
-                                Label(stringResource(step), 15, modifier = Modifier.weight(1f))
+                                Description(stringResource(step), color = ink(), modifier = Modifier.weight(1f))
                             }
                         }
                         val linkLabel = stringResource(R.string.ms_pair_reference)

@@ -32,6 +32,7 @@ import androidx.lifecycle.lifecycleScope
 import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
+import com.monetcarlos.monetsu.manager.authorization.isManagerRejection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -96,10 +97,10 @@ class FreezeAppsActivity : SubpageActivity() {
                 apps = withContext(Dispatchers.IO) { FreezeManager.list(this@FreezeAppsActivity, liveBinder) }
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: FreezeServiceOutdated) {
-                error = R.string.ms_freeze_restart
-            } catch (_: Exception) {
-                error = R.string.ms_load_failed
+            } catch (failure: Exception) {
+                error = if (failure is FreezeServiceOutdated || failure.isManagerRejection()) {
+                    R.string.ms_freeze_restart
+                } else R.string.ms_load_failed
             } finally {
                 loading = false
             }
@@ -151,7 +152,7 @@ class FreezeAppsActivity : SubpageActivity() {
                     verticalArrangement = appListArrangement(loading && liveBinder != null && error == null),
                 ) {
                     if (liveBinder == null || error != null) {
-                        item { Label(stringResource(if (liveBinder == null) R.string.ms_stopped else checkNotNull(error)), 15, muted()) }
+                        item { Description(stringResource(if (liveBinder == null) R.string.ms_stopped else checkNotNull(error))) }
                     } else {
                         item {
                             SegmentedOptions(Scope.entries, scope, { stringResource(it.label) }) { option ->
@@ -178,7 +179,7 @@ class FreezeAppsActivity : SubpageActivity() {
                             }
                         } else if (visible.isEmpty()) {
                             item {
-                                Label(stringResource(R.string.ms_search_empty), 15, muted())
+                                Description(stringResource(R.string.ms_search_empty))
                             }
                         }
                         if (!loading) items(visible, key = { it.pkg }) { app ->
@@ -197,7 +198,7 @@ class FreezeAppsActivity : SubpageActivity() {
                                     Column(Modifier.weight(1f)) {
                                         Label(app.name, 17, weight = FontWeight.Medium)
                                         Label(app.pkg, 12, muted())
-                                        if (!app.selectable) Label(stringResource(R.string.ms_freeze_unavailable), 12, muted())
+                                        if (!app.selectable) Description(stringResource(R.string.ms_freeze_unavailable))
                                     }
                                     if (app.selectable) {
                                         FreezeSelectionIndicator(checked)

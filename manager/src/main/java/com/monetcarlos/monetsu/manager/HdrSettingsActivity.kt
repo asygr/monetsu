@@ -119,6 +119,6 @@ private fun HdrControls(hdr: GlassHdr, preview: DockPreview) {
             R.string.ms_hdr_options, R.string.ms_hdr_options_hint, hdr::applyPreferences)
     }
     if (!hdr.supported()) {
-        OptionNote(stringResource(R.string.ms_hdr_unavailable), 13)
+        OptionNote(stringResource(R.string.ms_hdr_unavailable))
     }
 }

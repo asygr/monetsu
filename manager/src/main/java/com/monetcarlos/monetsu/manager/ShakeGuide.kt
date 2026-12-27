@@ -85,7 +85,7 @@ internal fun ShakeGuide(lifecycle: Lifecycle, @StringRes page: Int, @StringRes i
                     },
                 ) {
                     Label(stringResource(page), 17, weight = FontWeight.Medium)
-                    Label(stringResource(instruction), 15, muted())
+                    Description(stringResource(instruction))
                 }
             }
         }

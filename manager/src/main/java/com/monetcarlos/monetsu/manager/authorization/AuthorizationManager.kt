@@ -19,6 +19,10 @@ internal enum class AppPermission {
 
 internal class AppInventoryUnavailable : IllegalStateException()
 
+// An older server may still have the manager UID from before a reinstall.
+internal fun Throwable.isManagerRejection(): Boolean =
+    this is SecurityException && message?.trimEnd()?.endsWith(" is not manager") == true
+
 internal data class AppAuthorizationDiagnostics(
     val permission: AppPermission,
     val denied: Boolean,

@@ -35,7 +35,7 @@ class CrashLogActivity : LogExportActivity() {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         if (report == null) {
                             val message = if (loading) R.string.ms_log_loading else R.string.ms_crash_empty
-                            Label(stringResource(message), 15, muted())
+                            Description(stringResource(message))
                         } else {
                             Action(stringResource(R.string.ms_log_export), Modifier.fillMaxWidth(), true) {
                                 if (!clearing) exportLog("MonetSU-crash-log.txt", report)

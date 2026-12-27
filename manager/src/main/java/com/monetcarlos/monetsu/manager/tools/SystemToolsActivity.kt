@@ -54,8 +54,8 @@ class SystemToolsActivity : SubpageActivity() {
         showSubpage {
             ShakeGuide(lifecycle, R.string.ms_system_tools, R.string.ms_system_tools_hint)
             Page(stringResource(R.string.ms_system_tools), ::returnToParent) {
-                if (busy) Label(stringResource(R.string.ms_tools_running), 14, muted())
-                if (message != 0) Label(stringResource(message), 15, muted())
+                if (busy) Description(stringResource(R.string.ms_tools_running))
+                if (message != 0) Description(stringResource(message))
                 if (output.isNotBlank()) Label(output, 13, muted())
                 Block {
                     Line(stringResource(R.string.ms_downgrade), stringResource(R.string.ms_downgrade_hint)) {
@@ -86,8 +86,8 @@ class SystemToolsActivity : SubpageActivity() {
                     if (!busy) { pending = null; apk.file.delete() }
                 }) {
                     Label(apk.pkg, 15, weight = FontWeight.Medium)
-                    Label(stringResource(R.string.ms_downgrade_versions, apk.current, apk.old), 14, muted())
-                    Label(stringResource(R.string.ms_downgrade_confirm), 14, muted())
+                    Description(stringResource(R.string.ms_downgrade_versions, apk.current, apk.old))
+                    Description(stringResource(R.string.ms_downgrade_confirm))
                     Action(stringResource(R.string.ms_downgrade), Modifier.fillMaxWidth(), danger = true) {
                         identity.run {
                             pending = null
@@ -101,7 +101,7 @@ class SystemToolsActivity : SubpageActivity() {
             activation?.let { option ->
                 Confirmation(option.title, { activation = null }) {
                     Label(option.permission ?: option.pkg, 14, muted())
-                    if (option == Activation.ICE_BOX) Label(stringResource(R.string.ms_ice_box_hint), 14, muted())
+                    if (option == Activation.ICE_BOX) Description(stringResource(R.string.ms_ice_box_hint))
                     Action(stringResource(R.string.ms_start), Modifier.fillMaxWidth(), primary = true) {
                         identity.run {
                             activation = null
@@ -114,7 +114,7 @@ class SystemToolsActivity : SubpageActivity() {
                 }
             }
             if (recovery) Confirmation(stringResource(R.string.ms_reboot_recovery), { recovery = false }) {
-                Label(stringResource(R.string.ms_reboot_recovery_confirm), 14, muted())
+                Description(stringResource(R.string.ms_reboot_recovery_confirm))
                 Action(stringResource(R.string.ms_reboot_recovery), Modifier.fillMaxWidth(), danger = true) {
                     identity.run {
                         recovery = false

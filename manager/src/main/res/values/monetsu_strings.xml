@@ -467,6 +467,12 @@
     <string name="ms_tools_module_waiting_adb">Waiting for ADB service</string>
     <string name="ms_tools_module_count">Imported modules · %1$d</string>
     <string name="ms_tools_modules_empty">No modules imported</string>
+    <string name="ms_setup_title">Personalize MonetSU</string>
+    <string name="ms_display_mode">Display mode</string>
+    <string name="ms_mode_normal">Normal</string>
+    <string name="ms_mode_compatible">Compatibility</string>
+    <string name="ms_display_mode_hint">If the bottom bar or sliders flash black or glass edges look gray, use Compatibility. Switch modes in Settings → Appearance.</string>
+    <string name="ms_setup_done">Done</string>
     <string name="ms_gender_first_title">Choose a gender</string>
     <string name="ms_gender_first_hint">Used to personalize the home screen. You can change it later in Settings.</string>
     <string name="ms_clear_search">Clear search</string>
@@ -474,6 +480,9 @@
     <string name="ms_accent_hint">Customize buttons, links and selected items</string>
     <string name="ms_bold_text">Bold text</string>
     <string name="ms_bold_text_hint">Use heavier text in MonetSU</string>
+    <string name="ms_glass_compatibility">Glass compatibility mode</string>
+    <string name="ms_glass_compatibility_hint">Turn on if the bottom bar or sliders flash black when pressed, or if glass edges look gray. Keeps refraction.</string>
+    <string name="ms_glass_restore_auto">Restore automatic detection at startup</string>
     <string name="ms_track_color">Slider and switch color</string>
     <string name="ms_track_color_hint">Set the slider fill and the color of switches when on</string>
     <string name="ms_accent_hex_hint">Choose a color or enter a six-digit hex value</string>
@@ -490,7 +499,7 @@
     <string name="ms_gestures">Gestures</string>
     <string name="ms_gestures_hint">Shake for guide and predictive back</string>
     <string name="ms_predictive_back">Predictive back</string>
-    <string name="ms_predictive_back_hint">On Android 14 or later, swipe from the screen edge to preview the previous page instead of swiping right within a page.</string>
+    <string name="ms_predictive_back_hint">On Android 14 or later, use the system animation when returning from a subpage. With this off, MonetSU still previews the previous page from either edge. You can always swipe right within a page.</string>
     <string name="ms_shake_guide">Shake for guide</string>
     <string name="ms_shake_guide_hint">Shake the device while using MonetSU to open the current screen guide</string>
     <string name="ms_security">Security</string>

@@ -100,7 +100,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                     item {
                         Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             SegmentedOptions(Tab.entries, tab, { stringResource(it.label) }) { tab = it }
-                            Label(stringResource(R.string.ms_console_hint), 12, muted(),
+                            Description(stringResource(R.string.ms_console_hint),
                                 modifier = Modifier.padding(horizontal = 2.dp))
                         }
                     }
@@ -122,14 +122,14 @@ class RuntimeLogsActivity : LogExportActivity() {
                         Tab.LIVE -> {
                             item { LiveActions() }
                             if (serviceLog == null && (source == Source.ALL || source == Source.SERVICE)) {
-                                item { Label(stringResource(R.string.ms_log_service_missing), 14, muted()) }
+                                item { Description(stringResource(R.string.ms_log_service_missing)) }
                             }
                             renderEvents(filtered(events()))
                         }
                         Tab.RECORD -> {
                             item {
                                 Column(verticalArrangement = Arrangement.spacedBy(ControlGap)) {
-                                    Label(stringResource(R.string.ms_console_record_hint), 12, muted())
+                                    Description(stringResource(R.string.ms_console_record_hint))
                                     Label(stringResource(R.string.ms_console_count, recorded.size), 14, weight = FontWeight.Medium)
                                     if (recording) {
                                         Action(stringResource(R.string.ms_console_stop_save), Modifier.fillMaxWidth(), true) { stopRecording() }
@@ -145,7 +145,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                         Tab.SAVED -> {
                             val selected = openedFile
                             if (selected == null) {
-                                if (saved.isEmpty()) item { Label(stringResource(R.string.ms_log_empty), 14, muted()) }
+                                if (saved.isEmpty()) item { Description(stringResource(R.string.ms_log_empty)) }
                                 items(saved, key = { it.name }) { file ->
                                     Block {
                                         Line(DateFormat.getDateTimeInstance().format(Date(file.lastModified())), file.name) { open(file) }
@@ -321,7 +321,7 @@ class RuntimeLogsActivity : LogExportActivity() {
         }
     }
     private fun LazyListScope.renderEvents(lines: List<Event>) {
-        if (lines.isEmpty()) item { Label(stringResource(R.string.ms_log_no_matches), 14, muted()) }
+        if (lines.isEmpty()) item { Description(stringResource(R.string.ms_log_no_matches)) }
         items(lines.asReversed()) { event ->
             EventLine(event)
         }

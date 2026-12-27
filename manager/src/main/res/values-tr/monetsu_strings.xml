@@ -466,6 +466,12 @@
     <string name="ms_tools_module_waiting_adb">ADB hizmeti bekleniyor</string>
     <string name="ms_tools_module_count">İçe aktarılan modüller · %1$d</string>
     <string name="ms_tools_modules_empty">Henüz modül içe aktarılmadı</string>
+    <string name="ms_setup_title">MonetSU’yu kişiselleştir</string>
+    <string name="ms_display_mode">Görüntüleme modu</string>
+    <string name="ms_mode_normal">Normal</string>
+    <string name="ms_mode_compatible">Uyumluluk</string>
+    <string name="ms_display_mode_hint">Alt çubuk veya kaydırıcılar anlık olarak kararırsa ya da cam kenarları gri görünürse Uyumluluk modunu seçin. Modu Ayarlar → Görünüm bölümünden değiştirebilirsiniz.</string>
+    <string name="ms_setup_done">Bitti</string>
     <string name="ms_gender_first_title">Cinsiyet seçin</string>
     <string name="ms_gender_first_hint">Ana ekranı kişiselleştirmek için kullanılır. Daha sonra Ayarlar’dan değiştirebilirsiniz.</string>
     <string name="ms_clear_search">Arama metnini temizle</string>
@@ -473,6 +479,9 @@
     <string name="ms_accent_hint">Düğmelerin, bağlantıların ve seçili öğelerin rengini özelleştirin</string>
     <string name="ms_bold_text">Kalın metin</string>
     <string name="ms_bold_text_hint">MonetSU içinde daha kalın yazı kullan</string>
+    <string name="ms_glass_compatibility">Cam uyumluluk modu</string>
+    <string name="ms_glass_compatibility_hint">Alt çubuk veya kaydırıcı basıldığında kararıyorsa ya da cam kenarları gri görünüyorsa açın. Kırılma efekti korunur.</string>
+    <string name="ms_glass_restore_auto">Başlangıçta otomatik algılamayı geri yükle</string>
     <string name="ms_track_color">Kaydırıcı ve anahtar rengi</string>
     <string name="ms_track_color_hint">Kaydırıcıların dolu kısmı ve açık anahtarlar için renk seçin</string>
     <string name="ms_accent_hex_hint">Bir renk seçin veya altı basamaklı onaltılık kod girin</string>
@@ -489,7 +498,7 @@
     <string name="ms_gestures">Hareket ayarları</string>
     <string name="ms_gestures_hint">Kılavuz için salla ve tahminli geri hareketi</string>
     <string name="ms_predictive_back">Tahminli geri hareketi</string>
-    <string name="ms_predictive_back_hint">Android 14 ve sonrasında önceki sayfayı önizlemek için sayfa içinde sağa kaydırmak yerine ekran kenarından kaydırın</string>
+    <string name="ms_predictive_back_hint">Android 14 ve sonraki sürümlerde alt sayfadan dönerken sistem animasyonunu kullanın. Kapalıyken de her iki kenardan kaydırdığınızda MonetSU önceki sayfayı gösterir. Sayfa içinde sağa kaydırarak her zaman geri dönebilirsiniz.</string>
     <string name="ms_shake_guide">Kılavuz için salla</string>
     <string name="ms_shake_guide_hint">MonetSU açıkken geçerli ekranın kılavuzu için cihazı sallayın</string>
     <string name="ms_security">Güvenlik</string>
