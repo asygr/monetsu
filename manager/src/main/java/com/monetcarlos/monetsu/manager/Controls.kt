@@ -386,6 +386,19 @@ internal fun Line(
     val custom = AccentPreference.color
     val primaryColor = if (custom == null) colorResource(R.color.primary_button)
         else remember(custom) { readableColor(custom, Color.White) }
+    if (LocalDialogContent.current) {
+        // GlasmioAlertButton: 48dp, prominent blue; Cancel and Destructive use
+        // its neutral fill and distinct semantic text instead of old glass buttons.
+        val dark = isSystemInDarkTheme()
+        val fill = if (primary) primaryColor else if (dark) Color(0x52787880) else Color(0x28787880)
+        val textColor = when { primary -> Color.White; danger -> Color(0xFFFF3B30); else -> ink() }
+        Row(modifier.height(48.dp).clip(GlassCapsule).background(fill)
+            .clickable(interactionSource=null, indication=null, role=Role.Button, onClick=click),
+            horizontalArrangement=Arrangement.Center, verticalAlignment=Alignment.CenterVertically) {
+            Label(text,16,textColor,FontWeight.SemiBold,lines=1)
+        }
+        return
+    }
     val tint = when {
         danger -> Color(0xFFD63C35)
         primary -> primaryColor
@@ -443,8 +456,8 @@ internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
             } }
             val color = if (reflection) selectedColor else lerp(normal, selectedColor, if (visibleSelection) strength else 0f)
             LiquidBottomTab({write(i)},Modifier.semantics(mergeDescendants=true) { selected = tab == item.page },!reflection) {
-                Glyph(item.icon,color)
-                Label(stringResource(item.label),11,color,FontWeight.Medium,lines=1)
+                Glyph(item.icon,color,28)
+                Label(stringResource(item.label),10,color,FontWeight.Medium,lines=1)
             }
         }
     }

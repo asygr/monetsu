@@ -1,18 +1,11 @@
 /*
- * Copyright 2025 Kyant.
- * From AndroidLiquidGlass 1.0.6, licensed under Apache License 2.0.
- * https://github.com/Kyant0/AndroidLiquidGlass/tree/1.0.6/catalog
- * Adapted package and app integration are part of Super Monet.
+ * Glasmio Button and IconButton host bindings (v0.1.7, Apache License 2.0).
+ * MonetSU retains its original labels, icons, callbacks and authorization flow.
  */
 package com.monetcarlos.monetsu.manager.glass
 
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -20,14 +13,14 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -36,11 +29,48 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.drawBackdrop
-import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.shadow.Shadow
-import com.monetcarlos.monetsu.manager.glass.glasmio.GlasmioRuntime
-import kotlin.math.abs
-import kotlin.math.tanh
+import com.monetcarlos.monetsu.manager.glass.glasmio.*
+
+/** Glasmio's shared GlassSurface host: native spring lift + dual glow + material tint. */
+@Composable
+private fun Modifier.glasmioButtonSurface(
+    backdrop: Backdrop,
+    dark: Boolean,
+    shape: Shape,
+    enabled: Boolean,
+    interactive: Boolean,
+    prominentTint: Color?,
+    regularTint: Color?,
+): Modifier {
+    val scope = rememberCoroutineScope()
+    val press = remember(scope) { GlasmioPressFeedback(scope) }
+    val canPress = enabled && interactive
+    return then(if (canPress) press.gestureModifier else Modifier)
+        .drawBackdrop(
+            backdrop = backdrop,
+            shape = { shape },
+            effects = {
+                regularGlass(dark, if (canPress) press.pressProgress else 0f)
+                if (prominentTint != null) glasmioProminentTint(prominentTint, dark)
+                if (canPress) glasmioPressEffect(press, dark, prominentTint)
+            },
+            highlight = { regularGlassHighlight },
+            shadow = { regularGlassShadow(dark) },
+            layerBlock = if (canPress) ({
+                applyGlassDragScale(
+                    pressProgress = press.pressProgress,
+                    offset = press.offset,
+                    nativeButtonLift = true,
+                    allowPressOvershoot = true,
+                )
+            }) else null,
+            onDrawSurface = {
+                if (!GlasmioRuntime.available) {
+                    drawGlassSurface(shape, prominentTint ?: regularTint ?: regularGlassFallback(dark))
+                }
+            },
+        )
+}
 
 @Composable
 internal fun LiquidIconButton(
@@ -50,38 +80,16 @@ internal fun LiquidIconButton(
     onClick: () -> Unit,
     hdrIntensity: Float = 1f,
     hdrForeground: Boolean = false,
-    icon: @Composable () -> Unit
+    icon: @Composable () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
-    val highlight = remember(scope) { InteractiveHighlight(scope) }
-    val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
-    val hdr = Modifier.hdrGlassHighlight(LocalGlassHdr.current, intensity = hdrIntensity, foreground = hdrForeground)
+    // Glasmio IconButton uses a 44dp circular material without the previous inset Kesu rim.
     Box(
-        Modifier.size(48.dp)
+        Modifier.size(44.dp)
             .semantics { contentDescription = label }
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
-            .then(highlight.gestureModifier)
-            .padding(2.dp)
-            .then(if (hdrForeground) hdr else Modifier)
-            .regularGlassControl(
-                backdrop = backdrop,
-                darkGlass = darkGlass,
-                shadow = glassShadow,
-                pressProgress = { highlight.pressProgress },
-                layerBlock = {
-                    val lift = highlight.pressProgress * 3.dp.toPx()
-                    val drag = highlight.offset
-                    val width = size.width.coerceAtLeast(1f)
-                    val height = size.height.coerceAtLeast(1f)
-                    translationX = lift * tanh(drag.x / width)
-                    translationY = lift * tanh(drag.y / height)
-                    scaleX = 1f + lift / width
-                    scaleY = 1f + lift / height
-                }
-            )
-            .then(if (hdrForeground) Modifier else hdr)
-            .then(if (darkGlass) highlight.modifier else highlight.lightModifier),
-        contentAlignment = Alignment.Center
+            .glasmioButtonSurface(backdrop, darkGlass, CircleShape, true, true, null, null)
+            .hdrGlassHighlight(LocalGlassHdr.current, intensity = hdrIntensity, foreground = hdrForeground),
+        contentAlignment = Alignment.Center,
     ) { icon() }
 }
 
@@ -96,88 +104,21 @@ fun LiquidButton(
     castShadow: Boolean = true,
     contentPadding: Dp = 16.dp,
     enabled: Boolean = true,
-    content: @Composable RowScope.() -> Unit
+    content: @Composable RowScope.() -> Unit,
 ) {
-    val animationScope = rememberCoroutineScope()
-    val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
-    val clickProgress by animateFloatAsState(
-        if (isInteractive && enabled && pressed) 1f else 0f,
-        spring(.88f, if (pressed) 1450f else 460f)
-    )
-
-    val interactiveHighlight = remember(animationScope) {
-        InteractiveHighlight(
-            animationScope = animationScope
-        )
-    }
-    // Reserve room inside the measured element for a press, including in clipped native containers.
-    val pressSpace = if (isInteractive) 2.dp else 0.dp
-    val darkGlass = isSystemInDarkTheme()
-
+    val dark = isSystemInDarkTheme()
+    val prominent = if (enabled && (castShadow || surfaceColor == Color(0xFFD63C35) || tint.isSpecified)) {
+        if (tint.isSpecified) tint else surfaceColor.takeIf { it.isSpecified }
+    } else null
     Row(
         modifier
-            .clickable(
-                interactionSource = interactions,
-                enabled = enabled,
-                indication = if (isInteractive) null else LocalIndication.current,
-                role = Role.Button,
-                onClick = onClick
-            )
-            .height(48f.dp)
-            .padding(pressSpace)
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { GlassCapsule },
-                effects = {
-                    regularGlass(darkGlass,
-                        maxOf(interactiveHighlight.pressProgress, clickProgress))
-                },
-                highlight = { regularGlassHighlight },
-                shadow = if (castShadow) ({ regularGlassShadow(darkGlass) }) else null,
-                layerBlock = if (isInteractive && enabled) {
-                    {
-                        val progress = maxOf(interactiveHighlight.pressProgress, clickProgress).coerceIn(0f, 1f)
-                        val room = pressSpace.toPx()
-                        val drift = room * progress * .55f
-                        val offset = interactiveHighlight.offset
-                        val dx = (.05f * offset.x).coerceIn(-drift, drift)
-                        val dy = (.05f * offset.y).coerceIn(-drift, drift)
-                        translationX = dx
-                        translationY = dy
-                        scaleX = 1f + 2f * (room - abs(dx)) * progress / size.width.coerceAtLeast(1f)
-                        scaleY = 1f + 2f * (room - abs(dy)) * progress / size.height.coerceAtLeast(1f)
-                    }
-                } else {
-                    null
-                },
-                onDrawSurface = {
-                    if (tint.isSpecified) {
-                        drawCapsuleSurface(tint, blendMode = BlendMode.Hue)
-                        drawCapsuleSurface(tint.copy(alpha = 0.75f))
-                    }
-                    if (surfaceColor.isSpecified) {
-                        // Preserve prominent/destructive contrast; secondary surfaces
-                        // retain Glasmio's glass instead of painting an opaque capsule.
-                        val prominent = castShadow || surfaceColor == Color(0xFFD63C35)
-                        val opacity = if (prominent) 1f else if (GlasmioRuntime.available) .38f else .80f
-                        drawCapsuleSurface(surfaceColor.copy(alpha = surfaceColor.alpha * opacity))
-                    } else if (!GlasmioRuntime.available) drawCapsuleSurface(regularGlassFallback(darkGlass))
-                },
-                onDrawFront = { if (!GlasmioRuntime.available) drawGlassEdge(GlassCapsule) }
-            )
-            .then(
-                if (isInteractive && enabled) {
-                    Modifier
-                        .then(interactiveHighlight.modifier)
-                        .then(interactiveHighlight.gestureModifier)
-                } else {
-                    Modifier
-                }
-            )
-            .padding(horizontal = contentPadding),
-        horizontalArrangement = Arrangement.spacedBy(8f.dp, Alignment.CenterHorizontally),
+            .height(50.dp)
+            .clickable(interactionSource = null, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
+            .glasmioButtonSurface(backdrop, dark, GlassCapsule, enabled, isInteractive,
+                prominent, surfaceColor.takeIf { it.isSpecified })
+            .padding(horizontal = contentPadding.coerceAtLeast(12.dp)),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
-        content = content
+        content = content,
     )
 }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -36,15 +37,15 @@ import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioFace
 import com.monetcarlos.monetsu.manager.glass.hdrOptionFill
 import java.util.function.Consumer
 
-internal const val DIALOG_DIM = .32f
+@Composable internal fun dialogDim() = if (isSystemInDarkTheme()) .08f else .01f
 internal val LocalDialogContent = staticCompositionLocalOf { false }
-private val dialogRadius = 32.dp
+private val dialogRadius = 34.dp
 internal val dialogShape = RoundedRectangle(dialogRadius)
 
 @Composable
 internal fun Modifier.dialogGlass(backdrop: Backdrop? = null, windowBlur: Boolean = false): Modifier {
     val dark = isSystemInDarkTheme()
-    val tint = paper().copy(alpha = if (dark) .80f else .74f)
+    val tint = paper().copy(alpha = if (dark) .66f else .52f)
     val side = Color.White.copy(alpha = if (dark) .08f else .06f)
     val rim = Brush.verticalGradient(
         0f to Color.White.copy(alpha = if (dark) .52f else .96f),
@@ -57,7 +58,7 @@ internal fun Modifier.dialogGlass(backdrop: Backdrop? = null, windowBlur: Boolea
             backdrop = backdrop,
             shape = { dialogShape },
             effects = {
-                blur(24.dp.toPx())
+                blur(5.dp.toPx())
                 glasmioNavigationOptics()
                 glasmioFace(dark, wide = true)
             },
@@ -73,7 +74,7 @@ internal fun Modifier.dialogGlass(backdrop: Backdrop? = null, windowBlur: Boolea
     // Clip the backdrop, rim, HDR bitmap and descendants as one surface.
     // Clipping only the plain-background branch leaves the glass branch's
     // offscreen render target unmasked during the first animation frames.
-    return clip(dialogShape).then(surface).border(1.dp, rim, dialogShape)
+    return clip(dialogShape).then(surface).border(.75.dp, rim, dialogShape)
 }
 
 /** Native Dialogs keep their own window, focus handling and dismissal behavior. */
@@ -86,8 +87,9 @@ internal fun GlassDialogPanel(
     val view = LocalView.current
     val window = dialogWindow ?: (view.parent as? DialogWindowProvider)?.window
     val density = LocalDensity.current
+    val dimAmount = dialogDim()
     var blurEnabled by remember(window) { mutableStateOf(false) }
-    DisposableEffect(window, density) {
+    DisposableEffect(window, density, dimAmount) {
         val manager = view.context.getSystemService(WindowManager::class.java)
         val original = window?.decorView?.background
         val originalDim = window?.attributes?.dimAmount
@@ -100,12 +102,12 @@ internal fun GlassDialogPanel(
             window.attributes = window.attributes.apply {
                 blurBehindRadius = with(density) { 16.dp.roundToPx() }.coerceAtMost(64)
             }
-            window.setDimAmount(DIALOG_DIM)
+            window.setDimAmount(dimAmount)
             window.setBackgroundDrawable(GradientDrawable().apply {
                 cornerRadius = with(density) { dialogRadius.toPx() }
                 setColor(android.graphics.Color.TRANSPARENT)
             })
-            window.setBackgroundBlurRadius(with(density) { 34.dp.roundToPx() }.coerceAtMost(120))
+            window.setBackgroundBlurRadius(with(density) { 16.dp.roundToPx() }.coerceAtMost(120))
             blurEnabled = manager.isCrossWindowBlurEnabled
             manager.addCrossWindowBlurEnabledListener(listener)
         }
@@ -121,7 +123,7 @@ internal fun GlassDialogPanel(
         }
     }
     CompositionLocalProvider(LocalDialogContent provides true) {
-        Column(modifier.fillMaxWidth().dialogGlass(windowBlur = blurEnabled).hdrOptionFill(LocalGlassHdr.current),
+        Column(modifier.widthIn(max = 300.dp).fillMaxWidth().dialogGlass(windowBlur = blurEnabled).hdrOptionFill(LocalGlassHdr.current),
             content = content)
     }
 }
@@ -133,12 +135,13 @@ internal fun GlassDialogPanel(
  */
 @Composable
 internal fun FixedDialogLayout(
-    padding: Dp = 20.dp,
+    padding: Dp = 22.dp,
     spacing: Dp = 12.dp,
     header: @Composable ColumnScope.() -> Unit,
     footer: @Composable ColumnScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    CompositionLocalProvider(LocalDialogContent provides true) {
     Column(
         Modifier.fillMaxWidth().padding(padding),
         verticalArrangement = Arrangement.spacedBy(spacing),
@@ -151,5 +154,6 @@ internal fun FixedDialogLayout(
             content = content,
         )
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = footer)
+    }
     }
 }

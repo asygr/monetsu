@@ -1,6 +1,8 @@
 package com.monetcarlos.monetsu.manager
 
 import android.animation.ValueAnimator
+import android.animation.TimeInterpolator
+import com.monetcarlos.monetsu.manager.glass.glasmio.IosAlertMotion
 import android.os.Build
 import android.os.Bundle
 import android.view.animation.PathInterpolator
@@ -36,7 +38,7 @@ import kotlin.math.roundToInt
 private val pageShape = RoundedRectangle(32.dp)
 
 internal class BackMotion(
-    animateEntrance: Boolean = false,
+    private val animateEntrance: Boolean = false,
     private val onClose: () -> Unit,
 ) : OnBackPressedCallback(true) {
     var progress by mutableFloatStateOf(0f)
@@ -86,7 +88,10 @@ internal class BackMotion(
         if (isClosing) return
         isClosing = true
         if (progress == 0f) direction = defaultDirection
-        animate(1f, direction, ((1f - progress) * 250).roundToInt().coerceAtLeast(90), complete = onClose)
+        val ordinaryAlertDismiss = animateEntrance && progress == 0f
+        animate(1f, if (ordinaryAlertDismiss) 0f else direction,
+            ((1f - progress) * if (animateEntrance) IosAlertMotion.DurationMillis else 250).roundToInt().coerceAtLeast(90),
+            complete = onClose)
     }
 
     fun dispose() {
@@ -113,7 +118,8 @@ internal class BackMotion(
         val fromEntrance = entrance
         val transition = ValueAnimator.ofFloat(0f, 1f).apply {
             this.duration = duration.toLong()
-            interpolator = PathInterpolator(.4f, 0f, .2f, 1f)
+            interpolator = if (animateEntrance && (targetEntrance > fromEntrance || target == 1f))
+                TimeInterpolator { IosAlertMotion.Timing.transform(it) } else PathInterpolator(.4f, 0f, .2f, 1f)
             addUpdateListener {
                 val fraction = it.animatedValue as Float
                 progress = interpolate(fromProgress, target, fraction)

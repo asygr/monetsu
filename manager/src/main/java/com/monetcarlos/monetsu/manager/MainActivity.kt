@@ -2349,24 +2349,25 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(detailBack) { detailBack.enter() }
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         val close = { detailBack.close(if (rtl) -1f else 1f) }
+        val dimAmount = dialogDim()
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.matchParentSize()
                 .drawBehind {
                     val dim = if (page.replacesDialog) 1f else detailBack.entrance
-                    val opacity = DIALOG_DIM * dim * if (document != null) 1f else (1f - detailBack.progress)
+                    val opacity = dimAmount * dim * if (document != null) 1f else (1f - detailBack.progress)
                     drawRect(Color.Black, alpha = opacity)
                 }
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = close)
                 .semantics { hideFromAccessibility() })
             Box(
                 Modifier.align(Alignment.Center).systemBarsPadding().imePadding().padding(24.dp)
-                    .widthIn(max = 480.dp).fillMaxWidth().graphicsLayer {
+                    .widthIn(max = 300.dp).fillMaxWidth().graphicsLayer {
                         val progress = detailBack.progress
                         applyDialogEntrance(detailBack.entrance)
                         translationX = 22.dp.toPx() * detailBack.offset
-                        scaleX *= 1f - .08f * progress
+                        scaleX *= 1f - .08f * kotlin.math.abs(detailBack.offset)
                         scaleY = scaleX
-                        alpha *= 1f - ((progress - .65f) / .35f).coerceIn(0f, 1f)
+                        alpha *= 1f - progress
                     }.dialogGlass(dialogBackdrop).hdrOptionFill(hdr)
                     .pointerInput(Unit) {
                         awaitPointerEventScope { while (true) awaitPointerEvent() }

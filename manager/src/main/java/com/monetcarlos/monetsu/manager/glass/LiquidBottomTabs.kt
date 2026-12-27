@@ -1,70 +1,52 @@
 /*
- * Copyright 2025 Kyant.
- * From AndroidLiquidGlass 1.0.6, licensed under Apache License 2.0.
- * https://github.com/Kyant0/AndroidLiquidGlass/tree/1.0.6/catalog
- * Adapted package and app integration are part of Super Monet.
+ * Glasmio v0.1.7 GlassBottomBar fixed expanded-navigation host.
+ * NavigationTabMotion, spring/loupe physics, gesture ownership, optical lens
+ * geometry and native control transfer are from the upstream implementation.
+ * The optional compact bar/search companion is not used by MonetSU.
+ * Copyright 2026 NEORUAA and contributors, Apache-2.0; see NOTICE.
  */
 package com.monetcarlos.monetsu.manager.glass
 
-import android.os.Build
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastCoerceIn
-import androidx.compose.ui.util.fastRoundToInt
 import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
-import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
-import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioControlLens
-import com.monetcarlos.monetsu.manager.glass.glasmio.GlasmioRuntime
-import com.kyant.backdrop.effects.vibrancy
-import com.kyant.backdrop.shadow.InnerShadow
-import com.kyant.backdrop.shadow.Shadow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.Job
+import com.monetcarlos.monetsu.manager.glass.glasmio.*
 import kotlinx.coroutines.launch
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.math.sign
 
-internal val LiquidBottomTabsHeight = 64.dp
+internal val LiquidBottomTabsHeight = 58.dp
+private val NavigationInset = 4.dp
+private val IndicatorHeight = LiquidBottomTabsHeight - NavigationInset * 2
 
 @Composable
 fun LiquidBottomTabs(
@@ -74,251 +56,163 @@ fun LiquidBottomTabs(
     tabsCount: Int,
     modifier: Modifier = Modifier,
     showSelection: Boolean = true,
-    content: @Composable RowScope.(selection: () -> Float, reflection: Boolean, lensBlend: () -> Float) -> Unit
+    content: @Composable RowScope.(selection: () -> Float, reflection: Boolean, lensBlend: () -> Float) -> Unit,
 ) {
-    val darkGlass = isSystemInDarkTheme()
-    val hdr = LocalGlassHdr.current
-    val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass, wide = true) }
-    val dockSurfaceBackdrop = rememberLayerBackdrop()
-    val tabsBackdrop = rememberLayerBackdrop()
-    val dockRimBackdrop = rememberLayerBackdrop()
-    // Sample the finished dock, its optical rim, and accent artwork separately.
-    // The moving lens itself must not be part of the source.
-    val refractedTabs = rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, dockRimBackdrop, tabsBackdrop)
+    if (tabsCount <= 0) return
+    val dark = isSystemInDarkTheme()
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current
+    val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val currentSelected = rememberUpdatedState(selectedTabIndex)
+    val callback = rememberUpdatedState(onTabSelected)
+    val selected = selectedTabIndex().coerceIn(0, tabsCount - 1)
+    val platterSource = rememberLayerBackdrop()
+    val accentSource = rememberLayerBackdrop()
+    val lensSource = rememberCombinedBackdrop(backdrop, platterSource, accentSource)
+    val idleSource = rememberCombinedBackdrop(backdrop, platterSource)
+    val layoutCoordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val panelOffset = remember { Animatable(0f) }
 
-    BoxWithConstraints(
-        modifier,
-        contentAlignment = Alignment.CenterStart
-    ) {
-        val density = LocalDensity.current
-        val dockWidth = constraints.maxWidth.toFloat()
-        val tabInset = with(density) { 4.dp.toPx() }
-        val tabWidth = (dockWidth - 2f * tabInset) / tabsCount
-
-        var dragging by remember { mutableStateOf(false) }
-        var panelDrag by remember { mutableFloatStateOf(0f) }
-        val panelOffset by remember(density, dockWidth) {
-            derivedStateOf {
-                val fraction = (panelDrag / dockWidth.coerceAtLeast(1f)).fastCoerceIn(-1f, 1f)
-                with(density) {
-                    4f.dp.toPx() * fraction.sign * EaseOut.transform(abs(fraction))
-                }
-            }
+    BoxWithConstraints(modifier.height(LiquidBottomTabsHeight).onGloballyPositioned { layoutCoordinates.value = it }) {
+        val width = constraints.maxWidth.toFloat().coerceAtLeast(1f)
+        val inset = with(density) { NavigationInset.toPx() }
+        val step = ((width - inset * 2f) / tabsCount).coerceAtLeast(1f)
+        val itemHeightPx = with(density) { IndicatorHeight.toPx() }
+        val itemWidth = with(density) { step.toDp() }
+        fun center(i: Int) = (i + .5f) * step
+        fun logicalX(position: Offset) = (if (ltr) position.x else width - position.x) - inset
+        fun indexAt(x: Float) = (x / step).toInt().coerceIn(0, tabsCount - 1)
+        fun drift(): Float {
+            val v = (panelOffset.value / width).coerceIn(-1f, 1f)
+            val easeOut = 1f - (1f - abs(v)) * (1f - abs(v))
+            return inset * v.sign * easeOut
         }
-
-        val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-        val animationScope = rememberCoroutineScope()
-        val dampedDragAnimation = remember(animationScope, dockWidth, tabWidth, tabsCount, isLtr, onTabSelected) {
-            var dragPosition = selectedTabIndex().toFloat()
-            var panelSettle: Job? = null
-            fun settlePanel() {
-                panelSettle?.cancel()
-                panelSettle = animationScope.launch {
-                    Animatable(panelDrag).animateTo(0f, spring(.73f, 360f, .25f)) {
-                        panelDrag = value
-                    }
-                }
-            }
-            DampedDragAnimation(
-                animationScope = animationScope,
-                initialValue = selectedTabIndex().toFloat(),
-                valueRange = 0f..maxOf(1, tabsCount - 1).toFloat(),
-                visibilityThreshold = 0.001f,
-                initialScale = 1f,
-                pressedScale = 78f / 56f,
-                horizontalDragOnly = true,
-                valueAnimationSpec = spring(.82f, 590f, .001f),
-                trackFinger = true,
-                onDragStarted = {
-                    dragging = true
-                    panelSettle?.cancel()
-                    dragPosition = value
+        val motion = remember(scope, width, step, tabsCount, ltr, density.density, itemHeightPx) {
+            var touchAnchor = 0f
+            fun settle() { scope.launch { panelOffset.animateTo(0f, spring(1f, 300f, .5f)) } }
+            NavigationTabMotion(
+                animationScope = scope, isTopBar = false, density = density.density,
+                initialCenterPx = center(selected), initialWidthPx = step, heightPx = itemHeightPx,
+                dragCoordinateSpace = { layoutCoordinates.value },
+                onDragStarted = { position ->
+                    val x = logicalX(position)
+                    val i = indexAt(x)
+                    touchAnchor = ((x - center(i)) / step).coerceIn(-.5f, .5f)
+                    moveTo(center(i), step)
                 },
-                onDragStopped = {
-                    dragging = false
-                    val targetIndex = dragPosition.fastRoundToInt().fastCoerceIn(0, tabsCount - 1)
-                    onTabSelected(targetIndex)
-                    animateToValue(targetIndex.toFloat(), showPress = false)
-                    settlePanel()
+                onDragStopped = { position, _ ->
+                    val i = indexAt(logicalX(position))
+                    moveTo(center(i), step)
+                    if (i != currentSelected.value().coerceIn(0, tabsCount - 1)) callback.value(i)
+                    settle()
                 },
                 onDragCancelled = {
-                    dragging = false
-                    animateToValue(selectedTabIndex().toFloat(), showPress = false)
-                    settlePanel()
+                    moveTo(center(currentSelected.value().coerceIn(0, tabsCount - 1)), step)
+                    settle()
                 },
-                onDrag = { _, dragAmount ->
-                    val direction = if (isLtr) 1f else -1f
-                    dragPosition = (dragPosition + dragAmount.x / tabWidth.coerceAtLeast(1f) * direction)
-                        .fastCoerceIn(0f, (tabsCount - 1).toFloat())
-                    updateValue(dragPosition)
-                    panelDrag = (panelDrag + dragAmount.x).fastCoerceIn(-dockWidth, dockWidth)
-                }
+                onDrag = { position, displacement ->
+                    val x = (logicalX(position) - touchAnchor * step).coerceIn(center(0), center(tabsCount - 1))
+                    moveTo(x, step, tracking = true)
+                    scope.launch { panelOffset.snapTo(displacement.x) }
+                },
             )
         }
-        LaunchedEffect(dampedDragAnimation, selectedTabIndex) {
-            snapshotFlow { selectedTabIndex() }
-                .collectLatest { index ->
-                    if (dampedDragAnimation.targetValue != index.toFloat()) {
-                        dampedDragAnimation.animateToValue(index.toFloat(), showPress = false)
-                    }
-                }
-        }
-
-        val interactiveHighlight = remember(animationScope, dampedDragAnimation) {
-            InteractiveHighlight(
-                animationScope = animationScope,
-                // A quick tap only moves the selection. Hold and drag can lift the refracting lens.
-                pressDelayMillis = 120L,
-                position = { size, _ ->
-                    Offset(
-                        if (isLtr) (dampedDragAnimation.value + 0.5f) * tabWidth + panelOffset
-                        else size.width - (dampedDragAnimation.value + 0.5f) * tabWidth + panelOffset,
-                        size.height / 2f
-                    )
-                }
-            )
-        }
-        fun dockPressProgress() = maxOf(interactiveHighlight.pressProgress, dampedDragAnimation.pressProgress)
-        // Build up the lens after its backdrop can draw and crossfade the resting pill beneath it.
-        fun lensBlend() = ((dockPressProgress() - .04f) / .48f).coerceIn(0f, 1f)
-        val dragGlint = animateFloatAsState(if (dragging) 1f else 0f, spring(1f, 760f), label = "dock drag highlight")
-
-        val readSelectionPosition = remember(dampedDragAnimation) { { dampedDragAnimation.value } }
-        val selectionLeft = { width: Float ->
-            val fromStart = tabInset + dampedDragAnimation.value * tabWidth
-            (if (isLtr) fromStart else dockWidth - fromStart - width) + panelOffset
-        }
-
-        val showingLens by remember(interactiveHighlight, dampedDragAnimation) {
-            derivedStateOf { dockPressProgress() > .02f }
-        }
-        val selectionPosition = Modifier
-            .padding(horizontal = 4.dp)
-            .graphicsLayer {
-                val initialLeft = if (isLtr) tabInset else dockWidth - tabInset - size.width
-                translationX = selectionLeft(size.width) - initialLeft
+        LaunchedEffect(motion, selected) { if (!motion.isDragging) motion.moveTo(center(selected), step) }
+        val feedback = remember(scope, motion, width, ltr) {
+            GlasmioPressFeedback(scope) { size, _ ->
+                Offset((if (ltr) inset + motion.centerPx else width - inset - motion.centerPx) + drift(), size.height / 2f)
             }
-            .height(56.dp)
-            .fillMaxWidth(1f / tabsCount)
-        val scaleSelection: GraphicsLayerScope.() -> Unit = {
-            val overhang = 12.dp.toPx()
-            val left = selectionLeft(size.width)
-            val room = minOf(left + overhang, dockWidth + overhang - left - size.width).coerceAtLeast(0f)
-            val maxScale = 1f + 2f * room / size.width.coerceAtLeast(1f)
-            val baseScale = lerp(1f, 78f / 56f, dockPressProgress())
-            val drag = dampedDragAnimation.pressProgress
-            scaleX = (baseScale * lerp(1f, dampedDragAnimation.horizontalStretch(10f), drag)).coerceIn(1f, maxScale)
-            scaleY = (baseScale * lerp(1f, dampedDragAnimation.verticalStretch(10f), drag)).coerceIn(1f, 78f / 56f)
         }
-        Box(
-            if (tabsCount > 1) interactiveHighlight.gestureModifier.then(dampedDragAnimation.modifier) else Modifier,
-            contentAlignment = Alignment.CenterStart
-        ) {
-            Box(
-                Modifier
-                    .then(if (showingLens && showSelection) Modifier.layerBackdrop(dockSurfaceBackdrop) else Modifier)
-                    .graphicsLayer {
-                        translationX = panelOffset
-                    }
-                    .drawBackdrop(
-                        backdrop = backdrop,
-                        shape = { GlassCapsule },
-                        effects = {
-                            regularGlass(darkGlass, dockPressProgress(), wide = true)
-                        },
-                        layerBlock = {
-                            val scale = lerp(1f, 1f + 16f.dp.toPx() / size.width.coerceAtLeast(1f), dockPressProgress())
-                            scaleX = scale
-                            scaleY = scale
-                        },
-                        highlight = { regularGlassHighlight },
-                        shadow = { glassShadow },
-                        onDrawSurface = {
-                            if (!GlasmioRuntime.available) drawCapsuleSurface(regularGlassFallback(darkGlass))
-                        }
-                    )
-                    .regularGlassRim(darkGlass)
-                    .hdrGlassHighlight(hdr)
-                    .then(if (darkGlass) interactiveHighlight.modifier else interactiveHighlight.lightModifier)
-                    .height(LiquidBottomTabsHeight)
-                    .fillMaxWidth()
-            )
+        val pressed = feedback.isPressed
+        val expandedLength = with(density) { width.toDp().value }.coerceAtLeast(LiquidBottomTabsHeight.value)
+        // Glasmio's independent platter puff, not the indicator's lift spring.
+        val springProgress = if (expandedLength < 120f) 0f else ((expandedLength - 44f) / 116f).coerceIn(0f, 1f)
+        val response = if (pressed) .262 + (.314 - .262) * springProgress else .4 + (.36 - .4) * springProgress
+        val damping = if (pressed) .625f else lerp(.375f, .6f, springProgress)
+        val puff by animateFloatAsState(if (pressed) 1f else 0f,
+            spring(damping, (4.0 * PI * PI / (response * response)).toFloat(), .001f), label = "Glasmio platter press")
+        fun platterScale(): Float {
+            val lift = if (expandedLength < 120f) 16f else
+                16f - 12f * ((LiquidBottomTabsHeight.value - 44f) / 116f).coerceIn(0f, 1f)
+            return 1f + lift * puff / expandedLength.coerceAtLeast(1f)
+        }
+        fun glassProgress() = if (showSelection) motion.pressProgress.coerceIn(0f, 1f) else 0f
+        fun selectionPosition() = (motion.centerPx / step - .5f).coerceIn(0f, (tabsCount - 1).toFloat())
+        val liveSelection = remember(motion, step) { { selectionPosition() } }
+        val liftActive by remember(motion) { derivedStateOf { motion.pressProgress > .001f } }
 
-            // The dock underneath already blurs and refracts the backdrop.
-            if (showSelection) {
-                Box(Modifier.then(selectionPosition).drawBehind {
-                    val strength = 1f - lensBlend()
-                    if (strength > 0f) {
-                        val tint = if (darkGlass) Color.White else Color.Black
-                        val opacity = if (darkGlass || hdr?.canDraw == true) .10f else .074f
-                        drawCapsuleSurface(tint.copy(alpha = opacity * strength))
-                    }
-                })
-            }
-            Row(
-                Modifier.height(LiquidBottomTabsHeight).fillMaxWidth().padding(4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                content(readSelectionPosition, false, ::lensBlend)
-            }
-
-            if (showingLens && showSelection) {
-                // The optical shader samples the unscaled 56dp lens.
-                // Map the 64dp dock rim into its source texture as the lens lifts.
-                Box(
-                    Modifier.alpha(0f)
-                        .layerBackdrop(dockRimBackdrop)
-                        .graphicsLayer {
-                            scaleY = lerp(1f, 54f / 64f, dockPressProgress())
-                        }
-                        .regularGlassRim(darkGlass)
-                        .drawBehind {
-                            val edge = androidx.compose.ui.graphics.drawscope.Stroke(width = .65.dp.toPx())
-                            val inset = edge.width / 2f
-                            drawRoundRect(
-                                color = if (darkGlass) Color.White.copy(alpha = .26f)
-                                    else Color.Black.copy(alpha = .15f),
-                                topLeft = Offset(inset, inset),
-                                size = androidx.compose.ui.geometry.Size(size.width - 2 * inset, size.height - 2 * inset),
-                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2f - inset),
-                                style = edge
-                            )
-                        }
-                        .height(LiquidBottomTabsHeight)
-                        .fillMaxWidth()
-                )
-                // Only accent glyphs belong to this layer; an extra opaque dock here
-                // would obscure the sampled surface and its gray refracted rim.
-                CompositionLocalProvider(LocalLiquidBottomTabScale provides { lerp(1f, 1.2f, dockPressProgress()) }) {
-                    Row(
-                        Modifier.semantics { hideFromAccessibility() }
-                            .alpha(0f)
-                            .layerBackdrop(tabsBackdrop)
-                            .height(LiquidBottomTabsHeight).fillMaxWidth().padding(4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) { content(readSelectionPosition, true) { 1f } }
-                }
-                Box(Modifier.then(selectionPosition).graphicsLayer { alpha = lensBlend() }.drawBackdrop(
-                    backdrop = refractedTabs,
-                    shape = { GlassCapsule },
+        // Keep the input plane stationary. Only the actual drawn platter, lenses and
+        // caption planes puff, so a fast drag cannot jump or execute another action.
+        Box(Modifier.matchParentSize().graphicsLayer {
+            val scale = platterScale()
+            scaleX = scale; scaleY = scale; translationX = drift()
+        }) {
+            Box(Modifier.matchParentSize().layerBackdrop(platterSource)
+                .drawBackdrop(
+                    backdrop = backdrop, shape = { GlassCapsule },
                     effects = {
-                        val progress = dockPressProgress()
-                        blur(2.dp.toPx())
-                        glasmioControlLens(progress)
+                        regularGlass(dark, glassProgress(), wide = true)
+                        glasmioPressEffect(feedback, dark)
                     },
                     highlight = { regularGlassHighlight },
-                    shadow = { Shadow(alpha = dockPressProgress()) },
-                    innerShadow = {
-                        val progress = dockPressProgress()
-                        InnerShadow(radius = 8.dp * progress, alpha = progress)
-                    },
-                    layerBlock = scaleSelection,
-                    onDrawSurface = {
-                        drawCapsuleSurface(Color.Black.copy(alpha = .03f * dockPressProgress()))
+                    shadow = { regularGlassShadow(dark, wide = true) },
+                    onDrawSurface = { if (!GlasmioRuntime.available) drawCapsuleSurface(regularGlassFallback(dark)) },
+                )
+                .hdrGlassHighlight(LocalGlassHdr.current))
+            fun Modifier.indicatorPosition() = align(AbsoluteAlignment.CenterLeft)
+                .offset {
+                    val x = if (ltr) inset + motion.centerPx - step / 2f
+                        else width - inset - motion.centerPx - step / 2f
+                    IntOffset(x.roundToInt(), 0)
+                }
+                .width(itemWidth).height(IndicatorHeight)
+            if (showSelection) {
+                // Real idle color matrix from the NativeControlLens, not a separate
+                // opaque gray pill painted over an otherwise glass bar.
+                Box(Modifier.indicatorPosition().graphicsLayer { alpha = 1f - glassProgress() }
+                    .drawBackdrop(
+                        backdrop = idleSource, shape = { GlassCapsule },
+                        effects = { blur(2.dp.toPx()); glasmioTabIndicator(0f, dark) },
+                        highlight = { null }, shadow = { null },
+                        onDrawSurface = {
+                            if (!GlasmioRuntime.available) drawCapsuleSurface(if (dark) Color.White.copy(alpha=.1f) else Color.Black.copy(alpha=.1f))
+                        },
+                    ))
+            }
+            Row(Modifier.fillMaxSize().padding(NavigationInset), verticalAlignment = Alignment.CenterVertically) {
+                content(liveSelection, false, ::glassProgress)
+            }
+            if (showSelection && liftActive) {
+                // Separate accent glyph plane captured before the visible lifted lens.
+                // The hold lens samples this plane; it is not a fake magnified pill or flat tint.
+                CompositionLocalProvider(LocalLiquidBottomTabScale provides { lerp(1f, 1.16f, glassProgress()) }) {
+                    Row(Modifier.fillMaxSize().padding(NavigationInset)
+                        .clearAndSetSemantics { }.graphicsLayer { alpha = 0f }.layerBackdrop(accentSource),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        content(liveSelection, true) { 1f }
                     }
-                ).regularGlassRim(darkGlass)
-                    .hdrGlassHighlight(hdr) { minOf(dampedDragAnimation.pressProgress, dragGlint.value) })
+                }
+                Box(Modifier.indicatorPosition().graphicsLayer {
+                    val p = glassProgress()
+                    alpha = (p / .15f).coerceIn(0f, 1f)
+                    scaleX = motion.scaleX
+                    scaleY = motion.scaleY
+                    translationX = if (ltr) motion.flexOffsetPx else -motion.flexOffsetPx
+                }.glasmioLensGeometry(::glassProgress)
+                    .drawBackdrop(
+                        backdrop = lensSource, shape = { GlassCapsule },
+                        effects = { blur(2.dp.toPx()); glasmioTabIndicator(glassProgress(), dark) },
+                        highlight = { regularGlassHighlight.copy(alpha = glassProgress()) },
+                        shadow = { regularGlassShadow(dark) },
+                        onDrawSurface = {
+                            if (!GlasmioRuntime.available) drawCapsuleSurface(Color.White.copy(alpha=.25f * glassProgress()))
+                        },
+                    ).hdrGlassHighlight(LocalGlassHdr.current))
             }
         }
+        // Matches upstream GlassBottomBar: one stable full-width gesture owner
+        // over exposed per-item accessibility click actions.
+        Box(Modifier.matchParentSize()
+            .then(motion.gestureModifier(feedback)))
     }
 }
