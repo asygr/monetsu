@@ -106,10 +106,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                     }
                     if (tab != Tab.SAVED) {
                         item {
-                            Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(ControlGap)
-                            ) {
+                            GlassFilterRow(Modifier.fillMaxWidth()) {
                                 FilterCell(stringResource(R.string.ms_console_source), stringResource(source.label),
                                     source != Source.ALL, Modifier.weight(1f)) { picker = Picker.SOURCE }
                                 FilterCell(stringResource(R.string.ms_console_level), stringResource(filter.label),

@@ -16,9 +16,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 
 internal const val DIALOG_ENTRANCE_MS = IosAlertMotion.DurationMillis
 internal const val DIALOG_EXIT_MS = 230
-// A sheet travels its entire height. Give its first visible frames more of the
-// travel interval than the short scale-in used by a centered alert.
-internal val sheetEntranceEasing = CubicBezierEasing(.25f, .46f, .27f, 1f)
 internal val dialogExitEasing = CubicBezierEasing(.28f, 0f, .64f, 1f)
 internal val LocalDialogVisibility = staticCompositionLocalOf<State<Float>?> { null }
 
@@ -26,27 +23,28 @@ internal val LocalDialogVisibility = staticCompositionLocalOf<State<Float>?> { n
 @Composable
 internal fun AnimatedGlassDialog(
     onDismissRequest: () -> Unit,
-    properties: DialogProperties = DialogProperties(),
-    sheet: Boolean = false,
     content: @Composable (visibility: State<Float>, close: () -> Unit) -> Unit,
 ) {
     val dismiss by rememberUpdatedState(onDismissRequest)
     val visibility = remember { Animatable(0f) }
     var closing by remember { mutableStateOf(false) }
     val close = remember { { closing = true } }
-    Dialog(onDismissRequest = close, properties = properties) {
+    Dialog(onDismissRequest = close,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         LaunchedEffect(closing) {
             if (closing) {
                 visibility.animateTo(0f, tween(DIALOG_EXIT_MS, easing = dialogExitEasing))
                 dismiss()
             } else {
                 visibility.animateTo(1f, tween(DIALOG_ENTRANCE_MS,
-                    easing = if (sheet) sheetEntranceEasing else IosAlertMotion.Timing))
+                    easing = IosAlertMotion.Timing))
             }
         }
         val state = visibility.asState()
         CompositionLocalProvider(LocalDialogVisibility provides state) {
-            Box(Modifier.blockWhileClosing { closing }) { content(state, close) }
+            CenteredDialogHost(closing = { closing }, dismiss = close, dim = { state.value }) {
+                Box(Modifier.dialogFrame().consumePanelTaps()) { content(state, close) }
+            }
         }
     }
 }

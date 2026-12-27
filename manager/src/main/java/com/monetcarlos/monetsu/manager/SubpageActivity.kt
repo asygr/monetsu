@@ -40,7 +40,6 @@ private val pageShape = RoundedRectangle(32.dp)
 
 internal class BackMotion(
     private val animateEntrance: Boolean = false,
-    private val sheetEntrance: Boolean = false,
     private val onClose: () -> Unit,
 ) : OnBackPressedCallback(true) {
     var progress by mutableFloatStateOf(0f)
@@ -120,7 +119,6 @@ internal class BackMotion(
             this.duration = duration.toLong()
             interpolator = when {
                 animateEntrance && target == 1f -> TimeInterpolator { dialogExitEasing.transform(it) }
-                sheetEntrance && targetEntrance > fromEntrance -> TimeInterpolator { sheetEntranceEasing.transform(it) }
                 animateEntrance && targetEntrance > fromEntrance -> TimeInterpolator { IosAlertMotion.Timing.transform(it) }
                 else -> PathInterpolator(.4f, 0f, .2f, 1f)
             }

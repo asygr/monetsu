@@ -144,15 +144,17 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
     }
 }
 
+@Composable
+private fun dialogGroupFill(): Color {
+    val base = if (GlasmioTheme.colors.isDark) Color(0xFF4A4953) else Color(0xFFD5D5DC)
+    return if (LocalGlassAppearance.current.usesBackdrop) base.copy(alpha = .73f) else base
+}
+
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val dialog = LocalDialogContent.current
-    val surface = when {
-        !dialog -> GlasmioTheme.colors.elevatedBackground
-        GlasmioTheme.colors.isDark -> Color(0xFF4A4953)
-        else -> Color(0xFFD5D5DC)
-    }
-    val opacity = if (dialog && LocalGlassAppearance.current.usesBackdrop) .73f else 1f
     val colors = GlasmioTheme.colors
+    val fill = if (dialog) dialogGroupFill() else colors.elevatedBackground
+    val surface = if (dialog) fill.copy(alpha = 1f) else fill
     // A fixed light gray disappears on the translucent sheet. Blend with the actual group.
     val separator = when {
         !dialog -> colors.separator
@@ -161,7 +163,7 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
     }
     CompositionLocalProvider(
         LocalGlassColors provides colors.copy(elevatedBackground = surface, separator = separator),
-        LocalGroupedListBackgroundAlpha provides opacity,
+        LocalGroupedListBackgroundAlpha provides if (dialog) fill.alpha else 1f,
     ) {
         GlasmioGroupedList(modifier) {
             GlasmioBackdropProvider(rememberCanvasBackdrop(surface)) {
@@ -212,6 +214,12 @@ internal fun <T> SegmentedOptions(
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                 textAlign = TextAlign.Center), maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/** Share one header material and contact contour without changing the filter hit targets. */
+@Composable
+internal fun GlassFilterRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    GlasmioToolbarContactRow(modifier, horizontalArrangement = Arrangement.spacedBy(ControlGap), content = content)
 }
 
 @Composable
@@ -293,13 +301,13 @@ internal fun InputFrame(content: @Composable () -> Unit) {
         .onFocusChanged { focused = it.hasFocus }) { content() }
 }
 
-internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive }
+internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, Dismiss }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary -> Color.White
     ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
-    ButtonTone.Secondary -> accent()
+    ButtonTone.Secondary, ButtonTone.Dismiss -> accent()
     ButtonTone.Glass, ButtonTone.Neutral -> ink()
 }
 
@@ -307,6 +315,7 @@ internal fun ButtonTone.labelColor() = when (this) {
 @Composable
 private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
+    ButtonTone.Dismiss -> dialogGroupFill()
     ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> controlFill()
     ButtonTone.Primary -> {
         val custom = AccentPreference.color
@@ -349,7 +358,7 @@ internal fun ToolAction(text: String, click: () -> Unit) =
 
 @Composable
 internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
-    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Secondary, true, click)
+    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Dismiss, true, click)
 
 @Composable
 private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold: Boolean, click: () -> Unit) {

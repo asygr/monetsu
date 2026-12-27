@@ -12,7 +12,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -97,62 +99,75 @@ internal fun Modifier.behindModal(visible: Boolean) = this
     .focusGroup()
     .then(if (visible) Modifier.clearAndSetSemantics { hideFromAccessibility() } else Modifier)
 
-/** Share a single frame clock, dim layer and page source with the activity. */
+@Composable
+internal fun DialogHeading(title: String) = Label(title, 22, weight = FontWeight.Bold)
+
+private val dialogWidth = 420.dp
+
+/** Center the complete card in the usable viewport, including when the keyboard opens. */
+internal fun Modifier.dialogFrame(): Modifier = safeDrawingPadding().imePadding()
+    .padding(horizontal = 18.dp, vertical = 14.dp).widthIn(max = dialogWidth).fillMaxWidth()
+
+/** Both in-page and window dialogs composite the dim layer with the card in a single frame. */
+@Composable
+internal fun CenteredDialogHost(
+    closing: () -> Boolean,
+    dismiss: () -> Unit,
+    dim: () -> Float,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    Box(Modifier.fillMaxSize().blockWhileClosing(closing), contentAlignment = Alignment.Center) {
+        Box(Modifier.matchParentSize()
+            .graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+                alpha = DIALOG_DIM * dim().coerceIn(0f, 1f)
+            }
+            .background(Color.Black)
+            .focusProperties { canFocus = false }
+            .clickable(remember { MutableInteractionSource() }, indication = null, onClick = dismiss)
+            .semantics { hideFromAccessibility() })
+        content()
+    }
+}
+
 @Composable
 internal fun PageGlassDialog(
     backdrop: Backdrop,
     motion: BackMotion,
-    drag: MenuDrag? = null,
     replacing: Boolean = false,
     keepDim: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val menu = drag != null
-    // Anchor the blur at the sheet's resting coordinates. The moving layer can
-    // reuse its image instead of sampling the whole page at each translation.
+    // Keep the sampled page stationary while the centered panel scales and fades.
     val anchor = remember(motion) { mutableStateOf<LayoutCoordinates?>(null) }
-    val source = if (menu) rememberStationaryBackdrop(backdrop, remember(anchor) { { anchor.value } }) else backdrop
+    val source = rememberStationaryBackdrop(backdrop, remember(anchor) { { anchor.value } })
     val visible = remember(motion) { derivedStateOf { motion.entrance * (1f - motion.progress) } }
     LaunchedEffect(motion) { motion.enter() }
     CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
         LocalDialogVisibility provides visible) {
-        LiftedControlHost(Modifier.fillMaxSize().blockWhileClosing { motion.isClosing }
+        LiftedControlHost(Modifier.fillMaxSize()
             .focusProperties { onExit = { cancelFocusChange() } }.focusGroup()) {
-            Box(Modifier.matchParentSize()
-                .graphicsLayer {
-                    // A single solid rect needs neither a new buffer nor a page redraw.
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                    val dim = if (replacing) 1f else motion.entrance
-                    alpha = DIALOG_DIM * dim * if (keepDim) 1f else (1f - motion.progress)
-                }
-                .background(Color.Black)
-                .focusProperties { canFocus = false }
-                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = motion::close)
-                .semantics { hideFromAccessibility() })
-            GlasmioAlertSurface(
-                title = "",
-                backdrop = source,
-                modifier = Modifier.align(if (menu) Alignment.BottomCenter else Alignment.Center)
-                    .systemBarsPadding().imePadding().padding(if (menu) 10.dp else 24.dp)
-                    .widthIn(max = if (menu) sheetWidth else 300.dp).fillMaxWidth()
-                    .then(if (drag != null) Modifier.onPlaced { anchor.value = it }.menuMotion(drag) else Modifier)
-                    .graphicsLayer {
-                        val progress = motion.progress
-                        if (menu) {
-                            // Enter fully from below the safe area. Avoid an extra
-                            // translucent render target for the whole sheet on every frame.
-                            translationY = (size.height + 64.dp.toPx()) * (1f - motion.entrance + progress)
-                            alpha = (motion.entrance * 6f).coerceIn(0f, 1f)
-                        } else {
+            CenteredDialogHost(
+                closing = { motion.isClosing }, dismiss = motion::close,
+                dim = {
+                    val entered = if (replacing) 1f else motion.entrance
+                    entered * if (keepDim) 1f else (1f - motion.progress)
+                },
+            ) {
+                GlasmioAlertSurface(
+                    title = "",
+                    backdrop = source,
+                    modifier = Modifier.dialogFrame().onPlaced { anchor.value = it }
+                        .graphicsLayer {
                             applyDialogEntrance(motion.entrance)
                             translationX = 22.dp.toPx() * motion.offset
                             scaleX *= 1f - .08f * kotlin.math.abs(motion.offset)
                             scaleY = scaleX
-                        }
-                        alpha *= 1f - progress
-                    }.consumePanelTaps().semantics { dialog() },
-                content = content,
-            )
+                            alpha *= 1f - motion.progress
+                        }.consumePanelTaps().semantics { dialog() },
+                    content = content,
+                )
+            }
         }
     }
 }
@@ -162,8 +177,6 @@ internal fun PageGlassDialog(
 internal fun GlassDialogPanel(
     modifier: Modifier = Modifier,
     dialogWindow: Window? = null,
-    maxWidth: Dp = 300.dp,
-    drawsOwnDim: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val view = LocalView.current
@@ -184,6 +197,8 @@ internal fun GlassDialogPanel(
             onDispose { if (page != null && transparent) page.consumers-- }
         }
         val visibility = LocalDialogVisibility.current
+        // Standalone authorization activities retain the platform dim and touch policy.
+        val drawsOwnDim = dialogWindow == null && visibility != null
         LaunchedEffect(window, visibility, drawsOwnDim) {
             if (!drawsOwnDim && visibility != null && window != null) {
                 snapshotFlow { visibility.value }.collect { window.setDimAmount(DIALOG_DIM * it.coerceIn(0f, 1f)) }
@@ -221,7 +236,7 @@ internal fun GlassDialogPanel(
         }
         CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
             LiftedControlHost {
-                GlasmioAlertSurface(modifier.widthIn(max = maxWidth).fillMaxWidth(), title = "",
+                GlasmioAlertSurface(modifier.widthIn(max = dialogWidth).fillMaxWidth(), title = "",
                     backdrop = source, dimAmount = if (visibility == null) DIALOG_DIM else null, content = content)
             }
         }

@@ -269,8 +269,8 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                 ({ contactBounds(navigationFlexSize.value).size }) else null,'''
             if (line.trim() == 'visualBounds = { size ->') return line.replace('= { size ->', '= contactBounds ?: { size ->')
             if (line.trim() == 'val toolbarMember = rememberToolbarActionMember(') return '''
-    val headerButton = buttonSurface && shape === androidx.compose.foundation.shape.CircleShape &&
-        LocalBottomControlContact.current != null
+    val headerButton = buttonSurface && LocalBottomControlContact.current != null &&
+        navigationSurfaceColor == null && emphasis == GlassEmphasis.Regular
     if (headerButton) interactiveHighlight.pressAnimationSpec = { spring(.85f, 438.65f, .001f) }
 ''' + line
             if (line.trim().startsWith('applyGlassDragScale(interactiveHighlight.pressProgress,'))

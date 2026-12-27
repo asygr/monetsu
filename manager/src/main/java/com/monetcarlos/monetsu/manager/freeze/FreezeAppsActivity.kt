@@ -160,11 +160,13 @@ class FreezeAppsActivity : SubpageActivity() {
                         }
                         item {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                                StatusFilterButton(
-                                    label = stringResource(status.label),
-                                    active = status == Status.FROZEN,
-                                    description = stringResource(R.string.ms_freeze_status),
-                                ) { showStatusFilter = true }
+                                GlassFilterRow {
+                                    StatusFilterButton(
+                                        label = stringResource(status.label),
+                                        active = status == Status.FROZEN,
+                                        description = stringResource(R.string.ms_freeze_status),
+                                    ) { showStatusFilter = true }
+                                }
                             }
                         }
                         if (working || loading) {

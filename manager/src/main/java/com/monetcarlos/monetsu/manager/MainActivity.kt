@@ -182,13 +182,6 @@ private enum class Sheet(@StringRes val title: Int) {
     BATCH_REVOKE(R.string.ms_batch_revoke)
 }
 
-// Choices and tools share a sheet. Confirmations keep their compact centered presentation.
-private val Sheet.usesMenu: Boolean get() = when (this) {
-    Sheet.STOP, Sheet.STOP_ACCESSIBILITY, Sheet.CLEAR_CACHE, Sheet.ADB_STOP,
-    Sheet.ROOT, Sheet.COMPUTER, Sheet.BATCH_REVOKE, Sheet.INITIAL_GENDER -> false
-    else -> true
-}
-
 private val CompatibilityPlugin.State.label: Int get() = when (this) {
     CompatibilityPlugin.State.ABSENT -> R.string.ms_shizuku_compat_absent
     CompatibilityPlugin.State.INSTALLED -> R.string.ms_shizuku_compat_installed
@@ -1109,11 +1102,7 @@ class MainActivity : LocalizedActivity() {
         val selected = selection
         val serviceMode = service?.launchMode
         item {
-            Row(
-                Modifier.fillMaxWidth().padding(start = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(ControlGap),
-            ) {
+            GlassFilterRow(Modifier.fillMaxWidth().padding(start = 6.dp)) {
                 if (loadingClients) {
                     AppListProgress(Modifier.weight(1f))
                 } else {
@@ -2035,7 +2024,7 @@ class MainActivity : LocalizedActivity() {
         val replacesDialog = detailPage != null
         detailPage?.back?.dispose()
         // Register as soon as the dialog opens, including a swipe before its first frame.
-        val back = BackMotion(animateEntrance = true, sheetEntrance = sheet.usesMenu) {
+        val back = BackMotion(animateEntrance = true) {
             if (document == null) dismissSheet() else openSheet(sheet)
         }
         detailPage = DetailPage(sheet, document, replacesDialog, back, app)
@@ -2346,19 +2335,13 @@ class MainActivity : LocalizedActivity() {
         val current = page.sheet
         val document = page.document
         val detailBack = page.back
-        val menu = current.usesMenu
-        val drag = remember(page) { MenuDrag() }
         val close = detailBack::close
         key(page) {
-            PageGlassDialog(dialogBackdrop, detailBack, if (menu) drag else null,
+            PageGlassDialog(dialogBackdrop, detailBack,
                 replacing = page.replacesDialog, keepDim = document != null) {
                 FixedDialogLayout(
-                    padding = if (menu) 15.dp else 22.dp, spacing = 15.dp,
-                    header = {
-                        val title = document ?: stringResource(current.title)
-                        if (menu) MenuHeading(title, drag, close)
-                        else Label(title, 22, weight = FontWeight.Bold)
-                    },
+                    padding = 20.dp, spacing = 15.dp,
+                    header = { DialogHeading(document ?: stringResource(current.title)) },
                     footer = {
                         when (current) {
                             Sheet.ADB_STOP -> {

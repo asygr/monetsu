@@ -4,6 +4,7 @@ import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -80,8 +81,15 @@ internal fun Modifier.headerGlass(
         val sheen = Brush.verticalGradient(0f to crest, .12f to crest.copy(alpha = .08f),
             .35f to Color.Transparent, .65f to Color.Transparent, .88f to crest.copy(alpha = .08f),
             1f to crest, startY = bounds.top, endY = bounds.bottom)
-        val face = Brush.verticalGradient(listOf(Color.Black.copy(alpha = .012f), Color.Transparent,
-            Color.White.copy(alpha = .08f)), startY = bounds.top, endY = bounds.bottom)
+        // A diffuse lift inside each face stays separate from the adjustable HDR rim.
+        // Use the same vertical profile for circles, long capsules and their shared neck.
+        val lift = if (dark) .038f else .22f
+        val face = Brush.verticalGradient(
+            0f to Color.White.copy(alpha = lift * .48f),
+            .46f to Color.White.copy(alpha = lift),
+            1f to Color.White.copy(alpha = lift * .62f),
+            startY = bounds.top, endY = bounds.bottom,
+        )
         val stroke = Stroke(1.dp.toPx())
         val reflection = Stroke(2.9.dp.toPx())
         onDrawBehind {
@@ -97,18 +105,29 @@ internal fun Modifier.headerGlass(
 /** The rim is part of the moving button, so no border is left behind when it lifts. */
 internal fun Modifier.actionRim(primary: Boolean, dark: Boolean) = drawWithCache {
     if (size.isEmpty()) return@drawWithCache onDrawBehind {}
-    val outline = Path().apply { addOutline(Capsule().createOutline(size, layoutDirection, this@drawWithCache)) }
-    val hairline = Stroke(1.dp.toPx())
-    val shade = Color.Black.copy(alpha = if (dark) .28f else .15f)
+    val capsule = Capsule()
+    val outline = Path().apply { addOutline(capsule.createOutline(size, layoutDirection, this@drawWithCache)) }
+    // Keep both halves of a fine stroke inside the clip, including the flat spans.
+    val width = .45.dp.toPx().coerceAtLeast(1f).coerceAtMost(size.minDimension * .5f)
+    val rim = if (primary) outline else Path().apply {
+        val inner = Size(size.width - width, size.height - width)
+        addOutline(capsule.createOutline(inner, layoutDirection, this@drawWithCache))
+        translate(Offset(width * .5f, width * .5f))
+    }
+    val stroke = Stroke(if (primary) 1.dp.toPx() else width)
+    val shade = if (dark) Color.White.copy(alpha = .14f) else Color.Black.copy(alpha = .16f)
     val light = Brush.verticalGradient(
         0f to Color.White.copy(alpha = .50f), .045f to Color.White.copy(alpha = .10f),
         .12f to Color.Transparent, .88f to Color.Transparent,
         .955f to Color.White.copy(alpha = .08f), 1f to Color.White.copy(alpha = .42f),
     )
-    onDrawBehind {
+    onDrawWithContent {
         clipPath(outline) {
             drawPath(outline, light, alpha = if (primary) 1f else if (dark) .25f else .85f)
-            drawPath(outline, if (primary) Color.Black.copy(alpha = .09f) else shade, style = hairline)
+            if (primary) drawPath(outline, Color.Black.copy(alpha = .09f), style = stroke)
         }
+        drawContent()
+        // The moving reflection and HDR strip must not wash out the top and bottom edges.
+        if (!primary) drawPath(rim, shade, style = stroke)
     }
 }
