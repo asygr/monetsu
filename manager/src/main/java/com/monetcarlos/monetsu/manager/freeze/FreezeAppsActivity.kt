@@ -254,7 +254,7 @@ private fun FreezeSelectionIndicator(checked: Boolean) {
 
 @Composable
 private fun FreezeCodeInput(value: String, onValueChange: (String) -> Unit) {
-    Block {
+    InputFrame {
         GlasmioTextField(
             value, onValueChange, placeholder = stringResource(R.string.ms_freeze_code_input),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),

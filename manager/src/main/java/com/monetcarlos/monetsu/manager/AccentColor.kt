@@ -96,7 +96,7 @@ internal fun AccentColorOptions(close: () -> Unit) {
             }
         }
     }
-    Block {
+    InputFrame {
         GlasmioTextField(
             value = input, onValueChange = { input = it },
             modifier = Modifier.semantics { contentDescription = hint },

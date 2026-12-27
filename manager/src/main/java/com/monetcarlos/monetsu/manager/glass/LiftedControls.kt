@@ -91,14 +91,14 @@ internal fun Modifier.toolbarGlassEdge(contour: (() -> Shape)? = null) = drawWit
 }
 
 /** Use Glasmio's pointer and spring independently of the full-surface dodge pass. */
-internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolean) = drawWithCache {
+internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolean, header: Boolean) = drawWithCache {
     if (size.isEmpty()) return@drawWithCache onDrawBehind {}
-    val radius = size.height * 1.08f
+    val radius = size.height * if (header) 1.45f else 1.08f
     val spread = (size.width * .36f).coerceIn(radius, maxOf(radius, 140.dp.toPx()))
     val area = Path().apply { addOutline(Capsule().createOutline(size, layoutDirection, this@drawWithCache)) }
     // Broad, flat crest with no bright point or dark halo. Reuse the same
     // shader across the drag, changing only the drawing transform.
-    val peak = if (dark) .12f else .16f
+    val peak = if (header) .115f else if (dark) .12f else .16f
     val light = Brush.radialGradient(
         0f to Color.White.copy(alpha = peak),
         .24f to Color.White.copy(alpha = peak * .96f),

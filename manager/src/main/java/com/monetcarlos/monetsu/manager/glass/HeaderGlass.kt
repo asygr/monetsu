@@ -1,0 +1,114 @@
+package com.monetcarlos.monetsu.manager.glass
+
+import androidx.compose.runtime.State
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.unit.dp
+import com.kyant.shapes.Capsule
+import io.github.neoruaa.glasmio.core.GlassAppearance
+import io.github.neoruaa.glasmio.glass.InteractiveHighlight
+import io.github.neoruaa.glasmio.glass.LiquidContactShape
+import io.github.neoruaa.glasmio.glass.navigationContainerLens
+import io.github.neoruaa.glasmio.glass.navigationGlassDropShadow
+import io.github.neoruaa.glasmio.glass.render.Backdrop
+import io.github.neoruaa.glasmio.glass.render.backdrops.emptyBackdrop
+import io.github.neoruaa.glasmio.glass.render.drawBackdrop
+import io.github.neoruaa.glasmio.glass.render.effects.blur
+import io.github.neoruaa.glasmio.glass.render.effects.vibrancy
+import kotlin.math.tanh
+
+// Header proportions and motion reference: Xavier-nai/MonetSU, LiquidButton.kt.
+// The shared Glasmio contour and its foreground read the exact same transform.
+internal fun GraphicsLayerScope.headerLift(press: InteractiveHighlight) {
+    val rise = 3.dp.toPx() * press.pressProgress.coerceIn(0f, 1f)
+    val width = size.width.coerceAtLeast(1f)
+    val height = size.height.coerceAtLeast(1f)
+    scaleX = 1f + rise / width
+    scaleY = 1f + rise / height
+    translationX = rise * tanh(press.offset.x / width)
+    translationY = rise * tanh(press.offset.y / height)
+}
+
+/** One optical pass for a single button, a cluster or the separating search field. */
+internal fun Modifier.headerGlass(
+    backdrop: Backdrop,
+    shape: () -> Shape,
+    dark: Boolean,
+    appearance: GlassAppearance,
+    press: State<Float>,
+    center: () -> Offset,
+): Modifier {
+    val diffusion = appearance.resolvedGlassDiffusion
+    val tint = if (dark) Color(0xFF202020) else Color(0xFFF2F2F2)
+    val opacity = if (appearance.reduceTransparency) 1f else
+        (if (dark) .72f else .40f) + (diffusion - .5f) * .42f
+    return navigationGlassDropShadow(
+        shape, shadowRadius = 15.dp, shadowOffsetY = 8.dp,
+        shadowAlpha = if (dark) .04f else .02f,
+    ).drawBackdrop(
+        backdrop = if (appearance.usesBackdrop) backdrop else emptyBackdrop(),
+        shape = shape, highlight = null, shadow = null,
+        effects = {
+            if (appearance.usesBackdrop) {
+                vibrancy(1.5f)
+                blur(2.dp.toPx())
+                val contact = shape() as? LiquidContactShape
+                if (appearance.usesRefraction && contact != null) {
+                    // Capture includes transparent padding, so depth follows the actual face.
+                    val depth = contact.first.bounds.height
+                    val lift = press.value.coerceIn(0f, 1f)
+                    navigationContainerLens(contact, center(), depth * .18f,
+                        depth * (.26f + .13f * lift), chromaticAberration = false)
+                }
+            }
+        },
+        onDrawSurface = { drawRect(tint, alpha = opacity) },
+    ).drawWithCache {
+        val path = Path().apply { addOutline(shape().createOutline(size, layoutDirection, this@drawWithCache)) }
+        val bounds = path.getBounds()
+        if (bounds.isEmpty) return@drawWithCache onDrawBehind {}
+        // Position the arcs against the live outline, not the oversized capture buffer.
+        val side = Color.Black.copy(alpha = if (dark) .48f else .28f)
+        val base = Color.Black.copy(alpha = if (dark) .32f else .10f)
+        val line = Brush.verticalGradient(0f to base, .15f to base, .40f to side, .60f to side,
+            .85f to base, 1f to base, startY = bounds.top, endY = bounds.bottom)
+        val crest = Color.White.copy(alpha = if (dark) .18f else .25f)
+        val sheen = Brush.verticalGradient(0f to crest, .12f to crest.copy(alpha = .08f),
+            .35f to Color.Transparent, .65f to Color.Transparent, .88f to crest.copy(alpha = .08f),
+            1f to crest, startY = bounds.top, endY = bounds.bottom)
+        val face = Brush.verticalGradient(listOf(Color.Black.copy(alpha = .012f), Color.Transparent,
+            Color.White.copy(alpha = .08f)), startY = bounds.top, endY = bounds.bottom)
+        val stroke = Stroke(1.dp.toPx())
+        val reflection = Stroke(2.9.dp.toPx())
+        onDrawBehind {
+            clipPath(path) {
+                drawPath(path, face)
+                drawPath(path, sheen, style = reflection, blendMode = BlendMode.Plus)
+                drawPath(path, line, style = stroke)
+            }
+        }
+    }
+}
+
+/** The rim is part of the moving button, so no border is left behind when it lifts. */
+internal fun Modifier.actionRim(primary: Boolean, dark: Boolean) = drawWithCache {
+    if (size.isEmpty()) return@drawWithCache onDrawBehind {}
+    val outline = Path().apply { addOutline(Capsule().createOutline(size, layoutDirection, this@drawWithCache)) }
+    val hairline = Stroke(1.dp.toPx())
+    val shade = Color.Black.copy(alpha = if (dark) .28f else .15f)
+    val light = Brush.verticalGradient(
+        0f to Color.White.copy(alpha = .50f), .05f to Color.White.copy(alpha = .10f),
+        .18f to Color.Transparent, .81f to Color.Transparent,
+        .95f to Color.White.copy(alpha = .08f), 1f to Color.White.copy(alpha = .42f),
+    )
+    onDrawBehind {
+        clipPath(outline) {
+            drawPath(outline, light, alpha = if (primary) 1f else if (dark) .25f else .85f)
+            drawPath(outline, if (primary) Color.Black.copy(alpha = .09f) else shade, style = hairline)
+        }
+    }
+}

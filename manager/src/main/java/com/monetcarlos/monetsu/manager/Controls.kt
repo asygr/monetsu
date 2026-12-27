@@ -4,6 +4,8 @@ import android.content.pm.ApplicationInfo
 import androidx.annotation.StringRes
 import io.github.neoruaa.glasmio.core.*
 import io.github.neoruaa.glasmio.glass.GlassEmphasis
+import io.github.neoruaa.glasmio.glass.GlasmioToolbarContactRow
+import io.github.neoruaa.glasmio.glass.LocalBottomControlContact
 import io.github.neoruaa.glasmio.glass.GlasmioBackdropProvider
 import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
@@ -20,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.colorResource
@@ -267,20 +270,33 @@ internal fun PreferenceSwitch(@StringRes title: Int, @StringRes hint: Int, check
     })
 }
 
-internal enum class ButtonTone { Glass, Secondary, Primary, Destructive }
+// An input nested in a white card must not inherit the card's white/HDR fill.
+@Composable
+internal fun InputFrame(content: @Composable () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val dark = GlasmioTheme.colors.isDark
+    val fill = if (dark) Color(0xFF35353B) else Color(0xFFF0F0F4)
+    val outline = if (focused) accent() else if (dark) Color(0x55FFFFFF) else Color(0x38343440)
+    Box(Modifier.fillMaxWidth().background(fill, optionShape)
+        .border(if (focused) 1.5.dp else .7.dp, outline, optionShape)
+        .onFocusChanged { focused = it.hasFocus }) { content() }
+}
+
+internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary -> Color.White
     ButtonTone.Destructive -> if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
     ButtonTone.Secondary -> accent()
-    ButtonTone.Glass -> ink()
+    ButtonTone.Glass, ButtonTone.Neutral -> ink()
 }
 
 /** Keep the original MonetSU action palette on the Glasmio press surface. */
 @Composable
 private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
+    ButtonTone.Neutral -> if (GlasmioTheme.colors.isDark) Color(0xFF343439) else Color(0xFFEDEDED)
     ButtonTone.Primary -> {
         val custom = AccentPreference.color
         if (custom == null) colorResource(R.color.primary_button)
@@ -319,6 +335,10 @@ internal fun MonetButton(
     }
     TextAction(text, modifier, tone, primary || danger, click)
 }
+
+@Composable
+internal fun ToolAction(text: String, click: () -> Unit) =
+    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Neutral, false, click)
 
 @Composable
 internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
@@ -383,6 +403,13 @@ internal fun RefreshIconButton(onClick: () -> Unit) {
 
 @Composable
 internal fun PageHeaderIconButton(label: String, icon: String, onClick: () -> Unit) {
+    if (LocalBottomControlContact.current == null) {
+        GlasmioToolbarContactRow { HeaderIcon(label, icon, onClick) }
+    } else HeaderIcon(label, icon, onClick)
+}
+
+@Composable
+private fun HeaderIcon(label: String, icon: String, onClick: () -> Unit) {
     val symbol = when (icon) {
         "back", "refresh", "close", "filter", "search" -> "header_$icon"
         else -> icon

@@ -24,8 +24,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionHost
-import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionStyle
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarContactRow
 import io.github.neoruaa.glasmio.ui.GlasmioSearchBar
 
@@ -67,14 +65,13 @@ internal fun SearchHeader(
                 verticalAlignment = Alignment.CenterVertically) {
                 header()
                 if (searchable || actions != null) {
-                    GlasmioToolbarContactRow(enabled = searchable && actions != null) {
-                        GlasmioToolbarActionHost(style = GlasmioToolbarActionStyle.Separated) {
-                            // Two 2dp insets and the 4dp gap leave the contact contours 8dp apart.
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                actions?.invoke(this)
-                                if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
-                            }
-                        }
+                    // Register the actual buttons, so one deformation drives glyph and glass.
+                    GlasmioToolbarContactRow(
+                        enabled = true,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        actions?.invoke(this)
+                        if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
                     }
                 }
             }

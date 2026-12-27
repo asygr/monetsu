@@ -34,6 +34,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
+import io.github.neoruaa.glasmio.glass.rememberStationaryBackdrop
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -105,6 +108,10 @@ internal fun PageGlassDialog(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val menu = drag != null
+    // Anchor the blur at the sheet's resting coordinates. The moving layer can
+    // reuse its image instead of sampling the whole page at each translation.
+    val anchor = remember(motion) { mutableStateOf<LayoutCoordinates?>(null) }
+    val source = if (menu) rememberStationaryBackdrop(backdrop, remember(anchor) { { anchor.value } }) else backdrop
     val visible = remember(motion) { derivedStateOf { motion.entrance * (1f - motion.progress) } }
     LaunchedEffect(motion) { motion.enter() }
     CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
@@ -124,16 +131,18 @@ internal fun PageGlassDialog(
                 .semantics { hideFromAccessibility() })
             GlasmioAlertSurface(
                 title = "",
-                backdrop = backdrop,
+                backdrop = source,
                 modifier = Modifier.align(if (menu) Alignment.BottomCenter else Alignment.Center)
                     .systemBarsPadding().imePadding().padding(if (menu) 10.dp else 24.dp)
                     .widthIn(max = if (menu) sheetWidth else 300.dp).fillMaxWidth()
-                    .then(if (drag != null) Modifier.menuMotion(drag) else Modifier)
+                    .then(if (drag != null) Modifier.onPlaced { anchor.value = it }.menuMotion(drag) else Modifier)
                     .graphicsLayer {
                         val progress = motion.progress
                         if (menu) {
-                            translationY = size.height * (1f - motion.entrance + progress)
-                            alpha = motion.entrance
+                            // Enter fully from below the safe area. Avoid an extra
+                            // translucent render target for the whole sheet on every frame.
+                            translationY = (size.height + 64.dp.toPx()) * (1f - motion.entrance + progress)
+                            alpha = (motion.entrance * 6f).coerceIn(0f, 1f)
                         } else {
                             applyDialogEntrance(motion.entrance)
                             translationX = 22.dp.toPx() * motion.offset

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
 import androidx.compose.foundation.selection.toggleable
+import io.github.neoruaa.glasmio.core.GlasmioTheme
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import io.github.neoruaa.glasmio.ui.GlasmioTextField
@@ -557,14 +558,10 @@ class MainActivity : LocalizedActivity() {
     }
 
     @Composable private fun Screen() {
-        val detail = detailPage
-        val moduleVisible = tab == 3 && tools.hasModuleSelection && detail == null
-        val modal = detail != null || moduleVisible
         val titles = listOf(R.string.app_name, R.string.ms_authorization, R.string.ms_settings,
             R.string.ms_tools_addons, R.string.ms_tools_terminal)
         val guides = listOf(R.string.ms_guide_home, R.string.ms_guide_apps, R.string.ms_guide_settings,
             R.string.ms_tools_modules_hint, R.string.ms_guide_terminal)
-        ShakeGuide(lifecycle, titles[tab], guides[tab], available = !modal)
         val lists = titles.map { rememberLazyListState() }
         val shellAvailable = service?.uid == SHELL_UID
         val dockTabs = remember(hiddenDockTabs) {
@@ -600,7 +597,84 @@ class MainActivity : LocalizedActivity() {
         val alwaysExpand = LocalInterfaceSettings.current.alwaysExpand
         val dockScroll = rememberGlasmioNavigationScrollState(listState = lists[tab], enabled = !alwaysExpand)
         LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
+        ModalHost(titles[tab], guides[tab], shellAvailable) {
+            ScrollViewport(
+                dock = { backdrop, bottom ->
+                    Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
+                        Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(dockScroll.scrollHintProgress)
+                        .padding(bottom = bottom + 12.dp)
+                        .widthIn(max = (dockTabs.size * 79).coerceAtLeast(96).dp)
+                        .fillMaxWidth(.94f))
+                }
+            ) { top, bottom ->
+                Crossfade(tab, label = "tabs") { page ->
+                    LazyColumn(
+                        Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
+                        contentPadding = PaddingValues(start = 17.dp, top = top + 18.dp, end = 17.dp, bottom = bottom),
+                        verticalArrangement = Arrangement.spacedBy(15.dp)
+                    ) {
+                        item {
+                            SearchHeader(
+                                query = if (page == 2) settingsQuery else query,
+                                onQueryChange = { if (page == 2) settingsQuery = it else query = it },
+                                modifier = Modifier.padding(start = 4.dp, bottom = 3.dp),
+                                placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
+                                searchable = page == 2 || (page == 1 && service != null),
+                                actions = if (page != 1) null else ({
+                                    if (service != null) {
+                                        val selecting = selection != null
+                                        PageHeaderIconButton(
+                                            label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
+                                            icon = if (selecting) "close" else "filter",
+                                        ) {
+                                            if (selection != null) selection = null
+                                            else if (!updatingPermissions) selection = emptySet()
+                                        }
+                                    }
+                                    RefreshIconButton(::reload)
+                                }),
+                            ) {
+                                Label(stringResource(titles[page]),
+                                    34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
+                            }
+                        }
+                        when (page) {
+                            0 -> item { Home() }
+                            1 -> apps()
+                            2 -> item { Preferences(dockScroll::expand) }
+                            3 -> with(tools) {
+                                Modules(shellAvailable = shellAvailable, serviceRunning = service != null) {
+                                    identity.run {
+                                        modulePicker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
+                                    }
+                                }
+                            }
+                            4 -> item { tools.Terminal(shellAvailable) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Reading the presentation state here lets Compose skip the list, dock and
+    // search header when a modal opens, closes or replaces another one.
+    @Composable private fun ModalHost(
+        title: Int, guide: Int, shellAvailable: Boolean,
+        content: @Composable BoxScope.() -> Unit,
+    ) {
+        val detail = detailPage
+        val moduleVisible = tab == 3 && tools.hasModuleSelection && detail == null
+        val modal = detail != null || moduleVisible
+        ShakeGuide(lifecycle, title, guide, available = !modal)
         val dialogBackdrop = rememberLayerBackdrop()
+        // Decode and enqueue the texture upload while Settings is visible.
+        val aboutIcon = produceState<ImageBitmap?>(null, tab == DockTab.SETTINGS.page, GlasmioTheme.colors.isDark) {
+            if (tab == DockTab.SETTINGS.page) value = withContext(Dispatchers.IO) {
+                android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_launcher)
+                    ?.also { it.prepareToDraw() }?.asImageBitmap()
+            }
+        }
         Box(Modifier.fillMaxSize()) {
             // A released control should remain behind the new sheet and its dim layer.
             // Keep the same layer owner and coordinates across the first frame of a dialog.
@@ -611,65 +685,8 @@ class MainActivity : LocalizedActivity() {
                 .graphicsLayer {
                     compositingStrategy = if (modal) CompositingStrategy.Offscreen else CompositingStrategy.Auto
                 }
-                .behindModal(modal)) {
-                ScrollViewport(
-                    dock = { backdrop, bottom ->
-                        Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
-                            Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(dockScroll.scrollHintProgress)
-                            .padding(bottom = bottom + 12.dp)
-                            .widthIn(max = (dockTabs.size * 79).coerceAtLeast(96).dp)
-                            .fillMaxWidth(.94f))
-                    }
-                ) { top, bottom ->
-                    Crossfade(tab, label = "tabs") { page ->
-                        LazyColumn(
-                            Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
-                            contentPadding = PaddingValues(start = 17.dp, top = top + 18.dp, end = 17.dp, bottom = bottom),
-                            verticalArrangement = Arrangement.spacedBy(15.dp)
-                        ) {
-                            item {
-                                SearchHeader(
-                                    query = if (page == 2) settingsQuery else query,
-                                    onQueryChange = { if (page == 2) settingsQuery = it else query = it },
-                                    modifier = Modifier.padding(start = 4.dp, bottom = 3.dp),
-                                    placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
-                                    searchable = page == 2 || (page == 1 && service != null),
-                                    actions = if (page != 1) null else ({
-                                        if (service != null) {
-                                            val selecting = selection != null
-                                            PageHeaderIconButton(
-                                                label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
-                                                icon = if (selecting) "close" else "filter",
-                                            ) {
-                                                if (selection != null) selection = null
-                                                else if (!updatingPermissions) selection = emptySet()
-                                            }
-                                        }
-                                        RefreshIconButton(::reload)
-                                    }),
-                                ) {
-                                    Label(stringResource(titles[page]),
-                                        34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
-                                }
-                            }
-                            when (page) {
-                                0 -> item { Home() }
-                                1 -> apps()
-                                2 -> item { Preferences(dockScroll::expand) }
-                                3 -> with(tools) {
-                                    Modules(shellAvailable = shellAvailable, serviceRunning = service != null) {
-                                        identity.run {
-                                            modulePicker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
-                                        }
-                                    }
-                                }
-                                4 -> item { tools.Terminal(shellAvailable) }
-                            }
-                        }
-                    }
-                }
-            }
-            if (detail != null) Detail(detail, dialogBackdrop)
+                .behindModal(modal), content)
+            if (detail != null) Detail(detail, dialogBackdrop, aboutIcon.value)
             if (moduleVisible) tools.ModuleDetails(shellAvailable, dialogBackdrop)
         }
     }
@@ -782,7 +799,7 @@ class MainActivity : LocalizedActivity() {
         var packageName by remember { mutableStateOf("") }
         val placeholder = stringResource(R.string.ms_adb_activation_package)
         Label(stringResource(R.string.ms_adb_activation_hint), 15, muted())
-        Block { GlasmioTextField(packageName, { packageName = it }, placeholder = placeholder) }
+        InputFrame { GlasmioTextField(packageName, { packageName = it }, placeholder = placeholder) }
         Action(
             stringResource(if (activatingAdb) R.string.ms_adb_activation_starting else R.string.ms_start),
             Modifier.fillMaxWidth(),
@@ -2149,9 +2166,9 @@ class MainActivity : LocalizedActivity() {
                 if (busy) Label(stringResource(R.string.ms_waiting_service), 14, muted())
                 result?.let { Label(stringResource(it), 14, muted()) }
                 if (!busy && current == null) {
-                    Action(stringResource(R.string.ms_tcp_discover), Modifier.fillMaxWidth()) { action = 5 }
+                    ToolAction(stringResource(R.string.ms_tcp_discover)) { action = 5 }
                     Label(stringResource(R.string.ms_tcp_fixed_port), 15)
-                    Block {
+                    InputFrame {
                         GlasmioTextField(portText, { portText = it.filter(Char::isDigit).take(5) },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
                     }
@@ -2160,8 +2177,8 @@ class MainActivity : LocalizedActivity() {
                         Switch(random, stringResource(R.string.ms_tcp_random)) { random = it }
                     }
                     if (validPort != null) {
-                        Action(stringResource(R.string.ms_tcp_open), Modifier.fillMaxWidth()) { action = 1 }
-                        Action(stringResource(R.string.ms_tcp_use_existing), Modifier.fillMaxWidth()) { action = 2 }
+                        ToolAction(stringResource(R.string.ms_tcp_open)) { action = 1 }
+                        ToolAction(stringResource(R.string.ms_tcp_use_existing)) { action = 2 }
                     } else Label(stringResource(R.string.ms_tcp_invalid_port), 13, muted())
                 } else if (!busy && current != null) {
                     Action(stringResource(R.string.ms_refresh), Modifier.fillMaxWidth()) { perform(4) }
@@ -2325,7 +2342,7 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    @Composable private fun Detail(page: DetailPage, dialogBackdrop: Backdrop) {
+    @Composable private fun Detail(page: DetailPage, dialogBackdrop: Backdrop, aboutIcon: ImageBitmap?) {
         val current = page.sheet
         val document = page.document
         val detailBack = page.back
@@ -2671,7 +2688,7 @@ class MainActivity : LocalizedActivity() {
                             Label(stringResource(R.string.ms_wireless_port_hint), 15, muted())
                             val portLabel = stringResource(R.string.dialog_adb_port)
                             Label(portLabel, 15)
-                            Block {
+                            InputFrame {
                                 GlasmioTextField(
                                     value = input,
                                     onValueChange = { value ->
@@ -2699,11 +2716,9 @@ class MainActivity : LocalizedActivity() {
                             }
                         }
                         Sheet.ABOUT -> {
-                            Image(
-                                painterResource(R.drawable.ic_launcher),
-                                contentDescription = null,
-                                modifier = Modifier.align(Alignment.CenterHorizontally).size(64.dp)
-                            )
+                            val icon = Modifier.align(Alignment.CenterHorizontally).size(64.dp)
+                            if (aboutIcon != null) Image(aboutIcon, null, icon)
+                            else Image(painterResource(R.drawable.ic_launcher), null, icon)
                             Label("MonetSU  ${BuildConfig.VERSION_NAME}", 17)
                             Label(stringResource(R.string.ms_about_details),15,muted())
                             Block {

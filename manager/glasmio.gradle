@@ -137,32 +137,74 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                          ': nativeControlNatural(samplePoint + map.rg * lensBelowAmount, false)')
         }
     }
+    // Reuse the dock's continuous lift, acceleration, drift and release springs.
+    // The original hit testing, detents, accessibility and value callbacks stay in place.
     filesMatching('**/GlasmioSlider.kt') {
+        def skipThrough = null
         filter { line ->
+            def code = line.trim()
+            if (skipThrough != null) {
+                if (line == skipThrough) skipThrough = null
+                return null
+            }
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
             if (line == 'import androidx.compose.ui.Modifier') return line + '\nimport androidx.compose.ui.graphics.graphicsLayer'
-            // Keep an opaque thumb over the inactive track. A translucent lens exposes
-            // the blue track and offscreen alpha clips its shadow.
-            if (line.trim() == '.alpha(if (enabled) 1f else .45f)') return null
-            if (line.trim() == '.then(thumbGlassModifier),')
+            if (code.endsWith('.DampedDragAnimation') || code.endsWith('.mutableLongStateOf') ||
+                code.startsWith('var lensStretch') || code.startsWith('val drawnProgress = {') ||
+                code == '.alpha(if (enabled) 1f else .45f)') return null
+            if (code.startsWith('LaunchedEffect(lensStretchSample,')) {
+                skipThrough = '    }'
+                return null
+            }
+            if (code == 'val animation = remember(scope, sliderStyle, enabled) {') {
+                skipThrough = '            }'
+                return '''
+            val animation = remember(scope, scale, sliderStyle, enabled, width, density) {
+                NavigationTabMotion(
+                    animationScope = scope, isTopBar = false, density = density.density,
+                    initialCenterPx = travel * displayedProgress, initialWidthPx = 2f * inset,
+                    heightPx = with(density) { 24.dp.toPx() }, dragCoordinateSpace = { null },
+                    onDragStarted = {}, onDragStopped = { _, _ -> }, onDragCancelled = {}, onDrag = { _, _ -> },
+                )
+            }
+            // Draw the colored track and refracting thumb at the same spring position.
+            // Only the drawing and placement phases observe per-frame motion.
+            val drawnProgress = {
+                if (!isThumbless && appearance.usesRefraction && animation.pressProgress > 0f)
+                    (animation.centerPx / travel).coerceIn(0f, 1f)
+                else animatedProgress?.value?.coerceIn(0f, 1f) ?: scale.progress(if (dragging) dragValue else currentValue)
+            }'''
+            }
+            if (code == 'animation.press()') return '''
+                        animation.snapTo(thumbCenter - currentInset, 2f * currentInset)
+''' + line
+            if (code == 'currentOnValueChange(target)') return line + '''
+                                        animation.moveTo(scale.progress(target) * currentTravel, 2f * currentInset)'''
+            if (code == 'onDrag = { change, position, delta ->') return line.replace('change, position, delta', '_, position, _')
+            if (code == 'if (!isThumbless && appearance.usesRefraction) {') {
+                skipThrough = '                                    }'
+                return null
+            }
+            if (code == 'preview(logical(position.x) - grabOffset)') return line + '''
+                                    if (!isThumbless) animation.moveTo(scale.progress(dragValue) * currentTravel,
+                                        2f * currentInset, tracking = true)'''
+            if (code == 'dragging = false') return '''
+                            if (dragging && !isThumbless) {
+                                val finalValue = if (finished || continuouslyUpdates) dragValue else currentValue
+                                animation.moveTo(scale.progress(finalValue) * currentTravel, 2f * currentInset)
+                            }
+''' + line
+            if (code == '.then(thumbGlassModifier),')
                 return '                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
-            // The overlay and the inline track must read the same live state. A captured
-            // progress float can remain stale in the overlay until its next composition.
-            if (line.trim().startsWith('val drawnProgress = {')) return '''
-    val drawnProgress = {
-        animatedProgress?.value?.coerceIn(0f, 1f) ?: scale.progress(if (dragging) dragValue else currentValue)
-    }'''
-            // The optical pass keeps its measured lift size. Speed changes only the
-            // final layer transform instead of resizing the render targets on every move.
-            if (line.trim() == '.size(width = 37.dp, height = 24.dp)') return line + '''
+            if (code == '.size(width = 37.dp, height = 24.dp)') return line + '''
                             .graphicsLayer {
-                                val stretch = animation.pressProgress * lensStretch
-                                scaleX = 1f + .17f * stretch
-                                scaleY = 1f - .12f * stretch
+                                if (appearance.usesRefraction) {
+                                    scaleX = animation.scaleX
+                                    scaleY = animation.scaleY
+                                    translationX = if (ltr) animation.flexOffsetPx else -animation.flexOffsetPx
+                                }
                             }'''
-            line.replace('1.dp.toPx() * elapsed', '.42.dp.toPx() * elapsed')
-                .replace(' * (1f + .17f * lensStretch)', '')
-                .replace(' * (1f - .17f * lensStretch)', '')
+            line.replace(' * (1f + .17f * lensStretch)', '').replace(' * (1f - .17f * lensStretch)', '')
         }
     }
     // On a light, nearly white canvas the stock dodge wash clips the entire
@@ -214,7 +256,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     }
     filesMatching('**/GlassSurface.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
             if (line.trim() == 'fun GlassSurface(') return line + '''
     buttonSurface: Boolean = false,
     contactBounds: ((androidx.compose.ui.geometry.Size) -> Rect)? = null,'''
@@ -224,6 +266,17 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             sourceSize = if (contactBounds != null && navigationFlexSize != null)
                 ({ contactBounds(navigationFlexSize.value).size }) else null,'''
             if (line.trim() == 'visualBounds = { size ->') return line.replace('= { size ->', '= contactBounds ?: { size ->')
+            if (line.trim() == 'val toolbarMember = rememberToolbarActionMember(') return '''
+    val headerButton = buttonSurface && shape === androidx.compose.foundation.shape.CircleShape &&
+        LocalBottomControlContact.current != null
+    if (headerButton) interactiveHighlight.pressAnimationSpec = { spring(.85f, 438.65f, .001f) }
+''' + line
+            if (line.trim().startsWith('applyGlassDragScale(interactiveHighlight.pressProgress,'))
+                return line.replace('applyGlassDragScale(', 'if (headerButton) headerLift(interactiveHighlight) else applyGlassDragScale(')
+            if (line.trim().startsWith('val pressTransform: GraphicsLayerScope.() -> Unit = remember('))
+                return line.replace('remember(', 'remember(headerButton, ')
+            if (line.trim().startsWith('if (toolbarMember != null) toolbarMember.applyPressTransform(this) else applyGlassDragScale('))
+                return line.replace('else applyGlassDragScale(', 'else if (headerButton) headerLift(interactiveHighlight) else applyGlassDragScale(')
             if (line.trim() == 'interactiveHighlight.materialIsDark = materialDark')
                 return line + '\n    interactiveHighlight.buttonGlowScale = if (!buttonSurface) 1f else if (materialDark) .28f else .03f'
             if (line.trim() == 'containerAlphaMultiplier = navigationSurfaceAlphaMultiplier,')
@@ -239,9 +292,11 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                 .then(if (buttonSurface && !sharesContactSurface && !sharesToolbarSurface &&
                     emphasis == GlassEmphasis.Regular && navigationSurfaceColor == null)
                     Modifier.toolbarGlassEdge() else Modifier)
+                .then(if (buttonSurface && navigationSurfaceColor != null && !sharesContactSurface && !sharesToolbarSurface)
+                    Modifier.actionRim(emphasis == GlassEmphasis.Prominent, materialDark) else Modifier)
                 .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = true) else Modifier)
                 .then(if (buttonSurface && enabled && onClick != null)
-                    Modifier.buttonTouchLight(interactiveHighlight, materialDark) else Modifier)'''
+                    Modifier.buttonTouchLight(interactiveHighlight, materialDark, headerButton) else Modifier)'''
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
         }
@@ -250,18 +305,18 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     // navigation material stays independent of the toolbar.
     filesMatching('**/BottomNavigationContact.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.headerGlass'
             if (line.trim() == 'mergedProgress: State<Float>?,') return line + '\n    toolbarContact: Boolean = false,'
             if (line.contains('NavigationContactContainer(backdrop, modifier, mergedProgress = null)'))
                 return line.replace('mergedProgress = null)', 'mergedProgress = null, toolbarContact = true)')
+            if (line.trim() == 'nativeSmoothness = with(density) { 6.dp.toPx() }')
+                return line.replace('6.dp.toPx()', '(if (toolbarContact) 9.5.dp else 6.dp).toPx()')
+            if (line.trim() == 'Modifier.navigationGlassBackgroundResolved(') return '''
+                    if (toolbarContact) Modifier.headerGlass(backdrop, shape, materialDark, appearance, press) {
+                        contact.referenceCenter() - (renderedSurface.value?.bounds?.topLeft ?: Offset.Zero)
+                    } else ''' + line.trim()
             if (line.trim() == '}.then(background))')
-                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.toolbarGlassEdge(shape).monetGlassHighlight(button = true, contour = shape) else Modifier))')
-            if (line.trim() == 'pressProgressState = press,') return line + '''
-                        innerShadowAlpha = if (toolbarContact) .24f else 1f,
-                        highlightAlphaMultiplier = if (toolbarContact) .62f else 1f,
-                        overlayColor = if (toolbarContact && !materialDark && appearance.usesBackdrop)
-                            androidx.compose.ui.graphics.Color.Black.copy(alpha = .024f)
-                        else androidx.compose.ui.graphics.Color.Transparent,'''
+                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(button = true, contour = shape) else Modifier))')
             line
         }
     }
