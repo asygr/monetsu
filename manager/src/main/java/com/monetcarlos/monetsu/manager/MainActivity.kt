@@ -607,7 +607,11 @@ class MainActivity : LocalizedActivity() {
             // A released control should remain behind the new sheet and its dim layer.
             LiftedControlHost(if (detail == null) Modifier.fillMaxSize()
                 else Modifier.fillMaxSize().layerBackdrop(dialogBackdrop, reuseContent = true)
-                    .trackBackdropPosition(dialogBackdrop).semantics { hideFromAccessibility() }) {
+                    .trackBackdropPosition(dialogBackdrop)
+                    // Both the visible page and the moving glass sample this same layer.
+                    // Avoid replaying the dock, list controls and blur passes on every frame.
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .semantics { hideFromAccessibility() }) {
                 ScrollViewport(
                     dock = { backdrop, bottom ->
                         Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
@@ -666,7 +670,11 @@ class MainActivity : LocalizedActivity() {
                 }
             }
             if (detail != null) key(detail) {
-                CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
+                val visibility = remember(detail) {
+                    derivedStateOf { detail.back.entrance * (1f - detail.back.progress) }
+                }
+                CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null,
+                    LocalDialogVisibility provides visibility) {
                     Detail(detail, dialogBackdrop)
                 }
             }
@@ -2018,7 +2026,7 @@ class MainActivity : LocalizedActivity() {
         val replacesDialog = detailPage != null
         detailPage?.back?.dispose()
         // Register as soon as the dialog opens, including a swipe before its first frame.
-        val back = BackMotion(animateEntrance = true) {
+        val back = BackMotion(animateEntrance = true, sheetEntrance = sheet.usesMenu) {
             if (document == null) dismissSheet() else openSheet(sheet)
         }
         detailPage = DetailPage(sheet, document, replacesDialog, back, app)
@@ -2314,6 +2322,15 @@ class MainActivity : LocalizedActivity() {
     private fun developerOptions() {
         try { startActivity(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).putExtra(":settings:fragment_args_key","toggle_adb_wireless")) }
         catch(e:ActivityNotFoundException) { toast(getString(R.string.ms_enable_developer)) }
+    }
+
+    @Composable private fun RepositoryLink(inLicenses: Boolean = false) {
+        val repository = stringResource(R.string.ms_github)
+        val title = if (inLicenses) stringResource(R.string.app_name) else repository
+        val description = if (inLicenses) repository else stringResource(R.string.ms_about_github_detail)
+        Line(title, description, leading = { Glyph("code", accent()) }) {
+            openWebLink(android.net.Uri.parse("https://github.com/monetcarlos2026/MonetSU"), title)
+        }
     }
 
     @Composable private fun Detail(page: DetailPage, dialogBackdrop: Backdrop) {
@@ -2731,10 +2748,7 @@ class MainActivity : LocalizedActivity() {
                                     openWebLink(android.net.Uri.parse("https://www.coolapk.com/u/9021855"), author)
                                 }
                                 Rule()
-                                val repository = stringResource(R.string.ms_github)
-                                Line(repository, stringResource(R.string.ms_about_github_detail), leading = { Glyph("code", accent()) }) {
-                                    openWebLink(android.net.Uri.parse("https://github.com/monetcarlos2026/MonetSU"), repository)
-                                }
+                                RepositoryLink()
                             }
                         }
                         Sheet.LICENSES -> {
@@ -2742,8 +2756,9 @@ class MainActivity : LocalizedActivity() {
                                 Label(stringResource(R.string.ms_license_intro), 15, muted())
                                 Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
                                 Block {
-                                    listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEachIndexed { index, id ->
-                                        if (index > 0) Rule()
+                                    RepositoryLink(inLicenses = true)
+                                    listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEach { id ->
+                                        Rule()
                                         Line(id, leading = { Glyph("file", accent()) }) { openSheet(Sheet.LICENSES, id) }
                                     }
                                 }

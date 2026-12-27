@@ -27,7 +27,10 @@ internal object SettingsBackup {
     private const val MAX_MODULES = 32
     private const val DOCK_KEY = "hidden_dock_tabs"
     private const val GENDER_KEY = "service_subject_gender"
-    private val brightnessKeys = listOf(MonetSUSettings.HDR_BUTTON_BRIGHTNESS, MonetSUSettings.HDR_DOCK_BRIGHTNESS)
+    private val brightnessDefaults = mapOf(
+        MonetSUSettings.HDR_BUTTON_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_BUTTON_BRIGHTNESS,
+        MonetSUSettings.HDR_DOCK_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS,
+    )
     private val boolKeys = setOf(
         InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.FPS,
         MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_SLIDERS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
@@ -44,7 +47,7 @@ internal object SettingsBackup {
             put("version", VERSION)
             put(MonetSUSettings.NIGHT_MODE, MonetSUSettings.getNightMode())
             put(InterfaceSettings.DIFFUSION, preferences.getInt(InterfaceSettings.DIFFUSION, 50))
-            for (key in brightnessKeys) put(key, preferences.getInt(key, MonetSUSettings.DEFAULT_HDR_BRIGHTNESS))
+            for ((key, default) in brightnessDefaults) put(key, preferences.getInt(key, default))
             put(AccentPreference.KEY, preferences.getString(AccentPreference.KEY, "").orEmpty())
             put(MonetSUSettings.LANGUAGE, AppLanguage.current(context).tag)
             put(GENDER_KEY, preferences.getString(GENDER_KEY, "UNSET"))
@@ -122,8 +125,8 @@ internal object SettingsBackup {
                 .putString(GENDER_KEY, gender)
                 .putStringSet(DOCK_KEY, dock)
                 .putString(UpdateFeed.CHANNEL, update)
-            for (key in brightnessKeys) {
-                val percent = if (configuration.has(key)) configuration.getInt(key) else MonetSUSettings.DEFAULT_HDR_BRIGHTNESS
+            for ((key, default) in brightnessDefaults) {
+                val percent = if (configuration.has(key)) configuration.getInt(key) else default
                 require(percent in 0..100)
                 editor.putInt(key, percent)
             }

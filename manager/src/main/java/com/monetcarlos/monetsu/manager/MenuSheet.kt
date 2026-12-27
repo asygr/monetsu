@@ -15,6 +15,8 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -75,11 +77,14 @@ internal fun Modifier.consumePanelTaps(): Modifier = pointerInput(Unit) {
 /** Option pickers use the same material and fixed actions as confirmation alerts. */
 @Composable
 internal fun GlassMenuSheet(title: String, dismiss: () -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    AnimatedGlassDialog(onDismissRequest = dismiss,
+    AnimatedGlassDialog(onDismissRequest = dismiss, sheet = true,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) { entrance, closeDialog ->
         val drag = remember { MenuDrag() }
         Box(Modifier.fillMaxSize()) {
+            // Composite the dim and panel in the same frame, without a WindowManager
+            // attribute update for each tick of the entrance/exit.
             Box(Modifier.matchParentSize()
+                .drawBehind { drawRect(Color.Black, alpha = DIALOG_DIM * entrance.value.coerceIn(0f, 1f)) }
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = closeDialog)
                 .semantics { hideFromAccessibility() })
             Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().imePadding()
@@ -89,7 +94,7 @@ internal fun GlassMenuSheet(title: String, dismiss: () -> Unit, body: @Composabl
                         translationY = (1f - entrance.value) * size.height
                         alpha = entrance.value
                     }.consumePanelTaps(),
-                    maxWidth = sheetWidth,
+                    maxWidth = sheetWidth, drawsOwnDim = true,
                 ) {
                     FixedDialogLayout(
                         padding = 15.dp, spacing = 14.dp,

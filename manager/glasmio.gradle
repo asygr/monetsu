@@ -61,6 +61,16 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     filesMatching('**/IosAlerts.kt') {
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.LocalDialogPage\nimport com.monetcarlos.monetsu.manager.alertCoating'
+            // Hold source invalidations until the presentation settles. A moving
+            // sheet should not reprocess the page for each underlying button frame.
+            if (line.trim() == 'val samplingBackdrop = if (appearance.usesBackdrop) {')
+                return '    val presentation = com.monetcarlos.monetsu.manager.LocalDialogVisibility.current\n' + line
+            if (line.contains('val isSettled = remember(isPresentationSettled, interactiveHighlight)'))
+                return line.replace('remember(isPresentationSettled,', 'remember(presentation, isPresentationSettled,')
+            if (line.trim().startsWith('isPresentationSettled() &&'))
+                return '                (presentation == null || presentation.value >= 1f) &&\n' + line
+            if (line.trim() == 'val innerShadows = rememberNavigationInnerShadows(true)')
+                return line.replace('Shadows(true)', 'Shadows(true, renderScale = .5f)')
             // MonetSU animates the window dim separately. Only child controls should
             // react to a press, otherwise a close tap also scales the entire panel.
             if (line.trim().startsWith('dialogWindow?.setDimAmount(')) return '        if (dimAmount != null) dialogWindow?.setDimAmount(dimAmount.coerceIn(0f, 1f))'
@@ -131,8 +141,11 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
             if (line == 'import androidx.compose.ui.Modifier') return line + '\nimport androidx.compose.ui.graphics.graphicsLayer'
+            // Keep an opaque thumb over the inactive track. A translucent lens exposes
+            // the blue track and offscreen alpha clips its shadow.
+            if (line.trim() == '.alpha(if (enabled) 1f else .45f)') return null
             if (line.trim() == '.then(thumbGlassModifier),')
-                return '                            .then(if (thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
+                return '                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
             // The overlay and the inline track must read the same live state. A captured
             // progress float can remain stale in the overlay until its next composition.
             if (line.trim().startsWith('val drawnProgress = {')) return '''
@@ -181,9 +194,28 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     emphasis == GlassEmphasis.Regular && navigationSurfaceColor == null)
                     Color.Black.copy(alpha = .024f) else Color.Transparent,'''
             if (line.trim() == 'modifier = surfaceModifier')
-                return line + '\n                .then(if (buttonSurface && enabled) Modifier.monetGlassHighlight(button = true) else Modifier)'
+                return line + '\n                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = true) else Modifier)'
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
+        }
+    }
+    // Match the individual toolbar faces on the shared liquid contour. The bottom
+    // navigation material stays independent of the toolbar.
+    filesMatching('**/BottomNavigationContact.kt') {
+        filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
+            if (line.trim() == 'mergedProgress: State<Float>?,') return line + '\n    toolbarContact: Boolean = false,'
+            if (line.contains('NavigationContactContainer(backdrop, modifier, mergedProgress = null)'))
+                return line.replace('mergedProgress = null)', 'mergedProgress = null, toolbarContact = true)')
+            if (line.trim() == '}.then(background))')
+                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(button = true, contour = shape) else Modifier))')
+            if (line.trim() == 'pressProgressState = press,') return line + '''
+                        innerShadowAlpha = if (toolbarContact) .24f else 1f,
+                        highlightAlphaMultiplier = if (toolbarContact) .62f else 1f,
+                        overlayColor = if (toolbarContact && !materialDark && appearance.usesBackdrop)
+                            androidx.compose.ui.graphics.Color.Black.copy(alpha = .024f)
+                        else androidx.compose.ui.graphics.Color.Transparent,'''
+            line
         }
     }
     filesMatching('**/GlassBottomBar.kt') {

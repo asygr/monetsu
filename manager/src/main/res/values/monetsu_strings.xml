@@ -47,7 +47,7 @@
     <string name="ms_hide_details">Hide details</string>
     <string name="ms_home">Home</string>
     <string name="ms_language">Language</string>
-    <string name="ms_license_intro">Based on Shizuku and Shizuku-API by RikkaApps, with components from Super Monet and AndroidLiquidGlass by Kyant.</string>
+    <string name="ms_license_intro">Built with MonetSU iOS 27 Liquid Glass controls by MonetCarlos and AndroidLiquidGlass controls by Kyant0.</string>
     <string name="ms_licenses">Open source licenses</string>
     <string name="ms_light">Light</string>
     <string name="ms_load_failed">Could not load apps. Tap to retry.</string>

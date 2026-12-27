@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.layerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
+import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import com.monetcarlos.monetsu.manager.glass.progressiveEdgeBackdrop
 
 /** Insets are scroll padding, so content continues to draw behind the blurred bars. */
@@ -27,6 +28,7 @@ internal fun ScrollViewport(
     content: @Composable (top: Dp, bottom: Dp) -> Unit,
 ) {
     val scene = canvasColor()
+    val hdrEdges = LocalGlassHdr.current?.optionBackgroundsEnabled == true
     val backdrop = rememberLayerBackdrop()
     val safeDrawing = WindowInsets.safeDrawing.union(WindowInsets.systemBarsIgnoringVisibility)
     val top = safeDrawing.asPaddingValues().calculateTopPadding()
@@ -49,7 +51,7 @@ internal fun ScrollViewport(
         }
         Box(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topPadding + 18.dp)
-                .progressiveEdgeBackdrop(backdrop, scene)
+                .progressiveEdgeBackdrop(backdrop, scene, hdrEdges)
         )
         if (header != null) {
             Box(
@@ -62,7 +64,7 @@ internal fun ScrollViewport(
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                     .height(bottom + if (dockVisible) 94.dp else 12.dp)
-                    .progressiveEdgeBackdrop(backdrop, scene, bottom = true)
+                    .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true)
             )
         }
         if (dockVisible) dock?.invoke(this, backdrop, bottom)

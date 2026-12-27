@@ -47,7 +47,7 @@
     <string name="ms_hide_details">विवरण छिपाएँ</string>
     <string name="ms_home">होम</string>
     <string name="ms_language">भाषा</string>
-    <string name="ms_license_intro">RikkaApps के Shizuku और Shizuku-API पर आधारित, Super Monet और Kyant के AndroidLiquidGlass के घटकों के साथ।</string>
+    <string name="ms_license_intro">इसमें MonetCarlos के MonetSU iOS 27 लिक्विड ग्लास कंट्रोल और Kyant0 के AndroidLiquidGlass कंट्रोल का एक साथ इस्तेमाल किया गया है।</string>
     <string name="ms_licenses">ओपन सोर्स लाइसेंस</string>
     <string name="ms_light">हल्का</string>
     <string name="ms_load_failed">ऐप्स लोड नहीं हो सके। फिर कोशिश करने के लिए टैप करें।</string>

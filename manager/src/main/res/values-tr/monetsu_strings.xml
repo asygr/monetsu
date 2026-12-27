@@ -47,7 +47,7 @@
     <string name="ms_hide_details">Ayrıntıları gizle</string>
     <string name="ms_home">Ana sayfa</string>
     <string name="ms_language">Dil</string>
-    <string name="ms_license_intro">RikkaApps’in Shizuku ve Shizuku-API projeleri temel alınmıştır. Super Monet ve Kyant’ın AndroidLiquidGlass bileşenlerini kullanır.</string>
+    <string name="ms_license_intro">MonetCarlos tarafından geliştirilen MonetSU iOS 27 Liquid Glass denetimleri ile Kyant0 tarafından geliştirilen AndroidLiquidGlass denetimleri bir araya getirildi.</string>
     <string name="ms_licenses">Açık kaynak lisansları</string>
     <string name="ms_light">Açık</string>
     <string name="ms_load_failed">Uygulamalar yüklenemedi. Yeniden denemek için dokunun.</string>

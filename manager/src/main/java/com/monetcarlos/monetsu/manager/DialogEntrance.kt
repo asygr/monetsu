@@ -16,6 +16,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 
 internal const val DIALOG_ENTRANCE_MS = IosAlertMotion.DurationMillis
 internal const val DIALOG_EXIT_MS = 230
+// A sheet travels its entire height. Give its first visible frames more of the
+// travel interval than the short scale-in used by a centered alert.
+internal val sheetEntranceEasing = CubicBezierEasing(.25f, .46f, .27f, 1f)
 internal val dialogExitEasing = CubicBezierEasing(.28f, 0f, .64f, 1f)
 internal val LocalDialogVisibility = staticCompositionLocalOf<State<Float>?> { null }
 
@@ -24,6 +27,7 @@ internal val LocalDialogVisibility = staticCompositionLocalOf<State<Float>?> { n
 internal fun AnimatedGlassDialog(
     onDismissRequest: () -> Unit,
     properties: DialogProperties = DialogProperties(),
+    sheet: Boolean = false,
     content: @Composable (visibility: State<Float>, close: () -> Unit) -> Unit,
 ) {
     val dismiss by rememberUpdatedState(onDismissRequest)
@@ -36,7 +40,8 @@ internal fun AnimatedGlassDialog(
                 visibility.animateTo(0f, tween(DIALOG_EXIT_MS, easing = dialogExitEasing))
                 dismiss()
             } else {
-                visibility.animateTo(1f, tween(DIALOG_ENTRANCE_MS, easing = IosAlertMotion.Timing))
+                visibility.animateTo(1f, tween(DIALOG_ENTRANCE_MS,
+                    easing = if (sheet) sheetEntranceEasing else IosAlertMotion.Timing))
             }
         }
         val state = visibility.asState()

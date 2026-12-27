@@ -47,7 +47,7 @@
     <string name="ms_hide_details">Скрыть подробности</string>
     <string name="ms_home">Главная</string>
     <string name="ms_language">Язык</string>
-    <string name="ms_license_intro">На основе Shizuku и Shizuku-API от RikkaApps с компонентами Super Monet и AndroidLiquidGlass от Kyant.</string>
+    <string name="ms_license_intro">Интерфейс сочетает элементы управления MonetSU iOS 27 Liquid Glass от MonetCarlos и AndroidLiquidGlass от Kyant0.</string>
     <string name="ms_licenses">Лицензии открытого ПО</string>
     <string name="ms_light">Светлая</string>
     <string name="ms_load_failed">Не удалось загрузить список. Нажмите, чтобы повторить.</string>

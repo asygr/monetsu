@@ -23,7 +23,7 @@ import io.github.neoruaa.glasmio.glass.render.effects.blur
 import io.github.neoruaa.glasmio.glass.render.effects.effect
 import kotlin.math.ceil
 
-internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, bottom: Boolean = false): Modifier {
+internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, hdrEdges: Boolean, bottom: Boolean = false): Modifier {
     val tinted = drawWithCache {
         val edge = arrayOf(
             0f to color, .26f to color, .43f to color.copy(alpha = .9f * color.alpha),
@@ -37,22 +37,26 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
             drawRect(tint)
         }
     }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    // HDR card gain maps must not enter the two-pass SDR shader. Use the native
+    // blur and composite its falloff separately at full resolution on both edges.
+    if (!hdrEdges && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         // Sample only the blur at reduced resolution. The tint ramp, controls and
         // text stay at display resolution while the slider or lists are moving.
         return tinted.drawPlainBackdrop(backdrop, { RectangleShape },
             effects = { progressiveBlur(bottom) },
             samplingScale = { _, density -> (1.25f / density.density).coerceIn(.5f, 1f) })
     }
-    val mask = if (bottom) Brush.verticalGradient(0f to Color.Transparent, .70f to Color.Black)
-        else Brush.verticalGradient(.30f to Color.Black, 1f to Color.Transparent)
+    val feather = if (hdrEdges) .43f else .70f
+    val mask = if (bottom) Brush.verticalGradient(0f to Color.Transparent, feather to Color.Black)
+        else Brush.verticalGradient(1f - feather to Color.Black, 1f to Color.Transparent)
     return tinted
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
             drawRect(mask, blendMode = BlendMode.DstIn)
         }
-        .drawPlainBackdrop(backdrop, { RectangleShape }, effects = { blur(14.dp.toPx()) })
+        .drawPlainBackdrop(backdrop, { RectangleShape }, effects = { blur(14.dp.toPx()) },
+            samplingScale = { _, density -> (1.5f / density.density).coerceIn(.5f, 1f) })
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

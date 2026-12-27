@@ -47,7 +47,7 @@
     <string name="ms_hide_details">تەپسىلاتلارنى يوشۇرۇش</string>
     <string name="ms_home">باش بەت</string>
     <string name="ms_language">تىل</string>
-    <string name="ms_license_intro">RikkaApps نىڭ Shizuku ۋە Shizuku-API غا، شۇنداقلا Super Monet ۋە Kyant نىڭ AndroidLiquidGlass زاپچاسلىرىغا ئاساسلانغان</string>
+    <string name="ms_license_intro">MonetCarlos نىڭ MonetSU iOS 27 سۇيۇق ئەينەك كونتروللىرى بىلەن Kyant0 نىڭ AndroidLiquidGlass كونتروللىرىنى بىرلەشتۈرۈپ ياسالغان.</string>
     <string name="ms_licenses">ئوچۇق كود ئىجازەتنامىلىرى</string>
     <string name="ms_light">يورۇق</string>
     <string name="ms_load_failed">ئەپلەر يۈكلەنمىدى. قايتا سىناڭ</string>

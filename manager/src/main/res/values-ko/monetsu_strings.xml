@@ -47,7 +47,7 @@
     <string name="ms_hide_details">세부 정보 숨기기</string>
     <string name="ms_home">홈</string>
     <string name="ms_language">언어</string>
-    <string name="ms_license_intro">RikkaApps의 Shizuku 및 Shizuku-API를 기반으로 하며 Super Monet과 Kyant의 AndroidLiquidGlass 구성요소를 사용합니다.</string>
+    <string name="ms_license_intro">MonetCarlos의 MonetSU iOS 27 리퀴드 글래스 컨트롤과 Kyant0의 AndroidLiquidGlass 컨트롤을 결합하여 만들었습니다.</string>
     <string name="ms_licenses">오픈소스 라이선스</string>
     <string name="ms_light">라이트 모드</string>
     <string name="ms_load_failed">앱을 불러오지 못했습니다. 탭하여 다시 시도하세요.</string>

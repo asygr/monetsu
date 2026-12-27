@@ -28,7 +28,8 @@ import com.kyant.capsule.ContinuousRoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
-import io.github.neoruaa.glasmio.glass.render.backdrops.LayerBackdrop
+import io.github.neoruaa.glasmio.glass.rememberRasterizedBackdrop
+import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.emptyBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.layerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
@@ -43,8 +44,8 @@ private val dialogRadius = 34.dp
 internal val dialogShape = ContinuousRoundedRectangle(dialogRadius)
 
 /** Record only while a separate dialog window needs the presenting page. */
-internal class DialogPage(val view: View, val backdrop: LayerBackdrop) {
-    var consumers by mutableIntStateOf(0)
+internal class DialogPage(val view: View, val backdrop: Backdrop, count: MutableIntState) {
+    var consumers by count
 }
 internal val LocalDialogPage = staticCompositionLocalOf<DialogPage?> { null }
 
@@ -52,8 +53,13 @@ internal val LocalDialogPage = staticCompositionLocalOf<DialogPage?> { null }
 internal fun DialogPageHost(content: @Composable () -> Unit) {
     val view = LocalView.current
     val backdrop = rememberLayerBackdrop()
-    val page = remember(view, backdrop) { DialogPage(view, backdrop) }
-    val capture = if (page.consumers == 0) Modifier else
+    // Reuse the blurred scene across the sheet and its controls. The visible page,
+    // foreground, stroke and text stay at display resolution.
+    val count = remember(view) { mutableIntStateOf(0) }
+    val active = count.intValue > 0
+    val sampled = rememberRasterizedBackdrop(backdrop, enabled = active)
+    val page = remember(view, sampled) { DialogPage(view, sampled, count) }
+    val capture = if (!active) Modifier else
         Modifier.layerBackdrop(backdrop, reuseContent = true).trackBackdropPosition(backdrop)
     CompositionLocalProvider(LocalDialogPage provides page) {
         Box(Modifier.fillMaxSize().then(capture)) { content() }
@@ -74,6 +80,7 @@ internal fun GlassDialogPanel(
     modifier: Modifier = Modifier,
     dialogWindow: Window? = null,
     maxWidth: Dp = 300.dp,
+    drawsOwnDim: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val view = LocalView.current
@@ -94,20 +101,20 @@ internal fun GlassDialogPanel(
             onDispose { if (page != null && transparent) page.consumers-- }
         }
         val visibility = LocalDialogVisibility.current
-        LaunchedEffect(window, visibility) {
-            if (visibility != null && window != null) {
+        LaunchedEffect(window, visibility, drawsOwnDim) {
+            if (!drawsOwnDim && visibility != null && window != null) {
                 snapshotFlow { visibility.value }.collect { window.setDimAmount(DIALOG_DIM * it.coerceIn(0f, 1f)) }
             }
         }
-        DisposableEffect(window, density, systemBlur, visibility) {
+        DisposableEffect(window, density, systemBlur, visibility, drawsOwnDim) {
             val original = window?.decorView?.background
             val originalDim = window?.attributes?.dimAmount
             val dimFlag = WindowManager.LayoutParams.FLAG_DIM_BEHIND
             val addedDim = (window?.attributes?.flags ?: 0) and dimFlag == 0
             if (window != null) {
-                window.addFlags(dimFlag)
+                if (drawsOwnDim) window.clearFlags(dimFlag) else window.addFlags(dimFlag)
                 if (visibility != null) window.setWindowAnimations(0)
-                window.setDimAmount(DIALOG_DIM * (visibility?.value ?: 1f))
+                if (!drawsOwnDim) window.setDimAmount(DIALOG_DIM * (visibility?.value ?: 1f))
                 window.setBackgroundDrawable(GradientDrawable().apply {
                     cornerRadius = with(density) { dialogRadius.toPx() }
                     setColor(android.graphics.Color.TRANSPARENT)

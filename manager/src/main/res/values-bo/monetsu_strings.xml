@@ -47,7 +47,7 @@
     <string name="ms_hide_details">ཞིབ་ཕྲའི་གནས་ཚུལ་སྦས།</string>
     <string name="ms_home">གཙོ་ངོས།</string>
     <string name="ms_language">སྐད་ཡིག</string>
-    <string name="ms_license_intro">RikkaApps ཀྱི་ Shizuku དང་ Shizuku-API ལ་གཞི་བཅོལ་ཡོད། Super Monet དང་ Kyant གྱི་ AndroidLiquidGlass ཀྱི་ཆ་ཤས་བཀོལ་ཡོད།</string>
+    <string name="ms_license_intro">MonetCarlos ཡི་ MonetSU iOS 27 གཤེར་གཟུགས་ཤེལ་གྱི་ཚོད་འཛིན་ཆ་ཤས་དང་ Kyant0 ཡི་ AndroidLiquidGlass ཚོད་འཛིན་ཆ་ཤས་གཉིས་ཟུང་འབྲེལ་བྱས་ནས་བཟོས་པ་ཡིན།</string>
     <string name="ms_licenses">ཁ་ཕྱེ་བའི་ཐོན་ཁུངས་ཆོག་མཆན།</string>
     <string name="ms_light">འོད།</string>
     <string name="ms_load_failed">མཉེན་ཆས་མངོན་ཐུབ་མ་སོང་། བསྐྱར་དུ་ཚོད་ལྟ་བྱེད་པར་རྡེབ།</string>

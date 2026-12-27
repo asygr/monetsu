@@ -148,8 +148,15 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
         else -> Color(0xFFD5D5DC)
     }
     val opacity = if (dialog && LocalGlassAppearance.current.usesBackdrop) .73f else 1f
+    val colors = GlasmioTheme.colors
+    // A fixed light gray disappears on the translucent sheet. Blend with the actual group.
+    val separator = when {
+        !dialog -> colors.separator
+        colors.isDark -> Color.White.copy(alpha = .23f)
+        else -> Color(0xFF303038).copy(alpha = .20f)
+    }
     CompositionLocalProvider(
-        LocalGlassColors provides GlasmioTheme.colors.copy(elevatedBackground = surface),
+        LocalGlassColors provides colors.copy(elevatedBackground = surface, separator = separator),
         LocalGroupedListBackgroundAlpha provides opacity,
     ) {
         GlasmioGroupedList(modifier) {

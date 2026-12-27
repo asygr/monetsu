@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionGroup
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarActionStyle
+import io.github.neoruaa.glasmio.glass.GlasmioToolbarContactRow
 import io.github.neoruaa.glasmio.ui.GlasmioSearchBar
 
 /** Replace the header in place so opening search never adds a second toolbar. */
@@ -67,9 +68,12 @@ internal fun SearchHeader(
                 verticalAlignment = Alignment.CenterVertically) {
                 header()
                 if (searchable || actions != null) {
-                    GlasmioToolbarActionGroup(style = GlasmioToolbarActionStyle.Separated) {
-                        actions?.invoke(this)
-                        if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                    // Separate hit targets share Glasmio's moving contact contour.
+                    GlasmioToolbarContactRow(enabled = searchable && actions != null) {
+                        GlasmioToolbarActionGroup(style = GlasmioToolbarActionStyle.Separated) {
+                            actions?.invoke(this)
+                            if (searchable) PageHeaderIconButton(hint, "search") { expanded = true }
+                        }
                     }
                 }
             }

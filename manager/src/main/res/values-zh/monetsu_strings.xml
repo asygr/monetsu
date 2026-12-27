@@ -47,7 +47,7 @@
     <string name="ms_hide_details">收起详细日志</string>
     <string name="ms_home">首页</string>
     <string name="ms_language">语言</string>
-    <string name="ms_license_intro">基于 RikkaApps 的 Shizuku 和 Shizuku-API，使用超级莫奈及 Kyant 的 AndroidLiquidGlass 控件</string>
+    <string name="ms_license_intro">使用 MonetCarlos 的 MonetSU iOS 27 液态玻璃控件和 Kyant0 的 AndroidLiquidGlass 控件结合打造而成</string>
     <string name="ms_licenses">开源许可</string>
     <string name="ms_light">浅色</string>
     <string name="ms_load_failed">暂时无法读取应用，点此重试</string>

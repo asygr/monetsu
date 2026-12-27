@@ -47,7 +47,7 @@
     <string name="ms_hide_details">إخفاء التفاصيل</string>
     <string name="ms_home">الرئيسية</string>
     <string name="ms_language">اللغة</string>
-    <string name="ms_license_intro">يستند إلى Shizuku وShizuku-API من RikkaApps، ويستخدم مكوّنات Super Monet وAndroidLiquidGlass من Kyant.</string>
+    <string name="ms_license_intro">تجمع الواجهة بين عناصر تحكم الزجاج السائل في MonetSU iOS 27 من تطوير MonetCarlos وعناصر تحكم AndroidLiquidGlass من تطوير Kyant0.</string>
     <string name="ms_licenses">تراخيص المصادر المفتوحة</string>
     <string name="ms_light">فاتح</string>
     <string name="ms_load_failed">تعذّر تحميل التطبيقات. اضغط لإعادة المحاولة.</string>
