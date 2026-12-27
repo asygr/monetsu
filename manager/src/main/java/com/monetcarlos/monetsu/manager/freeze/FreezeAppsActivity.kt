@@ -148,7 +148,7 @@ class FreezeAppsActivity : SubpageActivity() {
                     Modifier.weight(1f).fillMaxWidth(),
                     state = list,
                     contentPadding = PaddingValues(top = top, bottom = if (showBatch) 12.dp else bottom),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = appListArrangement(loading && liveBinder != null && error == null),
                 ) {
                     if (liveBinder == null || error != null) {
                         item { Label(stringResource(if (liveBinder == null) R.string.ms_stopped else checkNotNull(error)), 15, muted()) }

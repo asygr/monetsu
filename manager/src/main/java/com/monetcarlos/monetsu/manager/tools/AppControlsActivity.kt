@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -63,13 +64,15 @@ class AppControlsActivity : SubpageActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        activePackage = savedInstanceState?.getString(EXTRA_PACKAGE) ?: intent.getStringExtra(EXTRA_PACKAGE)
-        val detailBack = object : OnBackPressedCallback(activePackage != null) {
+        activePackage = if (savedInstanceState == null) intent.getStringExtra(EXTRA_PACKAGE) else savedInstanceState.getString(EXTRA_PACKAGE)
+        val detailBack = object : OnBackPressedCallback(firewall && activePackage != null) {
             override fun handleOnBackPressed() { activePackage = null }
         }
         onBackPressedDispatcher.addCallback(this, detailBack)
         showSubpage {
-            SideEffect { detailBack.isEnabled = activePackage != null }
+            SideEffect { detailBack.isEnabled = firewall && activePackage != null }
+            var openFromList by remember { mutableStateOf(false) }
+            val focus = LocalFocusManager.current
             var query by rememberSaveable { mutableStateOf("") }
             var scope by rememberSaveable { mutableStateOf(AppScope.ALL) }
             val title = if (firewall) R.string.ms_firewall else R.string.ms_runtime_permissions
@@ -85,30 +88,27 @@ class AppControlsActivity : SubpageActivity() {
             }
             val list = rememberLazyListState()
             val detail = app?.takeUnless { firewall }
-            ScrollViewport(header = {
-                SearchHeader(
-                    query, { query = it; list.requestScrollToItem(0) },
-                    modifier = Modifier.padding(horizontal = 18.dp),
-                    searchable = detail == null,
-                ) {
-                    PageBackButton(::back)
-                    detail?.info?.applicationInfo?.let { AppRowIcon(it, accent()) }
-                    Label(detail?.label ?: stringResource(title), 26, weight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f), lines = 2)
-                }
-            }) { top, bottom ->
-                LazyColumn(
-                    Modifier.fillMaxSize(),
-                    state = list,
-                    contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    if ((error != 0 && app == null) || loadingApps || appLoadFailed) item {
-                        if (error != 0 && app == null) Label(stringResource(error), 15, muted())
-                        if (loadingApps) AppListProgress()
-                        if (appLoadFailed) Label(stringResource(R.string.ms_load_failed), 15, muted())
+            Box(Modifier.fillMaxSize().behindModal(detail != null)) {
+                ScrollViewport(header = {
+                    SearchHeader(
+                        query, { query = it; list.requestScrollToItem(0) },
+                        modifier = Modifier.padding(horizontal = 18.dp),
+                    ) {
+                        PageBackButton(::back)
+                        Label(stringResource(title), 26, weight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f), lines = 2)
                     }
-                    if (firewall || app == null) {
+                }) { top, bottom ->
+                    LazyColumn(
+                        Modifier.fillMaxSize(),
+                        state = list,
+                        contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
+                        verticalArrangement = appListArrangement(loadingApps && visible.isEmpty())
+                    ) {
+                        if ((error != 0 && app == null) || appLoadFailed) item {
+                            if (error != 0 && app == null) Label(stringResource(error), 15, muted())
+                            if (appLoadFailed) Label(stringResource(R.string.ms_load_failed), 15, muted())
+                        }
                         item {
                             Label(stringResource(if (firewall) R.string.ms_firewall_hint else R.string.ms_runtime_permissions_hint), 15, muted())
                             if (firewall && chain == false) {
@@ -121,6 +121,7 @@ class AppControlsActivity : SubpageActivity() {
                         item {
                             SegmentedOptions(AppScope.entries, scope, { stringResource(it.label) }) { scope = it }
                         }
+                        if (loadingApps) item { AppListProgress() }
                         if (!loadingApps && !appLoadFailed && visible.isEmpty()) item {
                             Label(stringResource(R.string.ms_search_empty), 15, muted())
                         }
@@ -130,40 +131,12 @@ class AppControlsActivity : SubpageActivity() {
                                     entry.info.applicationInfo?.let { AppRowIcon(it, accent()) }
                                 }) {
                                     if (!firewall || !busy) {
+                                        if (!firewall) {
+                                            focus.clearFocus(force = true)
+                                            openFromList = true
+                                        }
                                         activePackage = entry.info.packageName
                                         if (firewall) refreshFirewall(entry.info.packageName.takeIf { canControlNetworking(entry.info) })
-                                    }
-                                }
-                            }
-                        }
-                    } else {
-                        item {
-                            Label(app.info.packageName, 14, muted())
-                            Spacer(Modifier.height(ControlGap))
-                            Action(stringResource(R.string.ms_runtime_permission_settings), Modifier.fillMaxWidth(), primary = true) {
-                                openAppSettings(app.info.packageName)
-                            }
-                        }
-                        val permissions = runtimePermissions(app.info)
-                        if (permissions.isEmpty()) item {
-                            Label(stringResource(R.string.ms_no_runtime_permissions), 15, muted())
-                        }
-                        items(permissions) { permission ->
-                            Block {
-                                Row(Modifier.fillMaxWidth().padding(16.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    Column(Modifier.weight(1f)) {
-                                        Label(permission.first, 17, weight = FontWeight.Medium)
-                                        Label(permission.second, 13, muted())
-                                    }
-                                    if (app.info.packageName != packageName && MonetSU.pingBinder()) {
-                                        Switch(permission.third, permission.first, optimistic = false) { grant ->
-                                            identity.run { changeRuntimePermission(app.info, permission.second, grant) }
-                                        }
-                                    } else {
-                                        Label(stringResource(if (permission.third) R.string.ms_filter_granted
-                                            else R.string.ms_filter_not_granted), 13, muted())
                                     }
                                 }
                             }
@@ -171,7 +144,77 @@ class AppControlsActivity : SubpageActivity() {
                     }
                 }
             }
+            if (detail != null) {
+                val motion = remember(detail.info.packageName) { BackMotion { activePackage = null } }
+                DisposableEffect(motion) {
+                    onBackPressedDispatcher.addCallback(this@AppControlsActivity, motion)
+                    onDispose { motion.dispose() }
+                }
+                // Shield the exposed list during entry and predictive back.
+                Box(Modifier.fillMaxSize().consumePanelTaps()) {
+                    SlidingPage(motion, openFromList) {
+                        PermissionDetails(detail, motion::close)
+                    }
+                }
+            }
             if (firewall && app != null) FirewallDialog(app)
+        }
+    }
+
+    @Composable
+    private fun PermissionDetails(app: App, close: () -> Unit) {
+        // Resolve permission labels away from the entrance animation's frame loop.
+        val permissions by produceState<List<Triple<String, String, Boolean>>?>(null, app.info) {
+            value = withContext(Dispatchers.IO) { runtimePermissions(app.info) }
+        }
+        ScrollViewport(header = {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(ControlGap),
+                verticalAlignment = Alignment.CenterVertically) {
+                PageBackButton(close)
+                app.info.applicationInfo?.let { AppRowIcon(it, accent()) }
+                Label(app.label, 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+            }
+        }) { top, bottom ->
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
+                verticalArrangement = appListArrangement(permissions == null)
+            ) {
+                item {
+                    Label(app.info.packageName, 14, muted())
+                    Spacer(Modifier.height(ControlGap))
+                    Action(stringResource(R.string.ms_runtime_permission_settings), Modifier.fillMaxWidth(), primary = true) {
+                        openAppSettings(app.info.packageName)
+                    }
+                }
+                val rows = permissions
+                if (rows == null) item {
+                    AppListProgress()
+                } else if (rows.isEmpty()) item {
+                    Label(stringResource(R.string.ms_no_runtime_permissions), 15, muted())
+                }
+                items(rows.orEmpty(), key = { it.second }) { permission ->
+                    Block {
+                        Row(Modifier.fillMaxWidth().padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column(Modifier.weight(1f)) {
+                                Label(permission.first, 17, weight = FontWeight.Medium)
+                                Label(permission.second, 13, muted())
+                            }
+                            if (app.info.packageName != packageName && MonetSU.pingBinder()) {
+                                Switch(permission.third, permission.first, optimistic = false) { grant ->
+                                    identity.run { changeRuntimePermission(app.info, permission.second, grant) }
+                                }
+                            } else {
+                                Label(stringResource(if (permission.third) R.string.ms_filter_granted
+                                    else R.string.ms_filter_not_granted), 13, muted())
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 

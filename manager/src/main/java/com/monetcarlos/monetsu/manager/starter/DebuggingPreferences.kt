@@ -24,7 +24,7 @@ internal object DebuggingPreferences {
     const val RESTORE_WIRELESS = "restore_wireless_debugging"
     const val USB_ON_MANUAL_START = "enable_usb_on_manual_start"
     const val DISABLE_USB_AT_BOOT = "disable_usb_debugging_at_boot"
-    private const val WIFI_DEBUGGING = "adb_wifi_enabled"
+    const val WIFI_DEBUGGING = "adb_wifi_enabled"
     private const val LAST_USB_BOOT = "last_usb_debugging_boot"
     private val prefs get() = MonetSUSettings.getPreferences()
 

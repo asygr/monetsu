@@ -16,11 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -138,15 +140,30 @@ internal fun HdrBrightnessSetting(
     val label = "$percent%"
     val reset = stringResource(R.string.ms_hdr_reset)
     Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GlasmioListRowText(title, Modifier.weight(1f), maxLines = 3, color = if (enabled) ink() else muted())
-            Label(label, 14, muted())
-            // The actual button rim doubles as the live preview on this screen.
-            MonetButton(
-                onClick = brightness::reset,
-                modifier = Modifier.widthIn(max = 112.dp).semantics { contentDescription = "$reset $title" },
-                tone = ButtonTone.Secondary, size = GlasmioButtonSize.Medium, enabled = enabled,
-            ) { Label(reset, 14, if (enabled) accent() else muted(), FontWeight.Medium, lines = 1) }
+        // Reserve room for the localized reset action (e.g. Uyghur) without
+        // squeezing the title into a narrow column at larger font scales.
+        val measurer = rememberTextMeasurer()
+        val resetWidth = remember(measurer, reset) {
+            measurer.measure(reset, TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium)).size.width
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val stacked = with(LocalDensity.current) {
+                maxWidth < 188.sp.toDp() + 24.dp + resetWidth.toDp()
+            }
+            val titleColor = if (enabled) ink() else muted()
+            Column {
+                if (stacked) GlasmioListRowText(title, color = titleColor, maxLines = Int.MAX_VALUE)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (!stacked) GlasmioListRowText(title, Modifier.weight(1f), maxLines = Int.MAX_VALUE, color = titleColor)
+                    Label(label, 14, muted(), modifier = if (stacked) Modifier.weight(1f) else Modifier)
+                    MonetButton(
+                        onClick = brightness::reset,
+                        modifier = Modifier.semantics { contentDescription = "$reset $title" },
+                        tone = ButtonTone.Secondary, size = GlasmioButtonSize.Medium, enabled = enabled,
+                    ) { Label(reset, 14, if (enabled) accent() else muted(), FontWeight.Medium, lines = 1) }
+                }
+            }
         }
         // This row has room for the expanded lens. Keep the same renderer through
         // release instead of moving the thumb between two differently lit layers.

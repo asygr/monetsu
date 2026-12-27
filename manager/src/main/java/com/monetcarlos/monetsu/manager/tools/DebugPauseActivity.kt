@@ -54,7 +54,7 @@ class DebugPauseActivity : SubpageActivity() {
                 LazyColumn(
                     Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = top, bottom = bottom),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = appListArrangement(loading),
                 ) {
                     item {
                         Label(stringResource(R.string.ms_debug_pause_warning), 15, muted())
@@ -109,9 +109,9 @@ class DebugPauseActivity : SubpageActivity() {
                                 modifier = Modifier.weight(1f))
                         }
                         if (active) Label(stringResource(R.string.ms_debug_pause_stop_to_edit), 14, muted())
-                        if (loading) AppListProgress()
-                        else if (visible.isEmpty()) Label(stringResource(R.string.ms_search_empty), 15, muted())
+                        if (!loading && visible.isEmpty()) Label(stringResource(R.string.ms_search_empty), 15, muted())
                     }
+                    if (loading) item { AppListProgress() }
                     items(visible, key = { it.info.packageName }) { app ->
                         Block {
                             Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,

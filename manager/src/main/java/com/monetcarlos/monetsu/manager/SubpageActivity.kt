@@ -172,23 +172,8 @@ abstract class SubpageActivity : LocalizedActivity() {
 
     protected fun showSubpage(content: @Composable () -> Unit) {
         setContentView(ComposeView(this).apply { setContent {
-            val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
-            val entry = remember { Animatable(if (animateEntry) 1f else 0f) }
-            LaunchedEffect(entry) {
-                if (entry.value != 0f) entry.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
-            }
-            // The preceding activity remains visible while this page slides away.
-            Box(Modifier.fillMaxSize().clipToBounds()) {
-                Box(Modifier.fillMaxSize().graphicsLayer {
-                    val progress = maxOf(backMotion.progress, entry.value)
-                    val offset = entry.value * direction * (1f - backMotion.progress) + backMotion.offset
-                    translationX = size.width * offset
-                    shape = pageShape
-                    clip = progress > 0f
-                    shadowElevation = if (progress > 0f) 10.dp.toPx() else 0f
-                }.background(canvasColor())) {
-                    CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen(content) }
-                }
+            SlidingPage(backMotion, animateEntry) {
+                CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen(content) }
             }
         } })
     }
@@ -205,6 +190,28 @@ abstract class SubpageActivity : LocalizedActivity() {
         if (Build.VERSION.SDK_INT < 34) {
             @Suppress("DEPRECATION")
             overridePendingTransition(0, 0)
+        }
+    }
+}
+
+/** Shared by activities and details presented above an existing, still-scrolled list. */
+@Composable
+internal fun SlidingPage(backMotion: BackMotion, animateEntry: Boolean, content: @Composable () -> Unit) {
+    val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    val entry = remember(backMotion) { Animatable(if (animateEntry) 1f else 0f) }
+    LaunchedEffect(entry) {
+        if (entry.value != 0f) entry.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
+    }
+    Box(Modifier.fillMaxSize().clipToBounds()) {
+        Box(Modifier.fillMaxSize().graphicsLayer {
+            val progress = maxOf(backMotion.progress, entry.value)
+            val offset = entry.value * direction * (1f - backMotion.progress) + backMotion.offset
+            translationX = size.width * offset
+            shape = pageShape
+            clip = progress > 0f
+            shadowElevation = if (progress > 0f) 10.dp.toPx() else 0f
+        }.background(canvasColor())) {
+            content()
         }
     }
 }

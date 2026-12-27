@@ -39,12 +39,15 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.*
@@ -168,6 +171,7 @@ private enum class Sheet(@StringRes val title: Int) {
     ROOT(R.string.ms_root_start),
     WIRELESS_PORT(R.string.ms_wireless_port),
     STARTUP_OPTIONS(R.string.ms_start_methods),
+    DEBUG_STATUS(R.string.ms_debug_status),
     HUAWEI_COMPAT(R.string.ms_huawei_compat_title),
     ABOUT(R.string.ms_about),
     LICENSES(R.string.ms_licenses),
@@ -598,6 +602,15 @@ class MainActivity : LocalizedActivity() {
         ModalHost(titles[tab], guides[tab], shellAvailable) {
             ScrollViewport(
                 header = {
+                    // Crossfade measures both pages until the last frame. Reserve the same
+                    // toolbar height for every localized title, including Latin-only tabs.
+                    val names = titles.map { stringResource(it) }
+                    val measurer = rememberTextMeasurer()
+                    val titleHeight = remember(names, measurer) {
+                        val style = TextStyle(fontSize = 34.sp, lineHeight = (34 * 1.36f).sp, fontWeight = FontWeight.Bold)
+                        names.maxOf { measurer.measure(it, style, maxLines = 1).size.height }
+                    }
+                    val toolbarHeight = with(LocalDensity.current) { maxOf(48.dp, titleHeight.toDp()) }
                     Crossfade(tab, label = "tab header") { page ->
                         SearchHeader(
                             query = when (page) {
@@ -609,7 +622,8 @@ class MainActivity : LocalizedActivity() {
                                 if (page == 2) settingsQuery = it else query = it
                                 lists[page].requestScrollToItem(0)
                             },
-                            modifier = Modifier.padding(start = 21.dp, end = 17.dp, bottom = 3.dp),
+                            modifier = Modifier.padding(start = 21.dp, end = 17.dp, bottom = 3.dp)
+                                .heightIn(min = toolbarHeight),
                             placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
                             searchable = page == 2 || (page == 1 && service != null),
                             actions = if (page != 1) null else ({
@@ -626,7 +640,7 @@ class MainActivity : LocalizedActivity() {
                                 RefreshIconButton(::reload)
                             }),
                         ) {
-                            Label(stringResource(titles[page]),
+                            Label(names[page],
                                 34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                         }
                     }
@@ -642,7 +656,9 @@ class MainActivity : LocalizedActivity() {
                     LazyColumn(
                         Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
                         contentPadding = PaddingValues(start = 17.dp, top = top, end = 17.dp, bottom = bottom),
-                        verticalArrangement = Arrangement.spacedBy(15.dp)
+                        verticalArrangement = appListArrangement(
+                            page == DockTab.APPS.page && loadingClients && (service == null || clients.isEmpty()), 15.dp,
+                        )
                     ) {
                         when (page) {
                             0 -> item { Home() }
@@ -754,6 +770,10 @@ class MainActivity : LocalizedActivity() {
                     else -> stringResource(R.string.ms_manage_after_start)
                 }
                 Line(stringResource(R.string.ms_authorization), authorizationSummary) { tab = 1 }
+                Rule()
+                Line(stringResource(R.string.ms_debug_status), stringResource(R.string.ms_debug_status_hint)) {
+                    openSheet(Sheet.DEBUG_STATUS)
+                }
             }
             if (activeService == null) {
                 Block {
@@ -1096,7 +1116,7 @@ class MainActivity : LocalizedActivity() {
         if (service == null) {
             item {
                 if (loadingClients) {
-                    AppListProgress(Modifier.padding(horizontal = 6.dp))
+                    AppListProgress()
                 } else {
                     Block {
                         Line(stringResource(R.string.ms_stopped), stringResource(R.string.ms_return_choose_start)) {
@@ -1116,7 +1136,9 @@ class MainActivity : LocalizedActivity() {
         val serviceMode = service?.launchMode
         item {
             GlassFilterRow(Modifier.fillMaxWidth().padding(start = 6.dp)) {
-                if (loadingClients) {
+                if (loadingClients && clients.isEmpty()) {
+                    Spacer(Modifier.weight(1f))
+                } else if (loadingClients) {
                     AppListProgress(Modifier.weight(1f))
                 } else {
                     val summary = clientLoadError?.let { stringResource(it) }
@@ -1136,6 +1158,7 @@ class MainActivity : LocalizedActivity() {
                 }
             }
         }
+        if (loadingClients && clients.isEmpty()) item { AppListProgress() }
         if (list.isEmpty() && clientLoadError == null && !loadingClients) item {
             val emptyMessage = if (query.isBlank() && appFilter == AppFilter.ALL && appScope == AppScope.SUPPORTED) {
                 R.string.ms_clients_empty
@@ -2639,6 +2662,7 @@ class MainActivity : LocalizedActivity() {
                         Sheet.ROOT -> {
                             Label(stringResource(R.string.ms_root_details),15,muted())
                         }
+                        Sheet.DEBUG_STATUS -> DebugStatus(lifecycle)
                         Sheet.STARTUP_OPTIONS -> {
                             WirelessStartup(serviceRunning = service != null)
                             Rule()

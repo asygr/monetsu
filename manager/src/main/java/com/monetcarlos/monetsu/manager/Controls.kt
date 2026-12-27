@@ -109,14 +109,29 @@ internal fun MonetScreen(content: @Composable () -> Unit) = MonetTheme {
     BasicText(value, modifier, style = TextStyle(color = color, fontSize = size.sp, lineHeight = (size * 1.36f).sp,
         fontWeight = weight), maxLines = lines, overflow = TextOverflow.Ellipsis)
 
+/** Only the final loading row uses the space left by measured headers and filters. */
+internal fun appListArrangement(centerLoadingRow: Boolean, gap: Dp = 12.dp): Arrangement.Vertical {
+    val regular = Arrangement.spacedBy(gap)
+    if (!centerLoadingRow) return regular
+    return object : Arrangement.Vertical by regular {
+        override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
+            with(regular) { arrange(totalSize, sizes, outPositions) }
+            if (sizes.isEmpty()) return
+            val last = sizes.lastIndex
+            val start = if (last == 0) 0 else outPositions[last - 1] + sizes[last - 1]
+            outPositions[last] = maxOf(outPositions[last], (start + totalSize - sizes[last]) / 2)
+        }
+    }
+}
+
 @Composable
 internal fun AppListProgress(modifier: Modifier = Modifier, @StringRes message: Int = R.string.ms_loading_apps) {
     Row(
-        modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) {
+        modifier.fillMaxWidth().padding(vertical = 4.dp).semantics(mergeDescendants = true) {
             progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
         },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         GlasmioProgressIndicator(color = muted(), size = 20.dp)
         Label(stringResource(message), 14, muted())

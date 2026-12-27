@@ -35,7 +35,7 @@ public class MonetSUSettings {
     public static final String HDR_DOCK_BRIGHTNESS = "hdr_dock_brightness";
     public static final int DEFAULT_HDR_BUTTON_BRIGHTNESS = 30;
     public static final int DEFAULT_HDR_HEADER_BRIGHTNESS = 80;
-    public static final int DEFAULT_HDR_HEADER_EDGE_BRIGHTNESS = 30;
+    public static final int DEFAULT_HDR_HEADER_EDGE_BRIGHTNESS = 50;
     public static final int DEFAULT_HDR_SLIDER_BRIGHTNESS = 30;
     public static final int DEFAULT_HDR_DOCK_BRIGHTNESS = 30;
     public static final String ROOT_DROP_TO_SHELL = "root_drop_to_shell";
