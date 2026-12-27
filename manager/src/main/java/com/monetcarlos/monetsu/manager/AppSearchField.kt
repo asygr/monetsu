@@ -3,6 +3,12 @@ package com.monetcarlos.monetsu.manager
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -59,6 +65,9 @@ internal fun AppSearchField(
     val keyboard = LocalSoftwareKeyboardController.current
     val clearLabel = stringResource(R.string.ms_clear_search)
     var pressed by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
+    val materialProgress by animateFloatAsState(if (focused || query.isNotEmpty()) 1f else 0f, tween(300), label = "Glasmio search material")
+    val track = (if (dark) Color.White.copy(alpha = .12f) else Color(0x1F767680)).compositeOver(page)
     val press by animateFloatAsState(
         if (pressed) 1f else 0f, spring(.82f, 460f), label = "Search glass press",
     )
@@ -66,7 +75,7 @@ internal fun AppSearchField(
     BasicTextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused },
         singleLine = true,
         textStyle = TextStyle(color = ink(), fontSize = 15.sp),
         cursorBrush = SolidColor(accent()),
@@ -87,8 +96,12 @@ internal fun AppSearchField(
                 },
                 contentAlignment = Alignment.CenterStart,
             ) {
-                Box(
+                Box(Modifier.matchParentSize().padding(2.dp)
+                    .graphicsLayer { alpha = 1f - materialProgress }
+                    .background(track, GlassCapsule))
+                if (materialProgress > .001f) Box(
                     Modifier.matchParentSize().padding(2.dp)
+                        .graphicsLayer { alpha = materialProgress }
                         .regularGlassControl(backdrop, dark, shadow, pressProgress = { press })
                         .hdrGlassHighlight(LocalGlassHdr.current, intensity = .8f)
                 )

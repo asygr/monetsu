@@ -3,6 +3,13 @@ package com.monetcarlos.monetsu.manager
 import android.content.pm.ApplicationInfo
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import com.kyant.backdrop.drawBackdrop
+import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioControlLens
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -52,7 +59,7 @@ import kotlin.math.roundToInt
 }
 @Composable internal fun paper() = colorResource(R.color.surface)
 @Composable internal fun canvasColor() = colorResource(R.color.page)
-internal val cardShape = RoundedCornerShape(24.dp)
+internal val cardShape = RoundedRectangle(26.dp)
 internal val optionShape = RoundedRectangle(14.dp)
 private val dialogGroupShape = RoundedRectangle(20.dp)
 private val dialogInputShape = RoundedRectangle(12.dp)
@@ -197,8 +204,9 @@ internal fun <T> SegmentedOptions(
 ) {
     if (options.isEmpty()) return
     val dark = isSystemInDarkTheme()
-    val track = lerp(canvasColor(), ink(), if (dark) .10f else .08f)
-    val thumb = if (dark) lerp(colorResource(R.color.soft), ink(), .13f) else paper()
+    val track = (if (dark) Color.White.copy(alpha = .12f) else Color(0x1F767680)).compositeOver(canvasColor())
+    val thumb = if (dark) Color(0xFF636366) else Color.White
+    val segmentedBackdrop = rememberCanvasBackdrop { drawRect(track) }
     val index = options.indexOf(selection)
     val movingThumb = remember(options) { Animatable(index.coerceAtLeast(0).toFloat()) }
     var dragPosition by remember(options) { mutableStateOf<Float?>(null) }
@@ -209,8 +217,9 @@ internal fun <T> SegmentedOptions(
     LaunchedEffect(movingThumb, index, dragFinished) {
         dragPosition?.let { movingThumb.snapTo(it) }
         dragPosition = null
-        movingThumb.animateTo(index.coerceAtLeast(0).toFloat(), tween(durationMillis = 240))
+        movingThumb.animateTo(index.coerceAtLeast(0).toFloat(), spring(.82f, 590f))
     }
+    val lift by animateFloatAsState(if (dragPosition != null) 1f else 0f, spring(.82f, 460f), label = "Glasmio segmented lens")
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             .background(track, GlassCapsule)
@@ -241,8 +250,18 @@ internal fun <T> SegmentedOptions(
                         IntOffset((segmentWidth.toPx() * (dragPosition ?: movingThumb.value)).roundToInt(), 0)
                     }
                         .width(segmentWidth).fillMaxHeight()
-                        .shadow(3.dp, GlassCapsule, clip = false)
-                        .background(thumb, GlassCapsule)
+                        .graphicsLayer {
+                            scaleX = 1f + lift * .06f
+                            scaleY = 1f + lift * .12f
+                        }
+                        .drawBackdrop(
+                            backdrop = segmentedBackdrop,
+                            shape = { GlassCapsule },
+                            effects = { glasmioControlLens(lift) },
+                            highlight = { regularGlassHighlight.copy(alpha = lift) },
+                            shadow = { regularGlassShadow(dark) },
+                            onDrawSurface = { drawCapsuleSurface(thumb.copy(alpha = 1f - lift * .58f)) },
+                        )
                 )
             }
         }
@@ -335,9 +354,14 @@ internal fun Line(
     value: String? = null,
     click: (() -> Unit)? = null
 ) {
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    val pressAlpha by animateFloatAsState(if (pressed) .12f else 0f, spring(.85f, 750f), label = "Glasmio list press")
+    val pressTint = if (isSystemInDarkTheme()) Color.White else Color.Black
     Row(
         Modifier.fillMaxWidth().clip(optionShape)
-            .then(if (click != null) Modifier.clickable(onClick = click) else Modifier)
+            .background(pressTint.copy(alpha = pressAlpha))
+            .then(if (click != null) Modifier.clickable(interactionSource = interactions, indication = null, onClick = click) else Modifier)
             .padding(horizontal = 16.dp, vertical = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)

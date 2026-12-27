@@ -12,3 +12,11 @@ Copyright (c) 2021 RikkaW, MIT License (api/LICENSE).
 Adapted components from Super Monet 2.2.22, including AndroidLiquidGlass
 Copyright 2025 Kyant, Apache License 2.0.
 License texts and attribution are included in the app under Settings.
+
+Glasmio v0.1.7, Copyright 2026 NEORUAA and contributors, Apache License 2.0.
+https://github.com/NEORUAA/Glasmio, revision 43e47b599e5d5765185e427be29cb29784381142.
+MonetSU adapts the licensed signed-distance refraction, spectral sampling,
+key/fill highlight and regular-material face transfer, plus component geometry
+and appearance tokens, to its existing Backdrop/Compose implementation.
+No Glasmio demo artwork, Apple fonts, SF Symbols geometry, or icons are included.
+Existing Kyant and AndroidX notices remain applicable.

@@ -41,7 +41,8 @@ import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.lens
+import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioControlLens
+import com.monetcarlos.monetsu.manager.glass.glasmio.GlasmioRuntime
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
@@ -63,12 +64,12 @@ fun LiquidToggle(
         if (isLightTheme) Color(0xFF34C759)
         else Color(0xFF30D158)
     val trackColor =
-        if (isLightTheme) Color(0xFF787878).copy(0.2f)
-        else Color(0xFF787880).copy(0.36f)
+        if (isLightTheme) Color(0xFFC5C5C7)
+        else Color(0xFF59595E)
 
     val density = LocalDensity.current
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    val dragWidth = with(density) { 20f.dp.toPx() }
+    val dragWidth = with(density) { 22f.dp.toPx() }
     val animationScope = rememberCoroutineScope()
     var didDrag by remember { mutableStateOf(false) }
     var fraction by remember { mutableFloatStateOf(if (selected()) 1f else 0f) }
@@ -140,7 +141,7 @@ fun LiquidToggle(
                     val progress = dampedDragAnimation.value.coerceIn(0f, 1f)
                     drawCapsuleSurface(lerp(trackColor, accentColor, progress))
                 }
-                .size(64f.dp, 28f.dp)
+                .size(63f.dp, 28f.dp)
         )
 
         Box(
@@ -167,20 +168,13 @@ fun LiquidToggle(
                     shape = { GlassCapsule },
                     effects = {
                         val progress = dampedDragAnimation.pressProgress
-                        blur(8f.dp.toPx() * (1f - progress))
-                        lens(
-                            5f.dp.toPx() * progress,
-                            10f.dp.toPx() * progress,
-                            chromaticAberration = true
-                        )
+                        // Glasmio's lifted thumb uses six-point frost at the rest endpoint.
+                        blur(6.dp.toPx() * (1f - progress))
+                        glasmioControlLens(progress, small = true)
                     },
                     highlight = {
                         val progress = dampedDragAnimation.pressProgress
-                        Highlight.Ambient.copy(
-                            width = Highlight.Ambient.width / 1.5f,
-                            blurRadius = Highlight.Ambient.blurRadius / 1.5f,
-                            alpha = progress
-                        )
+                        regularGlassHighlight.copy(alpha = progress)
                     },
                     shadow = {
                         Shadow(
@@ -201,13 +195,13 @@ fun LiquidToggle(
                     },
                     onDrawSurface = {
                         val progress = dampedDragAnimation.pressProgress
-                        drawCapsuleSurface(Color.White.copy(alpha = 1f - progress))
+                        drawCapsuleSurface(Color.White.copy(alpha = if (GlasmioRuntime.available) 1f - progress else 1f - .4f * progress))
                     },
                     onDrawFront = {
                         drawGlassEdge(GlassCapsule, .5f + .45f * dampedDragAnimation.pressProgress)
                     }
                 )
-                .size(40f.dp, 24f.dp)
+                .size(37f.dp, 24f.dp)
         )
     }
 }

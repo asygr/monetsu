@@ -30,18 +30,21 @@ import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.shapes.RoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
+import com.monetcarlos.monetsu.manager.glass.regularGlassHighlight
+import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioNavigationOptics
+import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioFace
 import com.monetcarlos.monetsu.manager.glass.hdrOptionFill
 import java.util.function.Consumer
 
 internal const val DIALOG_DIM = .32f
 internal val LocalDialogContent = staticCompositionLocalOf { false }
-private val dialogRadius = 28.dp
+private val dialogRadius = 32.dp
 internal val dialogShape = RoundedRectangle(dialogRadius)
 
 @Composable
 internal fun Modifier.dialogGlass(backdrop: Backdrop? = null, windowBlur: Boolean = false): Modifier {
     val dark = isSystemInDarkTheme()
-    val tint = paper().copy(alpha = if (dark) .89f else .84f)
+    val tint = paper().copy(alpha = if (dark) .80f else .74f)
     val side = Color.White.copy(alpha = if (dark) .08f else .06f)
     val rim = Brush.verticalGradient(
         0f to Color.White.copy(alpha = if (dark) .52f else .96f),
@@ -54,10 +57,11 @@ internal fun Modifier.dialogGlass(backdrop: Backdrop? = null, windowBlur: Boolea
             backdrop = backdrop,
             shape = { dialogShape },
             effects = {
-                vibrancy()
-                blur(32.dp.toPx())
+                blur(24.dp.toPx())
+                glasmioNavigationOptics()
+                glasmioFace(dark, wide = true)
             },
-            highlight = { null },
+            highlight = { regularGlassHighlight },
             // The outer rounded layer owns clipping; a separate backdrop shadow
             // can briefly expose its rectangular offscreen buffer while fading.
             shadow = { null },

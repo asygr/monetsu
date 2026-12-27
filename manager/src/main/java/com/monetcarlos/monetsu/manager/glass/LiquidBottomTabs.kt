@@ -53,7 +53,8 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.lens
+import com.monetcarlos.monetsu.manager.glass.glasmio.glasmioControlLens
+import com.monetcarlos.monetsu.manager.glass.glasmio.GlasmioRuntime
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
@@ -77,7 +78,7 @@ fun LiquidBottomTabs(
 ) {
     val darkGlass = isSystemInDarkTheme()
     val hdr = LocalGlassHdr.current
-    val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
+    val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass, wide = true) }
     val dockSurfaceBackdrop = rememberLayerBackdrop()
     val tabsBackdrop = rememberLayerBackdrop()
     val dockRimBackdrop = rememberLayerBackdrop()
@@ -223,9 +224,7 @@ fun LiquidBottomTabs(
                         backdrop = backdrop,
                         shape = { GlassCapsule },
                         effects = {
-                            vibrancy()
-                            blur(8f.dp.toPx())
-                            regularGlass(darkGlass, dockPressProgress())
+                            regularGlass(darkGlass, dockPressProgress(), wide = true)
                         },
                         layerBlock = {
                             val scale = lerp(1f, 1f + 16f.dp.toPx() / size.width.coerceAtLeast(1f), dockPressProgress())
@@ -235,7 +234,7 @@ fun LiquidBottomTabs(
                         highlight = { regularGlassHighlight },
                         shadow = { glassShadow },
                         onDrawSurface = {
-                            if (Build.VERSION.SDK_INT < 33) drawCapsuleSurface(regularGlassFallback(darkGlass))
+                            if (!GlasmioRuntime.available) drawCapsuleSurface(regularGlassFallback(darkGlass))
                         }
                     )
                     .regularGlassRim(darkGlass)
@@ -304,7 +303,8 @@ fun LiquidBottomTabs(
                     shape = { GlassCapsule },
                     effects = {
                         val progress = dockPressProgress()
-                        lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, chromaticAberration = true)
+                        blur(2.dp.toPx())
+                        glasmioControlLens(progress)
                     },
                     highlight = { regularGlassHighlight },
                     shadow = { Shadow(alpha = dockPressProgress()) },

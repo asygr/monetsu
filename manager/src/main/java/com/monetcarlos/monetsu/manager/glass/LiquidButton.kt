@@ -7,6 +7,7 @@
 package com.monetcarlos.monetsu.manager.glass
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
@@ -36,9 +37,8 @@ import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
-import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.shadow.Shadow
+import com.monetcarlos.monetsu.manager.glass.glasmio.GlasmioRuntime
 import kotlin.math.abs
 import kotlin.math.tanh
 
@@ -113,6 +113,7 @@ fun LiquidButton(
     }
     // Reserve room inside the measured element for a press, including in clipped native containers.
     val pressSpace = if (isInteractive) 2.dp else 0.dp
+    val darkGlass = isSystemInDarkTheme()
 
     Row(
         modifier
@@ -129,12 +130,11 @@ fun LiquidButton(
                 backdrop = backdrop,
                 shape = { GlassCapsule },
                 effects = {
-                    vibrancy()
-                    blur(2.dp.toPx())
-                    lens(12.dp.toPx(), 24.dp.toPx())
+                    regularGlass(darkGlass,
+                        maxOf(interactiveHighlight.pressProgress, clickProgress))
                 },
-                highlight = null,
-                shadow = if (castShadow) ({ Shadow(radius = 12.dp, color = Color(0x15263143)) }) else null,
+                highlight = { regularGlassHighlight },
+                shadow = if (castShadow) ({ regularGlassShadow(darkGlass) }) else null,
                 layerBlock = if (isInteractive && enabled) {
                     {
                         val progress = maxOf(interactiveHighlight.pressProgress, clickProgress).coerceIn(0f, 1f)
@@ -157,10 +157,14 @@ fun LiquidButton(
                         drawCapsuleSurface(tint.copy(alpha = 0.75f))
                     }
                     if (surfaceColor.isSpecified) {
-                        drawCapsuleSurface(surfaceColor)
-                    }
+                        // Preserve prominent/destructive contrast; secondary surfaces
+                        // retain Glasmio's glass instead of painting an opaque capsule.
+                        val prominent = castShadow || surfaceColor == Color(0xFFD63C35)
+                        val opacity = if (prominent) 1f else if (GlasmioRuntime.available) .38f else .80f
+                        drawCapsuleSurface(surfaceColor.copy(alpha = surfaceColor.alpha * opacity))
+                    } else if (!GlasmioRuntime.available) drawCapsuleSurface(regularGlassFallback(darkGlass))
                 },
-                onDrawFront = { drawGlassEdge(GlassCapsule) }
+                onDrawFront = { if (!GlasmioRuntime.available) drawGlassEdge(GlassCapsule) }
             )
             .then(
                 if (isInteractive && enabled) {
