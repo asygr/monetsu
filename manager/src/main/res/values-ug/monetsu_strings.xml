@@ -203,7 +203,7 @@
     <string name="ms_hdr_glass_hint">ئاستىدىكى بالداقنى سۆرىگەندە ئەينەك گىرۋەك ۋە ئەكس نۇرنى يورۇتۇش</string>
     <string name="ms_hdr_unavailable">HDR يارقىن نۇرىغا ماس ئېكران ۋە Android 14 ياكى ئۇنىڭدىن يۇقىرى نەشر كېرەك</string>
     <string name="ms_hdr_button_brightness">كۇنۇپكىنىڭ HDR يورۇقلۇقى</string>
-    <string name="ms_hdr_dock_brightness">ئاستى بالداقنىڭ HDR يورۇقلۇقى</string>
+    <string name="ms_hdr_dock_brightness">ئۈستى ۋە ئاستى بالداقنىڭ HDR يورۇقلۇقى</string>
     <string name="ms_hdr_reset">ئەسلىگە قايتۇرۇش</string>
     <string name="ms_hdr_sliders">HDR سۈرگۈچ</string>
     <string name="ms_hdr_sliders_hint">سۈرگۈچ، ئۈزچات ۋە بۆلەكلىك تىزگىنلەش قوراللىرىدىكى ئاق سۈرگۈچكە يۇمشاق يورۇقلۇق قوشىدۇ</string>

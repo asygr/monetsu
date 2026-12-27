@@ -203,7 +203,7 @@
     <string name="ms_hdr_glass_hint">增强玻璃边缘，以及拖动底栏滑块时的折射高光</string>
     <string name="ms_hdr_unavailable">HDR 玻璃高光需要支持 HDR 的屏幕和 Android 14 或更高版本</string>
     <string name="ms_hdr_button_brightness">按钮 HDR 亮度</string>
-    <string name="ms_hdr_dock_brightness">底栏 HDR 亮度</string>
+    <string name="ms_hdr_dock_brightness">顶栏和底栏 HDR 亮度</string>
     <string name="ms_hdr_reset">重置</string>
     <string name="ms_hdr_sliders">HDR 滑块</string>
     <string name="ms_hdr_sliders_hint">为滑条、开关和分段控件的白色滑块添加柔和高光</string>

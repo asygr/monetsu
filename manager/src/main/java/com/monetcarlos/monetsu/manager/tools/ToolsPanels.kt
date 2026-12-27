@@ -93,18 +93,20 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Label(stringResource(R.string.ms_tools_command), 16, weight = FontWeight.SemiBold)
                     var editor by remember(terminalMode) { mutableStateOf(TextFieldValue(command)) }
-                    GlasmioEditableText(
-                        value = editor.copy(text = command),
-                        onValueChange = {
-                            editor = it
-                            commands[terminalMode] = it.text.take(8192)
-                        },
-                        modifier = Modifier.fillMaxWidth().background(canvasColor(), RoundedCornerShape(13.dp)).padding(12.dp).heightIn(min = 40.dp),
-                        textStyle = TextStyle(color = ink(), fontSize = 15.sp, fontFamily = FontFamily.Monospace),
-                        cursorBrush = SolidColor(accent()),
-                        singleLine = false,
-                        maxLines = 5,
-                    )
+                    InputFrame {
+                        GlasmioEditableText(
+                            value = editor.copy(text = command),
+                            onValueChange = {
+                                editor = it
+                                commands[terminalMode] = it.text.take(8192)
+                            },
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).heightIn(min = 40.dp),
+                            textStyle = TextStyle(color = ink(), fontSize = 15.sp, fontFamily = FontFamily.Monospace),
+                            cursorBrush = SolidColor(accent()),
+                            singleLine = false,
+                            maxLines = 5,
+                        )
+                    }
                     val examples = if (adb) listOf("adb devices", "adb get-state", "adb shell id")
                         else listOf("id", "dumpsys battery")
                     FilterOptions(examples, command, { it }) { commands[terminalMode] = it }

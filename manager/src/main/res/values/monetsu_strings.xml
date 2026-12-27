@@ -203,7 +203,7 @@
     <string name="ms_hdr_glass_hint">Brightens the glass edges and reflections while dragging the bottom bar slider</string>
     <string name="ms_hdr_unavailable">HDR highlights require a compatible display and Android 14 or later</string>
     <string name="ms_hdr_button_brightness">Button HDR brightness</string>
-    <string name="ms_hdr_dock_brightness">Bottom bar HDR brightness</string>
+    <string name="ms_hdr_dock_brightness">Top and bottom bar HDR brightness</string>
     <string name="ms_hdr_reset">Reset</string>
     <string name="ms_hdr_sliders">HDR sliders</string>
     <string name="ms_hdr_sliders_hint">Add soft highlights to white slider, switch and segmented control thumbs</string>

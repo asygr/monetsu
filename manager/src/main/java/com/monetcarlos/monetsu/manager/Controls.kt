@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
+import com.kyant.capsule.ContinuousRoundedRectangle
 import com.kyant.shapes.RoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.*
 import com.monetcarlos.monetsu.manager.utils.AppIconCache
@@ -270,15 +271,25 @@ internal fun PreferenceSwitch(@StringRes title: Int, @StringRes hint: Int, check
     })
 }
 
+private val inputShape = ContinuousRoundedRectangle(20.dp)
+
+@Composable
+private fun controlFill(): Color {
+    val base = if (GlasmioTheme.colors.isDark) Color(0xFF35353B) else Color(0xFFF0F0F4)
+    return if (LocalDialogContent.current && LocalGlassAppearance.current.usesBackdrop)
+        base.copy(alpha = .95f) else base
+}
+
 // An input nested in a white card must not inherit the card's white/HDR fill.
 @Composable
 internal fun InputFrame(content: @Composable () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val dark = GlasmioTheme.colors.isDark
-    val fill = if (dark) Color(0xFF35353B) else Color(0xFFF0F0F4)
-    val outline = if (focused) accent() else if (dark) Color(0x55FFFFFF) else Color(0x38343440)
-    Box(Modifier.fillMaxWidth().background(fill, optionShape)
-        .border(if (focused) 1.5.dp else .7.dp, outline, optionShape)
+    val fill = controlFill()
+    val outline = if (focused) accent() else if (dark) Color(0x48FFFFFF) else Color(0x30343440)
+    // Keep the resting stroke one physical pixel thick even on high-density screens.
+    Box(Modifier.fillMaxWidth().background(fill, inputShape)
+        .border(if (focused) .5.dp else Dp.Hairline, outline, inputShape)
         .onFocusChanged { focused = it.hasFocus }) { content() }
 }
 
@@ -296,15 +307,11 @@ internal fun ButtonTone.labelColor() = when (this) {
 @Composable
 private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
-    ButtonTone.Neutral -> if (GlasmioTheme.colors.isDark) Color(0xFF343439) else Color(0xFFEDEDED)
+    ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> controlFill()
     ButtonTone.Primary -> {
         val custom = AccentPreference.color
         if (custom == null) colorResource(R.color.primary_button)
         else remember(custom) { readableColor(custom, Color.White) }
-    }
-    ButtonTone.Secondary, ButtonTone.Destructive -> {
-        val soft = colorResource(R.color.soft)
-        if (LocalGlassAppearance.current.reduceTransparency) soft else soft.copy(alpha = .86f)
     }
 }
 

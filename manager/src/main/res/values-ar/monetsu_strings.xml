@@ -203,7 +203,7 @@
     <string name="ms_hdr_glass_hint">يزيد إضاءة الحواف الزجاجية والانعكاسات عند سحب شريط التمرير السفلي</string>
     <string name="ms_hdr_unavailable">يتطلب لمعان HDR شاشة متوافقة وإصدار Android 14 أو أحدث</string>
     <string name="ms_hdr_button_brightness">سطوع HDR للأزرار</string>
-    <string name="ms_hdr_dock_brightness">سطوع HDR للشريط السفلي</string>
+    <string name="ms_hdr_dock_brightness">سطوع HDR للشريطين العلوي والسفلي</string>
     <string name="ms_hdr_reset">إعادة ضبط</string>
     <string name="ms_hdr_sliders">مقابض HDR</string>
     <string name="ms_hdr_sliders_hint">إضافة لمعان خفيف إلى المقابض البيضاء في أشرطة التمرير والمفاتيح وعناصر التحكم المقسّمة</string>

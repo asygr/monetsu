@@ -69,8 +69,10 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                 return line.replace('remember(isPresentationSettled,', 'remember(presentation, isPresentationSettled,')
             if (line.trim().startsWith('isPresentationSettled() &&'))
                 return '                (presentation == null || presentation.value >= 1f) &&\n' + line
+            // Stationary in-window panels can use Glasmio's sampled blur/lens pass
+            // directly. Keep the window-specific material for Android dialogs.
             if (line.trim() == 'val innerShadows = rememberNavigationInnerShadows(true)')
-                return line.replace('Shadows(true)', 'Shadows(true, renderScale = .5f)')
+                return '    val innerShadows = if (sourceView === LocalView.current) null else rememberNavigationInnerShadows(true, renderScale = .5f)'
             // MonetSU animates the window dim separately. Only child controls should
             // react to a press, otherwise a close tap also scales the entire panel.
             if (line.trim().startsWith('dialogWindow?.setDimAmount(')) return '        if (dimAmount != null) dialogWindow?.setDimAmount(dimAmount.coerceIn(0f, 1f))'
@@ -294,15 +296,15 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     Modifier.toolbarGlassEdge() else Modifier)
                 .then(if (buttonSurface && navigationSurfaceColor != null && !sharesContactSurface && !sharesToolbarSurface)
                     Modifier.actionRim(emphasis == GlassEmphasis.Prominent, materialDark) else Modifier)
-                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = true) else Modifier)
+                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = !headerButton) else Modifier)
                 .then(if (buttonSurface && enabled && onClick != null)
                     Modifier.buttonTouchLight(interactiveHighlight, materialDark, headerButton) else Modifier)'''
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
         }
     }
-    // Match the individual toolbar faces on the shared liquid contour. The bottom
-    // navigation material stays independent of the toolbar.
+    // The toolbar and dock share one live HDR level and transfer curve.
+    // The contact surface owns the whole highlight, even while two faces merge.
     filesMatching('**/BottomNavigationContact.kt') {
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.headerGlass'
@@ -316,7 +318,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                         contact.referenceCenter() - (renderedSurface.value?.bounds?.topLeft ?: Offset.Zero)
                     } else ''' + line.trim()
             if (line.trim() == '}.then(background))')
-                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(button = true, contour = shape) else Modifier))')
+                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(contour = shape) else Modifier))')
             line
         }
     }

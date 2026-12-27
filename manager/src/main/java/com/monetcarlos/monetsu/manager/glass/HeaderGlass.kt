@@ -101,9 +101,9 @@ internal fun Modifier.actionRim(primary: Boolean, dark: Boolean) = drawWithCache
     val hairline = Stroke(1.dp.toPx())
     val shade = Color.Black.copy(alpha = if (dark) .28f else .15f)
     val light = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = .50f), .05f to Color.White.copy(alpha = .10f),
-        .18f to Color.Transparent, .81f to Color.Transparent,
-        .95f to Color.White.copy(alpha = .08f), 1f to Color.White.copy(alpha = .42f),
+        0f to Color.White.copy(alpha = .50f), .045f to Color.White.copy(alpha = .10f),
+        .12f to Color.Transparent, .88f to Color.Transparent,
+        .955f to Color.White.copy(alpha = .08f), 1f to Color.White.copy(alpha = .42f),
     )
     onDrawBehind {
         clipPath(outline) {
