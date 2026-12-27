@@ -21,6 +21,7 @@ private enum class ViewportSlot { Header, Scene }
 @Composable
 internal fun ScrollViewport(
     dock: (@Composable BoxScope.(Backdrop, Dp) -> Unit)? = null,
+    overlay: (@Composable BoxScope.(Backdrop, Dp) -> Unit)? = null,
     header: @Composable () -> Unit,
     content: @Composable (top: Dp, bottom: Dp) -> Unit,
 ) {
@@ -65,6 +66,8 @@ internal fun ScrollViewport(
                     )
                 }
                 if (dockVisible) dock?.invoke(this, backdrop, bottom)
+                // Transient previews sample the scene without changing its scroll range.
+                if (!keyboard) overlay?.invoke(this, backdrop, bottom)
             }
         }.single().measure(constraints)
         layout(body.width, body.height) {

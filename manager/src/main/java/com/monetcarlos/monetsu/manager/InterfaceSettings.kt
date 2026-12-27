@@ -143,6 +143,7 @@ internal fun HdrBrightnessSetting(
     title: String,
     brightness: HdrBrightness,
     enabled: Boolean,
+    onAdjusting: ((Boolean) -> Unit)? = null,
 ) {
     val percent = brightness.percent
     val label = "$percent%"
@@ -166,7 +167,10 @@ internal fun HdrBrightnessSetting(
                     if (!stacked) GlasmioListRowText(title, Modifier.weight(1f), maxLines = Int.MAX_VALUE, color = titleColor)
                     Label(label, 14, muted(), modifier = if (stacked) Modifier.weight(1f) else Modifier)
                     MonetButton(
-                        onClick = brightness::reset,
+                        onClick = {
+                            brightness.reset()
+                            onAdjusting?.invoke(false)
+                        },
                         modifier = Modifier.semantics { contentDescription = "$reset $title" },
                         tone = ButtonTone.Secondary, size = GlasmioButtonSize.Medium, enabled = enabled,
                     ) { Label(reset, 14, if (enabled) accent() else muted(), FontWeight.Medium, lines = 1) }
@@ -178,8 +182,14 @@ internal fun HdrBrightnessSetting(
         CompositionLocalProvider(LocalSheetLensHost provides null) {
             GlasmioSlider(
                 value = brightness.fraction,
-                onValueChange = brightness::preview,
-                onValueChangeFinished = brightness::save,
+                onValueChange = {
+                    brightness.preview(it)
+                    onAdjusting?.invoke(true)
+                },
+                onValueChangeFinished = {
+                    brightness.save()
+                    onAdjusting?.invoke(false)
+                },
                 enabled = enabled,
                 thumbTintColor = if (enabled) Color.Unspecified else Color.White,
                 minimumTrackTintColor = if (enabled) trackColor() else muted().copy(alpha = .5f),

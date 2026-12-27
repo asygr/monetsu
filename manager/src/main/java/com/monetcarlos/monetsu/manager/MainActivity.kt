@@ -22,8 +22,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.ExperimentalAnimationApi
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
@@ -31,6 +32,9 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -228,6 +232,26 @@ private data class RunningService(
         }
 }
 
+// The header and list use the same transition. Each page travels exactly
+// one viewport width, so even a paused back gesture never blends text.
+@Composable
+private fun Transition<Int>.TabPages(sliding: Boolean, content: @Composable (Int) -> Unit) {
+    AnimatedContent(
+        transitionSpec = {
+            if (sliding) {
+                val direction = if (targetState == DockTab.HOME.page) 1 else -1
+                val spec = tween<IntOffset>(250, easing = LinearEasing)
+                (slideInHorizontally(spec) { -direction * it } togetherWith
+                    slideOutHorizontally(spec) { direction * it }).using(null)
+            } else {
+                (fadeIn(tween()) togetherWith fadeOut(tween())).using(null)
+            }
+        },
+    ) { page ->
+        Box(Modifier.fillMaxWidth().graphicsLayer { clip = sliding }) { content(page) }
+    }
+}
+
 class MainActivity : LocalizedActivity() {
     private var tab by mutableIntStateOf(0)
     private var homePreview by mutableStateOf<Float?>(null)
@@ -272,13 +296,6 @@ class MainActivity : LocalizedActivity() {
         }
     private val backupSettings = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) recreate()
-    }
-
-    private val hdrSettings = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            val target = result.data?.getIntExtra(HdrSettingsActivity.EXTRA_PAGE, -1)
-            DockTab.entries.firstOrNull { it.page == target }?.let { tab = it.page }
-        }
     }
 
     private val modulePicker = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -592,7 +609,6 @@ class MainActivity : LocalizedActivity() {
         super.onDestroy()
     }
 
-    @OptIn(ExperimentalAnimationApi::class)
     @Composable private fun Screen() {
         val titles = listOf(R.string.app_name, R.string.ms_authorization, R.string.ms_settings,
             R.string.ms_tools_addons, R.string.ms_tools_terminal)
@@ -630,14 +646,21 @@ class MainActivity : LocalizedActivity() {
         val settings = LocalInterfaceSettings.current
         // Release the root callback for the platform back-to-home animation.
         SideEffect { tabBack.isEnabled = !settings.predictiveBack || tab != DockTab.HOME.page }
-        // Tabs share a window. Seek the existing crossfade without changing
-        // the selected tab or its list position until Android commits back.
         val tabs = remember { SeekableTransitionState(tab) }
         val transition = rememberTransition(tabs, label = "tabs")
+        var sliding by remember { mutableStateOf(false) }
         LaunchedEffect(tabs) {
             snapshotFlow { tab to homePreview }.collectLatest { (page, progress) ->
-                if (progress == null) tabs.animateTo(page)
-                else tabs.seekTo(progress, DockTab.HOME.page)
+                if (progress != null) {
+                    // Finish any tap animation before starting a system preview.
+                    if (!sliding && (tabs.currentState != page || tabs.targetState != page)) tabs.snapTo(page)
+                    sliding = true
+                    tabs.seekTo(progress, DockTab.HOME.page)
+                } else {
+                    // Keep the same slide through both commit and cancellation.
+                    tabs.animateTo(page)
+                    sliding = false
+                }
             }
         }
         val alwaysExpand = settings.alwaysExpand
@@ -646,7 +669,7 @@ class MainActivity : LocalizedActivity() {
         ModalHost(titles[tab], guides[tab], shellAvailable) {
             ScrollViewport(
                 header = {
-                    // Crossfade measures both pages until the last frame. Reserve the same
+                    // Both pages are measured until the last frame. Reserve the same
                     // toolbar height for every localized title, including Latin-only tabs.
                     val names = titles.map { stringResource(it) }
                     val measurer = rememberTextMeasurer()
@@ -655,7 +678,7 @@ class MainActivity : LocalizedActivity() {
                         names.maxOf { measurer.measure(it, style, maxLines = 1).size.height }
                     }
                     val toolbarHeight = with(LocalDensity.current) { maxOf(48.dp, titleHeight.toDp()) }
-                    transition.Crossfade() { page ->
+                    transition.TabPages(sliding) { page ->
                         SearchHeader(
                             query = when (page) {
                                 1 -> query
@@ -696,7 +719,7 @@ class MainActivity : LocalizedActivity() {
                     }
                 }
             ) { top, bottom ->
-                transition.Crossfade() { page ->
+                transition.TabPages(sliding) { page ->
                     LazyColumn(
                         Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
                         contentPadding = PaddingValues(start = 17.dp, top = top, end = 17.dp, bottom = bottom),
@@ -1748,7 +1771,7 @@ class MainActivity : LocalizedActivity() {
                 R.string.ms_hdr_slider_brightness, R.string.ms_hdr_options, R.string.ms_hdr_options_hint,
             ) {
                 Line(stringResource(R.string.ms_hdr_settings), stringResource(R.string.ms_hdr_settings_hint)) {
-                    hdrSettings.launch(Intent(this@MainActivity, HdrSettingsActivity::class.java))
+                    startActivity(Intent(this@MainActivity, HdrSettingsActivity::class.java))
                 }
             }
         }
