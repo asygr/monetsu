@@ -145,7 +145,7 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 }
 
 @Composable
-private fun dialogGroupFill(): Color {
+private fun groupAndActionFill(): Color {
     val base = if (GlasmioTheme.colors.isDark) Color(0xFF4A4953) else Color(0xFFD5D5DC)
     return if (LocalGlassAppearance.current.usesBackdrop) base.copy(alpha = .73f) else base
 }
@@ -153,7 +153,7 @@ private fun dialogGroupFill(): Color {
 @Composable internal fun Block(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val dialog = LocalDialogContent.current
     val colors = GlasmioTheme.colors
-    val fill = if (dialog) dialogGroupFill() else colors.elevatedBackground
+    val fill = if (dialog) groupAndActionFill() else colors.elevatedBackground
     val surface = if (dialog) fill.copy(alpha = 1f) else fill
     // A fixed light gray disappears on the translucent sheet. Blend with the actual group.
     val separator = when {
@@ -282,7 +282,7 @@ internal fun PreferenceSwitch(@StringRes title: Int, @StringRes hint: Int, check
 private val inputShape = ContinuousRoundedRectangle(20.dp)
 
 @Composable
-private fun controlFill(): Color {
+private fun inputFill(): Color {
     val base = if (GlasmioTheme.colors.isDark) Color(0xFF35353B) else Color(0xFFF0F0F4)
     return if (LocalDialogContent.current && LocalGlassAppearance.current.usesBackdrop)
         base.copy(alpha = .95f) else base
@@ -293,12 +293,18 @@ private fun controlFill(): Color {
 internal fun InputFrame(content: @Composable () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val dark = GlasmioTheme.colors.isDark
-    val fill = controlFill()
-    val outline = if (focused) accent() else if (dark) Color(0x48FFFFFF) else Color(0x30343440)
+    val fill = inputFill()
+    val outline = if (focused) accent() else if (dark) Color(0x30FFFFFF) else Color(0x20343440)
     // Keep the resting stroke one physical pixel thick even on high-density screens.
     Box(Modifier.fillMaxWidth().background(fill, inputShape)
         .border(if (focused) .5.dp else Dp.Hairline, outline, inputShape)
-        .onFocusChanged { focused = it.hasFocus }) { content() }
+        .onFocusChanged { focused = it.hasFocus }) {
+        // InputFrame owns the outline. GlasmioTextField otherwise draws an inset
+        // list separator across the top, between the two curved corners.
+        CompositionLocalProvider(LocalGlassColors provides GlasmioTheme.colors.copy(separator = Color.Transparent)) {
+            content()
+        }
+    }
 }
 
 internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, Dismiss }
@@ -315,8 +321,7 @@ internal fun ButtonTone.labelColor() = when (this) {
 @Composable
 private fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
-    ButtonTone.Dismiss -> dialogGroupFill()
-    ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> controlFill()
+    ButtonTone.Dismiss, ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
     ButtonTone.Primary -> {
         val custom = AccentPreference.color
         if (custom == null) colorResource(R.color.primary_button)
@@ -374,6 +379,7 @@ internal fun Switch(value: Boolean, title: String, optimistic: Boolean = true, t
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.semantics { contentDescription = title },
+        onTintColor = if (AccentPreference.hex != null) GlasmioTheme.colors.accent else Color.Unspecified,
         optimistic = optimistic,
         onCheckedChange = { next ->
             if (next != value) {
@@ -437,16 +443,25 @@ private fun HeaderIcon(label: String, icon: String, onClick: () -> Unit) {
 }
 
 @Composable
+internal fun PageTitleBar(title: String, back: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(ControlGap),
+    ) {
+        PageBackButton(back)
+        Label(title, 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+    }
+}
+
+@Composable
 internal fun Page(title: String, back: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    ScrollViewport { top, bottom ->
+    ScrollViewport(header = { PageTitleBar(title, back) }) { top, bottom ->
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-                .padding(start = 18.dp, top = top + 18.dp, end = 18.dp, bottom = bottom),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            PageBackButton(back)
-            Label(title, 32, weight = FontWeight.Bold)
-            content()
-        }
+                .padding(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            content = content,
+        )
     }
 }

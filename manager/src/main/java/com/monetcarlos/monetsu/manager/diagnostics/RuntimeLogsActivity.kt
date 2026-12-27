@@ -94,7 +94,7 @@ class RuntimeLogsActivity : LogExportActivity() {
             }) { top, bottom ->
                 LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 18.dp, top = top + 24.dp, end = 18.dp, bottom = bottom),
+                    contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
                     verticalArrangement = Arrangement.spacedBy(ControlGap)
                 ) {
                     item {

@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -128,25 +129,27 @@ class FreezeAppsActivity : SubpageActivity() {
             }
         }
 
-        ScrollViewport { top, bottom ->
+        val list = rememberLazyListState()
+        ScrollViewport(header = {
+            SearchHeader(search, { search = it; selected = emptySet(); list.requestScrollToItem(0) },
+                modifier = Modifier.padding(horizontal = 18.dp),
+                searchable = liveBinder != null && error == null,
+                actions = if (liveBinder == null || working) null else ({
+                    RefreshIconButton { if (!loading) refresh++ }
+                }),
+            ) {
+                PageBackButton(::returnToParent)
+                Label(stringResource(R.string.ms_freeze_apps), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+            }
+        }) { top, bottom ->
             val showBatch = targets.isNotEmpty() && !working && !loading && liveBinder != null && error == null
             Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
                 LazyColumn(
                     Modifier.weight(1f).fillMaxWidth(),
-                    contentPadding = PaddingValues(top = top + 18.dp, bottom = if (showBatch) 12.dp else bottom),
+                    state = list,
+                    contentPadding = PaddingValues(top = top, bottom = if (showBatch) 12.dp else bottom),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    item {
-                        SearchHeader(search, { search = it; selected = emptySet() },
-                            searchable = liveBinder != null && error == null,
-                            actions = if (liveBinder == null || working) null else ({
-                                RefreshIconButton { if (!loading) refresh++ }
-                            }),
-                        ) {
-                            PageBackButton(::returnToParent)
-                            Label(stringResource(R.string.ms_freeze_apps), 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                        }
-                    }
                     if (liveBinder == null || error != null) {
                         item { Label(stringResource(if (liveBinder == null) R.string.ms_stopped else checkNotNull(error)), 15, muted()) }
                     } else {

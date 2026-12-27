@@ -15,6 +15,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -82,26 +83,27 @@ class AppControlsActivity : SubpageActivity() {
                         (entry.label.contains(term, true) || entry.info.packageName.contains(term, true))
                 }
             }
-            ScrollViewport { top, bottom ->
+            val list = rememberLazyListState()
+            val detail = app?.takeUnless { firewall }
+            ScrollViewport(header = {
+                SearchHeader(
+                    query, { query = it; list.requestScrollToItem(0) },
+                    modifier = Modifier.padding(horizontal = 18.dp),
+                    searchable = detail == null,
+                ) {
+                    PageBackButton(::back)
+                    detail?.info?.applicationInfo?.let { AppRowIcon(it, accent()) }
+                    Label(detail?.label ?: stringResource(title), 26, weight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f), lines = 2)
+                }
+            }) { top, bottom ->
                 LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 18.dp, top = top + 18.dp, end = 18.dp, bottom = bottom),
+                    state = list,
+                    contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    item {
-                        val detail = app?.takeUnless { firewall }
-                        SearchHeader(query, { query = it }, searchable = detail == null) {
-                            PageBackButton(::back)
-                            Spacer(Modifier.weight(1f))
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            detail?.info?.applicationInfo?.let { AppRowIcon(it, accent()) }
-                            Label(detail?.label ?: stringResource(title), 30, weight = FontWeight.Bold)
-                        }
+                    if ((error != 0 && app == null) || loadingApps || appLoadFailed) item {
                         if (error != 0 && app == null) Label(stringResource(error), 15, muted())
                         if (loadingApps) AppListProgress()
                         if (appLoadFailed) Label(stringResource(R.string.ms_load_failed), 15, muted())

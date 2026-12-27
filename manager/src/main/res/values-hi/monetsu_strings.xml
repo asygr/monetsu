@@ -203,7 +203,8 @@
     <string name="ms_hdr_glass_hint">निचली बार के स्लाइडर को खिसकाते समय ग्लास के किनारों और प्रतिबिंब को चमकीला बनाता है</string>
     <string name="ms_hdr_unavailable">HDR हाइलाइट के लिए संगत डिस्प्ले और Android 14 या बाद के संस्करण की आवश्यकता है</string>
     <string name="ms_hdr_button_brightness">बटन की HDR चमक</string>
-    <string name="ms_hdr_dock_brightness">ऊपरी और निचली पट्टी की HDR चमक</string>
+    <string name="ms_hdr_header_brightness">ऊपरी पट्टी की HDR चमक</string>
+    <string name="ms_hdr_dock_brightness">निचली पट्टी की HDR चमक</string>
     <string name="ms_hdr_reset">रीसेट</string>
     <string name="ms_hdr_sliders">HDR स्लाइडर</string>
     <string name="ms_hdr_sliders_hint">स्लाइडर, स्विच और खंड वाले कंट्रोल के सफ़ेद हैंडल पर हल्की चमक जोड़ें</string>

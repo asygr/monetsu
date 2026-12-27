@@ -203,7 +203,8 @@
     <string name="ms_hdr_glass_hint">Alt çubuk kaydırıcısı sürüklenirken cam kenarlarını ve yansımaları aydınlatır</string>
     <string name="ms_hdr_unavailable">HDR vurguları için uyumlu bir ekran ve Android 14 veya üzeri gerekir</string>
     <string name="ms_hdr_button_brightness">Düğme HDR parlaklığı</string>
-    <string name="ms_hdr_dock_brightness">Üst ve alt çubuk HDR parlaklığı</string>
+    <string name="ms_hdr_header_brightness">Üst çubuk HDR parlaklığı</string>
+    <string name="ms_hdr_dock_brightness">Alt çubuk HDR parlaklığı</string>
     <string name="ms_hdr_reset">Sıfırla</string>
     <string name="ms_hdr_sliders">HDR kaydırıcılar</string>
     <string name="ms_hdr_sliders_hint">Kaydırıcı, anahtar ve bölümlü denetimlerin beyaz tutamaçlarına hafif bir parlaklık ekler</string>

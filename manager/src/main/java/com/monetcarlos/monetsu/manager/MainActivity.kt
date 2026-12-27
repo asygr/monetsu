@@ -592,6 +592,40 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
         ModalHost(titles[tab], guides[tab], shellAvailable) {
             ScrollViewport(
+                header = {
+                    Crossfade(tab, label = "tab header") { page ->
+                        SearchHeader(
+                            query = when (page) {
+                                1 -> query
+                                2 -> settingsQuery
+                                else -> ""
+                            },
+                            onQueryChange = {
+                                if (page == 2) settingsQuery = it else query = it
+                                lists[page].requestScrollToItem(0)
+                            },
+                            modifier = Modifier.padding(start = 21.dp, end = 17.dp, bottom = 3.dp),
+                            placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
+                            searchable = page == 2 || (page == 1 && service != null),
+                            actions = if (page != 1) null else ({
+                                if (service != null) {
+                                    val selecting = selection != null
+                                    PageHeaderIconButton(
+                                        label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
+                                        icon = if (selecting) "close" else "filter",
+                                    ) {
+                                        if (selection != null) selection = null
+                                        else if (!updatingPermissions) selection = emptySet()
+                                    }
+                                }
+                                RefreshIconButton(::reload)
+                            }),
+                        ) {
+                            Label(stringResource(titles[page]),
+                                34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
+                        }
+                    }
+                },
                 dock = { backdrop, bottom ->
                     Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
                         Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(dockScroll.scrollHintProgress)
@@ -603,34 +637,9 @@ class MainActivity : LocalizedActivity() {
                 Crossfade(tab, label = "tabs") { page ->
                     LazyColumn(
                         Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
-                        contentPadding = PaddingValues(start = 17.dp, top = top + 18.dp, end = 17.dp, bottom = bottom),
+                        contentPadding = PaddingValues(start = 17.dp, top = top, end = 17.dp, bottom = bottom),
                         verticalArrangement = Arrangement.spacedBy(15.dp)
                     ) {
-                        item {
-                            SearchHeader(
-                                query = if (page == 2) settingsQuery else query,
-                                onQueryChange = { if (page == 2) settingsQuery = it else query = it },
-                                modifier = Modifier.padding(start = 4.dp, bottom = 3.dp),
-                                placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
-                                searchable = page == 2 || (page == 1 && service != null),
-                                actions = if (page != 1) null else ({
-                                    if (service != null) {
-                                        val selecting = selection != null
-                                        PageHeaderIconButton(
-                                            label = stringResource(if (selecting) R.string.ms_close else R.string.ms_batch_select),
-                                            icon = if (selecting) "close" else "filter",
-                                        ) {
-                                            if (selection != null) selection = null
-                                            else if (!updatingPermissions) selection = emptySet()
-                                        }
-                                    }
-                                    RefreshIconButton(::reload)
-                                }),
-                            ) {
-                                Label(stringResource(titles[page]),
-                                    34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
-                            }
-                        }
                         when (page) {
                             0 -> item { Home() }
                             1 -> apps()
@@ -1617,6 +1626,9 @@ class MainActivity : LocalizedActivity() {
             }
             setting(R.string.ms_hdr_button_brightness) {
                 HdrBrightnessSetting(stringResource(R.string.ms_hdr_button_brightness), hdr.buttons, hdr.highlightsEnabled)
+            }
+            setting(R.string.ms_hdr_header_brightness) {
+                HdrBrightnessSetting(stringResource(R.string.ms_hdr_header_brightness), hdr.header, hdr.highlightsEnabled)
             }
             setting(R.string.ms_hdr_dock_brightness) {
                 HdrBrightnessSetting(stringResource(R.string.ms_hdr_dock_brightness), hdr.dock, hdr.highlightsEnabled, expandDock)

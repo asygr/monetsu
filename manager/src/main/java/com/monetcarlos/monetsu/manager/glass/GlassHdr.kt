@@ -74,6 +74,7 @@ internal class HdrBrightness(private val key: String, private val defaultPercent
 
 class GlassHdr(private val activity: Activity) {
     internal val buttons = HdrBrightness(MonetSUSettings.HDR_BUTTON_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_BUTTON_BRIGHTNESS)
+    internal val header = HdrBrightness(MonetSUSettings.HDR_HEADER_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_HEADER_BRIGHTNESS)
     internal val dock = HdrBrightness(MonetSUSettings.HDR_DOCK_BRIGHTNESS, MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS)
     internal val highlightsEnabled: Boolean get() = glassOn.value
     private val headroom = mutableStateOf(false)
@@ -115,6 +116,12 @@ class GlassHdr(private val activity: Activity) {
         val preferences = MonetSUSettings.getPreferences()
         buttons.load(preferences)
         dock.load(preferences)
+        // Seed exactly once, including a fresh installation. A later dock change must
+        // never become the header default when the activity next resumes.
+        if (!preferences.contains(MonetSUSettings.HDR_HEADER_BRIGHTNESS)) {
+            preferences.edit().putInt(MonetSUSettings.HDR_HEADER_BRIGHTNESS, dock.percent).apply()
+        }
+        header.load(preferences)
         val glassEnabled = !preferences.getBoolean(InterfaceSettings.REDUCE, false) &&
             preferences.getBoolean(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true)
         darkMode.value = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -169,16 +176,22 @@ class GlassHdr(private val activity: Activity) {
     }
 }
 
+internal enum class HdrSurface { Button, Header, Dock }
+
 /** Draw inside the actual transformed surface, including the moving navigation lens. */
 @Composable
 internal fun Modifier.monetGlassHighlight(
-    button: Boolean = false,
+    surface: HdrSurface = HdrSurface.Dock,
     contour: (() -> Shape)? = null,
     dragProgress: (() -> Float)? = null,
 ): Modifier {
     val hdr = LocalGlassHdr.current ?: return this
     if (Build.VERSION.SDK_INT < 34) return this
-    val level = if (button) hdr.buttons else hdr.dock
+    val level = when (surface) {
+        HdrSurface.Button -> hdr.buttons
+        HdrSurface.Header -> hdr.header
+        HdrSurface.Dock -> hdr.dock
+    }
     return drawWithCache {
         if (!hdr.highlightsEnabled || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}
         // The joined toolbar owns one highlight, including the neck between two controls.
@@ -191,7 +204,7 @@ internal fun Modifier.monetGlassHighlight(
             // Read the level at draw time. Never change the window headroom during a drag.
             val lift = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
             val levelFraction = level.fraction
-            val strength = if (button) levelFraction * levelFraction else levelFraction
+            val strength = if (surface == HdrSurface.Button) levelFraction * levelFraction else levelFraction
             // A display with no available headroom still shows the SDR part of the reflection.
             val opacity = if (hdr.hasHeadroom) hdr.glintOpacity else hdr.glintOpacity * .60f
             paint.alpha = (255f * lift * strength * opacity).roundToInt()

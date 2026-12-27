@@ -38,6 +38,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.offset
+import androidx.compose.ui.zIndex
 import io.github.neoruaa.glasmio.glass.rememberStationaryBackdrop
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
@@ -45,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import com.kyant.capsule.ContinuousRoundedRectangle
 import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
+import com.monetcarlos.monetsu.manager.glass.dialogScrollEdges
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.glass.rememberRasterizedBackdrop
@@ -243,11 +247,7 @@ internal fun GlassDialogPanel(
     }
 }
 
-/**
- * Reserve the title and action area before measuring scrollable content.
- * The non-filling weight keeps short dialogs compact and limits long bodies
- * to the remaining safe height, with no scrolling or edge fade over actions.
- */
+/** Keep the title and actions interactive above the blurred ends of the scrolling body. */
 @Composable
 internal fun FixedDialogLayout(
     padding: Dp = 22.dp,
@@ -257,19 +257,37 @@ internal fun FixedDialogLayout(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // GlasmioAlertSurface already supplies the outer 14dp.
-    Column(
-        Modifier.fillMaxWidth().padding((padding - 14.dp).coerceAtLeast(0.dp)),
-        verticalArrangement = Arrangement.spacedBy(spacing),
-    ) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = header)
+    val scroll = rememberScrollState()
+    val overflowing by remember(scroll) { derivedStateOf { scroll.maxValue in 1 until Int.MAX_VALUE } }
+    val before = spacing + 28.dp
+    val after = spacing + 44.dp
+    Column(Modifier.fillMaxWidth().padding((padding - 14.dp).coerceAtLeast(0.dp))) {
+        Column(
+            Modifier.fillMaxWidth().zIndex(1f).consumePanelTaps().padding(bottom = spacing),
+            verticalArrangement = Arrangement.spacedBy(spacing), content = header,
+        )
+        // Extend the viewport behind the fixed controls. Matching scroll padding
+        // preserves the visible bounds of the first/last item and the scroll range.
         Column(
             Modifier.fillMaxWidth().weight(1f, fill = false)
-                .clipToBounds().verticalScroll(rememberScrollState()),
+                .layout { measurable, bounds ->
+                    val start = before.roundToPx()
+                    val extra = start + after.roundToPx()
+                    val body = measurable.measure(bounds.offset(vertical = extra))
+                    layout(body.width, body.height - extra) { body.place(0, -start) }
+                }
+                .clipToBounds()
+                .then(if (overflowing) Modifier.dialogScrollEdges(before, after) else Modifier)
+                .verticalScroll(scroll)
+                .padding(top = before, bottom = after),
             verticalArrangement = Arrangement.spacedBy(spacing),
             content = content,
         )
         CompositionLocalProvider(LocalDialogFooter provides true) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing), content = footer)
+            Column(
+                Modifier.fillMaxWidth().zIndex(1f).consumePanelTaps().padding(top = spacing),
+                verticalArrangement = Arrangement.spacedBy(spacing), content = footer,
+            )
         }
     }
 }

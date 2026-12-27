@@ -50,16 +50,13 @@ class DebugPauseActivity : SubpageActivity() {
                 apps.filter { it.label.contains(term, true) || it.info.packageName.contains(term, true) }
                     .sortedByDescending { it.info.packageName in selected }
             }
-            ScrollViewport { top, bottom ->
+            ScrollViewport(header = { PageTitleBar(title, ::returnToParent) }) { top, bottom ->
                 LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = top + 18.dp, bottom = bottom),
+                    contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = top, bottom = bottom),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item {
-                        PageBackButton(::returnToParent)
-                        Spacer(Modifier.height(12.dp))
-                        Label(title, 30, weight = FontWeight.Bold)
                         Label(stringResource(R.string.ms_debug_pause_warning), 15, muted())
                     }
                     item {

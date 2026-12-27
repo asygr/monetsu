@@ -258,7 +258,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     }
     filesMatching('**/GlassSurface.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
             if (line.trim() == 'fun GlassSurface(') return line + '''
     buttonSurface: Boolean = false,
     contactBounds: ((androidx.compose.ui.geometry.Size) -> Rect)? = null,'''
@@ -296,18 +296,18 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     Modifier.toolbarGlassEdge() else Modifier)
                 .then(if (buttonSurface && navigationSurfaceColor != null && !sharesContactSurface && !sharesToolbarSurface)
                     Modifier.actionRim(emphasis == GlassEmphasis.Prominent, materialDark) else Modifier)
-                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(button = !headerButton) else Modifier)
+                .then(if (buttonSurface && enabled && !sharesContactSurface) Modifier.monetGlassHighlight(if (headerButton) HdrSurface.Header else HdrSurface.Button) else Modifier)
                 .then(if (buttonSurface && enabled && onClick != null)
                     Modifier.buttonTouchLight(interactiveHighlight, materialDark, headerButton) else Modifier)'''
             line.replace('drawSurface(measuredModifier.then(anchorGeometry).then(glassModifier))',
                 'val lifted = if (buttonSurface) measuredModifier.liftPressedButton(pressProgressState) else measuredModifier\n        drawSurface(lifted.then(anchorGeometry).then(glassModifier))')
         }
     }
-    // The toolbar and dock share one live HDR level and transfer curve.
+    // Keep the toolbar level independent of the dock, including the expanding search field.
     // The contact surface owns the whole highlight, even while two faces merge.
     filesMatching('**/BottomNavigationContact.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.headerGlass'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.headerGlass'
             if (line.trim() == 'mergedProgress: State<Float>?,') return line + '\n    toolbarContact: Boolean = false,'
             if (line.contains('NavigationContactContainer(backdrop, modifier, mergedProgress = null)'))
                 return line.replace('mergedProgress = null)', 'mergedProgress = null, toolbarContact = true)')
@@ -318,7 +318,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                         contact.referenceCenter() - (renderedSurface.value?.bounds?.topLeft ?: Offset.Zero)
                     } else ''' + line.trim()
             if (line.trim() == '}.then(background))')
-                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(contour = shape) else Modifier))')
+                return line.replace('.then(background))', '.then(background).then(if (toolbarContact) Modifier.monetGlassHighlight(HdrSurface.Header, contour = shape) else Modifier))')
             line
         }
     }

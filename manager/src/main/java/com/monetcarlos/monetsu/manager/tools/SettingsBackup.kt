@@ -29,6 +29,7 @@ internal object SettingsBackup {
     private const val GENDER_KEY = "service_subject_gender"
     private val brightnessDefaults = mapOf(
         MonetSUSettings.HDR_BUTTON_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_BUTTON_BRIGHTNESS,
+        MonetSUSettings.HDR_HEADER_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_HEADER_BRIGHTNESS,
         MonetSUSettings.HDR_DOCK_BRIGHTNESS to MonetSUSettings.DEFAULT_HDR_DOCK_BRIGHTNESS,
     )
     private val boolKeys = setOf(
@@ -126,7 +127,12 @@ internal object SettingsBackup {
                 .putStringSet(DOCK_KEY, dock)
                 .putString(UpdateFeed.CHANNEL, update)
             for ((key, default) in brightnessDefaults) {
-                val percent = if (configuration.has(key)) configuration.getInt(key) else default
+                val percent = when {
+                    configuration.has(key) -> configuration.getInt(key)
+                    key == MonetSUSettings.HDR_HEADER_BRIGHTNESS ->
+                        configuration.optInt(MonetSUSettings.HDR_DOCK_BRIGHTNESS, default)
+                    else -> default
+                }
                 require(percent in 0..100)
                 editor.putInt(key, percent)
             }

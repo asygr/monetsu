@@ -27,7 +27,8 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
     val tinted = drawWithCache {
         val edge = arrayOf(
             0f to color, .26f to color, .43f to color.copy(alpha = .9f * color.alpha),
-            .66f to color.copy(alpha = .55f * color.alpha), .87f to color.copy(alpha = .16f * color.alpha),
+            .66f to color.copy(alpha = (if (bottom) .55f else .72f) * color.alpha),
+            .87f to color.copy(alpha = (if (bottom) .16f else .26f) * color.alpha),
             1f to color.copy(alpha = 0f)
         )
         val tint = if (bottom) Brush.verticalGradient(*edge.reversed().map { (stop, tint) -> 1f - stop to tint }.toTypedArray())
@@ -46,7 +47,11 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
             effects = { progressiveBlur(bottom) },
             samplingScale = { _, density -> (1.25f / density.density).coerceIn(.5f, 1f) })
     }
-    val feather = if (hdrEdges) .43f else .70f
+    val feather = when {
+        !bottom -> .24f // Keep underlying text out of the toolbar's hit targets.
+        hdrEdges -> .43f
+        else -> .70f
+    }
     val mask = if (bottom) Brush.verticalGradient(0f to Color.Transparent, feather to Color.Black)
         else Brush.verticalGradient(1f - feather to Color.Black, 1f to Color.Transparent)
     return tinted

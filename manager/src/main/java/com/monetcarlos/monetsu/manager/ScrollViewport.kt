@@ -3,14 +3,9 @@ package com.monetcarlos.monetsu.manager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.neoruaa.glasmio.glass.render.Backdrop
@@ -19,12 +14,14 @@ import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import com.monetcarlos.monetsu.manager.glass.progressiveEdgeBackdrop
 
+private enum class ViewportSlot { Header, Scene }
+
 /** Insets are scroll padding, so content continues to draw behind the blurred bars. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ScrollViewport(
     dock: (@Composable BoxScope.(Backdrop, Dp) -> Unit)? = null,
-    header: (@Composable () -> Unit)? = null,
+    header: @Composable () -> Unit,
     content: @Composable (top: Dp, bottom: Dp) -> Unit,
 ) {
     val scene = canvasColor()
@@ -37,36 +34,42 @@ internal fun ScrollViewport(
     val keyboard = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > navigation
     val dockVisible = dock != null && !keyboard
     val bottom = if (keyboard) 0.dp else navigation
-    var headerHeightPx by remember { mutableIntStateOf(0) }
-    val headerHeight = if (header == null) 0.dp else with(LocalDensity.current) { headerHeightPx.toDp() }
-    val topPadding = top + headerHeight
 
-    Box(
+    // Measure the pinned controls first so the first list frame already clears
+    // the toolbar, including translated titles and larger system text sizes.
+    SubcomposeLayout(
         Modifier.fillMaxSize().background(scene)
             .windowInsetsPadding(safeDrawing.only(WindowInsetsSides.Horizontal))
             .imePadding()
-    ) {
-        Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true).background(scene)) {
-            content(topPadding, bottom + if (dockVisible) 116.dp else 18.dp)
+    ) { constraints ->
+        val toolbar = subcompose(ViewportSlot.Header) {
+            Box(Modifier.fillMaxWidth().consumePanelTaps().padding(top = top + 18.dp)) {
+                header()
+            }
+        }.single().measure(constraints.copy(minHeight = 0))
+        val inset = toolbar.height.toDp() + 15.dp
+        val body = subcompose(ViewportSlot.Scene) {
+            Box(Modifier.fillMaxSize()) {
+                Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true).background(scene)) {
+                    content(inset, bottom + if (dockVisible) 116.dp else 18.dp)
+                }
+                Box(
+                    Modifier.align(Alignment.TopCenter).fillMaxWidth().height(inset)
+                        .progressiveEdgeBackdrop(backdrop, scene, hdrEdges)
+                )
+                if (!keyboard) {
+                    Box(
+                        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                            .height(bottom + if (dockVisible) 94.dp else 12.dp)
+                            .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true)
+                    )
+                }
+                if (dockVisible) dock?.invoke(this, backdrop, bottom)
+            }
+        }.single().measure(constraints)
+        layout(body.width, body.height) {
+            body.place(0, 0)
+            toolbar.place(0, 0)
         }
-        Box(
-            Modifier.align(Alignment.TopCenter).fillMaxWidth().height(topPadding + 18.dp)
-                .progressiveEdgeBackdrop(backdrop, scene, hdrEdges)
-        )
-        if (header != null) {
-            Box(
-                Modifier.align(Alignment.TopCenter).fillMaxWidth()
-                    .padding(top = top + 18.dp)
-                    .onSizeChanged { headerHeightPx = it.height },
-            ) { header() }
-        }
-        if (!keyboard) {
-            Box(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                    .height(bottom + if (dockVisible) 94.dp else 12.dp)
-                    .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true)
-            )
-        }
-        if (dockVisible) dock?.invoke(this, backdrop, bottom)
     }
 }
