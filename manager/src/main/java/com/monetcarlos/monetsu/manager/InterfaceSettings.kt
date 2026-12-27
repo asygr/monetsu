@@ -1,0 +1,148 @@
+package com.monetcarlos.monetsu.manager
+
+import android.content.SharedPreferences
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.Window
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.neoruaa.glasmio.core.GlassAppearance
+import io.github.neoruaa.glasmio.core.LocalGlassAppearance
+import io.github.neoruaa.glasmio.ui.GlasmioSlider
+import io.github.neoruaa.glasmio.ui.GlasmioSliderTrackConfiguration
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlin.math.roundToInt
+
+internal data class InterfaceSettings(
+    val glass: GlassAppearance = GlassAppearance(),
+    val alwaysExpand: Boolean = true,
+    val fps: Boolean = false,
+) {
+    companion object {
+        const val DIFFUSION = "glass_diffusion"
+        const val REDUCE = "reduce_transparency"
+        const val EXPAND = "always_expand_dock"
+        const val FPS = "show_fps"
+
+        fun read(prefs: SharedPreferences) = InterfaceSettings(
+            glass = GlassAppearance(
+                reduceTransparency = prefs.getBoolean(REDUCE, false),
+                glassDiffusion = prefs.getInt(DIFFUSION, 50).coerceIn(0, 100) / 100f,
+            ),
+            alwaysExpand = prefs.getBoolean(EXPAND, true),
+            fps = prefs.getBoolean(FPS, false),
+        )
+    }
+}
+
+internal val LocalInterfaceSettings = compositionLocalOf { InterfaceSettings() }
+
+@Composable
+internal fun rememberInterfaceSettings(): InterfaceSettings {
+    val prefs = MonetSUSettings.getPreferences()
+    var settings by remember(prefs) { mutableStateOf(InterfaceSettings.read(prefs)) }
+    DisposableEffect(prefs) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
+            when (key) {
+                null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE,
+                InterfaceSettings.EXPAND, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return settings
+}
+
+@Composable
+internal fun GlassDiffusionSetting() {
+    val glass = LocalGlassAppearance.current
+    var preview by remember(glass) { mutableFloatStateOf(glass.resolvedGlassDiffusion) }
+    val title = stringResource(R.string.ms_liquid_glass)
+    val labels = listOf(stringResource(R.string.ms_glass_clear), stringResource(R.string.ms_glass_default),
+        stringResource(R.string.ms_glass_tinted))
+    // Keep the slider node mounted as it crosses a detent. Publish the localized
+    // tick description on the stable outer semantics node instead of swapping titles.
+    val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
+    val percentLabel = "${(preview * 100).roundToInt()}%"
+    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Label(title, 17, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
+            Label(percentLabel, 14, muted())
+        }
+        GlasmioSlider(
+            value = preview,
+            onValueChange = { preview = if (it in 0.48f..0.52f) .5f else it },
+            onValueChangeFinished = {
+                // Keep pointer updates local. Apply the new material once, on release.
+                val percent = (preview * 100).roundToInt()
+                preview = percent / 100f
+                MonetSUSettings.getPreferences().edit().putInt(InterfaceSettings.DIFFUSION, percent).apply()
+            },
+            enabled = glass.usesBackdrop,
+            trackConfiguration = track,
+            modifier = Modifier.fillMaxWidth().semantics {
+                contentDescription = title
+                stateDescription = when (preview) {
+                    0f -> labels[0]
+                    .5f -> labels[1]
+                    1f -> labels[2]
+                    else -> percentLabel
+                }
+            },
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            labels.forEach { Label(it, 12, muted()) }
+        }
+    }
+}
+
+/** Measure frames actually drawn by this window, without driving a continuous render loop. */
+@Composable
+internal fun BoxScope.FrameCounter() {
+    val activity = LocalActivity.current as? ComponentActivity ?: return
+    var fps by remember(activity) { mutableIntStateOf(0) }
+    LaunchedEffect(activity) {
+        activity.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var frames = 0
+            var start = SystemClock.elapsedRealtime()
+            val listener = Window.OnFrameMetricsAvailableListener { _, _, dropped -> frames += dropped + 1 }
+            activity.window.addOnFrameMetricsAvailableListener(listener, Handler(Looper.getMainLooper()))
+            try {
+                while (isActive) {
+                    delay(1000)
+                    val now = SystemClock.elapsedRealtime()
+                    fps = (frames * 1000f / (now - start).coerceAtLeast(1)).roundToInt()
+                    frames = 0
+                    start = now
+                }
+            } finally {
+                activity.window.removeOnFrameMetricsAvailableListener(listener)
+            }
+        }
+    }
+    BasicText("$fps FPS", Modifier.align(Alignment.TopCenter).statusBarsPadding()
+        .background(Color.Black.copy(alpha = .72f), RoundedCornerShape(8.dp))
+        .padding(horizontal = 8.dp, vertical = 1.dp),
+        style = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium))
+}

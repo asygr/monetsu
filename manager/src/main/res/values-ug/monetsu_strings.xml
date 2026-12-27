@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">قۇلۇپ ئېچىلغاندىن كېيىن بۇرۇنقى Root ھوقۇقى بىلەن MonetSU نى قوزغىتىش</string>
     <string name="ms_boot_modes">قوزغالغاندا قوزغىتىش ھالىتى</string>
     <string name="ms_diag_offline_ready">تورسىز قوزغىتىش تەييار</string>
+    <string name="ms_liquid_glass">سۇيۇق ئەينەك</string>
+    <string name="ms_glass_clear">سۈزۈك</string>
+    <string name="ms_glass_default">كۆڭۈلدىكى</string>
+    <string name="ms_glass_tinted">رەڭلىك</string>
+    <string name="ms_reduce_transparency">سۈزۈكلۈكنى تۆۋەنلىتىش</string>
+    <string name="ms_reduce_transparency_hint">ئەينەك كونتروللار ۋە سۆزلەشكۈلەرگە خىرە تەگلىك ئىشلىتىدۇ</string>
+    <string name="ms_expand_dock">ئاستى بالداقنى دائىم يېيىش</string>
+    <string name="ms_expand_dock_hint">ئېتىلسا سۈرگەندە بالداق يىغىلىدۇ، چېكىپ يايسىڭىز بولىدۇ</string>
+    <string name="ms_fps_counter">FPS سانىغۇچ</string>
+    <string name="ms_fps_counter_hint">ئېكراننىڭ ئۈستىدە MonetSU نىڭ سېكۇنتىغا سىزغان كاندۇك سانىنى كۆرسىتىدۇ</string>
     <string name="ms_hdr_glass">HDR ئەينەك يارقىن نۇرى</string>
     <string name="ms_hdr_glass_hint">ئاستىدىكى بالداقنى سۆرىگەندە ئەينەك گىرۋەك ۋە ئەكس نۇرنى يورۇتۇش</string>
     <string name="ms_hdr_unavailable">HDR يارقىن نۇرىغا ماس ئېكران ۋە Android 14 ياكى ئۇنىڭدىن يۇقىرى نەشر كېرەك</string>

@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">ロック解除後、既存の Root 権限を使って MonetSU を起動します</string>
     <string name="ms_boot_modes">端末起動時の開始モード</string>
     <string name="ms_diag_offline_ready">オフライン起動の準備が完了しました</string>
+    <string name="ms_liquid_glass">リキッドグラス</string>
+    <string name="ms_glass_clear">クリア</string>
+    <string name="ms_glass_default">標準</string>
+    <string name="ms_glass_tinted">色付き</string>
+    <string name="ms_reduce_transparency">透明度を下げる</string>
+    <string name="ms_reduce_transparency_hint">ガラスのコントロールとダイアログの背景を不透明にします</string>
+    <string name="ms_expand_dock">下部バーを常に展開</string>
+    <string name="ms_expand_dock_hint">オフにするとスクロールでバーが縮み、タップで展開します</string>
+    <string name="ms_fps_counter">FPS カウンター</string>
+    <string name="ms_fps_counter_hint">MonetSU が 1 秒間に描画したフレーム数を画面上部に表示します</string>
     <string name="ms_hdr_glass">HDR ガラスのハイライト</string>
     <string name="ms_hdr_glass_hint">下部バーのスライダーをドラッグしている間、ガラスの輪郭と反射を明るくする</string>
     <string name="ms_hdr_unavailable">HDR ハイライトには対応ディスプレイと Android 14 以降が必要です</string>

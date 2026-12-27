@@ -108,6 +108,7 @@ class AppControlsActivity : SubpageActivity() {
                         item {
                             Label(stringResource(if (firewall) R.string.ms_firewall_hint else R.string.ms_runtime_permissions_hint), 15, muted())
                             if (firewall && chain == false) {
+                                Spacer(Modifier.height(ControlGap))
                                 Action(stringResource(R.string.ms_firewall_enable), Modifier.fillMaxWidth(), primary = true) {
                                     identity.run { enableFirewall() }
                                 }
@@ -137,6 +138,7 @@ class AppControlsActivity : SubpageActivity() {
                     } else {
                         item {
                             Label(app.info.packageName, 14, muted())
+                            Spacer(Modifier.height(ControlGap))
                             Action(stringResource(R.string.ms_runtime_permission_settings), Modifier.fillMaxWidth(), primary = true) {
                                 openAppSettings(app.info.packageName)
                             }

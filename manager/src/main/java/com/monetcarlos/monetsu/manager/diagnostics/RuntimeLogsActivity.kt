@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -95,7 +97,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                 LazyColumn(
                     Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = 18.dp, top = top + 24.dp, end = 18.dp, bottom = bottom),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(ControlGap)
                 ) {
                     item {
                         Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -110,8 +112,8 @@ class RuntimeLogsActivity : LogExportActivity() {
                         }
                         item {
                             Row(
-                                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(ControlGap)
                             ) {
                                 FilterCell(stringResource(R.string.ms_console_source), stringResource(source.label),
                                     source != Source.ALL, Modifier.weight(1f)) { picker = Picker.SOURCE }
@@ -126,25 +128,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                     }
                     when (tab) {
                         Tab.LIVE -> {
-                            item {
-                                Row(
-                                    Modifier.fillMaxWidth().height(IntrinsicSize.Min)
-                                        .background(paper(), optionShape).padding(3.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(2.dp)
-                                ) {
-                                    ConsoleAction(stringResource(R.string.ms_log_export), Modifier.weight(1f)) {
-                                        exportLog("MonetSU-runtime-log.txt", report(filtered(events())))
-                                    }
-                                    ConsoleAction(stringResource(R.string.ms_console_share), Modifier.weight(1f)) {
-                                        share(report(filtered(events())))
-                                    }
-                                    ConsoleAction(stringResource(R.string.ms_console_snapshot), Modifier.weight(1f), enabled = pendingSaves == 0) {
-                                        save(report(filtered(events())))
-                                    }
-                                    ConsoleAction(stringResource(R.string.ms_clear_logs), Modifier.weight(1f),
-                                        danger = true, enabled = !clearing && !recording) { showClearConfirmation = true }
-                                }
-                            }
+                            item { LiveActions() }
                             if (serviceLog == null && (source == Source.ALL || source == Source.SERVICE)) {
                                 item { Label(stringResource(R.string.ms_log_service_missing), 14, muted()) }
                             }
@@ -152,7 +136,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                         }
                         Tab.RECORD -> {
                             item {
-                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Column(verticalArrangement = Arrangement.spacedBy(ControlGap)) {
                                     Label(stringResource(R.string.ms_console_record_hint), 12, muted())
                                     Label(stringResource(R.string.ms_console_count, recorded.size), 14, weight = FontWeight.Medium)
                                     if (recording) {
@@ -178,9 +162,10 @@ class RuntimeLogsActivity : LogExportActivity() {
                             } else {
                                 item {
                                     Label(selected.name, 16, weight = FontWeight.SemiBold)
-                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Spacer(Modifier.height(ControlGap))
+                                    Column(verticalArrangement = Arrangement.spacedBy(ControlGap)) {
                                         Action(stringResource(R.string.ms_console_back_list), Modifier.fillMaxWidth()) { openedFile = null; openedText = "" }
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
                                             Action(stringResource(R.string.ms_log_export), Modifier.weight(1f)) { exportLog(selected.name, openedText) }
                                             Action(stringResource(R.string.ms_console_share), Modifier.weight(1f)) { share(openedText) }
                                         }
@@ -351,25 +336,63 @@ class RuntimeLogsActivity : LogExportActivity() {
     }
     @Composable
     private fun FilterCell(title: String, value: String, active: Boolean, modifier: Modifier, select: () -> Unit) {
-        GlasmioButton(onClick = select, modifier = modifier.height(56.dp), size = GlasmioButtonSize.Small) {
-            Column(Modifier.weight(1f)) {
+        val height = with(LocalDensity.current) { 51.sp.toDp() }.coerceAtLeast(56.dp)
+        GlasmioButton(onClick = select, modifier = modifier.height(height), size = GlasmioButtonSize.Small) {
+            Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Label(title, 11, muted(), lines = 1)
                 Label(value, 13, if (active) accent() else ink(), FontWeight.Medium, lines = 2)
             }
-            Glyph("chevron_down", muted(), 13)
+            Glyph("chevron_down", muted(), 12)
         }
     }
 
+    private class LogAction(val title: String, val enabled: Boolean = true, val danger: Boolean = false, val click: () -> Unit)
+
     @Composable
-    private fun ConsoleAction(title: String, modifier: Modifier, danger: Boolean = false, enabled: Boolean = true, click: () -> Unit) {
-        val color = if (danger) Color(0xFFD63C35) else accent()
-        GlasmioButton(
-            onClick = click, modifier = modifier.height(48.dp), enabled = enabled,
-            destructive = danger, size = GlasmioButtonSize.Small,
-        ) {
-            BasicText(title, style = TextStyle(color = color.copy(alpha = if (enabled) 1f else .45f),
-                fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center),
-                maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    private fun LiveActions() {
+        val actions = listOf(
+            LogAction(stringResource(R.string.ms_log_export)) {
+                exportLog("MonetSU-runtime-log.txt", report(filtered(events())))
+            },
+            LogAction(stringResource(R.string.ms_console_share)) { share(report(filtered(events()))) },
+            LogAction(stringResource(R.string.ms_console_snapshot), enabled = pendingSaves == 0) {
+                save(report(filtered(events())))
+            },
+            LogAction(stringResource(R.string.ms_clear_logs), enabled = !clearing && !recording, danger = true) {
+                showClearConfirmation = true
+            },
+        )
+        val style = TextStyle(fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center)
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val widest = actions.maxOf { measurer.measure(it.title, style, softWrap = false).size.width }
+        // The small Glasmio button reserves 10dp at each end. Keep all four labels on
+        // one line where possible and use balanced rows for longer translations.
+        val minWidth = with(density) { widest.toDp() } + 22.dp
+        val height = with(density) { 34.sp.toDp() + 8.dp }.coerceAtLeast(48.dp)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val columns = when {
+                maxWidth >= minWidth * 4 + ControlGap * 3 -> 4
+                maxWidth >= minWidth * 2 + ControlGap -> 2
+                else -> 1
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(ControlGap)) {
+                actions.chunked(columns).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
+                        row.forEach { action ->
+                            val color = if (action.danger) Color(0xFFD63C35) else accent()
+                            GlasmioButton(
+                                onClick = action.click, modifier = Modifier.weight(1f).height(height),
+                                enabled = action.enabled, destructive = action.danger, size = GlasmioButtonSize.Small,
+                            ) {
+                                BasicText(action.title, style = style.copy(color = color.copy(
+                                    alpha = if (action.enabled) 1f else .45f)))
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 

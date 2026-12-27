@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">잠금 해제 후 기존 루트 권한으로 MonetSU를 시작합니다.</string>
     <string name="ms_boot_modes">부팅 시 시작 모드</string>
     <string name="ms_diag_offline_ready">오프라인 시작 준비 완료</string>
+    <string name="ms_liquid_glass">리퀴드 글래스</string>
+    <string name="ms_glass_clear">투명</string>
+    <string name="ms_glass_default">기본</string>
+    <string name="ms_glass_tinted">색조</string>
+    <string name="ms_reduce_transparency">투명도 줄이기</string>
+    <string name="ms_reduce_transparency_hint">유리 컨트롤과 대화상자에 불투명한 배경을 사용합니다</string>
+    <string name="ms_expand_dock">하단 바 항상 펼치기</string>
+    <string name="ms_expand_dock_hint">끄면 스크롤할 때 하단 바가 접힙니다. 탭하여 다시 펼칠 수 있습니다</string>
+    <string name="ms_fps_counter">FPS 카운터</string>
+    <string name="ms_fps_counter_hint">MonetSU가 초당 그린 프레임 수를 화면 상단에 표시합니다</string>
     <string name="ms_hdr_glass">HDR 유리 하이라이트</string>
     <string name="ms_hdr_glass_hint">하단 바 슬라이더를 드래그할 때 유리 가장자리와 반사를 밝게 표현합니다</string>
     <string name="ms_hdr_unavailable">HDR 하이라이트는 호환되는 디스플레이 및 Android 14 이상이 필요합니다</string>

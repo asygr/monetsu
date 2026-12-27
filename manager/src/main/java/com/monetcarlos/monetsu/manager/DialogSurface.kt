@@ -3,7 +3,6 @@ package com.monetcarlos.monetsu.manager
 import android.graphics.drawable.GradientDrawable
 import android.view.Window
 import android.view.WindowManager
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -23,7 +22,7 @@ import androidx.compose.ui.window.DialogWindowProvider
 import com.kyant.capsule.ContinuousRoundedRectangle
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 
-@Composable internal fun dialogDim() = if (isSystemInDarkTheme()) .08f else .01f
+internal const val DIALOG_DIM = .32f
 internal val LocalDialogContent = staticCompositionLocalOf { false }
 private val dialogRadius = 34.dp
 internal val dialogShape = ContinuousRoundedRectangle(dialogRadius)
@@ -38,8 +37,7 @@ internal fun GlassDialogPanel(
     val view = LocalView.current
     val window = dialogWindow ?: (view.parent as? DialogWindowProvider)?.window
     val density = LocalDensity.current
-    val dimAmount = dialogDim()
-    DisposableEffect(window, density, dimAmount) {
+    DisposableEffect(window, density) {
         val original = window?.decorView?.background
         val originalDim = window?.attributes?.dimAmount
         val originalBlur = window?.attributes?.blurBehindRadius ?: 0
@@ -50,7 +48,7 @@ internal fun GlassDialogPanel(
             window.attributes = window.attributes.apply {
                 blurBehindRadius = with(density) { 16.dp.roundToPx() }.coerceAtMost(64)
             }
-            window.setDimAmount(dimAmount)
+            window.setDimAmount(DIALOG_DIM)
             window.setBackgroundDrawable(GradientDrawable().apply {
                 cornerRadius = with(density) { dialogRadius.toPx() }
                 setColor(android.graphics.Color.TRANSPARENT)
@@ -69,7 +67,8 @@ internal fun GlassDialogPanel(
     }
     MonetTheme {
         CompositionLocalProvider(LocalDialogContent provides true) {
-            GlasmioAlertSurface(modifier.widthIn(max = 300.dp).fillMaxWidth(), title = "", content = content)
+            GlasmioAlertSurface(modifier.widthIn(max = 300.dp).fillMaxWidth(), title = "",
+                dimAmount = DIALOG_DIM, content = content)
         }
     }
 }

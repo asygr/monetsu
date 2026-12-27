@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">بعد فك القفل، يبدأ MonetSU باستخدام إذن Root الممنوح مسبقًا.</string>
     <string name="ms_boot_modes">وضع بدء التشغيل عند الإقلاع</string>
     <string name="ms_diag_offline_ready">التشغيل بلا اتصال جاهز</string>
+    <string name="ms_liquid_glass">الزجاج السائل</string>
+    <string name="ms_glass_clear">شفاف</string>
+    <string name="ms_glass_default">افتراضي</string>
+    <string name="ms_glass_tinted">ملوّن</string>
+    <string name="ms_reduce_transparency">تقليل الشفافية</string>
+    <string name="ms_reduce_transparency_hint">استخدام خلفيات معتمة لعناصر التحكم الزجاجية ومربعات الحوار</string>
+    <string name="ms_expand_dock">توسيع الشريط السفلي دائمًا</string>
+    <string name="ms_expand_dock_hint">عند التعطيل، يتقلص الشريط أثناء التمرير. اضغط عليه لتوسيعه.</string>
+    <string name="ms_fps_counter">عدّاد الإطارات (FPS)</string>
+    <string name="ms_fps_counter_hint">عرض عدد الإطارات التي يرسمها MonetSU في الثانية أعلى الشاشة</string>
     <string name="ms_hdr_glass">لمعان الزجاج بتقنية HDR</string>
     <string name="ms_hdr_glass_hint">يزيد إضاءة الحواف الزجاجية والانعكاسات عند سحب شريط التمرير السفلي</string>
     <string name="ms_hdr_unavailable">يتطلب لمعان HDR شاشة متوافقة وإصدار Android 14 أو أحدث</string>

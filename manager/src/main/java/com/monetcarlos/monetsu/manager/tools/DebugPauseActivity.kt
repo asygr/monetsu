@@ -108,6 +108,7 @@ class DebugPauseActivity : SubpageActivity() {
                     }
                     item {
                         AppSearchField(query) { query = it }
+                        Spacer(Modifier.height(ControlGap))
                         Label(stringResource(R.string.ms_debug_pause_selected, selected.size), 18)
                         if (active) Label(stringResource(R.string.ms_debug_pause_stop_to_edit), 14, muted())
                         if (loading) AppListProgress()

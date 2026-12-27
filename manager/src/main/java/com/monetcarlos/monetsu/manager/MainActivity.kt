@@ -40,6 +40,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
+import io.github.neoruaa.glasmio.scaffold.glasmioNavigationScrollHint
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -591,6 +594,9 @@ class MainActivity : LocalizedActivity() {
                 }
             }
         }
+        val alwaysExpand = LocalInterfaceSettings.current.alwaysExpand
+        val dockScroll = rememberGlasmioNavigationScrollState(listState = lists[tab], enabled = !alwaysExpand)
+        LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
         val dialogBackdrop = rememberLayerBackdrop()
         Box(Modifier.fillMaxSize()) {
             Box(if (detail == null) Modifier.fillMaxSize()
@@ -598,7 +604,8 @@ class MainActivity : LocalizedActivity() {
                     .trackBackdropPosition(dialogBackdrop).semantics { hideFromAccessibility() }) {
                 ScrollViewport(
                     dock = { backdrop, bottom ->
-                    Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, Modifier.align(Alignment.BottomCenter)
+                        Dock(tab, dockTabs, { tab = it; if (it != 1) selection = null }, backdrop, dockScroll,
+                            Modifier.align(Alignment.BottomCenter).glasmioNavigationScrollHint(dockScroll.scrollHintProgress)
                             .padding(bottom = bottom + 12.dp)
                             .widthIn(max = (dockTabs.size * 79).coerceAtLeast(96).dp)
                             .fillMaxWidth(.94f))
@@ -606,7 +613,7 @@ class MainActivity : LocalizedActivity() {
                 ) { top, bottom ->
                     Crossfade(tab, label = "tabs") { page ->
                         LazyColumn(
-                            Modifier.fillMaxSize(), state = lists[page],
+                            Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
                             contentPadding = PaddingValues(start = 17.dp, top = top + 18.dp, end = 17.dp, bottom = bottom),
                             verticalArrangement = Arrangement.spacedBy(15.dp)
                         ) {
@@ -616,7 +623,7 @@ class MainActivity : LocalizedActivity() {
                                     Label(stringResource(titles[page]),
                                         34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                                     if (page == 1) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
                                             if (service != null) {
                                                 val selecting = selection != null
                                                 PageHeaderIconButton(
@@ -1082,7 +1089,7 @@ class MainActivity : LocalizedActivity() {
             Row(
                 Modifier.fillMaxWidth().padding(start = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(ControlGap),
             ) {
                 if (loadingClients) {
                     AppListProgress(Modifier.weight(1f))
@@ -1097,7 +1104,7 @@ class MainActivity : LocalizedActivity() {
                 AppStatusFilterButton()
             }
             if (!selected.isNullOrEmpty()) {
-                Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.CenterEnd) {
+                Box(Modifier.fillMaxWidth().padding(top = ControlGap), contentAlignment = Alignment.CenterEnd) {
                     Action(stringResource(R.string.ms_batch_revoke_count, selected.size), danger = true) {
                         if (!updatingPermissions) openSheet(Sheet.BATCH_REVOKE)
                     }
@@ -1562,6 +1569,9 @@ class MainActivity : LocalizedActivity() {
                     openSheet(Sheet.DOCK_TABS)
                 }
             }
+            setting(R.string.ms_expand_dock, R.string.ms_expand_dock_hint) {
+                PreferenceFlag(InterfaceSettings.EXPAND, true, R.string.ms_expand_dock, R.string.ms_expand_dock_hint)
+            }
             setting(R.string.ms_language, R.string.ms_settings_language_hint, extra = AppLanguage.current(this@MainActivity).displayName(getString(R.string.ms_follow_system))) {
                 val language = AppLanguage.current(this@MainActivity)
                 Line(stringResource(R.string.ms_language), stringResource(R.string.ms_settings_language_hint),
@@ -1584,6 +1594,13 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
+            setting(R.string.ms_liquid_glass, R.string.ms_glass_clear, R.string.ms_glass_default, R.string.ms_glass_tinted) {
+                GlassDiffusionSetting()
+            }
+            setting(R.string.ms_reduce_transparency, R.string.ms_reduce_transparency_hint) {
+                PreferenceFlag(InterfaceSettings.REDUCE, false, R.string.ms_reduce_transparency,
+                    R.string.ms_reduce_transparency_hint, hdr::applyPreferences)
+            }
             setting(R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint) {
                 PreferenceFlag(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true, R.string.ms_hdr_glass, R.string.ms_hdr_glass_hint, hdr::applyPreferences)
             }
@@ -1860,6 +1877,9 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
+            setting(R.string.ms_fps_counter, R.string.ms_fps_counter_hint) {
+                PreferenceFlag(InterfaceSettings.FPS, false, R.string.ms_fps_counter, R.string.ms_fps_counter_hint)
+            }
             setting(R.string.ms_live_log_toggle, R.string.ms_settings_live_log_hint) {
                 Row(
                     Modifier.fillMaxWidth().padding(16.dp),
@@ -2337,12 +2357,11 @@ class MainActivity : LocalizedActivity() {
         LaunchedEffect(detailBack) { detailBack.enter() }
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == LayoutDirection.Rtl
         val close = { detailBack.close(if (rtl) -1f else 1f) }
-        val dimAmount = dialogDim()
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.matchParentSize()
                 .drawBehind {
                     val dim = if (page.replacesDialog) 1f else detailBack.entrance
-                    val opacity = dimAmount * dim * if (document != null) 1f else (1f - detailBack.progress)
+                    val opacity = DIALOG_DIM * dim * if (document != null) 1f else (1f - detailBack.progress)
                     drawRect(Color.Black, alpha = opacity)
                 }
                 .clickable(remember { MutableInteractionSource() }, indication = null, onClick = close)

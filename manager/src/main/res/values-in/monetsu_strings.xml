@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">Setelah perangkat dibuka, mulai MonetSU dengan izin Root yang sudah diberikan.</string>
     <string name="ms_boot_modes">Mode mulai saat boot</string>
     <string name="ms_diag_offline_ready">Mulai luring siap</string>
+    <string name="ms_liquid_glass">Kaca Cair</string>
+    <string name="ms_glass_clear">Bening</string>
+    <string name="ms_glass_default">Bawaan</string>
+    <string name="ms_glass_tinted">Berwarna</string>
+    <string name="ms_reduce_transparency">Kurangi transparansi</string>
+    <string name="ms_reduce_transparency_hint">Gunakan latar buram pada kontrol kaca dan dialog</string>
+    <string name="ms_expand_dock">Selalu perluas bilah bawah</string>
+    <string name="ms_expand_dock_hint">Jika dinonaktifkan, bilah akan mengecil saat menggulir. Ketuk untuk memperluas.</string>
+    <string name="ms_fps_counter">Penghitung FPS</string>
+    <string name="ms_fps_counter_hint">Tampilkan jumlah bingkai per detik yang dirender MonetSU di bagian atas layar</string>
     <string name="ms_hdr_glass">Sorotan kaca HDR</string>
     <string name="ms_hdr_glass_hint">Mencerahkan tepi kaca dan pantulan saat penggeser bilah bawah digeser</string>
     <string name="ms_hdr_unavailable">Sorotan HDR memerlukan layar yang kompatibel dan Android 14 atau lebih baru</string>

@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">अनलॉक होने के बाद मौजूदा Root अनुमति से MonetSU शुरू करें।</string>
     <string name="ms_boot_modes">बूट प्रारंभ मोड</string>
     <string name="ms_diag_offline_ready">ऑफ़लाइन प्रारंभ तैयार है</string>
+    <string name="ms_liquid_glass">लिक्विड ग्लास</string>
+    <string name="ms_glass_clear">साफ़</string>
+    <string name="ms_glass_default">डिफ़ॉल्ट</string>
+    <string name="ms_glass_tinted">रंगीन</string>
+    <string name="ms_reduce_transparency">पारदर्शिता घटाएँ</string>
+    <string name="ms_reduce_transparency_hint">ग्लास कंट्रोल और डायलॉग के लिए अपारदर्शी बैकग्राउंड इस्तेमाल करें</string>
+    <string name="ms_expand_dock">निचला बार हमेशा खुला रखें</string>
+    <string name="ms_expand_dock_hint">बंद करने पर स्क्रॉल करते समय बार सिमट जाता है। खोलने के लिए उस पर टैप करें।</string>
+    <string name="ms_fps_counter">FPS काउंटर</string>
+    <string name="ms_fps_counter_hint">MonetSU में प्रति सेकंड बने फ़्रेम की संख्या स्क्रीन के ऊपर दिखाएँ</string>
     <string name="ms_hdr_glass">HDR ग्लास हाइलाइट</string>
     <string name="ms_hdr_glass_hint">निचली बार के स्लाइडर को खिसकाते समय ग्लास के किनारों और प्रतिबिंब को चमकीला बनाता है</string>
     <string name="ms_hdr_unavailable">HDR हाइलाइट के लिए संगत डिस्प्ले और Android 14 या बाद के संस्करण की आवश्यकता है</string>

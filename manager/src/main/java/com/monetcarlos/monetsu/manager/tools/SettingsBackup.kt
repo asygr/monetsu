@@ -5,6 +5,7 @@ import android.net.Uri
 import com.monetcarlos.monetsu.manager.AccentPreference
 import com.monetcarlos.monetsu.manager.AppLanguage
 import com.monetcarlos.monetsu.manager.DockTab
+import com.monetcarlos.monetsu.manager.InterfaceSettings
 import com.monetcarlos.monetsu.manager.MonetSUSettings
 import com.monetcarlos.monetsu.manager.UpdateChannel
 import com.monetcarlos.monetsu.manager.UpdateFeed
@@ -27,6 +28,7 @@ internal object SettingsBackup {
     private const val DOCK_KEY = "hidden_dock_tabs"
     private const val GENDER_KEY = "service_subject_gender"
     private val boolKeys = setOf(
+        InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.FPS,
         MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
         MonetSUSettings.HIDE_FROM_RECENTS, "runtime_logging_enabled", UpdateFeed.AUTO,
     )
@@ -40,6 +42,7 @@ internal object SettingsBackup {
         val configuration = JSONObject().apply {
             put("version", VERSION)
             put(MonetSUSettings.NIGHT_MODE, MonetSUSettings.getNightMode())
+            put(InterfaceSettings.DIFFUSION, preferences.getInt(InterfaceSettings.DIFFUSION, 50))
             put(AccentPreference.KEY, preferences.getString(AccentPreference.KEY, "").orEmpty())
             put(MonetSUSettings.LANGUAGE, AppLanguage.current(context).tag)
             put(GENDER_KEY, preferences.getString(GENDER_KEY, "UNSET"))
@@ -107,7 +110,11 @@ internal object SettingsBackup {
             require(dockIds.containsAll(dock))
             val update = configuration.getString(UpdateFeed.CHANNEL)
             require(UpdateChannel.entries.any { it.name == update })
+            val diffusion = if (configuration.has(InterfaceSettings.DIFFUSION))
+                configuration.getInt(InterfaceSettings.DIFFUSION) else 50
+            require(diffusion in 0..100)
             val editor = MonetSUSettings.getPreferences().edit()
+                .putInt(InterfaceSettings.DIFFUSION, diffusion)
                 .putInt(MonetSUSettings.NIGHT_MODE, night)
                 .putString(MonetSUSettings.LANGUAGE, language.tag)
                 .putString(GENDER_KEY, gender)

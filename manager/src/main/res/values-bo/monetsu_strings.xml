@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">ལྡེ་མིག་ཕྱེ་རྗེས་MonetSU ད་ཡོད་ཀྱི་Root རོགས་དངུལ་དང་བཅས་འགོ་འཛུགས།</string>
     <string name="ms_boot_modes">འགོ་འཛུགས་ཐབས་ལམ།</string>
     <string name="ms_diag_offline_ready">དྲ་ཕྱི་ནས་འགོ་འཛུགས་གྲ་སྒྲིག་བྱས་ཟིན།</string>
+    <string name="ms_liquid_glass">གཤེར་གཟུགས་ཤེལ།</string>
+    <string name="ms_glass_clear">དྭངས་གསལ།</string>
+    <string name="ms_glass_default">སོར་བཞག</string>
+    <string name="ms_glass_tinted">ཚོན་ལྡན།</string>
+    <string name="ms_reduce_transparency">ཕྱི་གསལ་ནང་གསལ་ཉུང་དུ་གཏོང་།</string>
+    <string name="ms_reduce_transparency_hint">ཤེལ་གྱི་ཚོད་འཛིན་དང་གླེང་སྒྲོམ་ལ་རྒྱབ་ལྗོངས་གསལ་མེད་སྤྱོད།</string>
+    <string name="ms_expand_dock">འོག་གི་སྡེ་མིག་རྟག་ཏུ་འགྲེམས།</string>
+    <string name="ms_expand_dock_hint">སྒོ་བརྒྱབ་ན་འདྲིལ་སྐབས་སྡེ་མིག་བསྡུ་བ་དང་མནན་ན་འགྲེམས།</string>
+    <string name="ms_fps_counter">FPS གྲངས་བརྩི་ཆས།</string>
+    <string name="ms_fps_counter_hint">MonetSU ཡིས་སྐར་ཆ་རེར་བྲིས་པའི་བརྙན་རིས་ཀྱི་གྲངས་མངོན་ཡོལ་སྟེང་དུ་སྟོན།</string>
     <string name="ms_hdr_glass">HDRཤེལ་གྱི་འོད་མདངས་གསལ་བ།</string>
     <string name="ms_hdr_glass_hint">གཤམ་གྱི་ཕྲ་རིང་བཤུད་སྒྲིལ་འདྲུད་སྐབས་ཤེལ་གྱི་མཐའ་མཚམས་དང་འོད་མདངས་འཚེར་བར་བྱེད།</string>
     <string name="ms_hdr_unavailable">HDR འོད་མདངས་ལ་མཐུན་པའི་བརྙན་ཤེལ་དགོས་པ་དང་། Android 14 ཡང་ན་དེ་ལས་མང་བ་དགོས།</string>

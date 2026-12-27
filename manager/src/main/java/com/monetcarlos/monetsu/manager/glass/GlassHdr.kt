@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.dp
+import com.monetcarlos.monetsu.manager.InterfaceSettings
 import com.monetcarlos.monetsu.manager.MonetSUSettings
 import java.util.WeakHashMap
 import java.util.function.Consumer
@@ -74,7 +75,8 @@ class GlassHdr(private val activity: Activity) {
 
     fun applyPreferences() {
         val preferences = MonetSUSettings.getPreferences()
-        val glassEnabled = preferences.getBoolean(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true)
+        val glassEnabled = !preferences.getBoolean(InterfaceSettings.REDUCE, false) &&
+            preferences.getBoolean(MonetSUSettings.GLASS_HDR_HIGHLIGHTS, true)
         darkMode.value = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
         val optionsEnabled = !darkMode.value &&

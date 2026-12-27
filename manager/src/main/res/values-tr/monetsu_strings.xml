@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">İlk kilit açıldıktan sonra mevcut Root izniyle MonetSU başlatılır.</string>
     <string name="ms_boot_modes">Açılış modu</string>
     <string name="ms_diag_offline_ready">Çevrimdışı başlatma hazır</string>
+    <string name="ms_liquid_glass">Sıvı Cam</string>
+    <string name="ms_glass_clear">Şeffaf</string>
+    <string name="ms_glass_default">Varsayılan</string>
+    <string name="ms_glass_tinted">Renkli</string>
+    <string name="ms_reduce_transparency">Saydamlığı azalt</string>
+    <string name="ms_reduce_transparency_hint">Cam denetimlerde ve iletişim kutularında opak arka plan kullan</string>
+    <string name="ms_expand_dock">Alt çubuğu daima açık tut</string>
+    <string name="ms_expand_dock_hint">Kapatıldığında kaydırırken çubuk daralır. Genişletmek için çubuğa dokunun.</string>
+    <string name="ms_fps_counter">FPS sayacı</string>
+    <string name="ms_fps_counter_hint">MonetSU tarafından saniyede çizilen kare sayısını ekranın üstünde göster</string>
     <string name="ms_hdr_glass">HDR cam vurguları</string>
     <string name="ms_hdr_glass_hint">Alt çubuk kaydırıcısı sürüklenirken cam kenarlarını ve yansımaları aydınlatır</string>
     <string name="ms_hdr_unavailable">HDR vurguları için uyumlu bir ekran ve Android 14 veya üzeri gerekir</string>

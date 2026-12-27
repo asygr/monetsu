@@ -189,6 +189,16 @@
     <string name="ms_boot_root_hint">После разблокировки MonetSU запустится с уже выданным разрешением Root.</string>
     <string name="ms_boot_modes">Режим автозапуска</string>
     <string name="ms_diag_offline_ready">Запуск без Wi-Fi готов</string>
+    <string name="ms_liquid_glass">Жидкое стекло</string>
+    <string name="ms_glass_clear">Прозрачное</string>
+    <string name="ms_glass_default">Обычное</string>
+    <string name="ms_glass_tinted">Тонированное</string>
+    <string name="ms_reduce_transparency">Снизить прозрачность</string>
+    <string name="ms_reduce_transparency_hint">Использовать непрозрачный фон для элементов управления и диалогов</string>
+    <string name="ms_expand_dock">Всегда разворачивать нижнюю панель</string>
+    <string name="ms_expand_dock_hint">Если отключить, панель сворачивается при прокрутке. Коснитесь её, чтобы развернуть.</string>
+    <string name="ms_fps_counter">Счётчик FPS</string>
+    <string name="ms_fps_counter_hint">Показывать число кадров в секунду в MonetSU вверху экрана</string>
     <string name="ms_hdr_glass">HDR-блики на стекле</string>
     <string name="ms_hdr_glass_hint">При перетаскивании ползунка нижней панели края стекла и отражения становятся ярче</string>
     <string name="ms_hdr_unavailable">Для HDR-бликов нужен совместимый дисплей и Android 14 или новее</string>

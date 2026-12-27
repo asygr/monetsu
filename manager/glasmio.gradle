@@ -31,6 +31,7 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             zipTree(archive)
         }
     })
+    include 'io/**/scaffold/GlasmioNavigationScrollState.kt'
     include 'io/**/scaffold/GlasmioPullToRefreshBox.kt', 'native/**', 'io/**/glass/**/*.kt', 'io/**/core/**/*.kt'
     ['GlassBottomBar', 'GlassButtons', 'GlassControls', 'GlassSearchBar', 'GlasmioBadge',
      'GlasmioSlider', 'GlasmioSliderTrackConfiguration',

@@ -10,6 +10,7 @@ import io.github.neoruaa.glasmio.glass.render.backdrops.rememberCanvasBackdrop
 import io.github.neoruaa.glasmio.icons.SfSymbol
 import io.github.neoruaa.glasmio.ui.*
 import io.github.neoruaa.glasmio.scaffold.GlasmioProgressIndicator
+import io.github.neoruaa.glasmio.scaffold.GlasmioNavigationScrollState
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -43,6 +44,7 @@ import kotlinx.coroutines.withContext
 }
 @Composable internal fun paper() = colorResource(R.color.surface)
 @Composable internal fun canvasColor() = colorResource(R.color.page)
+internal val ControlGap = 10.dp
 internal val cardShape = RoundedRectangle(26.dp)
 internal val optionShape = RoundedRectangle(14.dp)
 
@@ -52,9 +54,12 @@ internal fun MonetTheme(content: @Composable () -> Unit) {
     val tint = if (AccentPreference.color != null) accent()
         else if (dark) Color(0xFF0091FF) else Color(0xFF0088FF)
     val scheme = remember(dark, tint) { glasmioColorScheme(dark, tint) }
-    GlasmioTheme(isDark = dark, colorScheme = scheme) {
-        // Scrolling controls must never sample the layer that contains themselves.
-        GlasmioBackdropProvider(rememberCanvasBackdrop(canvasColor()), content)
+    val settings = rememberInterfaceSettings()
+    CompositionLocalProvider(LocalInterfaceSettings provides settings) {
+        GlasmioTheme(isDark = dark, colorScheme = scheme, appearance = settings.glass) {
+            // Scrolling controls must never sample the layer that contains themselves.
+            GlasmioBackdropProvider(rememberCanvasBackdrop(canvasColor()), content)
+        }
     }
 }
 
@@ -71,8 +76,12 @@ internal fun MonetScreen(content: @Composable () -> Unit) = MonetTheme {
             expanded = stringResource(R.string.ms_hide_details),
             collapsed = stringResource(R.string.ms_details),
         ),
-        content = content,
-    )
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            content()
+            if (LocalInterfaceSettings.current.fps) FrameCounter()
+        }
+    }
 }
 
 @Composable internal fun Label(value: String, size: Int = 16, color: Color = ink(),
@@ -149,8 +158,9 @@ internal fun AppRowIcon(app: ApplicationInfo, placeholderColor: Color) {
 internal fun <T> FilterOptions(
     options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+        .padding(horizontal = 4.dp, vertical = 4.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
         options.forEach { option ->
             val active = option == selected
             GlasmioButton(
@@ -280,14 +290,15 @@ internal enum class DockTab(val page: Int, val label: Int, val icon: String) {
     SETTINGS(2, R.string.ms_settings, "gear"),
 }
 
-@Composable internal fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop, modifier: Modifier) {
+@Composable internal fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop,
+    scroll: GlasmioNavigationScrollState, modifier: Modifier) {
     if (tabs.isEmpty()) return
     GlasmioNavigationBar(
         items = tabs.map { GlasmioTabItem(it.page, stringResource(it.label), SfSymbol(it.icon)) },
         selectedKey = tab,
         onSelected = { if (it != tab) choose(it) },
-        onExpand = {},
-        compactProgress = remember { mutableFloatStateOf(0f) },
+        onExpand = scroll::expand,
+        compactProgress = scroll.compactProgress,
         compactSize = CompactBottomControlSize,
         modifier = modifier.hdrGlassHighlight(LocalGlassHdr.current),
         backdrop = back,
