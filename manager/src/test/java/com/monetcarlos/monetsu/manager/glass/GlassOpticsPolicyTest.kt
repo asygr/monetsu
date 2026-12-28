@@ -55,4 +55,35 @@ class GlassOpticsPolicyTest {
         assertFalse(api31.stableOptics(true))
         assertFalse(api31.acceptProbe(false, true, automatic = true, pending = true))
     }
+    @Test fun legacyDockAppliesToAllCompatibilityLayoutsAndVivoFamilyVersions() {
+        for (sdk in 31..37) {
+            assertTrue(iqoo.copy(sdk = sdk).useLegacyDock(false))
+            assertTrue(original.copy(sdk = sdk).useLegacyDock(false))
+            assertTrue(other.copy(sdk = sdk).useLegacyDock(true))
+            assertFalse(other.copy(sdk = sdk).useLegacyDock(false))
+        }
+    }
+    @Test fun nubiaSharesStableRendererWithoutChangingAutomaticLayout() {
+        val nubia = GlassDeviceProfile(37, "nubia", "nubia", "NX-test", "test")
+        assertTrue(nubia.stableOptics(false))
+        assertTrue(nubia.useLegacyDock(false))
+        assertFalse(nubia.automaticLayout(false))
+        assertTrue(nubia.copy(manufacturer = "ZTE", brand = "ZTE", marketName = "nubia Z series").useLegacyDock(false))
+        assertFalse(nubia.copy(manufacturer = "ZTE", brand = "ZTE", marketName = "ZTE Axon").useLegacyDock(false))
+    }
+
+    @Test fun redmiNoteRetailNamesAndKnownNote10DevicesAreScoped() {
+        val note = GlassDeviceProfile(37, "Xiaomi", "Redmi", "numeric-test", "test", "REDMI Note 15 Pro")
+        assertTrue(note.stableOptics(false))
+        assertTrue(note.useLegacyDock(false))
+        assertTrue(note.copy(marketName = "", model = "Redmi Note 10 Pro").useLegacyDock(false))
+        assertTrue(note.copy(marketName = "红米Note 12 Pro").useLegacyDock(false))
+        assertTrue(note.copy(marketName = "", device = "sweet").useLegacyDock(false))
+        assertTrue(note.copy(marketName = "", device = "chopin").useLegacyDock(false))
+        assertFalse(note.copy(brand = "POCO", marketName = "", device = "chopin").useLegacyDock(false))
+        assertFalse(note.copy(brand = "Xiaomi", marketName = "Xiaomi 18 Pro").useLegacyDock(false))
+        assertFalse(note.copy(marketName = "Redmi K series").useLegacyDock(false))
+        assertFalse(note.copy(marketName = "", model = "Redmi 15").useLegacyDock(false))
+        assertFalse(note.copy(manufacturer = "Other", brand = "Other", marketName = "Note 15").useLegacyDock(false))
+    }
 }

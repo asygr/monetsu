@@ -2495,6 +2495,17 @@ class MainActivity : LocalizedActivity() {
                     header = { DialogHeading(document ?: stringResource(current.title)) },
                     footer = {
                         when (current) {
+                            Sheet.UPDATES -> availableUpdate?.let { release ->
+                                Action(stringResource(R.string.ms_update_download), Modifier.fillMaxWidth(), primary = true) {
+                                    openWebLink(android.net.Uri.parse(release.apkUrl), getString(R.string.ms_update_download))
+                                }
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Action(stringResource(R.string.ms_update_open), Modifier.weight(1f)) {
+                                        openWebLink(android.net.Uri.parse(release.pageUrl), getString(R.string.ms_update_open))
+                                    }
+                                    Action(stringResource(R.string.ms_close), Modifier.weight(1f), click = close)
+                                }
+                            }
                             Sheet.ADB_STOP -> {
                                 page.app?.independentAdb?.let { app ->
                                     Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true) {
@@ -2546,7 +2557,7 @@ class MainActivity : LocalizedActivity() {
                             }
                             else -> Unit
                         }
-                        DismissAction(
+                        if (current != Sheet.UPDATES || availableUpdate == null) DismissAction(
                             stringResource(when {
                                 current == Sheet.INITIAL_SETUP -> R.string.ms_setup_done
                                 current == Sheet.ADB_STOP -> R.string.ms_adb_service_keep
@@ -2586,12 +2597,6 @@ class MainActivity : LocalizedActivity() {
                             availableUpdate?.let { release ->
                                 Label(stringResource(R.string.ms_update_available, release.version), weight = FontWeight.Bold)
                                 if (release.notes.isNotBlank()) Description(release.notes)
-                                Action(stringResource(R.string.ms_update_download), Modifier.fillMaxWidth(), primary = true) {
-                                    openWebLink(android.net.Uri.parse(release.apkUrl), getString(R.string.ms_update_download))
-                                }
-                                Action(stringResource(R.string.ms_update_open), Modifier.fillMaxWidth()) {
-                                    openWebLink(android.net.Uri.parse(release.pageUrl), getString(R.string.ms_update_open))
-                                }
                             }
                         }
                         Sheet.APP_ICON -> {

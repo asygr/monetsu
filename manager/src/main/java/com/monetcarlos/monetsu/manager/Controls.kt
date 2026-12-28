@@ -502,7 +502,7 @@ internal fun BoxScope.PageDock(
 @Composable private fun Dock(tab: Int, tabs: List<DockTab>, choose: (Int) -> Unit, back: Backdrop,
     scroll: GlasmioNavigationScrollState, modifier: Modifier) {
     if (tabs.isEmpty()) return
-    if (useGlassCompatibility) {
+    if (GlassCompatibility.legacyDock) {
         val compact by remember(scroll) { derivedStateOf { scroll.compactProgress.value >= .5f } }
         val selected = tabs.firstOrNull { it.page == tab }
         if (compact && selected != null) {

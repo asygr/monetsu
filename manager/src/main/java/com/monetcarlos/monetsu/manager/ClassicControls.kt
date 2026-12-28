@@ -291,14 +291,20 @@ internal fun ClassicSwitch(value: Boolean, title: String, optimistic: Boolean = 
         else if (isSystemInDarkTheme()) Color(0xFF0091FF) else Color(0xFF0088FF)
     LiquidBottomTabs(read, write, back, tabs.size, modifier, showSelection = visibleSelection) { selection, reflection, lensBlend ->
         val blend = rememberUpdatedState(lensBlend)
+        val safeForeground = GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics
         tabs.forEachIndexed { i, item ->
-            val strength by remember(selection,i) { derivedStateOf {
-                (1f - abs(selection() - i).coerceAtMost(1f)) * (1f - blend.value())
+            val strength by remember(selection,i,safeForeground) { derivedStateOf {
+                (1f - abs(selection() - i).coerceAtMost(1f)) * (if (safeForeground) 1f else 1f - blend.value())
             } }
             val color = if (reflection) selectedColor else lerp(normal, selectedColor, if (visibleSelection) strength else 0f)
-            LiquidBottomTab({write(i)},Modifier.semantics(mergeDescendants=true) { selected = tab == item.page },!reflection) {
-                Glyph(item.icon,color)
-                Label(stringResource(item.label),11,color,FontWeight.Medium,lines=1)
+            val inheritedScale = LocalLiquidBottomTabScale.current
+            CompositionLocalProvider(LocalLiquidBottomTabScale provides {
+                if (safeForeground) 1f + .20f * strength * blend.value() else inheritedScale()
+            }) {
+                LiquidBottomTab({write(i)},Modifier.semantics(mergeDescendants=true) { selected = tab == item.page },!reflection) {
+                    Glyph(item.icon,color)
+                    Label(stringResource(item.label),11,color,FontWeight.Medium,lines=1)
+                }
             }
         }
     }

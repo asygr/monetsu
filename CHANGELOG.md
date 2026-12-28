@@ -8,6 +8,18 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [54.26.1230](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.26.1230) — 2026-12-29
+
+### 液态玻璃与更新交互
+
+- 采用 44.26.1224 超级莫奈的经典底栏按压折射：上下边缘柔和细线随透镜形变，兼容模式统一应用于所有设备
+- vivo/iQOO、努比亚及 Redmi Note 系列正常模式使用该底栏按压效果，保留其他正常模式组件；易发生合成异常的机型保持图标、文字独立清晰绘制并连续染色
+- 恢复上述设备白色滑块的轻柔阴影，不重新启用容易产生灰块的反向裁切阴影
+- 检测到新版本后，下载更新、打开发布页和关闭操作固定在弹窗底部，更新日志独立滚动
+- 保留启动崩溃自动兼容恢复、滑块防误触全屏返回等上一版本改进
+
+验证：12 项 JVM 单元测试通过；原签名迭代测试包已覆盖安装到 vivo X300（Android 17）和小米 18 Pro（Android 17），由用户检查实际界面；努比亚、Redmi Note 及更多 vivo/iQOO 机型的 GPU 表现仍需真机验证，Redmi Note 10 Pro 原闪退原因待实际日志确认
+
 ## [52.26.1230](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1230) — 2026-12-28
 
 ### 液态玻璃正常模式与启动恢复

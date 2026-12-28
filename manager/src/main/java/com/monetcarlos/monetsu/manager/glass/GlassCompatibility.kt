@@ -5,6 +5,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import kotlin.math.exp
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.unit.DpOffset
 import com.monetcarlos.monetsu.manager.glass.xavier.outerGlassShadow
@@ -31,8 +35,11 @@ internal object GlassCompatibility {
     // Keep the optical safety decision independent from classic/normal layout.
     private val profile = GlassDeviceProfile(
         Build.VERSION.SDK_INT, Build.MANUFACTURER, Build.BRAND, Build.MODEL, Build.SOC_MODEL,
+        marketName = readRetailMarketNames(), device = Build.DEVICE,
     )
     val vendorCompositorRisk: Boolean = profile.vendorCompositorRisk
+    val stableVendorFamily: Boolean = profile.stableVendorFamily
+    val legacyDock: Boolean get() = profile.useLegacyDock(enabled)
 
     private fun lastProbeFailed() = preferences.getBoolean(LAST_RESULT, false)
 
@@ -81,6 +88,29 @@ internal object GlassCompatibility {
     }
 }
 
+// Read only known, non-sensitive commercial model-name properties. The process
+// is unprivileged, bounded, and runs once when the glass profile is created.
+private fun readRetailMarketNames(): String {
+    val manufacturer = Build.MANUFACTURER.trim().lowercase(java.util.Locale.ROOT)
+    val brand = Build.BRAND.trim().lowercase(java.util.Locale.ROOT)
+    val candidates = setOf("xiaomi", "redmi", "zte", "nubia", "小米", "红米", "努比亚")
+    if (manufacturer !in candidates && brand !in candidates) return ""
+    val properties = listOf("ro.product.marketname", "ro.product.vendor.marketname",
+        "ro.product.odm.marketname", "ro.product.product.marketname", "ro.product.system.marketname")
+    return properties.mapNotNull { property ->
+        runCatching {
+            val process = ProcessBuilder("/system/bin/getprop", property).redirectErrorStream(true).start()
+            try {
+                if (process.waitFor(80, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                    process.inputStream.bufferedReader().use { it.readLine()?.trim()?.take(100) }
+                } else null
+            } finally {
+                process.destroy()
+            }
+        }.getOrNull()?.takeIf { it.isNotBlank() }
+    }.distinct().joinToString("; ")
+}
+
 internal val useGlassCompatibility: Boolean get() = GlassCompatibility.enabled
 
 internal val useStableOptics: Boolean
@@ -103,6 +133,28 @@ private val sliderShadow = Shadow(
 internal fun Modifier.sliderOutlineShadow(appearance: GlassAppearance, lift: () -> Float): Modifier {
     if (!useStableOptics && appearance.usesRefraction) return this
     val liftedShadow = useXavierGlass && appearance.usesRefraction
+    // OriginOS can mis-composite inverse-clipped hardware shadow textures. Draw
+    // positive, non-overlapping capsule strokes around the face instead.
+    if (GlassCompatibility.vendorCompositorRisk) return drawWithCache {
+        val spread = 6.dp.toPx()
+        val band = (spread / 16f).coerceAtLeast(.5f)
+        val rings = (spread / band).toInt().coerceAtLeast(1)
+        val radius = size.minDimension / 2f
+        val offsets = (0 until rings).map { i ->
+            val d = (i + .5f) * band
+            d to (.08f * exp(-4.2f * (d / spread) * (d / spread)))
+        }
+        onDrawWithContent {
+            val intensity = if (liftedShadow) 1f - .30f * lift().coerceIn(0f, 1f) else 1f
+            for ((d, alpha) in offsets) {
+                drawRoundRect(Color.Black, topLeft = Offset(-d, -d),
+                    size = Size(size.width + 2f * d, size.height + 2f * d),
+                    cornerRadius = CornerRadius(radius + d), alpha = alpha * intensity,
+                    style = Stroke(band))
+            }
+            drawContent()
+        }
+    }
     return outerGlassShadow(GlassCapsule, sliderShadow) {
         // The pressed glass adds a lower, directional shadow as it rises.
         if (liftedShadow) 1f - .30f * lift().coerceIn(0f, 1f) else 1f
