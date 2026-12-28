@@ -312,3 +312,7 @@ Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da pa
 ## Akademik atıf
 
 MonetSU’yu makalelerde, ders raporlarında, tezlerde veya araştırmalarda kaynak gösterirken [CITATION.cff](CITATION.cff) dosyasındaki yazılım atıf bilgilerini kullanın. Yazar MonetCarlos’tur; ilk resmî sürüm 21 Aralık 2026 tarihinde yayımlanmıştır. Kullandığınız sürümü veya commit kimliğini, ilgili [resmî sürümü](https://github.com/monetcarlos2026/MonetSU/releases) ve gerektiğinde erişim tarihini belirtin. GitHub’ın Cite this repository seçeneği BibTeX ve APA biçimlerini sağlar.
+
+## Geliştirme ve topluluk belgeleri
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

@@ -310,3 +310,7 @@ MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲�
 ## 學術引用
 
 在論文、課程報告、畢業專題或研究中引用 MonetSU 時，請使用 [CITATION.cff](CITATION.cff) 中的標準軟體引用資訊。作者為 MonetCarlos，專案首次正式發布於 2026 年 12 月 21 日；請註明實際使用的版本或提交識別碼、對應的 [官方發行頁面](https://github.com/monetcarlos2026/MonetSU/releases) 和引用日期。GitHub 儲存庫的 Cite this repository 可提供 BibTeX 和 APA 格式
+
+## 開發與社群文件
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

@@ -312,3 +312,7 @@ Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabung
 ## Sitasi akademik
 
 Saat mengutip MonetSU dalam makalah, laporan kuliah, skripsi, atau penelitian, gunakan metadata sitasi perangkat lunak dalam [CITATION.cff](CITATION.cff). Penulisnya adalah MonetCarlos; rilis resmi pertama diterbitkan pada 21 Desember 2026. Cantumkan versi atau commit yang benar-benar digunakan, [rilis resmi](https://github.com/monetcarlos2026/MonetSU/releases) terkait, serta tanggal akses jika diperlukan. Opsi Cite this repository di GitHub menyediakan format BibTeX dan APA.
+
+## Dokumentasi pengembangan dan komunitas
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

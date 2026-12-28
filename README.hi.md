@@ -312,3 +312,7 @@ MonetSU का रखरखाव MonetCarlos करते हैं और इ�
 ## शैक्षणिक उद्धरण
 
 शोधपत्र, पाठ्यक्रम रिपोर्ट, थीसिस या अन्य शोध में MonetSU का उद्धरण देते समय [CITATION.cff](CITATION.cff) में दिए गए सॉफ़्टवेयर उद्धरण विवरण का उपयोग करें। लेखक MonetCarlos हैं और पहला आधिकारिक संस्करण 21 दिसंबर 2026 को जारी हुआ था। वास्तव में उपयोग किया गया संस्करण या कमिट, संबंधित [आधिकारिक रिलीज़](https://github.com/monetcarlos2026/MonetSU/releases) और आवश्यक होने पर अभिगमन की तारीख लिखें। GitHub का Cite this repository विकल्प BibTeX और APA प्रारूप देता है।
+
+## विकास और समुदाय दस्तावेज़
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

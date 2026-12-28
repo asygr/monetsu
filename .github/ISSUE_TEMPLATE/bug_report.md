@@ -1,9 +1,9 @@
 ---
-name: 错误报告 / Bug report
-about: 反馈 MonetSU 的功能故障、异常行为或兼容问题 / Report a MonetSU bug or compatibility problem
+name: "Bug report / 错误报告"
+about: "Report a reproducible MonetSU bug or compatibility problem / 反馈可复现的功能故障或兼容问题"
 title: "[Bug] "
-labels: ''
-assignees: ''
+labels: []
+assignees: []
 ---
 
 > 安全漏洞请通过 [私密漏洞报告](https://github.com/monetcarlos2026/MonetSU/security/advisories/new) 反馈，不要公开漏洞利用细节、ADB 配对码、私钥、访问令牌或个人信息

@@ -312,3 +312,7 @@ MonetSU는 MonetCarlos가 유지보수하고 있으며 소스 코드는 [공식 
 ## 학술 인용
 
 논문, 과제 보고서, 졸업 연구 등에서 MonetSU를 인용할 때는 [CITATION.cff](CITATION.cff)의 소프트웨어 인용 정보를 사용하세요. 저자는 MonetCarlos이며 첫 공식 릴리스는 2026년 12월 21일에 공개되었습니다. 실제 사용한 버전 또는 커밋, 해당 [공식 릴리스](https://github.com/monetcarlos2026/MonetSU/releases), 필요한 경우 접속 날짜를 명시하세요. GitHub의 Cite this repository에서 BibTeX 및 APA 형식을 제공합니다.
+
+## 개발 및 커뮤니티 문서
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

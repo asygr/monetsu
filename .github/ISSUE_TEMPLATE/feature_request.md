@@ -1,9 +1,9 @@
 ---
-name: 功能建议 / Feature request
-about: 提出新功能、体验改进、语言或设备适配建议 / Propose a new feature or improvement
+name: "Feature request / 功能建议"
+about: "Propose a MonetSU feature, usability improvement or device/language adaptation / 提出新功能、体验或适配建议"
 title: "[Feature] "
-labels: ''
-assignees: ''
+labels: []
+assignees: []
 ---
 
 ## 使用场景与问题 / Use case and problem

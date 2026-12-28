@@ -312,3 +312,7 @@ MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي Mo
 ## ئىلمىي نەقىل كەلتۈرۈش
 
 ماقالە، دەرس دوكلاتى، دىسسېرتاتسىيە ياكى تەتقىقاتتا MonetSU نى نەقىل كەلتۈرگەندە، [CITATION.cff](CITATION.cff) دىكى يۇمشاق دېتال نەقىل ئۇچۇرىنى ئىشلىتىڭ. ئاپتورى MonetCarlos، تۇنجى رەسمىي نەشرى 2026-يىلى 12-ئاينىڭ 21-كۈنى ئېلان قىلىنغان. ئەمەلىي ئىشلەتكەن نەشرىڭىز ياكى commit نى، مۇناسىۋەتلىك [رەسمىي نەشرى](https://github.com/monetcarlos2026/MonetSU/releases) نى ۋە زۆرۈر بولسا زىيارەت قىلغان چېسلانى كۆرسىتىڭ. GitHub دىكى Cite this repository ئارقىلىق BibTeX ۋە APA شەكلىگە ئېرىشەلەيسىز.
+
+## ئېچىش ۋە جامائەت ھۆججەتلىرى
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

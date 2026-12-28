@@ -312,3 +312,7 @@ MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU �
 ## 学術的な引用
 
 論文、授業レポート、卒業研究などで MonetSU を引用する場合は、[CITATION.cff](CITATION.cff) のソフトウェア引用情報を使用してください。作者は MonetCarlos、最初の正式リリースは 2026 年 12 月 21 日です。実際に使用したバージョンまたはコミット、該当する [公式リリース](https://github.com/monetcarlos2026/MonetSU/releases)、必要に応じて参照日を明記してください。GitHub の Cite this repository から BibTeX と APA 形式を取得できます
+
+## 開発・コミュニティ文書
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

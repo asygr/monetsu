@@ -310,3 +310,7 @@ MonetSU поддерживается MonetCarlos; исходный код опу
 ## Академическое цитирование
 
 При использовании MonetSU в научной статье, учебном отчёте, выпускной работе или исследовании используйте метаданные цитирования из [CITATION.cff](CITATION.cff). Автор — MonetCarlos; первый официальный выпуск состоялся 21 декабря 2026 года. Укажите использованные версию или коммит, соответствующий [официальный выпуск](https://github.com/monetcarlos2026/MonetSU/releases) и, при необходимости, дату обращения. GitHub предоставляет форматы BibTeX и APA через Cite this repository.
+
+## Документация разработчика и сообщества
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

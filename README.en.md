@@ -310,3 +310,7 @@ When contributing to this repository or using AI tools to merge, modify, or pack
 ## Academic citation
 
 When referencing MonetSU in a paper, course report, thesis or other research, use the software citation metadata in [CITATION.cff](CITATION.cff). MonetCarlos authored the project, whose first official release was published on 21 December 2026. Record the exact version or commit used, the corresponding [official release](https://github.com/monetcarlos2026/MonetSU/releases), and the date accessed where required. GitHub’s Cite this repository provides BibTeX and APA formats.
+
+## Development and community documentation
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

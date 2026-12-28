@@ -312,3 +312,7 @@ if (MonetSU.pingBinder()) {
 ## الاستشهاد الأكاديمي
 
 عند الاستشهاد ببرنامج MonetSU في بحث أو تقرير دراسي أو رسالة جامعية، استخدم بيانات الاستشهاد بالبرمجيات في [CITATION.cff](CITATION.cff). المؤلف هو MonetCarlos، ونُشر أول إصدار رسمي في 21 ديسمبر 2026. اذكر الإصدار أو معرّف الالتزام الذي استخدمته فعليًا و[الإصدار الرسمي](https://github.com/monetcarlos2026/MonetSU/releases) الموافق وتاريخ الوصول عند الحاجة. يوفّر خيار Cite this repository في GitHub صيغتي BibTeX وAPA.
+
+## وثائق التطوير والمجتمع
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)

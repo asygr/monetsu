@@ -312,3 +312,7 @@ MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱ�
 ## ཞིབ་འཇུག་གི་ལུང་འདྲེན།
 
 དཔྱད་རྩོམ་དང་སློབ་སྦྱོང་གི་སྙན་ཞུ། ཞིབ་འཇུག་བཅས་སུ MonetSU ལུང་འདྲེན་བྱེད་སྐབས་ [CITATION.cff](CITATION.cff) ཡི་མཉེན་ཆས་ལུང་འདྲེན་གྱི་ཆ་འཕྲིན་སྤྱོད་རོགས། རྩོམ་པ་པོ་ནི MonetCarlos ཡིན། ཐོན་རིམ་དང་པོ་ 2026-12-21 ལ་དངོས་སུ་བཀྲམས། སྤྱད་པའི་ཐོན་རིམ་མམ commit དང་ [དངོས་སུ་བཀྲམས་པའི་ཐོན་རིམ།](https://github.com/monetcarlos2026/MonetSU/releases) དགོས་ན་བལྟས་པའི་ཚེས་གྲངས་བཅས་འགོད་རོགས། GitHub ཡི Cite this repository ནས BibTeX དང APA ཡི་རྣམ་པ་ཐོབ་ཐུབ།
+
+## གསར་སྤེལ་དང་སྤྱི་ཚོགས་ཡིག་ཆ།
+
+[CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
