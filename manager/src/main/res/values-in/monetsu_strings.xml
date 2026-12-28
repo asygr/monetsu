@@ -690,4 +690,5 @@
     <string name="ms_module_risk">Skrip modul dapat mengubah perangkat dengan izin ADB Shell. Hanya izinkan modul tepercaya</string>
     <string name="ms_module_confirm_off_warning">Menonaktifkannya melewati konfirmasi pratinjau kedua untuk Action manual, bukan verifikasi identitas. Hanya jalankan modul tepercaya</string>
     <string name="ms_module_access_blocked">Operasi modul ini diblokir oleh mode akses saat ini</string>
+    <string name="ms_glass_startup_recovered">Aplikasi mengalami crash saat terakhir dibuka. Mode kompatibilitas kaca telah diaktifkan otomatis.</string>
 </resources>

@@ -690,4 +690,5 @@
     <string name="ms_module_risk">Modül betikleri ADB Shell izinleriyle cihazı değiştirebilir. Yalnızca güvendiğiniz modüllere izin verin</string>
     <string name="ms_module_confirm_off_warning">Kapatıldığında elle Action çalıştırmadan önce ikinci önizleme onayı atlanır; kimlik doğrulaması geçerlidir. Yalnızca güvenilir modülleri çalıştırın</string>
     <string name="ms_module_access_blocked">Bu modül işlemi geçerli erişim modu tarafından engellendi</string>
+    <string name="ms_glass_startup_recovered">Önceki başlatmada uygulama çöktü. Cam uyumluluk modu otomatik olarak etkinleştirildi.</string>
 </resources>

@@ -690,4 +690,5 @@
     <string name="ms_module_risk">يمكن لنصوص الوحدات تعديل الجهاز بصلاحيات ADB Shell. اسمح فقط للوحدات الموثوقة</string>
     <string name="ms_module_confirm_off_warning">يعطل تأكيد المعاينة الثاني عند تشغيل Action يدويًا، لا المصادقة. شغّل الوحدات الموثوقة فقط</string>
     <string name="ms_module_access_blocked">وضع الوصول الحالي يمنع هذه العملية</string>
+    <string name="ms_glass_startup_recovered">تعطّل التطبيق عند بدء التشغيل السابق. تم تفعيل وضع توافق الزجاج تلقائيًا.</string>
 </resources>

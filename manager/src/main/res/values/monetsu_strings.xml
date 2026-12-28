@@ -691,4 +691,5 @@
     <string name="ms_module_risk">Module scripts can make changes using ADB Shell permissions. Only allow modules you trust</string>
     <string name="ms_module_confirm_off_warning">Turning this off skips the second preview prompt for manual Action execution, not identity verification. Run only trusted modules</string>
     <string name="ms_module_access_blocked">This module operation is blocked by the current access mode</string>
+    <string name="ms_glass_startup_recovered">Previous startup crashed. Glass compatibility mode is now enabled.</string>
 </resources>

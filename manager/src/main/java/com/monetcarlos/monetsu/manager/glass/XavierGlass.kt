@@ -47,7 +47,10 @@ internal fun Modifier.xavierSurface(
     val shape = contour()
     val shadow = if (dock) Shadow(radius = 14.dp, offset = DpOffset(0.dp, 4.dp),
         color = Color.Black.copy(alpha = if (light) .055f else .18f)) else glassShadow(light)
+    val unsafeCompositor = GlassCompatibility.vendorCompositorRisk
+    // Keep the transformed optical content inside the actual outline on OriginOS.
     val face = graphicsLayer(transform).outerGlassShadow(shape, shadow)
+        .then(if (unsafeCompositor) Modifier.clip(shape) else Modifier)
     val glass = if (fill != null) face.drawBehind { drawGlassSurface(shape, fill) }
     else face.drawPlainBackdrop(
         backdrop = scene, shape = contour,
@@ -57,19 +60,21 @@ internal fun Modifier.xavierSurface(
             val radius = if (dock) 1f + 16f * amount * amount else .5f + 6f * amount * amount
             blur(radius.dp.toPx())
             if (dock) lens(24.dp.toPx(), 24.dp.toPx())
+            else if (unsafeCompositor) lens(size.minDimension * .18f,
+                size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
             else capsuleLens(size.minDimension * .18f,
                 size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
-            playbackGlass(light, amount)
+            if (!unsafeCompositor) playbackGlass(light, amount)
         },
         onDrawBehind = { drawLensBase(dark) },
         onDrawSurface = {
-            if (Build.VERSION.SDK_INT < 33) drawRect(glassFallback(light))
+            if (Build.VERSION.SDK_INT < 33 || unsafeCompositor) drawRect(glassFallback(light))
             val tint = (2f * diffusion.floatValue - 1f).coerceIn(0f, 1f)
             if (tint > 0f) drawRect(if (light) Color(0xFFE3E3E9) else Color(0xFF29292D), alpha = tint * .78f)
             if (dock && dark) drawRect(Color.White, alpha = (16f / 223f) * press().coerceIn(0f, 1f))
         },
     )
-    val reflected = if (Build.VERSION.SDK_INT >= 33)
+    val reflected = if (Build.VERSION.SDK_INT >= 33 && !unsafeCompositor)
         glass.glassReflection(shape) { if (prominent) .72f else 1f } else glass
     return reflected.glassEdge(light, if (prominent) GlassFinish.Prominent else GlassFinish.Regular, shape)
 }
@@ -117,7 +122,8 @@ internal fun Modifier.xavierThumb(
             val raised = lift().coerceIn(0f, 1f)
             if (raised > 0f) {
                 blur(backdropBlur(raised).dp.toPx())
-                if (Build.VERSION.SDK_INT >= 33) belowGlassWarp(material, raised, 1f, 1f)
+                if (GlassCompatibility.vendorCompositorRisk) lens(5.dp.toPx() * raised, 10.dp.toPx() * raised)
+                else if (Build.VERSION.SDK_INT >= 33) belowGlassWarp(material, raised, 1f, 1f)
             }
         },
         onDrawBehind = { drawCapsuleSurface(if (dark) Color(0xFF29292E) else Color.White) },
@@ -159,6 +165,24 @@ internal fun Modifier.xavierDockIndicator(
         drawCapsuleSurface(tint.copy(alpha = .17f * (1f - lift().coerceIn(0f, 1f))))
     }
     if (bar == null) return resting
+    // The composite bar already contains the page and current labels. On
+    // vivo/iQOO use one sample and a shaped, non-additive lens rather than
+    // two independently recorded and refracted layers.
+    if (GlassCompatibility.vendorCompositorRisk) {
+        return resting.clip(GlassCapsule).drawPlainBackdrop(
+            backdrop = bar, shape = { GlassCapsule },
+            effects = {
+                val raised = lift().coerceIn(0f, 1f)
+                blur(2.dp.toPx() * raised)
+                lens(14.dp.toPx() * raised, 10.dp.toPx() * raised)
+            },
+            onDrawBehind = { drawLensBase(dark) },
+            onDrawSurface = {
+                val tint = if (dark) Color(0xFFB9BBC5) else Color(0xFF838590)
+                drawCapsuleSurface(tint.copy(alpha = .17f * (1f - lift().coerceIn(0f, 1f))))
+            },
+        ).glassEdge(!dark, shape = GlassCapsule)
+    }
     // The two sources have opposite displacement. The bar looks outward, across
     // its rim into the page. The transparent symbol layer bends inward over it.
     return resting.outerGlassShadow(GlassCapsule, Shadow(

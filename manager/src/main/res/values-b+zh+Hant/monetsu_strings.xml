@@ -690,4 +690,5 @@
     <string name="ms_module_risk">模組指令碼可使用 ADB Shell 權限修改裝置，請僅允許信任的模組</string>
     <string name="ms_module_confirm_off_warning">關閉後手動執行 Action 不再顯示再次預覽確認，身分驗證仍有效，請僅執行信任的模組</string>
     <string name="ms_module_access_blocked">目前模組存取模式禁止此操作</string>
+    <string name="ms_glass_startup_recovered">偵測到上次啟動閃退，已自動開啟玻璃相容模式</string>
 </resources>

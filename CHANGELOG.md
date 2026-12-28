@@ -8,6 +8,17 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [52.26.1230](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1230) — 2026-12-28
+
+### 液态玻璃正常模式与启动恢复
+
+- 扩大 vivo/iQOO 的稳定光学路径：不再仅依赖单一机型组合；正常模式仍保留液态玻璃、控件形态和跟手动画
+- 针对正向按钮矩形灰块、弹窗灰边和底栏黑块，调整圆角裁切、外部阴影、单层折射与混色；受影响品牌使用 SDR 高光合成，保留相关设置，其他设备不受此规则影响
+- 启动阶段确认发生 Java 或原生进程崩溃时，下次启动自动切换玻璃兼容模式；正常退出、系统回收或用户强停不触发。可在外观设置恢复自动检测
+- 将滑块调整区域及其他可拖动控件排除于全屏返回手势，避免拖动时误返回
+
+验证：9 项实际 JVM 单元测试通过；Android 17 模拟器模拟 vivo/iQOO 判定条件，正常模式首页、外观弹窗、双向滑块拖动及模拟启动崩溃后的兼容恢复已验证。正式签名版的 Android 12/API 31 和 Android 17/API 37 模拟器启动均通过；模拟强制停止后重开不会误切兼容模式。真实 vivo/iQOO GPU 渲染尚须受影响设备确认，红米 Note 10 Pro 闪退原因待日志定位
+
 ## [52.26.1229](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) — 2026-12-28
 
 ### ADB 兼容冻结

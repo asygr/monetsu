@@ -77,7 +77,7 @@ half4 main(float2 coord) {
             val progress = pressProgress
             if (progress > 0f) {
                 val outline = GlassCapsule.createOutline(size, layoutDirection, this)
-                val blend = if (light) BlendMode.SrcOver else BlendMode.Plus
+                val blend = if (light || GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader != null) {
                     drawOutline(
                         outline,

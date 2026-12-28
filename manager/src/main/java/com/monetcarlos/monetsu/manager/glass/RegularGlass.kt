@@ -198,10 +198,10 @@ internal fun Modifier.regularGlassRim(darkGlass: Boolean) = drawWithCache {
         drawPath(sides, Color.Black, alpha = sidesAlpha)
         if (shade != null && innerHighlights != null) {
             drawPath(inside, shade)
-            drawPath(inside, innerHighlights, blendMode = BlendMode.Plus)
+            drawPath(inside, innerHighlights, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
         }
         if (fallbackRim != null) {
-            drawPath(fallbackRim, fallbackHighlight, blendMode = BlendMode.Plus)
+            drawPath(fallbackRim, fallbackHighlight, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
         }
     }
 }

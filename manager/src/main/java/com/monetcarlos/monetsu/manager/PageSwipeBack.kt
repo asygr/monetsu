@@ -73,6 +73,9 @@ internal fun PageSwipeBack(
                         val delta = change.position - down.position
                         velocity.addPosition(change.uptimeMillis, change.position)
                         if (!dragging) {
+                            // A child may be remeasured while its thumb is lifted.
+                            // Re-check the original down region before claiming the drag.
+                            if (excluded.hitTest(position)) break
                             if (!change.pressed || change.uptimeMillis - down.uptimeMillis >= viewConfiguration.longPressTimeoutMillis) break
                             if (delta.getDistance() < slop) continue
                             if (delta.x <= abs(delta.y) * 1.4f) break

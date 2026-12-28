@@ -690,4 +690,5 @@
     <string name="ms_module_risk">模块脚本可使用 ADB Shell 权限修改设备，请仅允许你信任的模块</string>
     <string name="ms_module_confirm_off_warning">关闭后手动运行 Action 时不再显示二次预览确认，身份验证仍然有效，请仅运行信任的模块</string>
     <string name="ms_module_access_blocked">当前模块访问模式禁止此操作</string>
+    <string name="ms_glass_startup_recovered">检测到上次启动闪退，已自动开启玻璃兼容模式</string>
 </resources>

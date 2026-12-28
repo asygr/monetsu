@@ -93,6 +93,8 @@ import com.monetcarlos.monetsu.manager.tools.DebugPauseActivity
 import com.monetcarlos.monetsu.manager.authorization.CompatibilityPlugin
 import com.monetcarlos.monetsu.manager.dhizuku.DhizukuBridge
 import com.monetcarlos.monetsu.RuntimeLog
+import com.monetcarlos.monetsu.manager.diagnostics.StartupCrashPolicy
+import com.monetcarlos.monetsu.manager.diagnostics.StartupCrashRecovery
 import com.monetcarlos.monetsu.manager.diagnostics.CrashLogActivity
 import com.monetcarlos.monetsu.manager.diagnostics.Diagnostics
 import com.monetcarlos.monetsu.manager.diagnostics.RuntimeLogsActivity
@@ -358,6 +360,8 @@ class MainActivity : LocalizedActivity() {
     private var pendingGrant by mutableStateOf<Pair<Int, Boolean>?>(null)
     private var refreshJob:Job? = null
     private var initialResume = true
+    private var recoveredStartupCrash = false
+    private val markStartupHealthy = Runnable { StartupCrashRecovery.healthyOrStopped(this) }
     private var debugSettingsAllowed by mutableStateOf(false)
     private var batteryExempt by mutableStateOf(false)
     private var tcpReadyPort by mutableStateOf<Int?>(null)
@@ -469,6 +473,7 @@ class MainActivity : LocalizedActivity() {
     }
 
     override fun onCreate(state:Bundle?) {
+        recoveredStartupCrash = StartupCrashRecovery.begin(this)
         super.onCreate(state)
         enableEdgeToEdge()
         // ScrollViewport already consumes the animated IME insets.
@@ -556,6 +561,12 @@ class MainActivity : LocalizedActivity() {
         }
         initialResume = false
         checkForUpdate(manual = false)
+        window.decorView.removeCallbacks(markStartupHealthy)
+        window.decorView.postDelayed(markStartupHealthy, StartupCrashPolicy.SETTLE_MS)
+        if (recoveredStartupCrash) {
+            recoveredStartupCrash = false
+            toast(getString(R.string.ms_glass_startup_recovered))
+        }
     }
     private fun requestLocalNetworkOnce(): Boolean {
         if (localNetworkPromptInFlight) return true
@@ -608,7 +619,13 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    override fun onStop() { if (toolsDelegate.isInitialized()) tools.onBackground(); hdr.stop(); super.onStop() }
+    override fun onStop() {
+        window.decorView.removeCallbacks(markStartupHealthy)
+        StartupCrashRecovery.healthyOrStopped(this)
+        if (toolsDelegate.isInitialized()) tools.onBackground()
+        hdr.stop()
+        super.onStop()
+    }
     override fun onDestroy() {
         detailPage?.back?.dispose()
         MonetSUSettings.getPreferences().unregisterOnSharedPreferenceChangeListener(iconPreferenceListener)

@@ -691,4 +691,5 @@
     <string name="ms_module_risk">모듈 스크립트는 ADB Shell 권한으로 변경 작업을 할 수 있습니다. 신뢰하는 모듈만 허용하세요</string>
     <string name="ms_module_confirm_off_warning">이 기능을 끄면 수동 Action 실행 시 두 번째 미리보기 확인만 생략됩니다. 본인 인증은 생략되지 않습니다. 신뢰하는 모듈만 실행하세요</string>
     <string name="ms_module_access_blocked">현재 접근 모드에서 이 모듈 작업이 차단되었습니다</string>
+    <string name="ms_glass_startup_recovered">이전 시작 시 앱이 종료되어 유리 호환 모드가 자동으로 활성화되었습니다.</string>
 </resources>

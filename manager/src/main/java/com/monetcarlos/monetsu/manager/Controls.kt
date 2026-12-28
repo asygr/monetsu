@@ -253,7 +253,7 @@ internal fun <T> SegmentedOptions(
     if (options.isEmpty()) return
     val labels = options.map { it to label(it) }
     GlasmioSegmentedControl(
-        items = labels, selected = selection, onSelected = onSelect, modifier = Modifier.fillMaxWidth(),
+        items = labels, selected = selection, onSelected = onSelect, modifier = Modifier.fillMaxWidth().swipeBackExcluded(),
         height = 44.dp, deferSelection = true,
     ) { option, active ->
         BasicText(labels.first { it.first == option }.second,
@@ -459,7 +459,7 @@ internal fun Switch(
     if (useGlassCompatibility) return ClassicSwitch(pendingChecked ?: value, title, optimistic, toggle)
     val view = LocalView.current
     GlasmioSwitch(
-        checked = value, modifier = Modifier.semantics { contentDescription = title },
+        checked = value, modifier = Modifier.swipeBackExcluded().semantics { contentDescription = title },
         onTintColor = trackColor(),
         optimistic = optimistic,
         pendingChecked = pendingChecked,
@@ -519,7 +519,7 @@ internal fun BoxScope.PageDock(
         onExpand = scroll::expand,
         compactProgress = scroll.compactProgress,
         compactSize = CompactBottomControlSize,
-        modifier = modifier,
+        modifier = modifier.swipeBackExcluded(),
         backdrop = back,
     )
 }

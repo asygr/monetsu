@@ -141,7 +141,10 @@ class GlassHdr(private val activity: Activity) {
         }
     }
 
-    fun supported(): Boolean = Build.VERSION.SDK_INT >= 34 && activity.display?.isHdr == true
+    // Device-specific SDR glass safety path. Keep preferences intact so other
+    // devices (or a future driver fix) retain the existing HDR settings.
+    fun supported(): Boolean = !GlassCompatibility.vendorCompositorRisk &&
+        Build.VERSION.SDK_INT >= 34 && activity.display?.isHdr == true
 
     fun applyPreferences() {
         val preferences = MonetSUSettings.getPreferences()
@@ -243,6 +246,28 @@ internal fun Modifier.monetGlassHighlight(
         HdrSurface.Button -> hdr.buttons
         HdrSurface.Header -> hdr.header
         HdrSurface.Dock -> hdr.dock
+    }
+    if (GlassCompatibility.vendorCompositorRisk) {
+        // Preserve a moving highlight as an ordinary shaped SDR gradient.
+        // Never record a Gainmap bitmap or additive highlight on the risky GPU.
+        return drawWithCache {
+            if (!hdr.highlightsEnabled || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}
+            val shape = contour?.invoke() ?: com.kyant.shapes.Capsule()
+            val outline = shape.createOutline(size, layoutDirection, this)
+            val path = Path().apply { addOutline(outline) }
+            val white = androidx.compose.ui.graphics.Color.White
+            val brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                0f to white.copy(alpha = .36f), .20f to white.copy(alpha = .06f),
+                .50f to white.copy(alpha = .015f), .80f to white.copy(alpha = .06f),
+                1f to white.copy(alpha = .32f),
+            )
+            onDrawBehind {
+                val lift = dragProgress?.invoke()?.coerceIn(0f, 1f) ?: 1f
+                val fraction = level.fraction
+                val alpha = lift * (if (surface == HdrSurface.Button) fraction * fraction else fraction)
+                if (alpha > 0f) drawPath(path, brush, alpha = alpha.coerceIn(0f, 1f))
+            }
+        }
     }
     return drawWithCache {
         if (!hdr.highlightsEnabled || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}

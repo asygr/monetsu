@@ -27,29 +27,30 @@ internal object GlassCompatibility {
     private const val LAST_RESULT = "glass_last_probe"
     private val preferences = MonetSUSettings.getPreferences()
 
-    // The SDR readback on this exact OriginOS build returned a normal 204/226
-    // for the dock even though the display compositor showed a black indicator.
-    // A manual selection still controls the layout, independently of the optics.
-    private val affectedDisplay = Build.VERSION.SDK_INT == 37 &&
-        Build.MANUFACTURER.equals("vivo", ignoreCase = true) &&
-        Build.MODEL.equals("V2509A", ignoreCase = true) &&
-        Build.SOC_MODEL.equals("MT6993", ignoreCase = true)
+    // OriginOS readback can look correct even when the visible result is black.
+    // Keep the optical safety decision independent from classic/normal layout.
+    private val profile = GlassDeviceProfile(
+        Build.VERSION.SDK_INT, Build.MANUFACTURER, Build.BRAND, Build.MODEL, Build.SOC_MODEL,
+    )
+    val vendorCompositorRisk: Boolean = profile.vendorCompositorRisk
 
-    // A manual mode selects the UI. It cannot make a faulty compositor safe.
-    // Cache the probe result so draw callbacks never read SharedPreferences.
+    private fun lastProbeFailed() = preferences.getBoolean(LAST_RESULT, false)
+
+    private fun readOpticsRisk() = profile.stableOptics(lastProbeFailed())
+
     var needsStableOptics by mutableStateOf(readOpticsRisk())
         private set
 
-    private fun automaticDefault() = needsStableOptics
+    private fun automaticDefault() = profile.automaticLayout(lastProbeFailed())
 
-    private fun readOpticsRisk() = affectedDisplay ||
-        (Build.VERSION.SDK_INT >= 33 && preferences.getBoolean(LAST_RESULT, false))
-
-    var enabled by mutableStateOf(preferences.getBoolean(KEY, automaticDefault()))
+    var enabled by mutableStateOf(
+        profile.compatibilityLayout(if (preferences.contains(KEY)) preferences.getBoolean(KEY, false) else null,
+            lastProbeFailed()),
+    )
         private set
     var automatic by mutableStateOf(!preferences.contains(KEY))
         private set
-    var probePending by mutableStateOf(automatic && Build.VERSION.SDK_INT >= 33)
+    var probePending by mutableStateOf(profile.shouldProbe(automatic))
         private set
 
     fun update(value: Boolean) {
@@ -63,18 +64,20 @@ internal object GlassCompatibility {
         preferences.edit().remove(KEY).apply()
         automatic = true
         enabled = automaticDefault()
-        probePending = Build.VERSION.SDK_INT >= 33
+        probePending = profile.shouldProbe(automatic)
     }
 
     fun completeProbe(failed: Boolean?) {
         if (!automatic || !probePending) return
         probePending = false
-        if (failed != null && preferences.getBoolean(LAST_RESULT, !failed) != failed) {
-            preferences.edit().putBoolean(LAST_RESULT, failed).apply()
+        val prior = lastProbeFailed()
+        val next = profile.acceptProbe(prior, failed, automatic, pending = true)
+        if (failed != null && (!preferences.contains(LAST_RESULT) || next != prior)) {
+            preferences.edit().putBoolean(LAST_RESULT, next).apply()
         }
         needsStableOptics = readOpticsRisk()
         enabled = automaticDefault()
-        android.util.Log.i("GlassProbe", "Auto compatibility=$enabled, affected display=$affectedDisplay")
+        android.util.Log.i("GlassProbe", "Auto compatibility=$enabled, stable optics=$needsStableOptics, vendor risk=$vendorCompositorRisk")
     }
 }
 

@@ -64,6 +64,15 @@ internal object CrashJournal {
     }
 
     @Synchronized
+    fun recordedCrashTimestamp(context: Context, pid: Int): Long? = runCatching {
+        journal(context).openRead().bufferedReader().use { reader ->
+            val metadata = reader.readLine()?.split(' ') ?: return@use null
+            val timestamp = metadata.getOrNull(0)?.toLongOrNull() ?: return@use null
+            if (metadata.getOrNull(1)?.toIntOrNull() == pid) timestamp else null
+        }
+    }.getOrNull()
+
+    @Synchronized
     fun clear(context: Context): Boolean {
         val cutoff = System.currentTimeMillis()
         if (!preferences(context).edit().putLong(CLEARED_THROUGH, cutoff).commit()) return false

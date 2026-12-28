@@ -691,4 +691,5 @@
     <string name="ms_module_risk">モジュールスクリプトは ADB Shell 権限で変更を実行できます。信頼できるモジュールのみ許可してください</string>
     <string name="ms_module_confirm_off_warning">これを無効にすると手動 Action 実行の2回目のプレビュー確認をスキップしますが、本人確認は省略しません。信頼できるモジュールのみ実行してください</string>
     <string name="ms_module_access_blocked">現在のアクセスモードによってこのモジュール操作がブロックされています</string>
+    <string name="ms_glass_startup_recovered">前回の起動時にクラッシュしたため、ガラス互換モードを自動的に有効にしました</string>
 </resources>

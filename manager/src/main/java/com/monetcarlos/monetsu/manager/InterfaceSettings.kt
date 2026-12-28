@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.monetcarlos.monetsu.manager.glass.HdrBrightness
+import io.github.neoruaa.glasmio.core.swipeBackExcluded
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
 import io.github.neoruaa.glasmio.core.GlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
@@ -108,7 +109,10 @@ internal fun GlassDiffusionSetting() {
     // tick description on the stable outer semantics node instead of swapping titles.
     val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
     val percentLabel by remember(diffusion) { derivedStateOf { "${(preview * 100).roundToInt()}%" } }
-    Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 12.dp)) {
+    // Exclude the stable whole adjustment row, including the lifted thumb
+    // and its wider touch target, before any horizontal drag starts.
+    Column(Modifier.fillMaxWidth().swipeBackExcluded().graphicsLayer()
+        .padding(horizontal = ListRowInset, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             GlasmioListRowText(title, Modifier.weight(1f), maxLines = 2)
             Box(Modifier.widthIn(min = 48.dp), contentAlignment = Alignment.CenterEnd) {
@@ -127,7 +131,7 @@ internal fun GlassDiffusionSetting() {
             },
             enabled = glass.usesBackdrop,
             trackConfiguration = track,
-            modifier = Modifier.fillMaxWidth().semantics {
+            modifier = Modifier.fillMaxWidth().swipeBackExcluded().semantics {
                 contentDescription = title
                 stateDescription = when (preview) {
                     0f -> labels[0]
@@ -153,7 +157,8 @@ internal fun HdrBrightnessSetting(
     val percent = brightness.percent
     val label = "$percent%"
     val reset = stringResource(R.string.ms_hdr_reset)
-    Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 10.dp)) {
+    Column(Modifier.fillMaxWidth().swipeBackExcluded().graphicsLayer()
+        .padding(horizontal = ListRowInset, vertical = 10.dp)) {
         // Reserve room for the localized reset action (e.g. Uyghur) without
         // squeezing the title into a narrow column at larger font scales.
         val measurer = rememberTextMeasurer()
@@ -210,7 +215,7 @@ internal fun HdrBrightnessSetting(
                 enabled = enabled,
                 thumbTintColor = if (enabled) Color.Unspecified else Color.White,
                 minimumTrackTintColor = if (enabled) trackColor() else muted().copy(alpha = .5f),
-                modifier = Modifier.fillMaxWidth().semantics {
+                modifier = Modifier.fillMaxWidth().swipeBackExcluded().semantics {
                     contentDescription = title
                     stateDescription = label
                 },

@@ -693,4 +693,5 @@
     <string name="ms_module_risk">Скрипты модулей могут изменять устройство с разрешениями ADB Shell. Разрешайте только доверенные модули</string>
     <string name="ms_module_confirm_off_warning">Отключение пропускает второе подтверждение при ручном запуске Action, но не проверку личности. Запускайте только доверенные модули</string>
     <string name="ms_module_access_blocked">Текущий режим доступа запрещает эту операцию модуля</string>
+    <string name="ms_glass_startup_recovered">При предыдущем запуске произошёл сбой. Режим совместимости стекла включён автоматически.</string>
 </resources>

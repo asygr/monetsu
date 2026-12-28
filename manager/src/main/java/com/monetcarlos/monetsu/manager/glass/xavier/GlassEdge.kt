@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import com.kyant.shapes.Capsule
+import com.monetcarlos.monetsu.manager.glass.GlassCompatibility
 import kotlin.math.ceil
 
 // Kesu 54:2273 and 54:2296 share a Fill + Shadow layer under Glass Effect.
@@ -96,7 +97,7 @@ internal fun Modifier.glassReflection(shape: Shape, opacity: () -> Float) = draw
     onDrawBehind {
         val alpha = opacity().coerceIn(0f, 1f)
         if (alpha > 0f) clipPath(face) {
-            drawRect(brush, alpha = alpha, blendMode = BlendMode.Plus)
+            drawRect(brush, alpha = alpha, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
         }
     }
 }
@@ -220,14 +221,14 @@ internal fun Modifier.glassEdge(
         if (sides != null) drawPath(sides, Color.Black, alpha = strength * sideAlpha)
         if (shade != null && highlights != null) {
             drawPath(inside, shade, alpha = strength)
-            drawPath(inside, highlights, alpha = strength, blendMode = BlendMode.Plus)
+            drawPath(inside, highlights, alpha = strength, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
         }
         if (specular != null) {
             if (fallback != null) {
-                drawPath(specular, fallback, alpha = strength, blendMode = BlendMode.Plus)
+                drawPath(specular, fallback, alpha = strength, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
             } else {
                 val intensity = if (pressedLens) 40f / 255f else .15f
-                drawPath(specular, Color.White, alpha = strength * intensity, blendMode = BlendMode.Plus)
+                drawPath(specular, Color.White, alpha = strength * intensity, blendMode = if (GlassCompatibility.vendorCompositorRisk) BlendMode.SrcOver else BlendMode.Plus)
             }
         }
     }
@@ -238,6 +239,9 @@ internal fun Modifier.glassEdge(
 internal fun Modifier.outerGlassShadow(
     shape: Shape, shadow: Shadow, opacity: () -> Float = { 1f },
 ) = drawWithCache {
+    // Inverse clipping the hardware shadow can leak a rectangular buffer on
+    // OriginOS. Keep the shaped rim but skip only this custom shadow pass.
+    if (GlassCompatibility.vendorCompositorRisk) return@drawWithCache onDrawWithContent { drawContent() }
     val painter = obtainShadowContext().createDropShadowPainter(shape, shadow)
     val outline = shape.createOutline(size, layoutDirection, this)
     val face = Path().apply { addOutline(outline) }
