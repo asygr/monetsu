@@ -137,10 +137,10 @@ ADB 유틸리티, 앱 관리자 또는 기타 Android 앱을 개발할 때 Monet
 
 클라이언트 API는 [api/](api)에 있으며 `aidl`, `shared`, `api`, `provider`라는 네 개의 Android Library 모듈이 필요합니다. 현재 이 저장소에는 검증된 공개 Maven 의존성 좌표가 없습니다. 빌드 재현성을 위해 소스 모듈의 릴리스 태그를 고정하고 [API 라이선스](api/LICENSE) 및 [NOTICE](NOTICE)의 출처 표기를 유지하는 것을 권장합니다.
 
-예를 들어 50.26.1228 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
+예를 들어 52.26.1228 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
 
 ```sh
-git clone --depth 1 --branch v50.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v52.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 기존 구성을 유지하면서 프로젝트의 Groovy `settings.gradle`에 다음을 추가합니다.
@@ -305,6 +305,6 @@ MonetSU는 MonetCarlos가 유지보수하고 있으며 소스 코드는 [공식 
 ### 파생 버전 및 원저작자 표기
 
 - 포크, 수정 버전, 병합 버전 및 재패키징된 빌드는 원저작자 이름 **MonetCarlos**와 [원본 MonetSU 저장소](https://github.com/monetcarlos2026/MonetSU)를 유지해야 합니다. 프로젝트 README와 해당 배포 크레디트에 두 정보를 모두 남기고 관련 [NOTICE](NOTICE) 내용을 유지하세요. 다운스트림 프로젝트의 자체 유지보수 담당자와 저장소도 함께 표기할 수 있습니다.
-- 파생 버전의 첫 번째 숫자 구간은 공식 MonetSU 저장소에서 공개한 상한을 초과해서는 안 됩니다. 예를 들어 `50.26.1228`의 메이저 버전은 첫 번째 점 앞의 `50`입니다. 현재 상한은 **50**으로, `50.x.x`는 규칙을 준수하지만 `51.x.x`는 상한을 초과합니다. 이 규칙은 [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다.
+- 파생 버전의 첫 번째 숫자 구간은 공식 MonetSU 저장소에서 공개한 상한을 초과해서는 안 됩니다. 예를 들어 `52.26.1228`의 메이저 버전은 첫 번째 점 앞의 `52`입니다. 현재 상한은 **52**으로, `52.x.x`는 규칙을 준수하지만 `53.x.x`는 상한을 초과합니다. 이 규칙은 [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다.
 
 이 저장소에 기여하거나 AI 도구를 사용하여 프로젝트를 병합, 수정 또는 패키징할 때는 [AGENTS.md](AGENTS.md)를 준수하세요. 소스 코드 라이선스 조건은 [LICENSE](LICENSE) 및 [API 라이선스](api/LICENSE)를 참고하세요.

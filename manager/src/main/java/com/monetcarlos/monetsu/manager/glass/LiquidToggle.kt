@@ -139,8 +139,8 @@ fun LiquidToggle(
         Box(
             Modifier
                 .graphicsLayer {
-                    val travel = 2.dp.toPx() + dragWidth * dampedDragAnimation.value
-                    translationX = if (isLtr) travel else -travel
+                    placeSwitchThumb(dampedDragAnimation.value, dampedDragAnimation.pressProgress,
+                        horizontalScale(), 64.dp.roundToPx(), isLtr)
                 }
                 .semantics {
                     role = Role.Switch

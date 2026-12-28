@@ -127,7 +127,9 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             if (line.startsWith('package ')) return line + '''
 import com.monetcarlos.monetsu.manager.glass.hdrSliderFill
 import com.monetcarlos.monetsu.manager.glass.switchDragPosition
-import com.monetcarlos.monetsu.manager.glass.switchFlex'''
+import com.monetcarlos.monetsu.manager.glass.switchFlex
+import com.monetcarlos.monetsu.manager.glass.switchStretch
+import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
             def code = line.trim()
             if (code == 'var didDrag by remember { mutableStateOf(false) }')
                 return line + '\n    var dragPosition by remember { mutableFloatStateOf(0f) }'
@@ -147,6 +149,12 @@ import com.monetcarlos.monetsu.manager.glass.switchFlex'''
                 if (code == 'updateValue(fraction)') trackingSwitch = false
                 return null
             }
+            if (code == 'val padding = 2.dp.toPx()') return '''                        placeSwitchThumb(
+                            animation.value, if (appearance.usesRefraction) animation.pressProgress else 0f,
+                            1f + switchStretch(animation.velocity), 63.dp.roundToPx(), ltr,
+                        )'''
+            if (code.startsWith('translationX = if (ltr) lerp(padding,') ||
+                code.startsWith('else lerp(-padding,')) return null
             if (code.contains('colorLerp(track, onColor, animation.value)'))
                 return line.replace('animation.value)', 'animation.value.coerceIn(0f, 1f))')
             if (code == 'val velocity = animation.velocity / 50f') return line.replace(code, 'switchFlex(animation.velocity)')
@@ -319,9 +327,11 @@ import com.monetcarlos.monetsu.manager.glass.switchFlex'''
     }
     filesMatching('**/GlassSurface.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.xavierSurface\nimport com.monetcarlos.monetsu.manager.glass.useXavierGlass\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerFinish\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.xavierSurface\nimport com.monetcarlos.monetsu.manager.glass.useGlassCompatibility\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerFinish\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
             if (line.trim() == 'val glassModifier = if (sharesToolbarSurface) {') return '''
-    val xavierButton = buttonSurface && useXavierGlass && !sharesToolbarSurface &&
+    // Use the same button finish on every normal-mode device. Keep shared toolbar
+    // contours and morphs in their owning renderer to avoid drawing a second rim.
+    val xavierButton = buttonSurface && !useGlassCompatibility && !sharesToolbarSurface &&
         !sharesContactSurface && !morphing && appearance.usesRefraction && lensRecording == null
     val glassModifier = if (xavierButton) {
         val diffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current

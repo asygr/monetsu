@@ -138,10 +138,39 @@ internal fun switchDragPosition(input: Float): Float {
 
 // Keep the lift and the velocity response independent. Both renderers share the
 // same deformation when the moving thumb changes from glass back to white.
+internal fun switchStretch(velocity: Float) = (kotlin.math.abs(velocity) * .012f).coerceAtMost(.14f)
+
 internal fun GraphicsLayerScope.switchFlex(velocity: Float) {
-    val stretch = (kotlin.math.abs(velocity) * .012f).coerceAtMost(.14f)
+    val stretch = switchStretch(velocity)
     scaleX = 1f + stretch
     scaleY = 1f - stretch * .68f
+}
+
+// A released spring can travel farther than the 2dp inset. Absorb that motion
+// by compressing the thumb against the inside edge, without clipping the raised lens.
+internal fun switchCompression(position: Float, lift: Float): Float {
+    val excess = kotlin.math.abs(position - position.coerceIn(0f, 1f))
+    return 1f - (excess * .65f).coerceAtMost(.12f) * (1f - lift.coerceIn(0f, 1f))
+}
+
+internal fun switchThumbOffset(
+    position: Float, travel: Float, width: Float, scale: Float, lift: Float,
+): Float {
+    val extension = ((scale - 1f) * width * .5f).coerceAtMost(travel * .5f)
+    val raw = travel * position
+    val inside = raw.coerceIn(extension, travel - extension)
+    return inside + (raw - inside) * lift.coerceIn(0f, 1f)
+}
+
+internal fun GraphicsLayerScope.placeSwitchThumb(
+    position: Float, lift: Float, innerScale: Float, trackWidth: Int, ltr: Boolean,
+) {
+    val inset = 2.dp.roundToPx().toFloat()
+    val travel = (trackWidth - size.width - 2f * inset).coerceAtLeast(0f)
+    val compression = switchCompression(position, lift)
+    val x = inset + switchThumbOffset(position, travel, size.width, compression * innerScale, lift)
+    scaleX = compression
+    translationX = if (ltr) x else -x
 }
 
 // Thumb centres stop half a thumb short of the ends, but the fill must reach

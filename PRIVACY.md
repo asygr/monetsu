@@ -1,6 +1,6 @@
 # MonetSU 隐私说明 · Privacy Notice
 
-更新日期：2026 年 12 月 28 日 · 适用范围：[MonetSU 官方 50.26.1228 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v50.26.1228) 的公开源码所描述的数据处理行为
+更新日期：2026 年 12 月 28 日 · 适用范围：[MonetSU 官方 52.26.1228 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1228) 的公开源码所描述的数据处理行为
 
 [English](#english) · [安全政策](SECURITY.md) · [安全使用建议](docs/security-recommendations.md) · [免责声明](DISCLAIMER.md)
 
@@ -57,7 +57,7 @@ MonetSU 提供经用户授权的接口。第三方应用、脚本、模块及自
 
 ## English
 
-Updated: December 28, 2026. Scope: the data-handling behavior described by the public source of the [official MonetSU 50.26.1228 release](https://github.com/monetcarlos2026/MonetSU/releases/tag/v50.26.1228).
+Updated: December 28, 2026. Scope: the data-handling behavior described by the public source of the [official MonetSU 52.26.1228 release](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1228).
 
 MonetSU is an open-source Android authorization manager maintained by MonetCarlos (package `com.monetcarlos.monetsu`). This notice describes information handled by the official release to provide app authorization, service startup, and on-device tools, along with available user controls. It does not cover the independent data practices of third-party apps, plugins, or unofficial modified builds.
 

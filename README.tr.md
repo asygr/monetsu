@@ -137,10 +137,10 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
-Örneğin, 50.26.1228 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
+Örneğin, 52.26.1228 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 
 ```sh
-git clone --depth 1 --branch v50.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v52.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Mevcut yapılandırmayı koruyarak projenizin Groovy `settings.gradle` dosyasına şunları ekleyin:
@@ -305,6 +305,6 @@ Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc49
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `50.26.1228` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `50`'dır. Mevcut sınır **50**'dır: `50.x.x` bu kurala uygundur, `51.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
+- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `52.26.1228` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `52`'dır. Mevcut sınır **52**'dır: `52.x.x` bu kurala uygundur, `53.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.

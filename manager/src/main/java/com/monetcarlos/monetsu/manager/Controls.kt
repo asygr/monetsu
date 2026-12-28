@@ -376,13 +376,13 @@ internal fun InputFrame(content: @Composable () -> Unit) {
     }
 }
 
-internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, DestructivePrimary, Dismiss }
+internal enum class ButtonTone { Glass, Secondary, Neutral, Primary, Destructive, DestructivePrimary }
 
 @Composable
 internal fun ButtonTone.labelColor() = when (this) {
     ButtonTone.Primary, ButtonTone.DestructivePrimary -> Color.White
     ButtonTone.Destructive -> if (useGlassCompatibility) Color.White else if (GlasmioTheme.colors.isDark) Color(0xFFFF7375) else Color(0xFFCA2028)
-    ButtonTone.Secondary, ButtonTone.Dismiss -> accent()
+    ButtonTone.Secondary -> accent()
     ButtonTone.Glass -> ink()
     ButtonTone.Neutral -> if (useGlassCompatibility) accent() else ink()
 }
@@ -392,7 +392,7 @@ internal fun ButtonTone.labelColor() = when (this) {
 internal fun actionFill(tone: ButtonTone): Color? = when (tone) {
     ButtonTone.Glass -> null
     ButtonTone.DestructivePrimary -> Color(0xFFD82330)
-    ButtonTone.Dismiss, ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
+    ButtonTone.Neutral, ButtonTone.Secondary, ButtonTone.Destructive -> groupAndActionFill()
     ButtonTone.Primary -> {
         val custom = AccentPreference.Interface.color
         if (custom == null) colorResource(R.color.primary_button)
@@ -440,7 +440,7 @@ internal fun ToolAction(text: String, click: () -> Unit) =
 
 @Composable
 internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
-    TextAction(text, Modifier.fillMaxWidth(), if (useXavierGlass) ButtonTone.Primary else ButtonTone.Dismiss, true, click)
+    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Primary, true, click)
 
 @Composable
 private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold: Boolean, click: () -> Unit) {
