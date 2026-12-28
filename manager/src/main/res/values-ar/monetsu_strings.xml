@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">مجمّدة</string>
     <string name="ms_freeze_selected">تجميد المحدد (%1$d)</string>
     <string name="ms_thaw_selected">استعادة المحدد (%1$d)</string>
+    <string name="ms_freeze_disclaimer">إخلاء مسؤولية تجميد تطبيقات النظام</string>
+    <string name="ms_freeze_risks">قد يؤدي تجميد التطبيقات التالية إلى تعطّل وظائف النظام أو فقدان البيانات أو تعذّر تشغيل الجهاز. قد تحتاج إلى حاسوب للاستعادة. انسخ بياناتك احتياطيًا أولًا. تنطبق موافقتك على تحمّل المخاطر على هذه العملية والتطبيقات التالية فقط</string>
+    <string name="ms_freeze_accept">أقبل المخاطر وأتابع</string>
     <string name="ms_freeze_confirm">تأكيد التجميد</string>
     <string name="ms_freeze_code">أدخل %1$s لتجميد التطبيقات المحددة</string>
     <string name="ms_freeze_code_input">رمز التأكيد</string>

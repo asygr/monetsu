@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">འཁྱགས་པ།</string>
     <string name="ms_freeze_selected">འཁྱགས་པ་འདེམས་སྒྲུག་བྱས། (%1$d)</string>
     <string name="ms_thaw_selected">འདེམས་སྒྲུག་བྱས་པའི་སླར་གསོ་ (%1$d)</string>
+    <string name="ms_freeze_disclaimer">མ་ལག་མཉེན་ཆས་འཁྱགས་གཏོང་གི་ཉེན་ཁ།</string>
+    <string name="ms_freeze_risks">གཤམ་གྱི་མཉེན་ཆས་འཁྱགས་གཏོང་བྱས་ན་མ་ལག་གི་བྱེད་ནུས་ཉམས་པ་དང་། གཞི་གྲངས་བོར་བའམ་སྒྲིག་ཆས་འགོ་འཛུགས་མི་ཐུབ་པ་འབྱུང་སྲིད། སླར་གསོར་གློག་ཀླད་དགོས་སྲིད། སྔོན་ལ་གྲབས་ཉར་བྱོས། ཉེན་ཁ་རང་གིས་འཁུར་བའི་མོས་མཐུན་འདི་ད་ཐེངས་གཤམ་གྱི་མཉེན་ཆས་ཁོ་ནར་འཇུག</string>
+    <string name="ms_freeze_accept">ཉེན་ཁ་ཁས་ལེན་བྱས་ནས་མུ་མཐུད།</string>
     <string name="ms_freeze_confirm">འཁྱགས་པ་གཏན་འཁེལ་བྱས།</string>
     <string name="ms_freeze_code">%1$s བླུགས་ནས་འདེམས་སྒྲུག་བྱས་པའི་མཉེན་ཆས་འཁྱགས་སུ་བཅུག་དགོས།</string>
     <string name="ms_freeze_code_input">གཏན་འཁེལ་ཨང་རྟགས།</string>

@@ -162,6 +162,8 @@ abstract class SubpageActivity : LocalizedActivity() {
         if (systemBack) setTheme(R.style.MonetSUSystemPage)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // ScrollViewport consumes IME insets. A second system pan clips the pinned toolbar.
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         if (systemBack) {
             // The manifest uses a translucent window for our slide. Let Android
             // own both surfaces and the default back callback in system mode.

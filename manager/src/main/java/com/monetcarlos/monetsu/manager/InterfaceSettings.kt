@@ -72,6 +72,8 @@ internal data class InterfaceSettings(
     }
 }
 
+// The active window owns a draw-time preview. Only the final value goes to preferences.
+internal val LocalGlassDiffusion = staticCompositionLocalOf { mutableFloatStateOf(.5f) }
 internal val LocalInterfaceSettings = compositionLocalOf { InterfaceSettings() }
 
 @Composable
@@ -94,14 +96,18 @@ internal fun rememberInterfaceSettings(): InterfaceSettings {
 @Composable
 internal fun GlassDiffusionSetting() {
     val glass = LocalGlassAppearance.current
-    var preview by remember(glass) { mutableFloatStateOf(glass.resolvedGlassDiffusion) }
+    val diffusion = LocalGlassDiffusion.current
+    var preview by diffusion
+    DisposableEffect(diffusion) {
+        onDispose { diffusion.floatValue = glass.resolvedGlassDiffusion }
+    }
     val title = stringResource(R.string.ms_liquid_glass)
     val labels = listOf(stringResource(R.string.ms_glass_clear), stringResource(R.string.ms_glass_default),
         stringResource(R.string.ms_glass_tinted))
     // Keep the slider node mounted as it crosses a detent. Publish the localized
     // tick description on the stable outer semantics node instead of swapping titles.
     val track = remember { GlasmioSliderTrackConfiguration(numberOfTicks = 3, allowsTickValuesOnly = false) }
-    val percentLabel by remember(glass) { derivedStateOf { "${(preview * 100).roundToInt()}%" } }
+    val percentLabel by remember(diffusion) { derivedStateOf { "${(preview * 100).roundToInt()}%" } }
     Column(Modifier.fillMaxWidth().graphicsLayer().padding(horizontal = ListRowInset, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             GlasmioListRowText(title, Modifier.weight(1f), maxLines = 2)
@@ -114,7 +120,7 @@ internal fun GlassDiffusionSetting() {
             minimumTrackTintColor = trackColor(),
             onValueChange = { preview = it },
             onValueChangeFinished = {
-                // Keep pointer updates local. Apply the new material once, on release.
+                // Live glass reads preview in its drawing pass. Persist only on release.
                 val percent = (preview * 100).roundToInt()
                 preview = percent / 100f
                 MonetSUSettings.getPreferences().edit().putInt(InterfaceSettings.DIFFUSION, percent).apply()
@@ -151,6 +157,12 @@ internal fun HdrBrightnessSetting(
         // Reserve room for the localized reset action (e.g. Uyghur) without
         // squeezing the title into a narrow column at larger font scales.
         val measurer = rememberTextMeasurer()
+        // A shrinking percent label must never reflow a long title under the finger.
+        val percentStyle = TextStyle(fontSize = 14.sp, lineHeight = 19.sp, fontFeatureSettings = "tnum")
+        val percentWidth = remember(measurer) {
+            // Include proportional fallback fonts that have a particularly narrow '1'.
+            listOf("100%", "88%", "99%").maxOf { measurer.measure(it, percentStyle, maxLines = 1).size.width }
+        }
         val resetWidth = remember(measurer, reset) {
             measurer.measure(reset, TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium)).size.width
         }
@@ -164,7 +176,13 @@ internal fun HdrBrightnessSetting(
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (!stacked) GlasmioListRowText(title, Modifier.weight(1f), maxLines = Int.MAX_VALUE, color = titleColor)
-                    Label(label, 14, muted(), modifier = if (stacked) Modifier.weight(1f) else Modifier)
+                    Box(
+                        modifier = if (stacked) Modifier.weight(1f)
+                            else Modifier.width(with(LocalDensity.current) { percentWidth.toDp() }),
+                        contentAlignment = if (stacked) Alignment.CenterStart else Alignment.CenterEnd,
+                    ) {
+                        BasicText(label, style = percentStyle.copy(color = muted()), maxLines = 1)
+                    }
                     MonetButton(
                         onClick = {
                             brightness.reset()

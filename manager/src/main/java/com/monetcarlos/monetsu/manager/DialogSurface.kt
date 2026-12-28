@@ -68,6 +68,8 @@ import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import io.github.neoruaa.glasmio.glass.trackBackdropPosition
 import io.github.neoruaa.glasmio.ui.GlasmioAlertSurface
 import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
+import com.monetcarlos.monetsu.manager.glass.useXavierGlass
+import com.monetcarlos.monetsu.manager.glass.xavierDialog
 
 internal const val DIALOG_DIM = .32f
 internal val LocalDialogFooter = staticCompositionLocalOf { false }
@@ -203,7 +205,11 @@ private fun PageDialogSurface(
 ) {
     val appearance = LocalGlassAppearance.current
     val colors = GlasmioTheme.colors
-    if (useGlassCompatibility) {
+    if (useXavierGlass) {
+        val scene = if (appearance.usesBackdrop) backdrop else null
+        Column(modifier.xavierDialog(scene, dialogShape, colors.isDark, paper(), false, LocalGlassDiffusion.current)
+            .padding(14.dp), content = content)
+    } else if (useGlassCompatibility) {
         val source = if (appearance.usesBackdrop) backdrop.classicBackdrop() else null
         Column(modifier.classicDialogGlass(source).padding(14.dp), content = content)
     } else if (appearance.usesBackdrop) {
@@ -304,7 +310,12 @@ internal fun GlassDialogPanel(
         }
         CompositionLocalProvider(LocalDialogContent provides true, LocalGlassHdr provides null) {
             LiftedControlHost {
-                if (useGlassCompatibility) {
+                if (useXavierGlass) {
+                    val scene = if (page != null && transparent) source else null
+                    Column(modifier.widthIn(max = dialogWidth).fillMaxWidth()
+                        .xavierDialog(scene, dialogShape, GlasmioTheme.colors.isDark, paper(), systemBlur, LocalGlassDiffusion.current)
+                        .padding(14.dp), content = content)
+                } else if (useGlassCompatibility) {
                     val classicSource = if (page != null && transparent) source.classicBackdrop() else null
                     Column(modifier.widthIn(max = dialogWidth).fillMaxWidth()
                         .classicDialogGlass(classicSource, systemBlur).padding(14.dp), content = content)
@@ -329,6 +340,9 @@ internal fun FixedDialogLayout(
     val overflowing by remember(scroll) { derivedStateOf { scroll.maxValue in 1 until Int.MAX_VALUE } }
     val before = spacing + 28.dp
     val after = spacing + 44.dp
+    // Include the side gutters in the recording as well as the scroll clip. The
+    // inverse padding keeps the layout and touch targets at their original x.
+    val gutter = padding.coerceAtLeast(14.dp)
     Column(Modifier.fillMaxWidth().padding((padding - 14.dp).coerceAtLeast(0.dp))) {
         Column(
             Modifier.fillMaxWidth().zIndex(1f).consumePanelTaps().padding(bottom = spacing),
@@ -341,13 +355,14 @@ internal fun FixedDialogLayout(
                 .layout { measurable, bounds ->
                     val start = before.roundToPx()
                     val extra = start + after.roundToPx()
-                    val body = measurable.measure(bounds.offset(vertical = extra))
-                    layout(body.width, body.height - extra) { body.place(0, -start) }
+                    val side = gutter.roundToPx()
+                    val body = measurable.measure(bounds.offset(horizontal = side * 2, vertical = extra))
+                    layout(body.width - side * 2, body.height - extra) { body.place(-side, -start) }
                 }
                 .clipToBounds()
                 .then(if (overflowing) Modifier.dialogScrollEdges(before, after) else Modifier)
                 .verticalScroll(scroll)
-                .padding(top = before, bottom = after),
+                .padding(start = gutter, top = before, end = gutter, bottom = after),
             verticalArrangement = Arrangement.spacedBy(spacing),
             content = content,
         )

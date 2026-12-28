@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">Замороженные</string>
     <string name="ms_freeze_selected">Заморозить выбранные (%1$d)</string>
     <string name="ms_thaw_selected">Восстановить выбранные (%1$d)</string>
+    <string name="ms_freeze_disclaimer">Риски заморозки системных приложений</string>
+    <string name="ms_freeze_risks">Заморозка может нарушить работу системы, привести к потере данных или помешать загрузке устройства. Для восстановления может понадобиться компьютер. Создайте резервную копию. Вы принимаете риски только для этой операции и перечисленных ниже приложений</string>
+    <string name="ms_freeze_accept">Принимаю риски и продолжаю</string>
     <string name="ms_freeze_confirm">Подтверждение заморозки</string>
     <string name="ms_freeze_code">Введите %1$s, чтобы заморозить выбранные приложения</string>
     <string name="ms_freeze_code_input">Код подтверждения</string>

@@ -42,7 +42,11 @@ internal object FreezeManager {
         })
 
     @Synchronized
-    fun change(context: Context, binder: IBinder, apps: List<FreezeApp>, freeze: Boolean): Int {
+    fun change(
+        context: Context, binder: IBinder, apps: List<FreezeApp>, freeze: Boolean,
+        approvedSystemApps: Set<String> = emptySet(),
+    ): Int {
+        if (freeze && apps.any { it.system && it.preferenceKey !in approvedSystemApps }) return 0
         val previous = context.createDeviceProtectedStorageContext()
             .getSharedPreferences("frozen_app_states", Context.MODE_PRIVATE)
         return apps.distinctBy { it.pkg }.count { app ->
@@ -59,6 +63,7 @@ internal object FreezeManager {
                     data.writeBoolean(freeze)
                     data.writeInt(app.enabledState)
                     data.writeInt(restore)
+                    data.writeBoolean(freeze && app.system && app.preferenceKey in approvedSystemApps)
                 }, Parcel::readBoolean)
             }.getOrDefault(false)
             if (changed && !freeze) previous.edit().remove(app.preferenceKey).apply()

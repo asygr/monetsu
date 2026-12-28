@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">फ़्रीज़ किए गए</string>
     <string name="ms_freeze_selected">चुने हुए फ़्रीज़ करें (%1$d)</string>
     <string name="ms_thaw_selected">चुने हुए बहाल करें (%1$d)</string>
+    <string name="ms_freeze_disclaimer">सिस्टम ऐप फ़्रीज़ करने का जोखिम</string>
+    <string name="ms_freeze_risks">इन ऐप को फ़्रीज़ करने से सिस्टम के फ़ंक्शन बंद हो सकते हैं, डेटा खो सकता है या डिवाइस चालू होना बंद हो सकता है। रिकवरी के लिए कंप्यूटर की ज़रूरत पड़ सकती है। पहले बैकअप लें। जोखिम स्वीकार करने की सहमति सिर्फ़ इस बार नीचे दिए गए ऐप पर लागू होगी</string>
+    <string name="ms_freeze_accept">जोखिम स्वीकार करके आगे बढ़ें</string>
     <string name="ms_freeze_confirm">फ़्रीज़ करने की पुष्टि करें</string>
     <string name="ms_freeze_code">चुने हुए ऐप्स फ़्रीज़ करने के लिए %1$s डालें</string>
     <string name="ms_freeze_code_input">पुष्टि कोड</string>

@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">توڭلىتىلغان</string>
     <string name="ms_freeze_selected">تاللانغانلارنى توڭلىتىش (%1$d)</string>
     <string name="ms_thaw_selected">تاللانغانلارنى ئەسلىگە كەلتۈرۈش (%1$d)</string>
+    <string name="ms_freeze_disclaimer">سىستېما ئەپلىرىنى توڭلىتىش خەۋپى</string>
+    <string name="ms_freeze_risks">تۆۋەندىكى ئەپلەرنى توڭلاتسىڭىز سىستېما ئىقتىدارى بۇزۇلۇشى، سانلىق مەلۇمات يوقىلىشى ياكى ئۈسكۈنە قوزغالمىغان بولۇشى مۇمكىن. ئەسلىگە كەلتۈرۈش ئۈچۈن كومپيۇتېر لازىم بولۇشى مۇمكىن. ئاۋۋال زاپاسلاڭ. خەۋپنى ئۈستىڭىزگە ئېلىشقا قوشۇلۇشىڭىز پەقەت بۇ قېتىم تۆۋەندىكى ئەپلەرگىلا كۈچكە ئىگە</string>
+    <string name="ms_freeze_accept">خەۋپنى قوبۇل قىلىپ داۋاملاشتۇرۇش</string>
     <string name="ms_freeze_confirm">توڭلىتىشنى جەزملەشتۈرۈش</string>
     <string name="ms_freeze_code">تاللانغان ئەپلەرنى توڭلىتىش ئۈچۈن %1$s نى كىرگۈزۈڭ</string>
     <string name="ms_freeze_code_input">جەزملەشتۈرۈش كودى</string>

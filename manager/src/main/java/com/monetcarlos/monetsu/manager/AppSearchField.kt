@@ -1,6 +1,8 @@
 package com.monetcarlos.monetsu.manager
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.ui.text.font.FontWeight
 import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -28,6 +30,27 @@ import androidx.compose.ui.text.input.TextFieldValue
 import io.github.neoruaa.glasmio.glass.GlasmioToolbarContactRow
 import io.github.neoruaa.glasmio.ui.GlasmioSearchBar
 
+/** Keep the editor out of the scrolling settings and list rows while the IME is visible. */
+@Composable
+internal fun SearchPageTitle(
+    title: String,
+    back: () -> Unit,
+    expanded: MutableState<Boolean>,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    @StringRes placeholder: Int = R.string.ms_search_apps,
+) {
+    BackHandler(enabled = expanded.value) {
+        expanded.value = false
+        onQueryChange("")
+    }
+    SearchHeader(query, onQueryChange, Modifier.padding(horizontal = 18.dp),
+        placeholder = placeholder, expandedState = expanded) {
+        PageBackButton(back)
+        Label(title, 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+    }
+}
+
 /** Replace the header in place so opening search never adds a second toolbar. */
 @Composable
 internal fun SearchHeader(
@@ -36,13 +59,14 @@ internal fun SearchHeader(
     modifier: Modifier = Modifier,
     @StringRes placeholder: Int = R.string.ms_search_apps,
     searchable: Boolean = true,
+    expandedState: MutableState<Boolean> = remember(searchable) { mutableStateOf(query.isNotEmpty()) },
     actions: (@Composable RowScope.() -> Unit)? = null,
     header: @Composable RowScope.() -> Unit,
 ) {
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     var editor by remember { mutableStateOf(TextFieldValue(query)) }
-    var expanded by remember(searchable) { mutableStateOf(query.isNotEmpty()) }
+    var expanded by expandedState
     val hint = stringResource(placeholder)
     val opening = searchable && expanded
     if (useGlassCompatibility) {

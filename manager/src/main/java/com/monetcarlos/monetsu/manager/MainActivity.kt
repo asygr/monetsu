@@ -471,6 +471,8 @@ class MainActivity : LocalizedActivity() {
     override fun onCreate(state:Bundle?) {
         super.onCreate(state)
         enableEdgeToEdge()
+        // ScrollViewport already consumes the animated IME insets.
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         tab = state?.getInt("tab") ?: 0
         val preferences = MonetSUSettings.getPreferences()
         hiddenDockTabs = preferences.getStringSet(HIDDEN_DOCK_TABS_KEY, null).orEmpty().toSet()
@@ -726,17 +728,20 @@ class MainActivity : LocalizedActivity() {
                 }
             ) { top, bottom ->
                 transition.TabPages(sliding) { page ->
+                    // Keep draft text and in-flight actions alive when the TCP card scrolls off screen.
+                    val tcpPanel = remember { lazy { TcpPanelState() } }
                     LazyColumn(
                         Modifier.fillMaxSize().nestedScroll(dockScroll.nestedScrollConnection), state = lists[page],
                         contentPadding = PaddingValues(start = 17.dp, top = top, end = 17.dp, bottom = bottom),
                         verticalArrangement = appListArrangement(
-                            page == DockTab.APPS.page && loadingClients && (service == null || clients.isEmpty()), 15.dp,
+                            page == DockTab.APPS.page && loadingClients && (service == null || clients.isEmpty()),
+                            if (page == DockTab.SETTINGS.page) 16.dp else 15.dp,
                         )
                     ) {
                         when (page) {
                             0 -> item { Home() }
                             1 -> apps()
-                            2 -> item { Preferences() }
+                            2 -> preferences(tcpPanel)
                             3 -> with(tools) {
                                 Modules(shellAvailable = shellAvailable, serviceRunning = service != null) {
                                     identity.run {
@@ -1693,24 +1698,41 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    @Composable private fun Preferences() {
-        var recovery by remember { mutableStateOf(ServiceRecovery.isEnabled()) }
-        var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
-        var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
+    private fun LazyListScope.preferences(tcpPanel: Lazy<TcpPanelState>) {
+        val query = settingsQuery.trim()
+        val terms = if (query.isEmpty()) emptyList() else query.split(Regex("\\s+"))
+        var hasResults = false
 
-        val currentCacheLabel = cacheSizeLabel()
-        val groups = mutableListOf<SettingsSearchGroup>()
+        // A group is one rounded card. Only compose and measure cards near the viewport.
         fun group(standalone: Boolean = false, build: MutableList<SettingsSearchEntry>.() -> Unit) {
-            groups += SettingsSearchGroup(mutableListOf<SettingsSearchEntry>().apply(build), standalone)
+            val entries = mutableListOf<SettingsSearchEntry>().apply(build)
+            if (entries.isEmpty()) return
+            hasResults = true
+            item(key = entries.first().id) {
+                if (standalone) {
+                    entries.forEach { it.content() }
+                } else {
+                    Block {
+                        entries.forEachIndexed { index, entry ->
+                            if (index > 0) Rule()
+                            key(entry.id) { entry.content() }
+                        }
+                    }
+                }
+            }
         }
         fun MutableList<SettingsSearchEntry>.setting(
             @StringRes vararg labels: Int,
-            extra: String = "",
+            extra: () -> String = { "" },
             content: @Composable () -> Unit,
         ) {
-            add(SettingsSearchEntry(labels.first(), labels.map { getString(it) } + extra, content))
+            // Avoid resolving the entire localized search index on a tab switch.
+            if (terms.isNotEmpty()) {
+                val text = labels.map { getString(it) } + extra()
+                if (!terms.all { term -> text.any { it.contains(term, ignoreCase = true) } }) return
+            }
+            add(SettingsSearchEntry(labels.first(), content))
         }
-        val terms = settingsQuery.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         group {
             setting(
                 R.string.ms_gestures, R.string.ms_gestures_hint, R.string.ms_shake_guide, R.string.ms_shake_guide_hint,
@@ -1728,12 +1750,12 @@ class MainActivity : LocalizedActivity() {
                 R.string.ms_track_color, R.string.ms_track_color_hint, R.string.ms_bold_text, R.string.ms_bold_text_hint,
                 R.string.ms_glass_compatibility, R.string.ms_glass_compatibility_hint,
                 R.string.ms_display_mode, R.string.ms_mode_normal, R.string.ms_mode_compatible,
-                extra = AccentPreference.entries.joinToString(" ") { it.hex.orEmpty() },
+                extra = { AccentPreference.entries.joinToString(" ") { it.hex.orEmpty() } },
             ) {
                 Line(stringResource(R.string.ms_appearance), stringResource(R.string.ms_settings_appearance_hint),
                     value = stringResource(appearance.label)) { openSheet(Sheet.APPEARANCE) }
             }
-            setting(R.string.ms_app_icon, R.string.ms_settings_app_icon_hint, extra = getString(iconStyle.label)) {
+            setting(R.string.ms_app_icon, R.string.ms_settings_app_icon_hint, extra = { getString(iconStyle.label) }) {
                 Line(stringResource(R.string.ms_app_icon), stringResource(R.string.ms_settings_app_icon_hint),
                     value = stringResource(iconStyle.label)) { openSheet(Sheet.APP_ICON) }
             }
@@ -1743,14 +1765,14 @@ class MainActivity : LocalizedActivity() {
                     openSheet(Sheet.DOCK_TABS)
                 }
             }
-            setting(R.string.ms_language, R.string.ms_settings_language_hint, extra = AppLanguage.current(this@MainActivity).displayName(getString(R.string.ms_follow_system))) {
+            setting(R.string.ms_language, R.string.ms_settings_language_hint, extra = { AppLanguage.current(this@MainActivity).displayName(getString(R.string.ms_follow_system)) }) {
                 val language = AppLanguage.current(this@MainActivity)
                 Line(stringResource(R.string.ms_language), stringResource(R.string.ms_settings_language_hint),
                     value = language.displayName(stringResource(R.string.ms_follow_system))) {
                     openSheet(Sheet.LANGUAGE)
                 }
             }
-            setting(R.string.ms_gender_personalization, R.string.ms_settings_gender_hint, extra = getString(serviceSubjectGender.label)) {
+            setting(R.string.ms_gender_personalization, R.string.ms_settings_gender_hint, extra = { getString(serviceSubjectGender.label) }) {
                 Line(stringResource(R.string.ms_gender_personalization), stringResource(R.string.ms_settings_gender_hint),
                     value = stringResource(serviceSubjectGender.label)) {
                     openSheet(Sheet.SERVICE_SUBJECT_GENDER)
@@ -1872,19 +1894,21 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
-            setting(R.string.ms_boot_modes, R.string.ms_settings_boot_hint, extra = getString(bootMode.label)) {
+            setting(R.string.ms_boot_modes, R.string.ms_settings_boot_hint, extra = { getString(bootMode.label) }) {
                 Line(stringResource(R.string.ms_boot_modes), stringResource(R.string.ms_settings_boot_hint),
                     value = stringResource(bootMode.label)) {
                     openSheet(Sheet.BOOT_MODE)
                 }
             }
             setting(R.string.ms_recovery, R.string.ms_recovery_hint) {
+                var recovery by remember { mutableStateOf(ServiceRecovery.isEnabled()) }
                 PreferenceSwitch(R.string.ms_recovery, R.string.ms_recovery_hint, recovery) { enabled ->
                     ServiceRecovery.setEnabled(enabled)
                     recovery = enabled
                 }
             }
             setting(R.string.ms_offline_start, R.string.ms_offline_hint) {
+                var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
                 PreferenceSwitch(R.string.ms_offline_start, R.string.ms_offline_hint, offline) { enabled ->
                     OfflineAccess.setEnabled(enabled)
                     offline = enabled
@@ -1941,8 +1965,8 @@ class MainActivity : LocalizedActivity() {
                 R.string.ms_tcp_close, R.string.ms_tcp_unselect, R.string.ms_tcp_discover,
                 R.string.ms_tcp_persist, R.string.ms_tcp_persist_hint, R.string.ms_tcp_persist_enable,
                 R.string.ms_tcp_persist_disable, R.string.ms_tcp_off,
-                extra = TcpDebugging.configuredPort().toString()) {
-                TcpDebuggingPanel()
+                extra = { TcpDebugging.configuredPort().toString() }) {
+                TcpDebuggingPanel(tcpPanel.value)
             }
         }
         group {
@@ -1997,6 +2021,7 @@ class MainActivity : LocalizedActivity() {
                 PreferenceFlag(MonetSUSettings.ROOT_DROP_TO_SHELL, false, R.string.ms_root_drop, R.string.ms_root_drop_hint)
             }
             setting(R.string.ms_process_guard, R.string.ms_process_guard_hint) {
+                var guard by remember { mutableStateOf(ServiceRecovery.isGuardEnabled()) }
                 PreferenceSwitch(R.string.ms_process_guard, R.string.ms_process_guard_hint, guard) { enabled ->
                     ServiceRecovery.setGuardEnabled(enabled)
                     guard = enabled
@@ -2011,7 +2036,7 @@ class MainActivity : LocalizedActivity() {
                     R.string.ms_hide_recents_hint, ::applyRecentsPreference)
                 }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                setting(R.string.ms_wireless_port, R.string.ms_wireless_port_hint, extra = configuredWirelessPort?.toString() ?: getString(R.string.ms_wireless_port_auto)) {
+                setting(R.string.ms_wireless_port, R.string.ms_wireless_port_hint, extra = { configuredWirelessPort?.toString() ?: getString(R.string.ms_wireless_port_auto) }) {
                     Line(
                         stringResource(R.string.ms_wireless_port),
                         stringResource(R.string.ms_wireless_port_hint),
@@ -2036,7 +2061,7 @@ class MainActivity : LocalizedActivity() {
                     startActivity(Intent(this@MainActivity, CrashLogActivity::class.java))
                 }
             }
-            setting(R.string.ms_clear_cache, R.string.ms_cache_clear_hint, extra = currentCacheLabel) {
+            setting(R.string.ms_clear_cache, R.string.ms_cache_clear_hint, extra = { cacheSizeLabel() }) {
                 Line(stringResource(R.string.ms_clear_cache), stringResource(R.string.ms_cache_clear_hint),
                     value = cacheSizeLabel()) { openSheet(Sheet.CLEAR_CACHE) }
             }
@@ -2047,11 +2072,11 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
-            setting(R.string.ms_update_title, R.string.ms_settings_updates_hint, extra = updateChannel.label) {
+            setting(R.string.ms_update_title, R.string.ms_settings_updates_hint, extra = { updateChannel.label }) {
                 Line(stringResource(R.string.ms_update_title), stringResource(R.string.ms_settings_updates_hint),
                     value = updateChannel.label) { openSheet(Sheet.UPDATES) }
             }
-            setting(R.string.ms_about, R.string.ms_settings_about_hint, extra = BuildConfig.VERSION_NAME) {
+            setting(R.string.ms_about, R.string.ms_settings_about_hint, extra = { BuildConfig.VERSION_NAME }) {
                 Line(stringResource(R.string.ms_about), stringResource(R.string.ms_settings_about_hint),
                     value = BuildConfig.VERSION_NAME) { openSheet(Sheet.ABOUT) }
             }
@@ -2062,52 +2087,22 @@ class MainActivity : LocalizedActivity() {
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            var hasResults = false
-            groups.forEach { group ->
-                val visible = group.entries.filter { entry ->
-                    terms.all { term -> entry.searchText.any { it.contains(term, ignoreCase = true) } }
-                }
-                if (visible.isNotEmpty()) {
-                    hasResults = true
-                    key(group.entries.first().id) {
-                        if (group.standalone) {
-                            visible.forEach { it.content() }
-                        } else {
-                            Block {
-                                visible.forEachIndexed { index, entry ->
-                                    if (index > 0) Rule()
-                                    key(entry.id) { entry.content() }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            if (!hasResults) {
-                Description(stringResource(R.string.ms_settings_search_empty),
-                    modifier = Modifier.padding(horizontal = ListRowInset, vertical = 16.dp))
-            }
+        if (!hasResults) item {
+            Description(stringResource(R.string.ms_settings_search_empty),
+                modifier = Modifier.padding(horizontal = ListRowInset, vertical = 16.dp))
         }
     }
 
     private data class SettingsSearchEntry(
         val id: Int,
-        val searchText: List<String>,
         val content: @Composable () -> Unit,
     )
 
-    private data class SettingsSearchGroup(
-        val entries: List<SettingsSearchEntry>,
-        val standalone: Boolean,
-    )
-
-    @Composable
     private fun cacheSizeLabel(): String {
         val usage = cacheUsage
         return when {
-            cacheClearing || usage == null -> stringResource(R.string.ms_cache_calculating)
-            !usage.complete -> stringResource(R.string.ms_cache_size_unavailable)
+            cacheClearing || usage == null -> getString(R.string.ms_cache_calculating)
+            !usage.complete -> getString(R.string.ms_cache_size_unavailable)
             else -> Formatter.formatShortFileSize(this, usage.bytes)
         }
     }
@@ -2217,18 +2212,21 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
+    private class TcpPanelState {
+        var portText by mutableStateOf(TcpDebugging.configuredPort().toString())
+        var random by mutableStateOf(TcpDebugging.random())
+        var recorded by mutableStateOf(TcpDebugging.recordedPort())
+        var selected by mutableStateOf(TcpDebugging.selectedPort())
+        var owned by mutableStateOf(TcpDebugging.owned())
+        var persisted by mutableStateOf(PersistentTcpDebugging.recordedPort())
+        var persistVerified by mutableStateOf(PersistentTcpDebugging.lastVerified())
+        var action by mutableStateOf(0)
+        var busy by mutableStateOf(false)
+        var result by mutableStateOf<Int?>(null)
+    }
+
     @Composable
-    private fun TcpDebuggingPanel() {
-        var portText by remember { mutableStateOf(TcpDebugging.configuredPort().toString()) }
-        var random by remember { mutableStateOf(TcpDebugging.random()) }
-        var recorded by remember { mutableStateOf(TcpDebugging.recordedPort()) }
-        var selected by remember { mutableStateOf(TcpDebugging.selectedPort()) }
-        var owned by remember { mutableStateOf(TcpDebugging.owned()) }
-        var persisted by remember { mutableStateOf(PersistentTcpDebugging.recordedPort()) }
-        var persistVerified by remember { mutableStateOf(PersistentTcpDebugging.lastVerified()) }
-        var action by remember { mutableStateOf(0) }
-        var busy by remember { mutableStateOf(false) }
-        var result by remember { mutableStateOf<Int?>(null) }
+    private fun TcpDebuggingPanel(state: TcpPanelState) = with(state) {
         fun refreshState() {
             recorded = TcpDebugging.recordedPort()
             selected = TcpDebugging.selectedPort()

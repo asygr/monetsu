@@ -32,7 +32,7 @@ final class AppFreeze {
 
     static void writeApps(Parcel reply, int userId) throws ReflectiveOperationException {
         IPackageManager pm = packageManager();
-        Set<String> homes = homePackages(pm);
+        HomePackages homes = homePackages(pm, userId);
         var readState = IPackageManager.class.getMethod("getApplicationEnabledSetting", String.class, int.class);
         ArrayList<PackageInfo> apps = new ArrayList<>();
         ArrayList<Integer> states = new ArrayList<>();
@@ -61,13 +61,18 @@ final class AppFreeze {
     }
 
     static synchronized boolean change(int userId, String name, int uid, long installedAt,
-                                       boolean freeze, int expectedState, int restoreState) {
+                                       boolean freeze, int expectedState, int restoreState,
+                                       boolean systemRiskAccepted) {
         if (name == null) return false;
         try {
             IPackageManager pm = packageManager();
             PackageInfo app = PackageManagerApis.getPackageInfoNoThrow(name, PackageManager.GET_SERVICES, userId);
             if (app == null || app.applicationInfo == null || app.applicationInfo.uid != uid ||
-                    app.firstInstallTime != installedAt || isProtected(app, homePackages(pm))) return false;
+                    app.firstInstallTime != installedAt || !name.equals(app.packageName)) return false;
+            // Re-read roles and flags here: a different launcher may have become
+            // the default while the manager was showing the warning.
+            if (isProtected(app, homePackages(pm, userId))) return false;
+            if (freeze && isSystem(app.applicationInfo) && !systemRiskAccepted) return false;
 
             var readState = IPackageManager.class.getMethod("getApplicationEnabledSetting", String.class, int.class);
             int state = (int) readState.invoke(pm, name, userId);
@@ -94,22 +99,39 @@ final class AppFreeze {
         return IPackageManager.Stub.asInterface(ServiceManager.getService("package"));
     }
 
-    private static Set<String> homePackages(IPackageManager pm) throws ReflectiveOperationException {
+    private static final class HomePackages {
+        final Set<String> candidates = new HashSet<>();
+        String defaultHome;
+    }
+
+    private static HomePackages homePackages(IPackageManager pm, int userId) throws ReflectiveOperationException {
         ArrayList<ResolveInfo> homes = new ArrayList<>();
         ComponentName current = (ComponentName) IPackageManager.class.getMethod("getHomeActivities", java.util.List.class)
                 .invoke(pm, homes);
-        Set<String> packages = new HashSet<>(PROTECTED);
-        if (current != null) packages.add(current.getPackageName());
+        HomePackages result = new HomePackages();
         for (ResolveInfo home : homes) {
-            if (home.activityInfo != null) packages.add(home.activityInfo.packageName);
+            if (home.activityInfo != null) result.candidates.add(home.activityInfo.packageName);
         }
-        return packages;
+        // getHomeActivities has no user parameter. Only trust a resolved
+        // default for the owner and when it is among the reported candidates.
+        if (current != null) {
+            String name = current.getPackageName();
+            if (userId == 0 && result.candidates.contains(name)) result.defaultHome = name;
+            result.candidates.add(name);
+        }
+        return result;
     }
 
-    private static boolean isProtected(PackageInfo app, Set<String> packages) {
+    private static boolean isSystem(ApplicationInfo info) {
+        return (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+    }
+
+    private static boolean isProtected(PackageInfo app, HomePackages homes) {
         ApplicationInfo info = app.applicationInfo;
-        if (packages.contains(app.packageName) || info.uid % 100_000 < Process.FIRST_APPLICATION_UID ||
+        if (PROTECTED.contains(app.packageName) || info.uid % 100_000 < Process.FIRST_APPLICATION_UID ||
                 (info.flags & ApplicationInfo.FLAG_PERSISTENT) != 0) return true;
+        if (homes.candidates.contains(app.packageName) &&
+                (homes.defaultHome == null || homes.defaultHome.equals(app.packageName) || !isSystem(info))) return true;
         if (app.services != null) {
             for (var service : app.services) {
                 if ("android.permission.BIND_INPUT_METHOD".equals(service.permission)) return true;

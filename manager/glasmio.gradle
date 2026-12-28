@@ -49,7 +49,23 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
             line.trim().startsWith('windowToken = properties.') ? null : line }
     }
     filesMatching('**/DampedDragAnimation.kt') {
-        filter { line -> line.startsWith('package ') ? '@file:OptIn(kotlin.time.ExperimentalTime::class)\n' + line : line }
+        filter { line ->
+            def code = line.trim()
+            if (line.startsWith('package ')) return '@file:OptIn(kotlin.time.ExperimentalTime::class)\n' + line
+            // Track the finger without overshoot. Once released, allow the thumb
+            // to pass its destination and settle without bouncing the logical state.
+            if (code == 'spring(1f, 1000f, visibilityThreshold)') return line + '''
+    private val switchSettle = spring(.56f, 540f, visibilityThreshold)
+    private val positionSpec get() = if (lensStyle == NativeControlLensStyle.SwitchThumb && !isDragging)
+        switchSettle else valueAnimationSpec'''
+            if (code == 'val velocity: Float get() = velocityAnimation.value')
+                return '    val velocity: Float get() = if (lensStyle == NativeControlLensStyle.SwitchThumb) valueAnimation.velocity else velocityAnimation.value'
+            if (code == 'private fun updateVelocity(request: Long) {')
+                return line + '\n        if (lensStyle == NativeControlLensStyle.SwitchThumb) return'
+            if (code == 'spring(.7f, 157.91367f, .001f)')
+                return '                if (it == NativeControlLensStyle.SwitchThumb) spring(.58f, 300f, .001f) else ' + code
+            line.replace('valueAnimation.animateTo(targetValue, valueAnimationSpec)', 'valueAnimation.animateTo(targetValue, positionSpec)')
+        }
     }
     // MonetSU supplies its own fixed header and scrollable body in the alert's content slot.
     filesMatching('**/IosAlerts.kt') {
@@ -106,8 +122,35 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     // Requests that need a confirmation must reflect the last confirmed value on release.
     filesMatching('**/GlassControls.kt') {
         def settlingSwitch = false
+        def trackingSwitch = false
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
+            if (line.startsWith('package ')) return line + '''
+import com.monetcarlos.monetsu.manager.glass.hdrSliderFill
+import com.monetcarlos.monetsu.manager.glass.switchDragPosition
+import com.monetcarlos.monetsu.manager.glass.switchFlex'''
+            def code = line.trim()
+            if (code == 'var didDrag by remember { mutableStateOf(false) }')
+                return line + '\n    var dragPosition by remember { mutableFloatStateOf(0f) }'
+            if (code == 'valueRange = 0f..1f,') return '            valueRange = -.16f..1.16f,'
+            if (code == 'onDragStarted = {},') return '''            onDragStarted = {
+                didDrag = false
+                dragPosition = value.coerceIn(0f, 1f)
+            },'''
+            if (code == 'val delta = dragAmount.x / travelPx') {
+                trackingSwitch = true
+                return line + '''
+                dragPosition = (dragPosition + if (ltr) delta else -delta).coerceIn(-1f, 2f)
+                fraction = dragPosition.fastCoerceIn(0f, 1f)
+                updateValue(switchDragPosition(dragPosition))'''
+            }
+            if (trackingSwitch) {
+                if (code == 'updateValue(fraction)') trackingSwitch = false
+                return null
+            }
+            if (code.contains('colorLerp(track, onColor, animation.value)'))
+                return line.replace('animation.value)', 'animation.value.coerceIn(0f, 1f))')
+            if (code == 'val velocity = animation.velocity / 50f') return line.replace(code, 'switchFlex(animation.velocity)')
+            if (code.startsWith('scaleX = 1f / (1f - (velocity') || code.startsWith('scaleY = 1f - (velocity')) return null
             if (line.trim().startsWith('.then(if (appearance.usesRefraction && isLifted) thumbGlassModifier'))
                 return '                    .hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f }\n' + line
             if (line.trim() == '.background(indicatorColor, Capsule()))')
@@ -161,6 +204,9 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                 return null
             }
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.hdrSliderFill'
+            if (code == 'else -> inset + travel * fraction')
+                return line.replace('inset + travel * fraction',
+                    'com.monetcarlos.monetsu.manager.glass.sliderFillPosition(fraction, inset, travel)')
             if (line == 'import androidx.compose.ui.Modifier') return line + '\nimport androidx.compose.ui.graphics.graphicsLayer'
             if (code.endsWith('.DampedDragAnimation') || code.endsWith('.mutableLongStateOf') ||
                 code.startsWith('var lensStretch') || code.startsWith('val drawnProgress = {') ||
@@ -208,13 +254,17 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                             }
 ''' + line
             if (code == '.then(thumbGlassModifier),')
-                return '                            .sliderOutlineShadow(appearance)\n                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
+                return '                            .sliderOutlineShadow(appearance) { animation.pressProgress }\n                            .then(if (enabled && thumbTint == Color.White) Modifier.hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f } else Modifier)\n' + line
             if (code == '.size(width = 37.dp, height = 24.dp)') return line + '''
                             .graphicsLayer {
                                 if (appearance.usesRefraction) {
                                     scaleX = animation.scaleX
                                     scaleY = animation.scaleY
                                     translationX = if (ltr) animation.flexOffsetPx else -animation.flexOffsetPx
+                                    val position = inset + travel * drawnProgress()
+                                    val center = if (ltr) position else width - position
+                                    val radius = inset * (1f + .55f * animation.pressProgress) * scaleX
+                                    translationX += lensEdgeCorrection(center + translationX, radius, width.toFloat(), 13.dp.toPx())
                                 }
                             }'''
             line.replace(' * (1f + .17f * lensStretch)', '').replace(' * (1f - .17f * lensStretch)', '')
@@ -269,7 +319,19 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
     }
     filesMatching('**/GlassSurface.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerFinish\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.xavierSurface\nimport com.monetcarlos.monetsu.manager.glass.useXavierGlass\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerFinish\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
+            if (line.trim() == 'val glassModifier = if (sharesToolbarSurface) {') return '''
+    val xavierButton = buttonSurface && useXavierGlass && !sharesToolbarSurface &&
+        !sharesContactSurface && !morphing && appearance.usesRefraction && lensRecording == null
+    val glassModifier = if (xavierButton) {
+        val diffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current
+        remember(diffusion, surfaceBackdrop, shapeProvider, materialDark, dragScaleLayerBlock, navigationSurfaceColor,
+            sampleBackdrop, surfaceColor, emphasis, pressProgressState) {
+            Modifier.xavierSurface(surfaceBackdrop, shapeProvider, materialDark, dragScaleLayerBlock, diffusion,
+                navigationSurfaceColor ?: surfaceColor.takeUnless { sampleBackdrop },
+                prominent = emphasis == GlassEmphasis.Prominent) { pressProgressState.value }
+        }
+    } else if (sharesToolbarSurface) {'''
             if (line.trim() == 'fun GlassSurface(') return line + '''
     buttonSurface: Boolean = false,
     contactBounds: ((androidx.compose.ui.geometry.Size) -> Rect)? = null,'''
@@ -302,15 +364,15 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                     Color.Black.copy(alpha = .024f) else Color.Transparent,'''
             if (line.trim() == 'modifier = surfaceModifier')
                 return line + '''
-                .then(if (buttonSurface && !headerButton && !sharesContactSurface && !sharesToolbarSurface &&
+                .then(if (!xavierButton && buttonSurface && !headerButton && !sharesContactSurface && !sharesToolbarSurface &&
                     emphasis == GlassEmphasis.Regular && navigationSurfaceColor == null)
                     Modifier.toolbarGlassEdge() else Modifier)
-                .then(if (buttonSurface && navigationSurfaceColor != null && !sharesContactSurface && !sharesToolbarSurface)
+                .then(if (!xavierButton && buttonSurface && navigationSurfaceColor != null && !sharesContactSurface && !sharesToolbarSurface)
                     Modifier.actionRim(emphasis == GlassEmphasis.Prominent, materialDark) else Modifier)
                 .then(when {
                     !buttonSurface || !enabled || sharesContactSurface -> Modifier
                     headerButton -> Modifier.headerFinish(shapeProvider, materialDark)
-                    else -> Modifier.monetGlassHighlight(HdrSurface.Button)
+                    else -> Modifier.monetGlassHighlight(HdrSurface.Button, shapeProvider)
                 })
                 .then(if (buttonSurface && enabled && onClick != null)
                     Modifier.buttonTouchLight(interactiveHighlight, materialDark, headerButton) else Modifier)'''
@@ -343,58 +405,158 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
      'PressHighlightRenderer', 'HighlightModifier'].each { renderer ->
         filesMatching("**/${renderer}.kt") {
             filter { line ->
-                if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.useGlassCompatibility'
+                if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.useStableOptics'
+                // The draw sites below already check the current mode. Defer these
+                // renderers until the first normal draw so switching back after
+                // a compatibility launch cannot leave the blender permanently null.
+                if (line.trim().startsWith('private val highlightBlender = if (Build.VERSION.SDK_INT >= 36)') ||
+                    line.trim().startsWith('private val blender = if (Build.VERSION.SDK_INT >= 36)'))
+                    return line.replace(' = if (', ' by lazy(LazyThreadSafetyMode.NONE) { if (') + ' }'
                 // These checks size the backing texture, not the blend pass.
                 if (line.contains('val opticalInput =') || line.contains('val finalInputSize =')) return line
-                line.replace('Build.VERSION.SDK_INT >= 36', '(Build.VERSION.SDK_INT >= 36 && !useGlassCompatibility)')
-                    .replace('Build.VERSION.SDK_INT < 36', '(Build.VERSION.SDK_INT < 36 || useGlassCompatibility)')
+                line.replace('Build.VERSION.SDK_INT >= 36', '(Build.VERSION.SDK_INT >= 36 && !useStableOptics)')
+                    .replace('Build.VERSION.SDK_INT < 36', '(Build.VERSION.SDK_INT < 36 || useStableOptics)')
             }
         }
     }
-    // Bypass the multi-plane control shader in compatibility mode. The track
+    // Use single-source optics without switching the UI on affected GPUs. The track
     // and label layers are recorded before their lenses, with no page feedback.
     ['GlassControls', 'GlasmioSlider', 'GlasmioTabBar'].each { control ->
         filesMatching("**/${control}.kt") {
             filter { line ->
                 def code = line.trim()
                 if (line.startsWith('package ')) return line + '''
-import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
+import com.monetcarlos.monetsu.manager.glass.useStableOptics
 import com.monetcarlos.monetsu.manager.glass.compatControlThumb
+import com.monetcarlos.monetsu.manager.glass.useXavierGlass
+import com.monetcarlos.monetsu.manager.glass.xavierThumb
+import com.monetcarlos.monetsu.manager.glass.xavier.ControlMaterial
+import com.monetcarlos.monetsu.manager.glass.lensEdgeCorrection
 import com.monetcarlos.monetsu.manager.glass.sliderOutlineShadow
 import com.monetcarlos.monetsu.manager.glass.drawLensBase
 import io.github.neoruaa.glasmio.glass.render.effects.lens as sampledLens'''
+                // Keep the coloured rail rounded under a transparent lifted thumb.
+                if (control == 'GlasmioSlider' && code.startsWith('clipRect(left = minOf(neutralX, valueX)')) return '''
+                        if (useXavierGlass && appearance.usesRefraction && !isThumbless) {
+                            val width = abs(valueX - neutralX)
+                            if (width > 0f) drawRoundRect(tint, Offset(minOf(neutralX, valueX), top),
+                                Size(width, trackHeight), rounding)
+                        } else clipRect(left = minOf(neutralX, valueX), right = maxOf(neutralX, valueX)) {'''
+                // Dropping the page capture also invalidates the cached optical modifier.
+                if (code.startsWith('val thumbBackdrop = rememberCombinedBackdrop('))
+                    return line.replace('= rememberCombinedBackdrop(', '= if (useStableOptics) trackBackdrop else rememberCombinedBackdrop(')
                 if (code.startsWith('val thumbGlassModifier = remember(')) {
                     def color = control == 'GlasmioSlider' ? 'thumbTint' : 'Color.White'
-                    return line + "\n            if (useGlassCompatibility && appearance.usesRefraction) return@remember " +
+                    def base = control == 'GlassControls' ? 'Modifier.graphicsLayer { switchFlex(animation.velocity) }' : 'Modifier'
+                    return line.replace('remember(thumbBackdrop,', 'remember(useStableOptics, useXavierGlass, thumbBackdrop,') +
+                        "\n            if (useXavierGlass && appearance.usesRefraction) return@remember " +
+                        "${base}.xavierThumb(trackBackdrop, colors.isDark, ${color}, ControlMaterial.${control == 'GlassControls' ? 'Switch' : 'Slider'}) { animation.pressProgress }" +
+                        "\n            if (useStableOptics && appearance.usesRefraction) return@remember " +
                         "Modifier.compatControlThumb(trackBackdrop, colors.isDark, ${color}) { animation.pressProgress }"
                 }
+                // Lift the real rail beneath the single interactive label row. Don't
+                // also record the hidden label row or place a second lens over it.
+                if (control == 'GlassControls') {
+                    if (code == 'val useGlass = appearance.usesRefraction && isLifted') return '''
+        val liftedSegment = useXavierGlass && appearance.usesRefraction && isLifted
+        val useGlass = !liftedSegment && appearance.usesRefraction && isLifted'''
+                    if (code.startsWith('.then(if (useGlass) Modifier.layerBackdrop(trackBackdrop,'))
+                        return line.replace('if (useGlass)', 'if (useGlass || liftedSegment)')
+                    if (code.startsWith('translationX = if (isLtr) motion.flexOffsetPx') &&
+                        line.startsWith('            translationX')) return line + '''
+            if (liftedSegment) {
+                val center = motion.centerPx + tabWidthPx / 2f
+                val physical = if (isLtr) center else contentWidthPx - center
+                val radius = (size.width / 2f + 12.dp.toPx() * motion.pressProgress) * scaleX
+                translationX += lensEdgeCorrection(physical + translationX, radius, contentWidthPx, 12.dp.toPx())
+            }'''
+                    if (code == 'if (selectedIndex >= 0 && showRestingIndicator) {') return '''
+        if (selectedIndex >= 0 && liftedSegment) {
+            Box(Modifier.align(AbsoluteAlignment.TopLeft).then(indicatorPosition).then(indicatorFlex)
+                .nativeControlLensGeometry(NativeControlLensStyle.SegmentedIndicator, { motion.pressProgress })
+                .then(if (isLight) Modifier.hdrSliderFill { motion.pressProgress } else Modifier)
+                .xavierThumb(trackBackdrop, !isLight, indicatorColor, ControlMaterial.Segment) { motion.pressProgress })
+        } else if (selectedIndex >= 0 && showRestingIndicator) {'''
+                }
                 if (code == 'backdrop = indicatorBackdrop,') return '''
-                            backdrop = if (useGlassCompatibility) tabsBackdrop else indicatorBackdrop,
-                            onDrawBehind = if (useGlassCompatibility) ({ drawLensBase(!isLight) }) else null,'''
+                            backdrop = if (useStableOptics) tabsBackdrop else indicatorBackdrop,
+                            onDrawBehind = if (useStableOptics) ({ drawLensBase(!isLight) }) else null,'''
                 if (code == 'backdrop = if (appearance.usesRefraction) indicatorBackdrop else emptyBackdrop(),') return '''
                         backdrop = when {
                             !appearance.usesRefraction -> emptyBackdrop()
-                            useGlassCompatibility -> labelsBackdrop
+                            useStableOptics -> labelsBackdrop
                             else -> indicatorBackdrop
                         },
-                        onDrawBehind = if (useGlassCompatibility && appearance.usesRefraction) ({ drawLensBase(colors.isDark) }) else null,'''
+                        onDrawBehind = if (useStableOptics && appearance.usesRefraction) ({ drawLensBase(colors.isDark) }) else null,'''
                 if (code == 'nativeControlLens(' && control == 'GlassControls' && line.startsWith('                                ')) return '''
-                                if (useGlassCompatibility) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
+                                if (useStableOptics) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
                                 else nativeControlLens('''
                 if (code == 'if (appearance.usesRefraction) nativeControlLens(') return '''
-                            if (useGlassCompatibility && appearance.usesRefraction) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
+                            if (useStableOptics && appearance.usesRefraction) sampledLens(size.height * .48f, size.height * .19f, depthEffect = true)
                             else if (appearance.usesRefraction) nativeControlLens('''
                 line.replace('rememberControlLensSource(backdrop, active = appearance.usesRefraction',
-                             'rememberControlLensSource(backdrop, active = !useGlassCompatibility && appearance.usesRefraction')
-                    .replace('val lensOverlay = rememberSheetControlLensOverlay()', 'val lensOverlay = if (useGlassCompatibility) null else rememberSheetControlLensOverlay()')
-                    .replace('val lensOverlay = if (appearance.usesRefraction)', 'val lensOverlay = if (!useGlassCompatibility && appearance.usesRefraction)')
-                    .replace('if (selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())', 'if (!useGlassCompatibility && selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())')
+                             'rememberControlLensSource(backdrop, active = !useStableOptics && appearance.usesRefraction')
+                    .replace('val lensOverlay = rememberSheetControlLensOverlay()', 'val lensOverlay = if (useStableOptics) null else rememberSheetControlLensOverlay()')
+                    .replace('val lensOverlay = if (appearance.usesRefraction)', 'val lensOverlay = if (!useStableOptics && appearance.usesRefraction)')
+                    .replace('if (selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())', 'if (!useStableOptics && selectedIndex >= 0 && appearance.usesRefraction && isRuntimeShaderSupported())')
             }
         }
     }
     filesMatching('**/GlassBottomBar.kt') {
         filter { line ->
-            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight'
+            if (line.startsWith('package ')) return line + '''
+import com.monetcarlos.monetsu.manager.glass.monetGlassHighlight
+import io.github.neoruaa.glasmio.glass.render.backdrops.conditionalLayerBackdrop
+import com.monetcarlos.monetsu.manager.glass.xavierDockIndicator
+import com.monetcarlos.monetsu.manager.glass.lensEdgeCorrection
+import com.monetcarlos.monetsu.manager.glass.xavierSurface
+import com.monetcarlos.monetsu.manager.glass.useXavierGlass'''
+            def code = line.trim()
+            if (code == 'indicatorPanelScale,') return line + '\n            selectionPressProgressState,'
+            if (code.startsWith('translationX += compactInsetPx * compactProgress.value')) return '''
+                val lift = selectionPressProgressState.value
+                if (progress == 0f && lift > 0f) {
+                    // Account for panel puff, elastic drift and the 16dp lens expansion.
+                    val base = if (isLtr) 0f else fullWidthPx - indicatorWidth
+                    val drift = if (isLtr) selectionMotion.flexOffsetPx else -selectionMotion.flexOffsetPx
+                    val center = base + translationX + indicatorWidth / 2f + drift
+                    val radius = (indicatorWidth / 2f + 8.dp.toPx() * lift) *
+                        indicatorPanelScale.value * selectionMotion.scaleX
+                    val side = (fullWidthPx * .03f - 2.dp.toPx()).coerceAtLeast(0f)
+                    translationX += lensEdgeCorrection(center, radius, fullWidthPx, side)
+                }
+''' + line
+            if (code == 'val sourceBackdrop = rememberCombinedBackdrop(')
+                return '''    val dockDiffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current
+    val stableDock = useXavierGlass && appearance.usesRefraction
+    val sourceBackdrop = rememberCombinedBackdrop('''
+            if (code == 'val navigationGlassModifier = if (sharesContactSurface) Modifier.graphicsLayer(pressLayerBlock)')
+                return line + '''
+        else if (stableDock) remember(dockDiffusion, backdrop, isLight, pressLayerBlock, pressProgressState) {
+            Modifier.xavierSurface(backdrop, { Capsule() }, !isLight, pressLayerBlock, dockDiffusion, dock = true) {
+                pressProgressState.value
+            }
+        }'''
+            if (code == 'val indicatorBackdropModifier = if (hasSelection && !indicatorSettled) {')
+                return '''        val recordLabels by remember(stableDock, selectionPressProgressState) {
+            derivedStateOf { !stableDock || selectionPressProgressState.value > 0f }
+        }
+        val indicatorBackdropModifier = if (stableDock && hasSelection && !indicatorSettled) {
+            val liftedBar = sourceBackdrop.takeIf { recordLabels }
+            remember(liftedBar, tabsBackdrop, surfaceHeight, isLight, indicatorBackdropLayerBlock, selectionPressProgressState) {
+                Modifier.xavierDockIndicator(liftedBar, tabsBackdrop, surfaceHeight, !isLight, indicatorBackdropLayerBlock) {
+                    selectionPressProgressState.value
+                }
+            }
+        } else if (hasSelection && !indicatorSettled) {'''
+            if (code.startsWith('if (hasSelection && !indicatorSettled && appearance.usesRefraction)'))
+                return '''        if (recordLabels && hasSelection && !indicatorSettled && appearance.usesRefraction) {'''
+            if (code.contains('Modifier.layerBackdrop(ownBarBackdrop'))
+                return line.replace('Modifier.layerBackdrop(ownBarBackdrop, reuseContent = true)',
+                    'if (stableDock) Modifier.conditionalLayerBackdrop(ownBarBackdrop, recordLabels, reuseContent = true) else Modifier.layerBackdrop(ownBarBackdrop, reuseContent = true)')
+            if (code.startsWith('if (hasSelection && appearance.usesRefraction && isRuntimeShaderSupported())'))
+                return line.replace('if (', 'if (!stableDock && ')
+            if (code == 'active = morphing && !sharesContactSurface,') return line.replace('active = ', 'active = !stableDock && ')
             line.replace('.then(navigationGlassModifier)', '.then(navigationGlassModifier).monetGlassHighlight()')
                 .replace('.then(indicatorBackdropModifier),', '.then(indicatorBackdropModifier).monetGlassHighlight { selectionPressProgressState.value },')
         }

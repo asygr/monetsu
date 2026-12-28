@@ -6,7 +6,6 @@
  */
 package com.monetcarlos.monetsu.manager.glass
 
-import android.os.Build
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animateFloatAsState
@@ -50,13 +49,9 @@ import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
-import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.effects.vibrancy
-import com.kyant.backdrop.shadow.InnerShadow
-import com.kyant.backdrop.shadow.Shadow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -78,12 +73,10 @@ fun LiquidBottomTabs(
     val darkGlass = isSystemInDarkTheme()
     val hdr = LocalGlassHdr.current
     val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
-    val dockSurfaceBackdrop = rememberLayerBackdrop()
+    // Only the accent glyphs enter the moving lens. Never re-record the dock
+    // or its rim while they sample the page. This also avoids texture feedback.
     val tabsBackdrop = rememberLayerBackdrop()
-    val dockRimBackdrop = rememberLayerBackdrop()
-    // Sample the finished dock, its optical rim, and accent artwork separately.
-    // The moving lens itself must not be part of the source.
-    val refractedTabs = rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, dockRimBackdrop, tabsBackdrop)
+    val restingTint = if (darkGlass) Color(0xFFB9BBC5) else Color(0xFF838590)
 
     BoxWithConstraints(
         modifier,
@@ -215,7 +208,6 @@ fun LiquidBottomTabs(
         ) {
             Box(
                 Modifier
-                    .then(if (showingLens && showSelection) Modifier.layerBackdrop(dockSurfaceBackdrop) else Modifier)
                     .graphicsLayer {
                         translationX = panelOffset
                     }
@@ -223,22 +215,21 @@ fun LiquidBottomTabs(
                         backdrop = backdrop,
                         shape = { GlassCapsule },
                         effects = {
-                            vibrancy()
-                            blur(8f.dp.toPx())
-                            regularGlass(darkGlass, dockPressProgress())
+                            blur(8.dp.toPx())
+                            val depth = size.minDimension * .18f
+                            lens(depth, size.minDimension * lerp(.26f, .39f, dockPressProgress()))
                         },
                         layerBlock = {
                             val scale = lerp(1f, 1f + 16f.dp.toPx() / size.width.coerceAtLeast(1f), dockPressProgress())
                             scaleX = scale
                             scaleY = scale
                         },
-                        highlight = { regularGlassHighlight },
+                        highlight = null,
                         shadow = { glassShadow },
-                        onDrawSurface = {
-                            if (Build.VERSION.SDK_INT < 33) drawCapsuleSurface(regularGlassFallback(darkGlass))
-                        }
+                        onDrawBehind = { drawLensBase(darkGlass) },
+                        onDrawSurface = { drawCapsuleSurface(regularGlassFallback(darkGlass)) },
+                        onDrawFront = { drawGlassEdge(GlassCapsule) }
                     )
-                    .regularGlassRim(darkGlass)
                     .monetGlassHighlight()
                     .then(if (darkGlass) interactiveHighlight.modifier else interactiveHighlight.lightModifier)
                     .height(LiquidBottomTabsHeight)
@@ -250,9 +241,8 @@ fun LiquidBottomTabs(
                 Box(Modifier.then(selectionPosition).drawBehind {
                     val strength = 1f - lensBlend()
                     if (strength > 0f) {
-                        val tint = if (darkGlass) Color.White else Color.Black
-                        val opacity = if (darkGlass || hdr?.highlightsEnabled == true) .10f else .074f
-                        drawCapsuleSurface(tint.copy(alpha = opacity * strength))
+                        val opacity = if (darkGlass || hdr?.highlightsEnabled == true) .20f else .15f
+                        drawCapsuleSurface(restingTint.copy(alpha = opacity * strength))
                     }
                 })
             }
@@ -264,32 +254,6 @@ fun LiquidBottomTabs(
             }
 
             if (showingLens && showSelection) {
-                // The optical shader samples the unscaled 56dp lens.
-                // Map the 64dp dock rim into its source texture as the lens lifts.
-                Box(
-                    Modifier.alpha(0f)
-                        .layerBackdrop(dockRimBackdrop)
-                        .graphicsLayer {
-                            scaleY = lerp(1f, 54f / 64f, dockPressProgress())
-                        }
-                        .regularGlassRim(darkGlass)
-                        .drawBehind {
-                            val edge = androidx.compose.ui.graphics.drawscope.Stroke(width = .65.dp.toPx())
-                            val inset = edge.width / 2f
-                            drawRoundRect(
-                                color = if (darkGlass) Color.White.copy(alpha = .26f)
-                                    else Color.Black.copy(alpha = .15f),
-                                topLeft = Offset(inset, inset),
-                                size = androidx.compose.ui.geometry.Size(size.width - 2 * inset, size.height - 2 * inset),
-                                cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2f - inset),
-                                style = edge
-                            )
-                        }
-                        .height(LiquidBottomTabsHeight)
-                        .fillMaxWidth()
-                )
-                // Only accent glyphs belong to this layer; an extra opaque dock here
-                // would obscure the sampled surface and its gray refracted rim.
                 CompositionLocalProvider(LocalLiquidBottomTabScale provides { lerp(1f, 1.2f, dockPressProgress()) }) {
                     Row(
                         Modifier.semantics { hideFromAccessibility() }
@@ -300,23 +264,18 @@ fun LiquidBottomTabs(
                     ) { content(readSelectionPosition, true) { 1f } }
                 }
                 Box(Modifier.then(selectionPosition).graphicsLayer { alpha = lensBlend() }.drawBackdrop(
-                    backdrop = refractedTabs,
+                    backdrop = tabsBackdrop,
                     shape = { GlassCapsule },
                     effects = {
                         val progress = dockPressProgress()
-                        lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, chromaticAberration = true)
+                        lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, depthEffect = true)
                     },
-                    highlight = { regularGlassHighlight },
-                    shadow = { Shadow(alpha = dockPressProgress()) },
-                    innerShadow = {
-                        val progress = dockPressProgress()
-                        InnerShadow(radius = 8.dp * progress, alpha = progress)
-                    },
+                    highlight = null,
+                    shadow = null,
                     layerBlock = scaleSelection,
-                    onDrawSurface = {
-                        drawCapsuleSurface(Color.Black.copy(alpha = .03f * dockPressProgress()))
-                    }
-                ).regularGlassRim(darkGlass)
+                    onDrawBehind = { drawLensBase(darkGlass) },
+                    onDrawFront = { drawGlassEdge(GlassCapsule) }
+                )
                     .monetGlassHighlight() { minOf(dampedDragAnimation.pressProgress, dragGlint.value) })
             }
         }

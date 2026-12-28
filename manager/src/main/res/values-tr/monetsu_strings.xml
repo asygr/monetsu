@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">Dondurulmuş</string>
     <string name="ms_freeze_selected">Seçilenleri dondur (%1$d)</string>
     <string name="ms_thaw_selected">Seçilenleri geri yükle (%1$d)</string>
+    <string name="ms_freeze_disclaimer">Sistem uygulamalarını dondurma riskleri</string>
+    <string name="ms_freeze_risks">Bu uygulamaları dondurmak sistem işlevlerini bozabilir, veri kaybına neden olabilir veya cihazın açılmasını engelleyebilir. Kurtarma için bilgisayar gerekebilir. Önce yedek alın. Riskleri yalnızca bu işlem ve aşağıdaki uygulamalar için üstlenirsiniz</string>
+    <string name="ms_freeze_accept">Riskleri kabul et ve devam et</string>
     <string name="ms_freeze_confirm">Dondurmayı onayla</string>
     <string name="ms_freeze_code">Seçilen uygulamaları dondurmak için %1$s kodunu girin</string>
     <string name="ms_freeze_code_input">Onay kodu</string>

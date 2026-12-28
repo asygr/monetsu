@@ -75,7 +75,11 @@ internal fun MonetTheme(content: @Composable () -> Unit) {
             createFontFamilyResolver(context.createConfigurationContext(config))
         }
     } else LocalFontFamilyResolver.current
-    CompositionLocalProvider(LocalInterfaceSettings provides settings, LocalFontFamilyResolver provides resolver) {
+    val diffusion = remember(settings.glass.resolvedGlassDiffusion) {
+        mutableFloatStateOf(settings.glass.resolvedGlassDiffusion)
+    }
+    CompositionLocalProvider(LocalInterfaceSettings provides settings, LocalFontFamilyResolver provides resolver,
+        LocalGlassDiffusion provides diffusion) {
         GlasmioTheme(isDark = dark, colorScheme = scheme, appearance = settings.glass) {
             // Scrolling controls must never sample the layer that contains themselves.
             GlasmioBackdropProvider(rememberCanvasBackdrop(canvasColor()), content)
@@ -436,7 +440,7 @@ internal fun ToolAction(text: String, click: () -> Unit) =
 
 @Composable
 internal fun DismissAction(text: String = stringResource(R.string.ms_close), click: () -> Unit) =
-    TextAction(text, Modifier.fillMaxWidth(), ButtonTone.Dismiss, true, click)
+    TextAction(text, Modifier.fillMaxWidth(), if (useXavierGlass) ButtonTone.Primary else ButtonTone.Dismiss, true, click)
 
 @Composable
 private fun TextAction(text: String, modifier: Modifier, tone: ButtonTone, bold: Boolean, click: () -> Unit) {

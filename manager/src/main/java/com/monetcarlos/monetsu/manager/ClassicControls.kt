@@ -46,15 +46,16 @@ internal fun Scene.classicBackdrop(): Backdrop {
     val source = this
     val background = canvasColor()
     if (!LocalGlassAppearance.current.usesBackdrop) return rememberCanvasBackdrop { drawRect(background) }
-    return remember(source) {
-        object : Backdrop {
-            override val isCoordinatesDependent = source.isCoordinatesDependent
-            override fun DrawScope.drawBackdrop(
-                density: Density, coordinates: LayoutCoordinates?, layerBlock: (GraphicsLayerScope.() -> Unit)?,
-            ) {
-                with(source) { drawBackdrop(density, coordinates, layerBlock) }
-            }
-        }
+    return remember(source) { source.asKyantSource() }
+}
+
+// Adapt an existing recording without rendering a second scene.
+internal fun Scene.asKyantSource(): Backdrop = object : Backdrop {
+    override val isCoordinatesDependent = this@asKyantSource.isCoordinatesDependent
+    override fun DrawScope.drawBackdrop(
+        density: Density, coordinates: LayoutCoordinates?, layerBlock: (GraphicsLayerScope.() -> Unit)?,
+    ) {
+        with(this@asKyantSource) { drawBackdrop(density, coordinates, layerBlock) }
     }
 }
 
@@ -262,7 +263,6 @@ internal fun ClassicLine(
 @Composable
 internal fun ClassicSwitch(value: Boolean, title: String, optimistic: Boolean = true, toggle: (Boolean) -> Unit) {
     val base = paper()
-    val back = rememberCanvasBackdrop { drawRect(base) }
     val current = rememberUpdatedState(value)
     val act = rememberUpdatedState(toggle)
     val view = LocalView.current
@@ -272,7 +272,7 @@ internal fun ClassicSwitch(value: Boolean, title: String, optimistic: Boolean = 
             act.value(v)
         }
     } }
-    LiquidToggle({ current.value }, change, back, Modifier.swipeBackExcluded().semantics {
+    LiquidToggle({ current.value }, change, base, Modifier.swipeBackExcluded().semantics {
         contentDescription = title
         role = Role.Switch
         toggleableState = androidx.compose.ui.state.ToggleableState(value)

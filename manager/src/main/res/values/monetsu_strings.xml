@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">Frozen</string>
     <string name="ms_freeze_selected">Freeze selected (%1$d)</string>
     <string name="ms_thaw_selected">Restore selected (%1$d)</string>
+    <string name="ms_freeze_disclaimer">System app freeze disclaimer</string>
+    <string name="ms_freeze_risks">Freezing these apps can break system features, cause data loss or prevent startup. Recovery may require a computer. Back up important data first. Continue only if you accept these risks for the apps listed below, this time only</string>
+    <string name="ms_freeze_accept">I accept the risks and want to continue</string>
     <string name="ms_freeze_confirm">Confirm freezing</string>
     <string name="ms_freeze_code">Enter %1$s to freeze the selected apps</string>
     <string name="ms_freeze_code_input">Confirmation code</string>

@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">凍結済み</string>
     <string name="ms_freeze_selected">選択したアプリを凍結（%1$d 件）</string>
     <string name="ms_thaw_selected">選択したアプリを復元（%1$d 件）</string>
+    <string name="ms_freeze_disclaimer">システムアプリ凍結の免責事項</string>
+    <string name="ms_freeze_risks">以下のアプリを凍結すると、一部の機能が使えなくなったり、データが失われたり、端末が起動しなくなったりすることがあります。復旧にパソコンが必要な場合があります。事前にバックアップし、自己責任で続行してください。同意は今回の対象アプリにのみ適用されます</string>
+    <string name="ms_freeze_accept">リスクに同意して続行</string>
     <string name="ms_freeze_confirm">凍結の確認</string>
     <string name="ms_freeze_code">選択したアプリを凍結するには %1$s を入力してください</string>
     <string name="ms_freeze_code_input">確認コード</string>

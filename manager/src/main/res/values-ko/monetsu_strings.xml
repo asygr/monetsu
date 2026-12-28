@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">동결됨</string>
     <string name="ms_freeze_selected">선택 항목 동결 (%1$d개)</string>
     <string name="ms_thaw_selected">선택 항목 복원 (%1$d개)</string>
+    <string name="ms_freeze_disclaimer">시스템 앱 동결 면책 안내</string>
+    <string name="ms_freeze_risks">아래 앱을 동결하면 시스템 기능이 중단되거나 데이터가 사라지거나 기기가 부팅되지 않을 수 있습니다. 복구에 컴퓨터가 필요할 수 있습니다. 먼저 백업하고 위험을 감수할 경우에만 계속하세요. 이번 동의는 아래 앱에만 적용됩니다</string>
+    <string name="ms_freeze_accept">위험을 이해하고 계속</string>
     <string name="ms_freeze_confirm">동결 확인</string>
     <string name="ms_freeze_code">선택한 앱을 동결하려면 %1$s를 입력하세요</string>
     <string name="ms_freeze_code_input">확인 코드</string>

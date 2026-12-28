@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">Dibekukan</string>
     <string name="ms_freeze_selected">Bekukan pilihan (%1$d)</string>
     <string name="ms_thaw_selected">Pulihkan pilihan (%1$d)</string>
+    <string name="ms_freeze_disclaimer">Risiko pembekuan aplikasi sistem</string>
+    <string name="ms_freeze_risks">Membekukan aplikasi berikut dapat mengganggu fungsi sistem, menghilangkan data, atau membuat perangkat gagal menyala. Pemulihan mungkin memerlukan komputer. Cadangkan data dahulu. Persetujuan menanggung risiko hanya berlaku sekali untuk aplikasi berikut</string>
+    <string name="ms_freeze_accept">Saya menerima risiko dan ingin lanjut</string>
     <string name="ms_freeze_confirm">Konfirmasi pembekuan</string>
     <string name="ms_freeze_code">Masukkan %1$s untuk membekukan aplikasi yang dipilih</string>
     <string name="ms_freeze_code_input">Kode konfirmasi</string>

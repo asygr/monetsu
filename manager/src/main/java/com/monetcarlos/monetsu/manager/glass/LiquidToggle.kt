@@ -34,16 +34,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberBackdrop
-import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
-import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.highlight.Highlight
-import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.abs
@@ -54,7 +49,7 @@ private const val EDGE_TRAVEL = .22f
 fun LiquidToggle(
     selected: () -> Boolean,
     onSelect: (Boolean) -> Unit,
-    backdrop: Backdrop,
+    background: Color,
     modifier: Modifier = Modifier,
     optimistic: Boolean = true,
 ) {
@@ -152,55 +147,29 @@ fun LiquidToggle(
                 }
                 .hdrSliderFill { dampedDragAnimation.pressProgress }
                 .drawBackdrop(
-                    backdrop = rememberCombinedBackdrop(
-                        backdrop,
-                        rememberBackdrop(trackBackdrop) { drawBackdrop ->
-                            val progress = dampedDragAnimation.pressProgress
-                            val scaleX = lerp(2f / 3f, 0.75f, progress)
-                            val scaleY = lerp(0f, 0.75f, progress)
-                            scale(scaleX, scaleY) {
-                                drawBackdrop()
-                            }
+                    // Track only. Keep an opaque base outside the sampled layer
+                    // so a missing recording cannot expose black during lift.
+                    backdrop = rememberBackdrop(trackBackdrop) { drawTrack ->
+                        val lift = dampedDragAnimation.pressProgress.coerceIn(0f, 1f)
+                        if (lift > 0f) scale(lerp(2f / 3f, .75f, lift), .75f * lift) {
+                            drawTrack()
                         }
-                    ),
+                    },
                     shape = { GlassCapsule },
                     effects = {
-                        val progress = dampedDragAnimation.pressProgress
-                        blur(8f.dp.toPx() * (1f - progress))
-                        lens(
-                            5f.dp.toPx() * progress,
-                            10f.dp.toPx() * progress,
-                            chromaticAberration = true
-                        )
+                        val lift = dampedDragAnimation.pressProgress.coerceIn(0f, 1f)
+                        lens(5.dp.toPx() * lift, 10.dp.toPx() * lift, depthEffect = true)
                     },
-                    highlight = {
-                        val progress = dampedDragAnimation.pressProgress
-                        Highlight.Ambient.copy(
-                            width = Highlight.Ambient.width / 1.5f,
-                            blurRadius = Highlight.Ambient.blurRadius / 1.5f,
-                            alpha = progress
-                        )
-                    },
-                    shadow = {
-                        Shadow(
-                            radius = 4f.dp,
-                            color = Color.Black.copy(alpha = 0.05f)
-                        )
-                    },
-                    innerShadow = {
-                        val progress = dampedDragAnimation.pressProgress
-                        InnerShadow(
-                            radius = 4f.dp * progress,
-                            alpha = progress
-                        )
-                    },
+                    highlight = null,
+                    shadow = { Shadow(radius = 4.dp, color = Color.Black.copy(alpha = .08f)) },
+                    onDrawBehind = { drawCapsuleSurface(background) },
                     layerBlock = {
                         scaleX = horizontalScale()
                         scaleY = dampedDragAnimation.verticalScale(50f).coerceAtMost(1.65f)
                     },
                     onDrawSurface = {
                         val progress = dampedDragAnimation.pressProgress
-                        drawCapsuleSurface(Color.White.copy(alpha = 1f - progress))
+                        drawCapsuleSurface(Color.White.copy(alpha = 1f - .91f * progress.coerceIn(0f, 1f)))
                     },
                     onDrawFront = {
                         drawGlassEdge(GlassCapsule, .5f + .45f * dampedDragAnimation.pressProgress)

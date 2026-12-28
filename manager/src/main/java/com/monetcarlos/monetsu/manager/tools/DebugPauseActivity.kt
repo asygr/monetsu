@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -50,64 +51,72 @@ class DebugPauseActivity : SubpageActivity() {
                 apps.filter { it.label.contains(term, true) || it.info.packageName.contains(term, true) }
                     .sortedByDescending { it.info.packageName in selected }
             }
-            ScrollViewport(header = { PageTitleBar(title, ::returnToParent) }) { top, bottom ->
+            val searching = rememberSaveable { mutableStateOf(query.isNotEmpty()) }
+            val pageList = rememberLazyListState()
+            val searchList = rememberLazyListState()
+            ScrollViewport(header = {
+                SearchPageTitle(title, ::returnToParent, searching, query, {
+                    query = it
+                    searchList.requestScrollToItem(0)
+                })
+            }) { top, bottom ->
                 LazyColumn(
                     Modifier.fillMaxSize(),
+                    state = if (searching.value) searchList else pageList,
                     contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = top, bottom = bottom),
                     verticalArrangement = appListArrangement(loading),
                 ) {
-                    item {
-                        Description(stringResource(R.string.ms_debug_pause_warning))
-                    }
-                    item {
-                        Block {
-                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Label(stringResource(R.string.ms_debug_pause_permissions), 18, weight = FontWeight.SemiBold)
-                                Description(stringResource(if (usageAllowed) R.string.ms_debug_pause_usage_granted
-                                    else R.string.ms_debug_pause_usage_required))
-                                if (!usageAllowed) Action(stringResource(R.string.ms_debug_pause_usage_settings), Modifier.fillMaxWidth()) {
-                                    openSettings(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-                                }
-                                Description(stringResource(if (secureAllowed) R.string.ms_debug_pause_secure_granted
-                                    else R.string.ms_debug_pause_secure_required))
-                                if (!secureAllowed) Action(stringResource(R.string.ms_debug_pause_copy_permission), Modifier.fillMaxWidth()) {
-                                    val clipboard = getSystemService(ClipboardManager::class.java)
-                                    clipboard.setPrimaryClip(ClipData.newPlainText("ADB",
-                                        "adb shell pm grant ${packageName} android.permission.WRITE_SECURE_SETTINGS"))
-                                    Toast.makeText(this@DebugPauseActivity, R.string.ms_command_copied, Toast.LENGTH_SHORT).show()
-                                }
-                                if (!notificationAllowed) {
-                                    Description(stringResource(R.string.ms_debug_pause_notification_required))
-                                    Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
-                                        openSettings(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+                    if (!searching.value) {
+                        item {
+                            Description(stringResource(R.string.ms_debug_pause_warning))
+                        }
+                        item {
+                            Block {
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Label(stringResource(R.string.ms_debug_pause_permissions), 18, weight = FontWeight.SemiBold)
+                                    Description(stringResource(if (usageAllowed) R.string.ms_debug_pause_usage_granted
+                                        else R.string.ms_debug_pause_usage_required))
+                                    if (!usageAllowed) Action(stringResource(R.string.ms_debug_pause_usage_settings), Modifier.fillMaxWidth()) {
+                                        openSettings(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
                                     }
-                                }
-                                if (pendingRestore && !monitoring) {
-                                    Description(stringResource(R.string.ms_debug_pause_restore_pending))
-                                    Action(stringResource(R.string.ms_debug_pause_restore), Modifier.fillMaxWidth(), primary = true) {
-                                        DebugPauseService.restorePending(this@DebugPauseActivity)
-                                        refreshPermissions()
+                                    Description(stringResource(if (secureAllowed) R.string.ms_debug_pause_secure_granted
+                                        else R.string.ms_debug_pause_secure_required))
+                                    if (!secureAllowed) Action(stringResource(R.string.ms_debug_pause_copy_permission), Modifier.fillMaxWidth()) {
+                                        val clipboard = getSystemService(ClipboardManager::class.java)
+                                        clipboard.setPrimaryClip(ClipData.newPlainText("ADB",
+                                            "adb shell pm grant ${packageName} android.permission.WRITE_SECURE_SETTINGS"))
+                                        Toast.makeText(this@DebugPauseActivity, R.string.ms_command_copied, Toast.LENGTH_SHORT).show()
                                     }
-                                }
-                                if (active) Label(stringResource(R.string.ms_debug_pause_monitoring), 15, accent())
-                                if (!active && usageAllowed && secureAllowed && notificationAllowed && selected.isNotEmpty()) {
-                                    Action(stringResource(R.string.ms_debug_pause_start), Modifier.fillMaxWidth(), primary = true) {
-                                        if (!DebugPauseService.start(this@DebugPauseActivity, developer))
-                                            Toast.makeText(this@DebugPauseActivity, R.string.ms_start_failed, Toast.LENGTH_SHORT).show()
+                                    if (!notificationAllowed) {
+                                        Description(stringResource(R.string.ms_debug_pause_notification_required))
+                                        Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
+                                            openSettings(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+                                        }
                                     }
-                                }
-                                if (monitoring) Action(stringResource(R.string.ms_debug_pause_stop), Modifier.fillMaxWidth(), danger = true) {
-                                    DebugPauseService.stop(this@DebugPauseActivity)
+                                    if (pendingRestore && !monitoring) {
+                                        Description(stringResource(R.string.ms_debug_pause_restore_pending))
+                                        Action(stringResource(R.string.ms_debug_pause_restore), Modifier.fillMaxWidth(), primary = true) {
+                                            DebugPauseService.restorePending(this@DebugPauseActivity)
+                                            refreshPermissions()
+                                        }
+                                    }
+                                    if (active) Label(stringResource(R.string.ms_debug_pause_monitoring), 15, accent())
+                                    if (!active && usageAllowed && secureAllowed && notificationAllowed && selected.isNotEmpty()) {
+                                        Action(stringResource(R.string.ms_debug_pause_start), Modifier.fillMaxWidth(), primary = true) {
+                                            if (!DebugPauseService.start(this@DebugPauseActivity, developer))
+                                                Toast.makeText(this@DebugPauseActivity, R.string.ms_start_failed, Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                    if (monitoring) Action(stringResource(R.string.ms_debug_pause_stop), Modifier.fillMaxWidth(), danger = true) {
+                                        DebugPauseService.stop(this@DebugPauseActivity)
+                                    }
                                 }
                             }
                         }
                     }
                     item {
-                        SearchHeader(query, { query = it }) {
-                            Label(stringResource(R.string.ms_debug_pause_selected, selected.size), 18,
-                                modifier = Modifier.weight(1f))
-                        }
+                        Label(stringResource(R.string.ms_debug_pause_selected, selected.size), 18)
                         if (active) Description(stringResource(R.string.ms_debug_pause_stop_to_edit))
                         if (!loading && visible.isEmpty()) Description(stringResource(R.string.ms_search_empty))
                     }

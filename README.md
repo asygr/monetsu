@@ -137,10 +137,10 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 MonetSU 客户端 API 源码位于 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四个所需 Android Library 模块。目前本仓库未提供经验证的公开 Maven 依赖坐标，建议使用指定发行标签的源码作为依赖，方便复现构建并保留 [API 许可](api/LICENSE) 和 [NOTICE](NOTICE) 的署名信息
 
-以下以 48.26.1228 为例，在你自己的 Android 项目根目录中执行：
+以下以 50.26.1228 为例，在你自己的 Android 项目根目录中执行：
 
 ```sh
-git clone --depth 1 --branch v48.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v50.26.1228 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 在项目的 Groovy `settings.gradle` 中加入以下内容（保留现有设置）：
@@ -303,6 +303,6 @@ MonetSU 由 MonetCarlos 维护，源码发布于 [MonetSU 官方 GitHub 仓库](
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库
-- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `48.26.1228` 为例，比较的是第一个点前的主版本号 `48`。当前上限为 **48**，`48.x.x` 符合本项规则，`49.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
+- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `50.26.1228` 为例，比较的是第一个点前的主版本号 `50`。当前上限为 **50**，`50.x.x` 符合本项规则，`51.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)

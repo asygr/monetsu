@@ -112,14 +112,15 @@ class FreezeAppsActivity : SubpageActivity() {
                 (app.name.contains(filter, ignoreCase = true) || app.pkg.contains(filter, ignoreCase = true))
         }
         val targets = visible.filter { it.selectable && it.pkg in selected }
-        fun change(targets: List<FreezeApp>, freeze: Boolean) {
-            if (liveBinder == null || working || targets.isEmpty()) return
+        fun change(targets: List<FreezeApp>, freeze: Boolean, approved: Set<String> = emptySet()) {
+            if (liveBinder == null || binder != liveBinder || working || targets.isEmpty()) return
+            if (freeze && pending !== targets) return
             pending = null
             working = true
             lifecycleScope.launch {
                 try {
                     val changed = withContext(Dispatchers.IO) {
-                        FreezeManager.change(this@FreezeAppsActivity, liveBinder, targets, freeze)
+                        FreezeManager.change(this@FreezeAppsActivity, liveBinder, targets, freeze, approved)
                     }
                     Toast.makeText(this@FreezeAppsActivity,
                         getString(R.string.ms_freeze_result, changed, targets.size - changed), Toast.LENGTH_LONG).show()
@@ -231,8 +232,8 @@ class FreezeAppsActivity : SubpageActivity() {
             }
         }
         pending?.let { targetsToFreeze ->
-            FreezeConfirmation(targetsToFreeze, onDismiss = { pending = null }) {
-                identity.run { change(targetsToFreeze, true) }
+            FreezeConfirmation(targetsToFreeze, onDismiss = { pending = null }) { approved ->
+                identity.run { change(targetsToFreeze, true, approved) }
             }
         }
     }
@@ -269,7 +270,11 @@ private fun FreezeCodeInput(value: String, onValueChange: (String) -> Unit) {
 }
 
 @Composable
-private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onConfirm: (Set<String>) -> Unit) {
+    val systemKeys = remember(apps) { apps.filter { it.system }.mapTo(mutableSetOf()) { it.preferenceKey } }
+    // Scoped to this exact selection. Never persist or reuse the acknowledgement.
+    var approved by remember(apps) { mutableStateOf(emptySet<String>()) }
+    val showWarning = systemKeys.isNotEmpty() && approved != systemKeys
     val code = remember(apps) { Random.nextInt(1_000, 10_000).toString() }
     var input by remember(code) { mutableStateOf("") }
     AnimatedGlassDialog(onDismissRequest = onDismiss) { entrance, closeDialog ->
@@ -277,22 +282,38 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
             FixedDialogLayout(
                 padding = 18.dp, spacing = 12.dp,
                 header = {
-                    Label(stringResource(R.string.ms_freeze_confirm), 20, weight = FontWeight.SemiBold)
+                    Label(stringResource(if (showWarning) R.string.ms_freeze_disclaimer else R.string.ms_freeze_confirm),
+                        20, weight = FontWeight.SemiBold)
                 },
                 footer = {
-                    if (input == code) {
-                        Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true,
-                            click = onConfirm)
+                    if (showWarning) {
+                        Action(stringResource(R.string.ms_freeze_accept), Modifier.fillMaxWidth(), primary = true) {
+                            approved = systemKeys
+                        }
+                    } else if (input == code) {
+                        Action(stringResource(R.string.ms_freeze_selected, apps.size), Modifier.fillMaxWidth(), danger = true) {
+                            onConfirm(approved)
+                        }
                     }
                     DismissAction(click = closeDialog)
                 },
             ) {
-                Column(Modifier.heightIn(max = 112.dp).verticalScroll(rememberScrollState())) {
-                    apps.forEach { Label(it.name, 14, muted()) }
+                if (showWarning) Description(stringResource(R.string.ms_freeze_risks))
+                key(showWarning) {
+                    Column(Modifier.heightIn(max = 140.dp).verticalScroll(rememberScrollState())) {
+                        apps.forEach { app ->
+                            if (!showWarning || app.system) {
+                                Label(app.name, 15, weight = FontWeight.Medium)
+                                Label(app.pkg, 13, muted())
+                            }
+                        }
+                    }
                 }
-                Label(stringResource(R.string.ms_freeze_code, code), 15)
-                FreezeCodeInput(input) {
-                    input = it.mapNotNull(Char::digitToIntOrNull).take(4).joinToString("")
+                if (!showWarning) {
+                    Label(stringResource(R.string.ms_freeze_code, code), 15)
+                    FreezeCodeInput(input) {
+                        input = it.mapNotNull(Char::digitToIntOrNull).take(4).joinToString("")
+                    }
                 }
             }
         }

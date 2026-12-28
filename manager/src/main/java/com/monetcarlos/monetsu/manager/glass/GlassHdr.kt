@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
@@ -246,7 +248,14 @@ internal fun Modifier.monetGlassHighlight(
         if (!hdr.highlightsEnabled || size.minDimension <= 6.dp.toPx()) return@drawWithCache onDrawBehind {}
         // The joined toolbar owns one highlight, including the neck between two controls.
         val shape = contour?.invoke() ?: com.kyant.shapes.Capsule()
-        val clip = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+        // Leave the anti-aliased rim to the button material. The brightest
+        // texels of the gain map otherwise spill over both curved shoulders.
+        val inset = if (surface == HdrSurface.Button) .65.dp.toPx() else 0f
+        val face = Size(size.width - 2f * inset, size.height - 2f * inset)
+        val clip = Path().apply {
+            addOutline(shape.createOutline(face, layoutDirection, this@drawWithCache))
+            if (inset > 0f) translate(Offset(inset, inset))
+        }
         // Contact surfaces include extra space for dragging. Anchor both light
         // profiles to the moving outline, otherwise the brightest pixels miss it.
         val bounds = if (surface == HdrSurface.Header) {

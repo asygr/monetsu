@@ -311,6 +311,9 @@
     <string name="ms_freeze_frozen">已冻结</string>
     <string name="ms_freeze_selected">冻结所选（%1$d）</string>
     <string name="ms_thaw_selected">恢复所选（%1$d）</string>
+    <string name="ms_freeze_disclaimer">冻结系统应用免责声明</string>
+    <string name="ms_freeze_risks">冻结以下应用可能导致系统功能失效、数据丢失或设备无法正常启动，恢复时可能需要电脑。请先备份重要数据，确认了解用途并愿意自行承担风险后再继续。本次同意仅对下列应用有效</string>
+    <string name="ms_freeze_accept">我已了解并同意，继续</string>
     <string name="ms_freeze_confirm">确认冻结</string>
     <string name="ms_freeze_code">输入 %1$s 确认冻结所选应用</string>
     <string name="ms_freeze_code_input">确认码</string>

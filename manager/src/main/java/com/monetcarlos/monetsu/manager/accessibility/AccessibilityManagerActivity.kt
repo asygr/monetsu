@@ -13,6 +13,8 @@ import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import android.widget.Toast
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,116 +71,131 @@ class AccessibilityManagerActivity : SubpageActivity() {
                         service.component.flattenToString().contains(term, ignoreCase = true)
                 }.sortedByDescending { it.component.flattenToString() in locked }
             }
-            Page(stringResource(R.string.ms_accessibility_manager), ::returnToParent) {
-                OptionNote(stringResource(R.string.ms_access_watch_hint))
-                Block {
-                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Column(Modifier.weight(1f)) {
-                                Label(stringResource(R.string.ms_access_watch), 18, weight = FontWeight.SemiBold)
-                                Description(stringResource(when {
-                                    !AccessibilityWatchService.running.value -> R.string.ms_access_watch_inactive
-                                    locked.isEmpty() -> R.string.ms_access_watch_waiting
-                                    else -> R.string.ms_access_watch_active
-                                }))
-                            }
-                            Switch(keepalive, stringResource(R.string.ms_access_watch), optimistic = false) { value ->
-                                val change = {
-                                    AccessibilityWatch.setEnabled(value)
-                                    keepalive = value
-                                    AccessibilityWatch.syncFromForeground(this@AccessibilityManagerActivity)
-                                    refresh()
+            val searching = rememberSaveable { mutableStateOf(query.isNotEmpty()) }
+            val pageScroll = rememberScrollState()
+            val searchScroll = rememberScrollState()
+            LaunchedEffect(query, searching.value) {
+                if (searching.value) searchScroll.scrollTo(0)
+            }
+            ScrollViewport(header = {
+                SearchPageTitle(stringResource(R.string.ms_accessibility_manager), ::returnToParent,
+                    searching, query, { query = it }, R.string.ms_accessibility_search)
+            }) { top, bottom ->
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(if (searching.value) searchScroll else pageScroll)
+                        .padding(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    if (!searching.value) {
+                        OptionNote(stringResource(R.string.ms_access_watch_hint))
+                        Block {
+                            Column(Modifier.padding(horizontal = ListRowInset, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column(Modifier.weight(1f)) {
+                                        Label(stringResource(R.string.ms_access_watch), 18, weight = FontWeight.SemiBold)
+                                        Description(stringResource(when {
+                                            !AccessibilityWatchService.running.value -> R.string.ms_access_watch_inactive
+                                            locked.isEmpty() -> R.string.ms_access_watch_waiting
+                                            else -> R.string.ms_access_watch_active
+                                        }))
+                                    }
+                                    Switch(keepalive, stringResource(R.string.ms_access_watch), optimistic = false) { value ->
+                                        val change = {
+                                            AccessibilityWatch.setEnabled(value)
+                                            keepalive = value
+                                            AccessibilityWatch.syncFromForeground(this@AccessibilityManagerActivity)
+                                            refresh()
+                                        }
+                                        if (value) identity.run(action = change) else change()
+                                    }
                                 }
-                                if (value) identity.run(action = change) else change()
+                                Rule()
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Column(Modifier.weight(1f)) {
+                                        Label(stringResource(R.string.ms_access_watch_boot), 17, weight = FontWeight.Medium)
+                                        Description(stringResource(R.string.ms_access_watch_boot_hint))
+                                    }
+                                    Switch(boot, stringResource(R.string.ms_access_watch_boot), optimistic = false) { value ->
+                                        val change = {
+                                            AccessibilityWatch.setOnBoot(value)
+                                            boot = value
+                                        }
+                                        if (value) identity.run(action = change) else change()
+                                    }
+                                }
+                                val missing = services.count { it.component.flattenToString() in locked && !it.reportedActive }
+                                Description(stringResource(R.string.ms_access_watch_counts, locked.size, missing))
+                                if (!notificationAllowed) {
+                                    Description(stringResource(R.string.ms_access_watch_notice_required))
+                                    Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
+                                        runCatching { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
+                                    }
+                                }
                             }
                         }
-                        Rule()
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Column(Modifier.weight(1f)) {
-                                Label(stringResource(R.string.ms_access_watch_boot), 17, weight = FontWeight.Medium)
-                                Description(stringResource(R.string.ms_access_watch_boot_hint))
-                            }
-                            Switch(boot, stringResource(R.string.ms_access_watch_boot), optimistic = false) { value ->
-                                val change = {
-                                    AccessibilityWatch.setOnBoot(value)
-                                    boot = value
-                                }
-                                if (value) identity.run(action = change) else change()
-                            }
-                        }
-                        val missing = services.count { it.component.flattenToString() in locked && !it.reportedActive }
-                        Description(stringResource(R.string.ms_access_watch_counts, locked.size, missing))
-                        if (!notificationAllowed) {
-                            Description(stringResource(R.string.ms_access_watch_notice_required))
-                            Action(stringResource(R.string.ms_notification_settings), Modifier.fillMaxWidth()) {
-                                runCatching { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
-                            }
+                        OptionNote(stringResource(R.string.ms_access_watch_switch_hint))
+                        Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
+                            openAccessibilitySettings()
                         }
                     }
-                }
-                OptionNote(stringResource(R.string.ms_access_watch_switch_hint))
-                Action(stringResource(R.string.ms_accessibility_settings), Modifier.fillMaxWidth(), primary = true) {
-                    openAccessibilitySettings()
-                }
-                SearchHeader(query, { query = it }, placeholder = R.string.ms_accessibility_search) {
-                    Label(stringResource(R.string.ms_accessibility_count, visible.size), 18, modifier = Modifier.weight(1f))
-                }
-                if (services.isEmpty()) Description(stringResource(R.string.ms_accessibility_empty))
-                else if (visible.isEmpty()) Description(stringResource(R.string.ms_accessibility_search_empty))
-                if (visible.isNotEmpty()) Block {
-                    visible.forEachIndexed { index, service ->
-                        if (index > 0) Rule()
-                        val key = service.component.flattenToString()
-                        val selected = key in locked
-                        val state = stringResource(when {
-                            !readableGrantState -> R.string.ms_access_watch_unknown
-                            !service.granted -> R.string.ms_accessibility_disabled
-                            service.reportedActive -> R.string.ms_access_watch_reported
-                            else -> R.string.ms_access_watch_missing
-                        })
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            // Match the application authorization row: the
-                            // icon and labels share one rounded press target,
-                            // while the lock and switch remain independent.
-                            Row(
-                                Modifier.weight(1f).clip(optionShape)
-                                    .clickable { openAccessibilitySettings(service.component) },
+                    Label(stringResource(R.string.ms_accessibility_count, visible.size), 18)
+                    if (services.isEmpty()) Description(stringResource(R.string.ms_accessibility_empty))
+                    else if (visible.isEmpty()) Description(stringResource(R.string.ms_accessibility_search_empty))
+                    if (visible.isNotEmpty()) Block {
+                        visible.forEachIndexed { index, service ->
+                            if (index > 0) Rule()
+                            val key = service.component.flattenToString()
+                            val selected = key in locked
+                            val state = stringResource(when {
+                                !readableGrantState -> R.string.ms_access_watch_unknown
+                                !service.granted -> R.string.ms_accessibility_disabled
+                                service.reportedActive -> R.string.ms_access_watch_reported
+                                else -> R.string.ms_access_watch_missing
+                            })
+                            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                AppRowIcon(service.app, accent())
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Label(service.name, 16, weight = FontWeight.Medium)
-                                    Description(state)
-                                    Label(service.component.flattenToShortString(), 12, muted())
-                                }
-                            }
-                            if (service.granted && readableGrantState) {
-                                val lockLabel = stringResource(if (selected) R.string.ms_access_watch_unlock else R.string.ms_access_watch_lock, service.name)
-                                PageHeaderIconButton(lockLabel, if (selected) "lock" else "unlock", onClick = {
-                                    if (selected) {
-                                        if (!AccessibilityWatch.unlock(key))
-                                            Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
-                                        afterSelection()
-                                    } else identity.run {
-                                        if (!AccessibilityWatch.lock(this@AccessibilityManagerActivity, key))
-                                            Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
-                                        afterSelection()
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                // Match the application authorization row: the
+                                // icon and labels share one rounded press target,
+                                // while the lock and switch remain independent.
+                                Row(
+                                    Modifier.weight(1f).clip(optionShape)
+                                        .clickable { openAccessibilitySettings(service.component) },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    AppRowIcon(service.app, accent())
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        Label(service.name, 16, weight = FontWeight.Medium)
+                                        Description(state)
+                                        Label(service.component.flattenToShortString(), 12, muted())
                                     }
-                                })
-                            }
-                            Switch(service.granted, service.name, optimistic = false) { value ->
-                                if (!value) {
-                                    AccessibilityWatch.unlock(key)
-                                    applyGrant(service, false)
-                                    afterSelection()
-                                } else if (readableGrantState) {
-                                    pendingEnable = service
-                                } else {
-                                    showGrantResult(AccessibilityWatch.GrantResult.FAILED)
+                                }
+                                if (service.granted && readableGrantState) {
+                                    val lockLabel = stringResource(if (selected) R.string.ms_access_watch_unlock else R.string.ms_access_watch_lock, service.name)
+                                    PageHeaderIconButton(lockLabel, if (selected) "lock" else "unlock", onClick = {
+                                        if (selected) {
+                                            if (!AccessibilityWatch.unlock(key))
+                                                Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
+                                            afterSelection()
+                                        } else identity.run {
+                                            if (!AccessibilityWatch.lock(this@AccessibilityManagerActivity, key))
+                                                Toast.makeText(this@AccessibilityManagerActivity, R.string.ms_permission_update_failed, Toast.LENGTH_SHORT).show()
+                                            afterSelection()
+                                        }
+                                    })
+                                }
+                                Switch(service.granted, service.name, optimistic = false) { value ->
+                                    if (!value) {
+                                        AccessibilityWatch.unlock(key)
+                                        applyGrant(service, false)
+                                        afterSelection()
+                                    } else if (readableGrantState) {
+                                        pendingEnable = service
+                                    } else {
+                                        showGrantResult(AccessibilityWatch.GrantResult.FAILED)
+                                    }
                                 }
                             }
                         }

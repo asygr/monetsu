@@ -10,6 +10,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -120,4 +121,37 @@ internal fun Modifier.buttonTouchLight(press: InteractiveHighlight, dark: Boolea
             }
         }
     }
+}
+
+/** Only correct outward overshoot. Gesture positions, scale and spring timing stay unchanged. */
+internal fun lensEdgeCorrection(center: Float, halfWidth: Float, track: Float, gutter: Float): Float {
+    val limit = (halfWidth - gutter).coerceAtMost(track / 2f)
+    return center.coerceIn(limit, track - limit) - center
+}
+
+// Overtravel is visual only. Keep the checked state and the rail colour in [0, 1].
+internal fun switchDragPosition(input: Float): Float {
+    val endpoint = input.coerceIn(0f, 1f)
+    val extra = input - endpoint
+    return endpoint + .16f * extra / (.16f + kotlin.math.abs(extra))
+}
+
+// Keep the lift and the velocity response independent. Both renderers share the
+// same deformation when the moving thumb changes from glass back to white.
+internal fun GraphicsLayerScope.switchFlex(velocity: Float) {
+    val stretch = (kotlin.math.abs(velocity) * .012f).coerceAtMost(.14f)
+    scaleX = 1f + stretch
+    scaleY = 1f - stretch * .68f
+}
+
+// Thumb centres stop half a thumb short of the ends, but the fill must reach
+// both ends continuously. Blend that inset away only under the moving lens.
+internal fun sliderFillPosition(fraction: Float, inset: Float, travel: Float): Float {
+    val distance = travel * fraction
+    if (inset <= 0f) return distance
+    val span = minOf(inset, travel * .5f)
+    if (span <= 0f) return fraction * (travel + 2f * inset)
+    val start = (1f - distance / span).coerceIn(0f, 1f)
+    val end = (1f - (travel - distance) / span).coerceIn(0f, 1f)
+    return distance + inset * (1f - start * start + end * end)
 }

@@ -485,7 +485,8 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
                     AppFreeze.writeApps(reply, userId);
                 } else {
                     boolean changed = AppFreeze.change(userId, data.readString(), data.readInt(),
-                            data.readLong(), data.readBoolean(), data.readInt(), data.readInt());
+                            data.readLong(), data.readBoolean(), data.readInt(), data.readInt(),
+                            data.dataAvail() >= 4 && data.readBoolean());
                     reply.writeNoException();
                     reply.writeBoolean(changed);
                 }
