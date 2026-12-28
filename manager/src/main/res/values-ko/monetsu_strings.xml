@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">앱 업데이트 중…</string>
     <string name="ms_freeze_unavailable">이 앱에서는 사용할 수 없음</string>
     <string name="ms_freeze_result">업데이트 %1$d개 · 실패 %2$d개</string>
+    <string name="ms_freeze_compat">ADB 호환 동결</string>
+    <string name="ms_freeze_compat_resumed">ADB 호환 동결 · 앱이 다시 실행됨</string>
+    <string name="ms_freeze_compat_count">이 중 %1$d개에 ADB 호환 동결 적용</string>
+    <string name="ms_freeze_compat_hint">ADB 모드에서 시스템이 직접 동결을 차단하면 MonetSU가 앱 일시중지 및 강제 종료를 시도합니다. 일부 백그라운드 서비스는 다시 시작될 수 있습니다</string>
+    <string name="ms_freeze_compat_failed">호환 동결에 실패했습니다. 목록을 새로고침하여 상태를 확인하세요</string>
+    <string name="ms_freeze_adb_denied">시스템이 ADB를 통한 이 시스템 앱의 동결 요청을 거부했습니다. 면책 조항에 동의해도 시스템 권한은 추가되지 않습니다</string>
+    <string name="ms_freeze_denied">현재 권한으로는 시스템에서 이 작업을 허용하지 않습니다</string>
+    <string name="ms_freeze_unconfirmed">상태 변경을 확인할 수 없습니다. 목록을 새로고침하여 확인하세요</string>
+    <string name="ms_freeze_save_failed">원래 상태를 저장할 수 없어 앱을 동결하지 않았습니다</string>
     <string name="ms_freeze_restart">동결된 앱을 관리하려면 MonetSU 서비스를 다시 시작하세요</string>
     <string name="ms_app_icon_pin_title">홈 화면 바로가기 추가</string>
     <string name="ms_app_icon_pin_confirm">선택한 아이콘을 추가하려면 런처에서 바로가기를 확인하세요</string>

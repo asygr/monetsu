@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">正在更新应用…</string>
     <string name="ms_freeze_unavailable">此应用不可操作</string>
     <string name="ms_freeze_result">成功 %1$d 个 · 失败 %2$d 个</string>
+    <string name="ms_freeze_compat">ADB 兼容冻结</string>
+    <string name="ms_freeze_compat_resumed">ADB 兼容冻结 · 应用已被唤醒</string>
+    <string name="ms_freeze_compat_count">其中 %1$d 个使用 ADB 兼容冻结</string>
+    <string name="ms_freeze_compat_hint">在 ADB 模式下，若系统不允许直接冻结，MonetSU 会尝试暂停应用并强制停止。部分后台服务仍可能被唤醒</string>
+    <string name="ms_freeze_compat_failed">系统未能完成兼容冻结，请刷新列表查看状态</string>
+    <string name="ms_freeze_adb_denied">系统拒绝了通过 ADB 冻结此系统应用的请求。同意免责声明不会增加系统权限</string>
+    <string name="ms_freeze_denied">当前权限下，系统拒绝了这次操作</string>
+    <string name="ms_freeze_unconfirmed">无法确认状态是否已更改，请刷新列表查看</string>
+    <string name="ms_freeze_save_failed">无法保存原始状态，未执行冻结</string>
     <string name="ms_freeze_restart">重启 MonetSU 服务后可管理冻结应用</string>
     <string name="ms_app_icon_pin_title">添加桌面快捷图标</string>
     <string name="ms_app_icon_pin_confirm">请在系统桌面的确认弹窗中允许添加快捷图标</string>

@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">ऐप्स अपडेट हो रहे हैं…</string>
     <string name="ms_freeze_unavailable">इस ऐप के लिए उपलब्ध नहीं है</string>
     <string name="ms_freeze_result">अपडेट हुए %1$d · विफल %2$d</string>
+    <string name="ms_freeze_compat">ADB संगत फ़्रीज़</string>
+    <string name="ms_freeze_compat_resumed">ADB संगत फ़्रीज़ · ऐप फिर सक्रिय हुआ</string>
+    <string name="ms_freeze_compat_count">इनमें से %1$d ऐप पर ADB संगत फ़्रीज़ लागू हुआ</string>
+    <string name="ms_freeze_compat_hint">अगर ADB मोड में सिस्टम सीधे फ़्रीज़ करने से रोकता है, तो MonetSU ऐप को निलंबित करके बलपूर्वक रोकने की कोशिश करेगा। कुछ बैकग्राउंड सेवाएँ फिर शुरू हो सकती हैं</string>
+    <string name="ms_freeze_compat_failed">संगत फ़्रीज़ विफल रहा। स्थिति जाँचने के लिए सूची रीफ़्रेश करें</string>
+    <string name="ms_freeze_adb_denied">सिस्टम ने ADB के ज़रिए इस सिस्टम ऐप को फ़्रीज़ करने का अनुरोध अस्वीकार कर दिया। अस्वीकरण से सहमत होने पर अतिरिक्त सिस्टम अनुमतियाँ नहीं मिलतीं</string>
+    <string name="ms_freeze_denied">मौजूदा अनुमतियों के साथ सिस्टम ने यह बदलाव अस्वीकार कर दिया</string>
+    <string name="ms_freeze_unconfirmed">स्थिति में बदलाव की पुष्टि नहीं हो सकी। जाँचने के लिए सूची रीफ़्रेश करें</string>
+    <string name="ms_freeze_save_failed">मूल स्थिति सेव नहीं हो सकी, इसलिए ऐप फ़्रीज़ नहीं किया गया</string>
     <string name="ms_freeze_restart">फ़्रीज़ किए गए ऐप्स प्रबंधित करने के लिए MonetSU सेवा रीस्टार्ट करें</string>
     <string name="ms_app_icon_pin_title">होम स्क्रीन शॉर्टकट जोड़ें</string>
     <string name="ms_app_icon_pin_confirm">चुना गया आइकन जोड़ने के लिए अपने लॉन्चर में शॉर्टकट की पुष्टि करें</string>

@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">Обновление приложений…</string>
     <string name="ms_freeze_unavailable">Действие недоступно для этого приложения</string>
     <string name="ms_freeze_result">Успешно %1$d · Ошибки %2$d</string>
+    <string name="ms_freeze_compat">Совместимая заморозка через ADB</string>
+    <string name="ms_freeze_compat_resumed">Совместимая заморозка через ADB · Приложение снова активно</string>
+    <string name="ms_freeze_compat_count">Совместимая заморозка через ADB применена к %1$d прил.</string>
+    <string name="ms_freeze_compat_hint">Если в режиме ADB система запрещает прямую заморозку, MonetSU попробует приостановить приложение и принудительно остановить его. Некоторые фоновые службы могут запуститься снова</string>
+    <string name="ms_freeze_compat_failed">Не удалось выполнить совместимую заморозку. Обновите список для проверки состояния</string>
+    <string name="ms_freeze_adb_denied">Система запретила заморозку этого системного приложения через ADB. Согласие с предупреждением не даёт дополнительных прав</string>
+    <string name="ms_freeze_denied">Система отклонила запрос при текущих правах доступа</string>
+    <string name="ms_freeze_unconfirmed">Не удалось подтвердить изменение состояния. Обновите список для проверки</string>
+    <string name="ms_freeze_save_failed">Не удалось сохранить исходное состояние. Приложение не заморожено</string>
     <string name="ms_freeze_restart">Перезапустите службу MonetSU для управления замороженными приложениями</string>
     <string name="ms_app_icon_pin_title">Добавить ярлык на главный экран</string>
     <string name="ms_app_icon_pin_confirm">Подтвердите добавление ярлыка в лаунчере, чтобы использовать выбранный значок</string>

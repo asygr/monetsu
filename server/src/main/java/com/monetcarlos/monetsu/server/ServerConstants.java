@@ -25,5 +25,17 @@ public class ServerConstants {
     public static final int BINDER_TRANSACTION_ALLOWLIST_ONLY = 10014;
     public static final int BINDER_TRANSACTION_RECONNECT_AUTHORIZED_APP = 10015;
     public static final int BINDER_TRANSACTION_ACCESSIBILITY_TARGET_POLICY = 10016;
+    // Optional request mode and result after the legacy booleans.
+    public static final int FREEZE_ALLOW_COMPAT = 1;
+    public static final int FREEZE_RESTORE_COMPAT = 2;
+    public static final int FREEZE_ROW_COMPAT = 2;
+    public static final int FREEZE_OK = 0;
+    public static final int FREEZE_UNAVAILABLE = 1;
+    public static final int FREEZE_DENIED = 2;
+    public static final int FREEZE_ADB_SYSTEM_DENIED = 3;
+    public static final int FREEZE_UNCONFIRMED = 4;
+    public static final int FREEZE_ROOT_DROPPED = 5;
+    public static final int FREEZE_COMPAT_OK = 6;
+    public static final int FREEZE_COMPAT_FAILED = 7;
     public static final int FLAG_SESSION_ALLOWED = 1 << 16;
 }

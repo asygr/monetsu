@@ -484,11 +484,16 @@ public class MonetSUService extends Service<MonetSUUserServiceManager, MonetSUCl
                 if (code == ServerConstants.BINDER_TRANSACTION_FREEZE_APPS) {
                     AppFreeze.writeApps(reply, userId);
                 } else {
-                    boolean changed = AppFreeze.change(userId, data.readString(), data.readInt(),
+                    int result = AppFreeze.change(userId, data.readString(), data.readInt(),
                             data.readLong(), data.readBoolean(), data.readInt(), data.readInt(),
-                            data.dataAvail() >= 4 && data.readBoolean());
+                            data.dataAvail() >= 4 && data.readBoolean(),
+                            data.dataAvail() >= 4 ? data.readInt() : 0, rootDropped);
                     reply.writeNoException();
-                    reply.writeBoolean(changed);
+                    if (rootDropped && result == ServerConstants.FREEZE_ADB_SYSTEM_DENIED) {
+                        result = ServerConstants.FREEZE_ROOT_DROPPED;
+                    }
+                    reply.writeBoolean(result == ServerConstants.FREEZE_OK || result == ServerConstants.FREEZE_COMPAT_OK);
+                    if (result != ServerConstants.FREEZE_OK) reply.writeInt(result);
                 }
             } catch (ReflectiveOperationException error) {
                 throw new IllegalStateException("Package enablement is unavailable", error);

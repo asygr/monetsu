@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">正在更新應用程式…</string>
     <string name="ms_freeze_unavailable">此應用程式無法操作</string>
     <string name="ms_freeze_result">成功 %1$d 個 · 失敗 %2$d 個</string>
+    <string name="ms_freeze_compat">ADB 相容凍結</string>
+    <string name="ms_freeze_compat_resumed">ADB 相容凍結 · 應用程式已被喚醒</string>
+    <string name="ms_freeze_compat_count">其中 %1$d 個使用 ADB 相容凍結</string>
+    <string name="ms_freeze_compat_hint">在 ADB 模式下，若系統不允許直接凍結，MonetSU 會嘗試暫停應用程式並強制停止。部分背景服務仍可能被喚醒</string>
+    <string name="ms_freeze_compat_failed">系統未能完成相容凍結，請重新整理清單查看狀態</string>
+    <string name="ms_freeze_adb_denied">系統拒絕了透過 ADB 凍結此系統應用程式的要求。同意免責聲明不會增加系統權限</string>
+    <string name="ms_freeze_denied">目前的權限不足，系統拒絕了這次操作</string>
+    <string name="ms_freeze_unconfirmed">無法確認狀態是否已變更，請重新整理清單查看</string>
+    <string name="ms_freeze_save_failed">無法儲存原始狀態，未執行凍結</string>
     <string name="ms_freeze_restart">重新啟動 MonetSU 服務後可管理凍結應用程式</string>
     <string name="ms_app_icon_pin_title">加入主畫面捷徑</string>
     <string name="ms_app_icon_pin_confirm">請在系統主畫面的確認視窗中允許加入捷徑</string>

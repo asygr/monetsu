@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">Updating apps…</string>
     <string name="ms_freeze_unavailable">Unavailable for this app</string>
     <string name="ms_freeze_result">Updated %1$d · Failed %2$d</string>
+    <string name="ms_freeze_compat">ADB compatibility freeze</string>
+    <string name="ms_freeze_compat_resumed">ADB compatibility freeze · App woke up</string>
+    <string name="ms_freeze_compat_count">ADB compatibility freeze used for %1$d app(s)</string>
+    <string name="ms_freeze_compat_hint">If Android blocks direct freezing in ADB mode, MonetSU will try to suspend and force-stop the app. Some background services may still restart</string>
+    <string name="ms_freeze_compat_failed">Compatibility freeze failed. Refresh the list to check the current state</string>
+    <string name="ms_freeze_adb_denied">Android denied the request to freeze this system app over ADB. Accepting the warning does not grant system permissions</string>
+    <string name="ms_freeze_denied">Android denied this change with the current permissions</string>
+    <string name="ms_freeze_unconfirmed">Could not confirm the new state. Refresh the list to check</string>
+    <string name="ms_freeze_save_failed">Could not save the original state. The app was not frozen</string>
     <string name="ms_freeze_restart">Restart the MonetSU service to manage frozen apps</string>
     <string name="ms_app_icon_pin_title">Add home-screen shortcut</string>
     <string name="ms_app_icon_pin_confirm">Confirm the shortcut in your launcher to add the selected icon</string>

@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">جارٍ تحديث التطبيقات…</string>
     <string name="ms_freeze_unavailable">هذا الإجراء غير متاح لهذا التطبيق</string>
     <string name="ms_freeze_result">تم تحديث %1$d · تعذّر تحديث %2$d</string>
+    <string name="ms_freeze_compat">التجميد المتوافق عبر ADB</string>
+    <string name="ms_freeze_compat_resumed">التجميد المتوافق عبر ADB · استأنف التطبيق نشاطه</string>
+    <string name="ms_freeze_compat_count">عدد التطبيقات التي استخدمت التجميد المتوافق عبر ADB هو %1$d</string>
+    <string name="ms_freeze_compat_hint">إذا منع النظام التجميد المباشر في وضع ADB، فسيحاول MonetSU تعليق التطبيق وإيقافه قسرًا. قد تعمل بعض خدمات الخلفية مجددًا</string>
+    <string name="ms_freeze_compat_failed">تعذّر إتمام التجميد المتوافق. حدّث القائمة للتحقق من الحالة</string>
+    <string name="ms_freeze_adb_denied">رفض النظام تجميد تطبيق النظام هذا عبر ADB. لا تمنح الموافقة على إخلاء المسؤولية أذونات إضافية</string>
+    <string name="ms_freeze_denied">رفض النظام هذا التغيير بالأذونات الحالية</string>
+    <string name="ms_freeze_unconfirmed">تعذّر تأكيد تغيير الحالة. حدّث القائمة للتحقق</string>
+    <string name="ms_freeze_save_failed">تعذّر حفظ الحالة الأصلية، لذا لم يتم تجميد التطبيق</string>
     <string name="ms_freeze_restart">أعد تشغيل خدمة MonetSU لإدارة التطبيقات المجمّدة</string>
     <string name="ms_app_icon_pin_title">إضافة اختصار إلى الشاشة الرئيسية</string>
     <string name="ms_app_icon_pin_confirm">أكّد إضافة الاختصار في مشغّل الشاشة الرئيسية لاستخدام الأيقونة المحددة</string>

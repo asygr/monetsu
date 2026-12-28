@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">ئەپلەر يېڭىلىنىۋاتىدۇ…</string>
     <string name="ms_freeze_unavailable">بۇ ئەپكە ئىشلىتىلمەيدۇ</string>
     <string name="ms_freeze_result">يېڭىلانغان %1$d · مەغلۇپ بولغان %2$d</string>
+    <string name="ms_freeze_compat">ADB ماسلىشىشچان توڭلىتىش</string>
+    <string name="ms_freeze_compat_resumed">ADB ماسلىشىشچان توڭلىتىش · ئەپ قايتا قوزغالدى</string>
+    <string name="ms_freeze_compat_count">بۇنىڭ ئىچىدە %1$d ئەپكە ADB ماسلىشىشچان توڭلىتىش ئىشلىتىلدى</string>
+    <string name="ms_freeze_compat_hint">ADB ھالىتىدە سىستېما بىۋاسىتە توڭلىتىشقا يول قويمىسا، MonetSU ئەپنى ۋاقىتلىق توختىتىپ، مەجبۇرىي تاقاشنى سىنايدۇ. بەزى ئارقا سۇپا مۇلازىمەتلىرى قايتا قوزغىلىشى مۇمكىن</string>
+    <string name="ms_freeze_compat_failed">ماسلىشىشچان توڭلىتىش مەغلۇپ بولدى. تىزىمنى يېڭىلاپ ھالەتنى تەكشۈرۈڭ</string>
+    <string name="ms_freeze_adb_denied">سىستېما بۇ سىستېما ئەپىنى ADB ئارقىلىق توڭلىتىش تەلىپىنى رەت قىلدى. ئاگاھلاندۇرۇشقا قوشۇلۇش سىستېما ئىجازىتىنى ئاشۇرمايدۇ</string>
+    <string name="ms_freeze_denied">سىستېما نۆۋەتتىكى ئىجازەت بىلەن بۇ ئۆزگەرتىشنى رەت قىلدى</string>
+    <string name="ms_freeze_unconfirmed">ھالەتنىڭ ئۆزگەرگەنلىكىنى جەزملەشتۈرەلمىدى. تىزىمنى يېڭىلاپ تەكشۈرۈڭ</string>
+    <string name="ms_freeze_save_failed">ئەسلى ھالەتنى ساقلىغىلى بولمىدى، ئەپ توڭلىتىلمىدى</string>
     <string name="ms_freeze_restart">توڭلىتىلغان ئەپلەرنى باشقۇرۇش ئۈچۈن MonetSU مۇلازىمىتىنى قايتا قوزغىتىڭ</string>
     <string name="ms_app_icon_pin_title">باش ئېكران تېزلەتمىسى قوشۇش</string>
     <string name="ms_app_icon_pin_confirm">تاللانغان سىنبەلگىنى قوشۇش ئۈچۈن قوزغاتقۇچىدىكى تېزلەتمىنى جەزملەشتۈرۈڭ</string>

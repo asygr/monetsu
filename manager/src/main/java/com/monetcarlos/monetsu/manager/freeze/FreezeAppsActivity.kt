@@ -77,6 +77,8 @@ class FreezeAppsActivity : SubpageActivity() {
         var search by remember { mutableStateOf("") }
         var selected by remember { mutableStateOf(emptySet<String>()) }
         var pending by remember { mutableStateOf<List<FreezeApp>?>(null) }
+        var successCount by remember { mutableIntStateOf(0) }
+        var report by remember { mutableStateOf<FreezeResult?>(null) }
         var loading by remember { mutableStateOf(false) }
         var working by remember { mutableStateOf(false) }
         var refresh by remember { mutableIntStateOf(0) }
@@ -119,11 +121,16 @@ class FreezeAppsActivity : SubpageActivity() {
             working = true
             lifecycleScope.launch {
                 try {
-                    val changed = withContext(Dispatchers.IO) {
+                    val result = withContext(Dispatchers.IO) {
                         FreezeManager.change(this@FreezeAppsActivity, liveBinder, targets, freeze, approved)
                     }
-                    Toast.makeText(this@FreezeAppsActivity,
-                        getString(R.string.ms_freeze_result, changed, targets.size - changed), Toast.LENGTH_LONG).show()
+                    if (result.failures.isEmpty() && result.compatCount == 0) {
+                        Toast.makeText(this@FreezeAppsActivity,
+                            getString(R.string.ms_freeze_result, targets.size, 0), Toast.LENGTH_LONG).show()
+                    } else {
+                        successCount = targets.size - result.failures.size
+                        report = result
+                    }
                 } finally {
                     working = false
                     refresh++
@@ -199,6 +206,10 @@ class FreezeAppsActivity : SubpageActivity() {
                                     Column(Modifier.weight(1f)) {
                                         Label(app.name, 17, weight = FontWeight.Medium)
                                         Label(app.pkg, 12, muted())
+                                        if (app.compat) {
+                                            Description(stringResource(if (app.info.flags and android.content.pm.ApplicationInfo.FLAG_STOPPED != 0)
+                                                R.string.ms_freeze_compat else R.string.ms_freeze_compat_resumed))
+                                        }
                                         if (!app.selectable) Description(stringResource(R.string.ms_freeze_unavailable))
                                     }
                                     if (app.selectable) {
@@ -216,6 +227,24 @@ class FreezeAppsActivity : SubpageActivity() {
                         Modifier.fillMaxWidth().padding(bottom = bottom), primary = !freeze, danger = freeze,
                     ) {
                         if (freeze) pending = targets else identity.run { change(targets, false) }
+                    }
+                }
+            }
+        }
+        report?.let { result ->
+            GlassMenuSheet(stringResource(R.string.ms_freeze_result, successCount, result.failures.size),
+                { report = null }) {
+                if (result.compatCount > 0) {
+                    Label(stringResource(R.string.ms_freeze_compat_count, result.compatCount), 16, weight = FontWeight.Medium)
+                    Description(stringResource(R.string.ms_freeze_compat_hint))
+                }
+                result.failures.forEach { failure ->
+                    Block {
+                        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Label(failure.app.name, 16, weight = FontWeight.Medium)
+                            Label(failure.app.pkg, 12, muted())
+                            Description(stringResource(failure.reason))
+                        }
                     }
                 }
             }
@@ -298,7 +327,10 @@ private fun FreezeConfirmation(apps: List<FreezeApp>, onDismiss: () -> Unit, onC
                     DismissAction(click = closeDialog)
                 },
             ) {
-                if (showWarning) Description(stringResource(R.string.ms_freeze_risks))
+                if (showWarning) {
+                    Description(stringResource(R.string.ms_freeze_risks))
+                    Description(stringResource(R.string.ms_freeze_compat_hint))
+                }
                 key(showWarning) {
                     Column(Modifier.heightIn(max = 140.dp).verticalScroll(rememberScrollState())) {
                         apps.forEach { app ->

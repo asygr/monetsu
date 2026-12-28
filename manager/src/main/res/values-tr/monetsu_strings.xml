@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">Uygulamalar güncelleniyor…</string>
     <string name="ms_freeze_unavailable">Bu işlem bu uygulama için kullanılamıyor</string>
     <string name="ms_freeze_result">Başarılı %1$d · Başarısız %2$d</string>
+    <string name="ms_freeze_compat">ADB uyumlu dondurma</string>
+    <string name="ms_freeze_compat_resumed">ADB uyumlu dondurma · Uygulama yeniden çalıştı</string>
+    <string name="ms_freeze_compat_count">ADB uyumlu dondurma kullanılan uygulama sayısı: %1$d</string>
+    <string name="ms_freeze_compat_hint">Sistem ADB modunda doğrudan dondurmayı engellerse MonetSU uygulamayı askıya alıp zorla durdurmayı dener. Bazı arka plan hizmetleri yeniden başlayabilir</string>
+    <string name="ms_freeze_compat_failed">Uyumlu dondurma başarısız oldu. Durumu görmek için listeyi yenileyin</string>
+    <string name="ms_freeze_adb_denied">Sistem, bu sistem uygulamasının ADB üzerinden dondurulmasını reddetti. Uyarıyı kabul etmek ek sistem izinleri sağlamaz</string>
+    <string name="ms_freeze_denied">Sistem mevcut izinlerle bu değişikliğe izin vermedi</string>
+    <string name="ms_freeze_unconfirmed">Durum değişikliği doğrulanamadı. Kontrol etmek için listeyi yenileyin</string>
+    <string name="ms_freeze_save_failed">Önceki durum kaydedilemedi. Uygulama dondurulmadı</string>
     <string name="ms_freeze_restart">Dondurulmuş uygulamaları yönetmek için MonetSU hizmetini yeniden başlatın</string>
     <string name="ms_app_icon_pin_title">Ana ekrana kısayol ekle</string>
     <string name="ms_app_icon_pin_confirm">Seçilen simgeyi eklemek için başlatıcıda kısayolu onaylayın</string>

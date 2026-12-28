@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">Memperbarui aplikasi…</string>
     <string name="ms_freeze_unavailable">Tindakan tidak tersedia untuk aplikasi ini</string>
     <string name="ms_freeze_result">Berhasil %1$d · Gagal %2$d</string>
+    <string name="ms_freeze_compat">Pembekuan kompatibel ADB</string>
+    <string name="ms_freeze_compat_resumed">Pembekuan kompatibel ADB · Aplikasi aktif kembali</string>
+    <string name="ms_freeze_compat_count">Pembekuan kompatibel ADB digunakan untuk %1$d aplikasi</string>
+    <string name="ms_freeze_compat_hint">Jika sistem memblokir pembekuan langsung dalam mode ADB, MonetSU akan mencoba menangguhkan dan menghentikan paksa aplikasi. Beberapa layanan latar belakang mungkin dimulai kembali</string>
+    <string name="ms_freeze_compat_failed">Pembekuan kompatibel gagal. Muat ulang daftar untuk memeriksa status</string>
+    <string name="ms_freeze_adb_denied">Sistem menolak pembekuan aplikasi sistem ini melalui ADB. Menyetujui peringatan tidak menambah izin sistem</string>
+    <string name="ms_freeze_denied">Sistem menolak perubahan ini dengan izin saat ini</string>
+    <string name="ms_freeze_unconfirmed">Perubahan status belum dapat dikonfirmasi. Muat ulang daftar untuk memeriksa</string>
+    <string name="ms_freeze_save_failed">Status awal tidak dapat disimpan. Aplikasi tidak dibekukan</string>
     <string name="ms_freeze_restart">Mulai ulang layanan MonetSU untuk mengelola aplikasi yang dibekukan</string>
     <string name="ms_app_icon_pin_title">Tambahkan pintasan ke layar utama</string>
     <string name="ms_app_icon_pin_confirm">Konfirmasikan pintasan di peluncur untuk menambahkan ikon yang dipilih</string>

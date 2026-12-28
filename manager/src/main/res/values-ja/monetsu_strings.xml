@@ -320,6 +320,15 @@
     <string name="ms_freeze_working">アプリを更新中…</string>
     <string name="ms_freeze_unavailable">このアプリでは利用できません</string>
     <string name="ms_freeze_result">更新 %1$d 件 · 失敗 %2$d 件</string>
+    <string name="ms_freeze_compat">ADB 互換凍結</string>
+    <string name="ms_freeze_compat_resumed">ADB 互換凍結 · アプリが再開しました</string>
+    <string name="ms_freeze_compat_count">うち %1$d 件に ADB 互換凍結を使用</string>
+    <string name="ms_freeze_compat_hint">ADB モードで直接凍結できない場合、MonetSU はアプリの一時停止と強制停止を試みます。一部のバックグラウンドサービスは再起動することがあります</string>
+    <string name="ms_freeze_compat_failed">互換凍結に失敗しました。リストを更新して状態を確認してください</string>
+    <string name="ms_freeze_adb_denied">システムが ADB 経由でのこのシステムアプリの凍結を拒否しました。免責事項に同意してもシステム権限は追加されません</string>
+    <string name="ms_freeze_denied">現在の権限ではシステムがこの操作を許可しません</string>
+    <string name="ms_freeze_unconfirmed">状態の変更を確認できません。リストを更新して確認してください</string>
+    <string name="ms_freeze_save_failed">元の状態を保存できなかったため、凍結しませんでした</string>
     <string name="ms_freeze_restart">凍結されたアプリを管理するには MonetSU サービスを再起動してください</string>
     <string name="ms_app_icon_pin_title">ホーム画面にショートカットを追加</string>
     <string name="ms_app_icon_pin_confirm">ランチャーの確認画面で、選択したアイコンのショートカットの追加を許可してください</string>
