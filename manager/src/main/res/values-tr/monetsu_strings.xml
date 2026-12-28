@@ -519,7 +519,7 @@
     <string name="ms_identity_hint">İzinler, hizmet denetimi ve diğer hassas işlemler için biyometri veya ekran kilidini kullanın</string>
     <string name="ms_identity_unavailable">Android ayarlarında ekran kilidi veya desteklenen biyometriyi ayarlayın</string>
     <string name="ms_service_status_notification">Kalıcı hizmet durumu</string>
-    <string name="ms_service_status_notification_hint">Hizmet çalışırken veya durduğunda durum bildirimini gösterin</string>
+    <string name="ms_service_status_notification_hint">Son doğrulanan hizmet durumunu gösterir; MonetSU yöneticisi çalışırken güncellenir</string>
     <string name="ms_status_running_title">MonetSU çalışıyor</string>
     <string name="ms_status_stopped_title">MonetSU durduruldu</string>
     <string name="ms_status_notification_text">MonetSU’yu açmak için dokunun veya başlatma seçenekleri için bildirimi genişletin</string>

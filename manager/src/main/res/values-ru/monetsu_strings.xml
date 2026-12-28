@@ -522,7 +522,7 @@
     <string name="ms_identity_hint">Используйте биометрию или код блокировки для разрешений, управления службой и других важных действий</string>
     <string name="ms_identity_unavailable">Настройте блокировку экрана или поддерживаемую биометрию в Android</string>
     <string name="ms_service_status_notification">Постоянное уведомление о службе</string>
-    <string name="ms_service_status_notification_hint">Показывать уведомление, когда служба запущена или остановлена</string>
+    <string name="ms_service_status_notification_hint">Показывает последнее подтверждённое состояние службы; обновляется при работе менеджера MonetSU</string>
     <string name="ms_status_running_title">MonetSU работает</string>
     <string name="ms_status_stopped_title">MonetSU остановлен</string>
     <string name="ms_status_notification_text">Нажмите, чтобы открыть MonetSU, или разверните уведомление для выбора запуска</string>

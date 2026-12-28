@@ -288,12 +288,19 @@ class MainActivity : LocalizedActivity() {
     private var cacheClearing by mutableStateOf(false)
     private val toolsDelegate = lazy { ToolsPanels(this, lifecycleScope) }
     private val tools by toolsDelegate
-    private var localNetworkGranted by mutableStateOf(false)
+    private var localNetworkGranted by mutableStateOf<Boolean?>(null)
+    private var pendingWirelessStart: Boolean? = null
     private var localNetworkPromptInFlight = false
+    private var statusRefresh: Job? = null
     private val requestLocalNetwork = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         localNetworkPromptInFlight = false
-        localNetworkGranted = LocalNetworkAccess.granted(this)
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) requestDefaultNotificationPermissionOnce()
+        statusRefresh?.cancel()
+        localNetworkGranted = optionalStatus("local-network") { LocalNetworkAccess.granted(this) }
+        val restart = pendingWirelessStart
+        pendingWirelessStart = null
+        if (restart != null && localNetworkGranted == true && !isFinishing && !isDestroyed) {
+            startWirelessActivity(restart)
+        }
     }
     private val requestStopNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -360,10 +367,11 @@ class MainActivity : LocalizedActivity() {
     private var pendingGrant by mutableStateOf<Pair<Int, Boolean>?>(null)
     private var refreshJob:Job? = null
     private var initialResume = true
+    private var diagnosticRedirect = false
     private var recoveredStartupCrash = false
     private val markStartupHealthy = Runnable { StartupCrashRecovery.healthyOrStopped(this) }
     private var debugSettingsAllowed by mutableStateOf(false)
-    private var batteryExempt by mutableStateOf(false)
+    private var batteryExempt by mutableStateOf<Boolean?>(null)
     private var tcpReadyPort by mutableStateOf<Int?>(null)
     private var discoveringTcp by mutableStateOf(false)
     private val connected = MonetSU.OnBinderReceivedListener {
@@ -473,8 +481,15 @@ class MainActivity : LocalizedActivity() {
     }
 
     override fun onCreate(state:Bundle?) {
-        recoveredStartupCrash = StartupCrashRecovery.begin(this)
+        val diagnosticShortcut = LauncherDestination.resolve(intent) == LauncherDestination.CRASH_LOG
+        if (!diagnosticShortcut) recoveredStartupCrash = StartupCrashRecovery.begin(this)
         super.onCreate(state)
+        if (diagnosticShortcut) {
+            diagnosticRedirect = true
+            startActivity(Intent(this, com.monetcarlos.monetsu.manager.diagnostics.StartupDiagnosticsActivity::class.java))
+            finish()
+            return
+        }
         enableEdgeToEdge()
         // ScrollViewport already consumes the animated IME insets.
         window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
@@ -538,24 +553,23 @@ class MainActivity : LocalizedActivity() {
             LauncherDestination.SUPER_TOOLS -> openSuperMonet()
             LauncherDestination.AUTHORIZATION -> tab = 1
             LauncherDestination.DEVELOPER_OPTIONS -> developerOptions()
-            LauncherDestination.CRASH_LOG -> startActivity(Intent(this, CrashLogActivity::class.java))
+            LauncherDestination.CRASH_LOG -> startActivity(Intent(this, com.monetcarlos.monetsu.manager.diagnostics.StartupDiagnosticsActivity::class.java))
         }
     }
     override fun onSaveInstanceState(state:Bundle) { state.putInt("tab",tab); super.onSaveInstanceState(state) }
     override fun onResume() {
         super.onResume()
-        refreshShizukuCompat()
-        LauncherDestination.publish(this)
-        hasSuperMonet = packageManager.getLaunchIntentForPackage(superMonet) != null
+        if (diagnosticRedirect) return
+        optionalStatus("compat-plugin-status") { refreshShizukuCompat() }
+        optionalStatus("launcher-shortcuts") { LauncherDestination.publish(this) }
+        hasSuperMonet = optionalStatus("portfolio") { packageManager.getLaunchIntentForPackage(superMonet) != null } == true
         hdr.applyPreferences()
-        applyRecentsPreference()
+        optionalStatus("recents") { applyRecentsPreference() }
+        // No permission dialogs, network discovery, foreground service, or TCP/boot
+        // queries on the first home frame. Only explicit operations or opted-in
+        // settings refresh them. Existing service authorization is unchanged.
+        if (tab == DockTab.SETTINGS.page) refreshOptionalStatus()
         ServiceStatusNotification.syncFromForeground(this)
-        localNetworkGranted = LocalNetworkAccess.granted(this)
-        if (!requestLocalNetworkOnce()) requestDefaultNotificationPermissionOnce()
-        debugSettingsAllowed = DebuggingPreferences.hasPermission(this)
-        batteryExempt = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
-        tcpReadyPort = TcpDebugging.selectedPort()
-        DebuggingPreferences.sync(this)
         if (initialResume || MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.REFRESH_ON_RESUME, true)) {
             reload()
         }
@@ -568,17 +582,42 @@ class MainActivity : LocalizedActivity() {
             toast(getString(R.string.ms_glass_startup_recovered))
         }
     }
-    private fun requestLocalNetworkOnce(): Boolean {
-        if (localNetworkPromptInFlight) return true
-        if (!LocalNetworkAccess.required(this) || LocalNetworkAccess.granted(this)) return false
-        val prefs = MonetSUSettings.getPreferences()
-        if (prefs.getBoolean(LocalNetworkAccess.REQUESTED, false)) return false
-        return promptLocalNetwork()
+    private inline fun <T> optionalStatus(stage: String, read: () -> T): T? =
+        try {
+            read()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            android.util.Log.w("MonetSUStartup", "$stage: ${e.javaClass.simpleName}")
+            null
+        } catch (e: LinkageError) {
+            android.util.Log.w("MonetSUStartup", "$stage: ${e.javaClass.simpleName}")
+            null
+        }
+
+    private fun refreshOptionalStatus() {
+        statusRefresh?.cancel()
+        statusRefresh = lifecycleScope.launch {
+            val states = withContext(Dispatchers.IO) {
+                Triple(
+                    optionalStatus("local-network") { LocalNetworkAccess.granted(this@MainActivity) },
+                    optionalStatus("battery-optimization") {
+                        getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+                    },
+                    optionalStatus("tcp-status") { TcpDebugging.selectedPort() },
+                )
+            }
+            localNetworkGranted = states.first
+            batteryExempt = states.second
+            tcpReadyPort = states.third
+            debugSettingsAllowed = optionalStatus("debug-settings") { DebuggingPreferences.hasPermission(this@MainActivity) } == true
+        }
     }
 
     private fun promptLocalNetwork(): Boolean {
         if (localNetworkPromptInFlight) return true
-        if (!LocalNetworkAccess.required(this) || LocalNetworkAccess.granted(this)) return false
+        if (optionalStatus("local-network-required") { LocalNetworkAccess.required(this) } != true ||
+            optionalStatus("local-network") { LocalNetworkAccess.granted(this) } == true) return false
         val prefs = MonetSUSettings.getPreferences()
         localNetworkPromptInFlight = true
         return runCatching {
@@ -592,41 +631,24 @@ class MainActivity : LocalizedActivity() {
     }
 
     private fun manageLocalNetworkPermission() {
-        if (LocalNetworkAccess.granted(this) ||
+        val granted = optionalStatus("local-network") { LocalNetworkAccess.granted(this) }
+        if (granted == null || granted ||
             (MonetSUSettings.getPreferences().getBoolean(LocalNetworkAccess.REQUESTED, false) &&
-                !shouldShowRequestPermissionRationale(LocalNetworkAccess.PERMISSION))) {
+                optionalStatus("local-network-rationale") { shouldShowRequestPermissionRationale(LocalNetworkAccess.PERMISSION) } != true)) {
             openAppSettings()
         } else if (!promptLocalNetwork()) openAppSettings()
-    }
-
-    // Defaults do not grant Android's notification permission. Ask once for
-    // the newly default-enabled features; preserve explicit user preferences.
-    private fun requestDefaultNotificationPermissionOnce() {
-        if (Build.VERSION.SDK_INT < 33) return
-        val permission = android.Manifest.permission.POST_NOTIFICATIONS
-        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) return
-        val preferences = MonetSUSettings.getPreferences()
-        val prompted = "default_service_notification_permission_prompted"
-        if (preferences.getBoolean(prompted, false)) return
-        val newDefault = !preferences.contains(ServiceRecovery.STOP_NOTIFICATIONS) ||
-            !preferences.contains(ServiceStatusNotification.KEY)
-        val enabled = preferences.getBoolean(ServiceRecovery.STOP_NOTIFICATIONS,
-            ServiceRecovery.DEFAULT_STOP_NOTIFICATIONS) || ServiceStatusNotification.enabled()
-        if (!newDefault || !enabled) return
-        preferences.edit().putBoolean(prompted, true).apply()
-        if (!shouldShowRequestPermissionRationale(permission)) {
-            requestStopNotifications.launch(permission)
-        }
     }
 
     override fun onStop() {
         window.decorView.removeCallbacks(markStartupHealthy)
         StartupCrashRecovery.healthyOrStopped(this)
+        if (diagnosticRedirect) { super.onStop(); return }
         if (toolsDelegate.isInitialized()) tools.onBackground()
         hdr.stop()
         super.onStop()
     }
     override fun onDestroy() {
+        if (diagnosticRedirect) { super.onDestroy(); return }
         detailPage?.back?.dispose()
         MonetSUSettings.getPreferences().unregisterOnSharedPreferenceChangeListener(iconPreferenceListener)
         MonetSU.removeBinderReceivedListener(connected)
@@ -643,6 +665,7 @@ class MainActivity : LocalizedActivity() {
         val shellAvailable = service?.uid == SHELL_UID
         LaunchedEffect(tab) {
             if (tab == DockTab.SETTINGS.page && !cacheClearing) {
+                refreshOptionalStatus()
                 cacheUsage = withContext(Dispatchers.IO) { AppCache.scan(this@MainActivity) }
             }
         }
@@ -842,7 +865,7 @@ class MainActivity : LocalizedActivity() {
                     )
                     val action = if (running) R.string.ms_stop_service else R.string.ms_start_service
                     Switch(running, stringResource(action), optimistic = false) { enable ->
-                        if (enable && TcpDebugging.selectedPort() != null && StartMode.last() == StartMode.WIRELESS) {
+                        if (enable && optionalStatus("tcp-status") { TcpDebugging.selectedPort() } != null && StartMode.last() == StartMode.WIRELESS) {
                             launchWirelessStarter(replaceRunning = false)
                         } else if (enable && offlineStarter != null && OfflineAccess.canStart() &&
                             StartMode.last() == StartMode.WIRELESS) {
@@ -1078,7 +1101,7 @@ class MainActivity : LocalizedActivity() {
     @Composable
     private fun WirelessStartup(serviceRunning: Boolean) {
         val offline by OfflineAccess.connection.collectAsState()
-        val tcpPort = TcpDebugging.selectedPort()
+        val tcpPort = tcpReadyPort
         val offlineReady = !serviceRunning && offline != null && OfflineAccess.canStart()
         Label(stringResource(R.string.ms_wireless_debugging), 19, weight = FontWeight.SemiBold)
         if (tcpPort != null) Description(stringResource(R.string.ms_tcp_connecting, tcpPort))
@@ -1090,7 +1113,7 @@ class MainActivity : LocalizedActivity() {
             }
             val action = if (serviceRunning) R.string.ms_restart else R.string.ms_start
             Action(stringResource(action), Modifier.weight(1f), true) {
-                if (!serviceRunning && tcpPort == null && OfflineAccess.canStart()) launchOfflineStarter()
+                if (!serviceRunning && optionalStatus("tcp-status") { TcpDebugging.selectedPort() } == null && OfflineAccess.canStart()) launchOfflineStarter()
                 else launchWirelessStarter(replaceRunning = serviceRunning)
             }
         }
@@ -1873,7 +1896,7 @@ class MainActivity : LocalizedActivity() {
             if (LocalNetworkAccess.required(this@MainActivity)) {
                 setting(R.string.ms_local_network_permission, R.string.ms_local_network_granted, R.string.ms_local_network_needed) {
                     Line(stringResource(R.string.ms_local_network_permission),
-                        stringResource(if (localNetworkGranted) R.string.ms_local_network_granted else R.string.ms_local_network_needed),
+                        stringResource(when (localNetworkGranted) { true -> R.string.ms_local_network_granted; false -> R.string.ms_local_network_needed; null -> R.string.ms_debug_unknown }),
                         click = ::manageLocalNetworkPermission)
                 }
             }
@@ -1966,7 +1989,7 @@ class MainActivity : LocalizedActivity() {
             }
             setting(R.string.ms_battery_exemption, R.string.ms_battery_exempted, R.string.ms_battery_not_exempt) {
                 Line(stringResource(R.string.ms_battery_exemption),
-                    stringResource(if (batteryExempt) R.string.ms_battery_exempted else R.string.ms_battery_not_exempt)) {
+                    stringResource(when (batteryExempt) { true -> R.string.ms_battery_exempted; false -> R.string.ms_battery_not_exempt; null -> R.string.ms_debug_unknown })) {
                     requestBatteryExemption()
                 }
             }
@@ -2232,9 +2255,9 @@ class MainActivity : LocalizedActivity() {
     private class TcpPanelState {
         var portText by mutableStateOf(TcpDebugging.configuredPort().toString())
         var random by mutableStateOf(TcpDebugging.random())
-        var recorded by mutableStateOf(TcpDebugging.recordedPort())
-        var selected by mutableStateOf(TcpDebugging.selectedPort())
-        var owned by mutableStateOf(TcpDebugging.owned())
+        var recorded by mutableStateOf(runCatching { TcpDebugging.recordedPort() }.getOrNull())
+        var selected by mutableStateOf(runCatching { TcpDebugging.selectedPort() }.getOrNull())
+        var owned by mutableStateOf(runCatching { TcpDebugging.owned() }.getOrDefault(false))
         var persisted by mutableStateOf(PersistentTcpDebugging.recordedPort())
         var persistVerified by mutableStateOf(PersistentTcpDebugging.lastVerified())
         var action by mutableStateOf(0)
@@ -2443,8 +2466,8 @@ class MainActivity : LocalizedActivity() {
 
     private fun requestBatteryExemption() {
         val power = getSystemService(PowerManager::class.java)
-        batteryExempt = power.isIgnoringBatteryOptimizations(packageName)
-        if (!batteryExempt && openSystemSettings(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+        batteryExempt = optionalStatus("battery-optimization") { power.isIgnoringBatteryOptimizations(packageName) }
+        if (batteryExempt == false && openSystemSettings(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                 android.net.Uri.fromParts("package", packageName, null)))) return
         if (!openSystemSettings(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) openAppSettings()
     }
@@ -2462,6 +2485,21 @@ class MainActivity : LocalizedActivity() {
     }
 
     private fun launchWirelessStarter(replaceRunning: Boolean) = identity.run {
+        val port = optionalStatus("tcp-status") { TcpDebugging.selectedPort() }
+        if (com.monetcarlos.monetsu.manager.diagnostics.StartupInitializationPolicy.needsDiscoveryPermission(
+                port, MonetSUSettings.getWirelessPort(),
+                optionalStatus("local-network-required") { LocalNetworkAccess.required(this) },
+                optionalStatus("local-network") { LocalNetworkAccess.granted(this) },
+            )) {
+            pendingWirelessStart = replaceRunning
+            if (!promptLocalNetwork()) {
+                pendingWirelessStart = null
+                manageLocalNetworkPermission()
+            }
+        } else startWirelessActivity(replaceRunning)
+    }
+
+    private fun startWirelessActivity(replaceRunning: Boolean) {
         dismissSheet()
         startActivity(Intent(this, StarterActivity::class.java)
             .putExtra(StarterActivity.EXTRA_IS_ROOT, false)

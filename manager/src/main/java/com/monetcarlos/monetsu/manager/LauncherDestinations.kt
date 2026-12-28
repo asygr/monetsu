@@ -24,7 +24,7 @@ internal enum class LauncherDestination(
 
     companion object {
         private const val ICON_REVISION_KEY = "icon_revision"
-        private const val ICON_REVISION = 2
+        private const val ICON_REVISION = 3
 
         fun resolve(intent: Intent): LauncherDestination? = entries.firstOrNull { it.action == intent.action }
 
@@ -33,7 +33,8 @@ internal enum class LauncherDestination(
             val launcher = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component ?: return
             try {
                 val existing = manager.dynamicShortcuts.associateBy { it.id }
-                val shortcuts = entries.take(manager.maxShortcutCountPerActivity).mapIndexed { rank, target ->
+                manager.removeDynamicShortcuts(listOf(CRASH_LOG.id))
+                val shortcuts = entries.filter { it != CRASH_LOG }.take((manager.maxShortcutCountPerActivity - 1).coerceAtLeast(0)).mapIndexed { rank, target ->
                     val label = context.getString(target.label)
                     ShortcutInfo.Builder(context, target.id)
                         .setActivity(launcher)

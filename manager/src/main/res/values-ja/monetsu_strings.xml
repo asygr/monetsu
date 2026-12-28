@@ -520,7 +520,7 @@
     <string name="ms_identity_hint">アプリへの許可、サービス操作などの機密性の高い操作に生体認証または画面ロックを使用します</string>
     <string name="ms_identity_unavailable">Android 設定で画面ロックまたは対応する生体認証を設定してください</string>
     <string name="ms_service_status_notification">サービス状態の常時通知</string>
-    <string name="ms_service_status_notification_hint">サービスが実行中または停止中の間、状態を通知し続けます</string>
+    <string name="ms_service_status_notification_hint">最後に確認したサービス状態を表示し、MonetSU マネージャーの実行中に更新します</string>
     <string name="ms_status_running_title">MonetSU 実行中</string>
     <string name="ms_status_stopped_title">MonetSU 停止中</string>
     <string name="ms_status_notification_text">タップして MonetSU を開くか、通知を展開して起動オプションを表示します</string>

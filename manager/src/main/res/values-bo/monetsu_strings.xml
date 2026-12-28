@@ -519,7 +519,7 @@
     <string name="ms_identity_hint">མཛུབ་རིས་སམ་གསང་གྲངས་ཀྱིས་དབང་ཆ་དང་ཞབས་ཞུའི་བྱ་བ་སྲུང་།</string>
     <string name="ms_identity_unavailable">Android སྒྲིག་སྟངས་ནང་དུ་གསང་གྲངས་སམ་མཛུབ་རིས་སྒྲིག</string>
     <string name="ms_service_status_notification">ཞབས་ཞུའི་གནས་སྟངས་བརྡ་ཐོ།</string>
-    <string name="ms_service_status_notification_hint">ཞབས་ཞུ་འགྲོ་སྐབས་དང་འགག་སྐབས་གནས་སྟངས་སྟོན།</string>
+    <string name="ms_service_status_notification_hint">མཐའ་མར་ངོས་འཛིན་བྱས་པའི་ཞབས་ཞུའི་གནས་སྟངས་སྟོན། MonetSU དོ་དམ་ཆས་འཁོར་སྐབས་གསར་སྒྱུར་བྱེད</string>
     <string name="ms_status_running_title">MonetSU འགྲོ་བཞིན་པ།</string>
     <string name="ms_status_stopped_title">MonetSU འགག་ཟིན།</string>
     <string name="ms_status_notification_text">MonetSU ཁ་འབྱེད་དམ་བརྡ་ཐོ་བཀྲམ་ནས་འགོ་འཛུགས་ཐབས་ལ་ལྟ།</string>

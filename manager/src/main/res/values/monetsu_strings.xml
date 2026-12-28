@@ -520,7 +520,7 @@
     <string name="ms_identity_hint">Use biometrics or your screen lock for app grants, service controls and other sensitive actions</string>
     <string name="ms_identity_unavailable">Set up a screen lock or supported biometrics in Android settings</string>
     <string name="ms_service_status_notification">Ongoing service status</string>
-    <string name="ms_service_status_notification_hint">Keep a service status notification while running or stopped</string>
+    <string name="ms_service_status_notification_hint">Show the last confirmed service status; refreshed while MonetSU manager is running</string>
     <string name="ms_status_running_title">MonetSU is running</string>
     <string name="ms_status_stopped_title">MonetSU is stopped</string>
     <string name="ms_status_notification_text">Tap to open MonetSU or expand the notification for startup options</string>

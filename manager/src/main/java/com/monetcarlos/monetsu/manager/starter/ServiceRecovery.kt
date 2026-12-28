@@ -66,7 +66,7 @@ internal object ServiceRecovery {
     fun bootNumber() = Settings.Global.getInt(application.contentResolver, Settings.Global.BOOT_COUNT, 0)
 
     fun isEnabled() = prefs.getBoolean(ENABLED, true)
-    fun isGuardEnabled() = prefs.getBoolean(GUARD_ENABLED, true)
+    fun isGuardEnabled() = prefs.getBoolean(GUARD_ENABLED, com.monetcarlos.monetsu.manager.diagnostics.StartupInitializationPolicy.GUARD_DEFAULT)
 
     fun setGuardEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(GUARD_ENABLED, enabled).apply()
@@ -80,6 +80,7 @@ internal object ServiceRecovery {
     }
 
     private fun updateGuard() {
+        if (current == null) return
         if (OfflineAccess.connection.value == null) {
             guardArmed = false
             setWatchdog(null)
@@ -154,6 +155,7 @@ internal object ServiceRecovery {
     }
 
     private fun connected() {
+        ServiceStatusNotification.refresh(application)
         val binder = MonetSU.getBinder() ?: return
         if (current == binder) return
         val activeMode = StartMode.connected() ?: return
@@ -167,6 +169,7 @@ internal object ServiceRecovery {
     }
 
     private fun disconnected() {
+        ServiceStatusNotification.refresh(application)
         if (MonetSU.pingBinder() || current == null) return
         current = null
         IndependentAdbAutoStart.onDisconnected()

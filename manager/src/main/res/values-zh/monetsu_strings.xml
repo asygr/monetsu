@@ -519,7 +519,7 @@
     <string name="ms_identity_hint">通过指纹、受支持的人脸或锁屏密码保护应用授权、服务控制等敏感操作</string>
     <string name="ms_identity_unavailable">请在 Android 设置中配置锁屏密码或受支持的生物识别</string>
     <string name="ms_service_status_notification">常驻服务状态</string>
-    <string name="ms_service_status_notification_hint">服务运行和停止时都显示状态通知</string>
+    <string name="ms_service_status_notification_hint">显示最近确认的服务状态，管理器运行时自动刷新</string>
     <string name="ms_status_running_title">MonetSU 正在运行</string>
     <string name="ms_status_stopped_title">MonetSU 已停止</string>
     <string name="ms_status_notification_text">点击打开 MonetSU，或展开通知查看启动方式</string>

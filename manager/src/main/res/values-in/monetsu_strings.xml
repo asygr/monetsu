@@ -519,7 +519,7 @@
     <string name="ms_identity_hint">Gunakan biometrik atau kunci layar untuk izin aplikasi, kontrol layanan dan tindakan sensitif</string>
     <string name="ms_identity_unavailable">Siapkan kunci layar atau biometrik yang didukung di setelan Android</string>
     <string name="ms_service_status_notification">Status layanan tetap</string>
-    <string name="ms_service_status_notification_hint">Tampilkan notifikasi status saat layanan berjalan maupun berhenti</string>
+    <string name="ms_service_status_notification_hint">Tampilkan status layanan terakhir yang dikonfirmasi; diperbarui saat pengelola MonetSU berjalan</string>
     <string name="ms_status_running_title">MonetSU berjalan</string>
     <string name="ms_status_stopped_title">MonetSU berhenti</string>
     <string name="ms_status_notification_text">Ketuk untuk membuka MonetSU atau perluas notifikasi untuk opsi mulai</string>

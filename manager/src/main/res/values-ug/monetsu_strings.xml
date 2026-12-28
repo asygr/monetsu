@@ -520,7 +520,7 @@
     <string name="ms_identity_hint">ئەپ ھوقۇقى، مۇلازىمەت كونتروللۇقى ۋە باشقا سەزگۈر مەشغۇلاتلارغا بىئومېتىرىيە ياكى ئېكران قۇلۇپىنى ئىشلىتىڭ</string>
     <string name="ms_identity_unavailable">Android تەڭشىكىدە ئېكران قۇلۇپى ياكى قوللايدىغان بىئومېتىرىيەنى تەڭشەڭ</string>
     <string name="ms_service_status_notification">داۋاملىق مۇلازىمەت ھالىتى</string>
-    <string name="ms_service_status_notification_hint">مۇلازىمەت ئىجرا بولغاندا ياكى توختىغاندا ھالەت ئۇقتۇرۇشىنى ساقلاش</string>
+    <string name="ms_service_status_notification_hint">ئەڭ ئاخىرقى جەزملەشتۈرۈلگەن مۇلازىمەت ھالىتىنى كۆرسىتىدۇ؛ MonetSU باشقۇرغۇچىسى ئىشلەۋاتقاندا يېڭىلىنىدۇ</string>
     <string name="ms_status_running_title">MonetSU ئىجرا بولۇۋاتىدۇ</string>
     <string name="ms_status_stopped_title">MonetSU توختىتىلدى</string>
     <string name="ms_status_notification_text">MonetSU نى ئېچىش ئۈچۈن بېسىڭ ياكى قوزغىتىش تاللانمىلىرىغا ئۇقتۇرۇشنى كېڭەيتىڭ</string>

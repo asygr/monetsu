@@ -520,7 +520,7 @@
     <string name="ms_identity_hint">ऐप अनुमतियाँ, सेवा नियंत्रण और अन्य संवेदनशील कार्यों के लिए बायोमेट्रिक या स्क्रीन लॉक इस्तेमाल करें</string>
     <string name="ms_identity_unavailable">Android सेटिंग में स्क्रीन लॉक या समर्थित बायोमेट्रिक सेट अप करें</string>
     <string name="ms_service_status_notification">लगातार सेवा स्थिति</string>
-    <string name="ms_service_status_notification_hint">सेवा चालू या बंद रहने पर उसकी स्थिति की सूचना बनाए रखें</string>
+    <string name="ms_service_status_notification_hint">सेवा की अंतिम सत्यापित स्थिति दिखाएँ; MonetSU मैनेजर चलने पर अपडेट होती है</string>
     <string name="ms_status_running_title">MonetSU चल रहा है</string>
     <string name="ms_status_stopped_title">MonetSU रुका हुआ है</string>
     <string name="ms_status_notification_text">MonetSU खोलने के लिए टैप करें या प्रारंभ विकल्पों के लिए सूचना विस्तृत करें</string>

@@ -85,6 +85,7 @@
             android:exported="true"
             android:icon="@drawable/ic_launcher"
             android:targetActivity=".MainActivity">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/startup_diagnostics_shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -96,6 +97,7 @@
             android:exported="true"
             android:icon="@drawable/ic_launcher_light"
             android:targetActivity=".MainActivity">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/startup_diagnostics_shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -107,6 +109,7 @@
             android:exported="true"
             android:icon="@drawable/ic_launcher_dark"
             android:targetActivity=".MainActivity">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/startup_diagnostics_shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -121,6 +124,13 @@
             android:name=".shell.ShellTutorialActivity"
             android:theme="@style/MonetSUSecondaryPage"
             android:label="@string/home_terminal_title" />
+        <activity
+            android:name=".diagnostics.StartupDiagnosticsActivity"
+            android:process=":diagnostics"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:label="@string/ms_crash_log"
+            android:directBootAware="false"
+            android:exported="false" />
         <activity
             android:name=".diagnostics.CrashLogActivity"
             android:theme="@style/MonetSUSecondaryPage"
@@ -197,13 +207,6 @@
             android:name=".automation.AutomationActivity"
             android:theme="@style/MonetSUSecondaryPage"
             android:exported="false" />
-        <service
-            android:name=".starter.ServiceStatusNotification"
-            android:foregroundServiceType="specialUse"
-            android:exported="false">
-            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="User-enabled ongoing status and controls for the MonetSU service" />
-        </service>
         <receiver
             android:name=".automation.AutomationReceiver"
             android:exported="true" />

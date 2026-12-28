@@ -31,6 +31,10 @@ class MonetSUApplication : Application() {
             exitProcess(0)
         }
 
+        // Authorship/signature checks remain mandatory in both processes.
+        // The isolated diagnostic process deliberately never initializes ADB or glass.
+        if (isDiagnosticsProcess()) return
+        optionalStartup("crash-journal") { CrashJournal.install(this) }
         logd("MonetSUApplication", "init")
         Shell.setDefaultBuilder(Shell.Builder.create().setFlags(Shell.FLAG_REDIRECT_STDERR))
         if (Build.VERSION.SDK_INT >= 28) HiddenApiBypass.setHiddenApiExemptions("")
@@ -39,15 +43,28 @@ class MonetSUApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (isDiagnosticsProcess()) return
         application = this
-        CrashJournal.install(this)
         MonetSUSettings.initialize(this)
         DebugPauseService.restorePending(this)
         BootStartupJob.restoreBootReceiver(this)
         Diagnostics.initialize()
-        ServiceRecovery.initialize()
-        DebuggingPreferences.sync(this)
+        optionalStartup("service-recovery") { ServiceRecovery.initialize() }
+        if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.RESTORE_WIRELESS, false)) {
+            optionalStartup("wireless-restore") { DebuggingPreferences.sync(this) }
+        }
         MonetSUSettings.applyNightMode(this)
     }
 
+    private fun isDiagnosticsProcess() = getProcessName() == "$packageName:diagnostics"
+
+    private inline fun optionalStartup(stage: String, block: () -> Unit) {
+        try {
+            block()
+        } catch (e: Exception) {
+            android.util.Log.w("MonetSUStartup", "$stage: ${e.javaClass.simpleName}")
+        } catch (e: LinkageError) {
+            android.util.Log.w("MonetSUStartup", "$stage: ${e.javaClass.simpleName}")
+        }
+    }
 }

@@ -520,7 +520,7 @@
     <string name="ms_identity_hint">생체 인식 또는 화면 잠금을 사용해 앱 권한 부여, 서비스 제어 및 기타 민감한 작업을 보호합니다</string>
     <string name="ms_identity_unavailable">Android 설정에서 화면 잠금 또는 지원되는 생체 인식을 설정하세요</string>
     <string name="ms_service_status_notification">지속적인 서비스 상태 알림</string>
-    <string name="ms_service_status_notification_hint">서비스 실행 또는 중지 중 상태 알림을 유지합니다</string>
+    <string name="ms_service_status_notification_hint">마지막으로 확인한 서비스 상태를 표시하고 MonetSU 관리자가 실행 중일 때 갱신합니다</string>
     <string name="ms_status_running_title">MonetSU가 실행 중입니다</string>
     <string name="ms_status_stopped_title">MonetSU가 중지되었습니다</string>
     <string name="ms_status_notification_text">탭하여 MonetSU를 열거나 알림을 확장하여 시작 방식을 확인하세요</string>

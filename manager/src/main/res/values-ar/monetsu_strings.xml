@@ -519,7 +519,7 @@
     <string name="ms_identity_hint">استخدم القياسات الحيوية أو قفل الشاشة لحماية الأذونات والتحكم بالخدمة</string>
     <string name="ms_identity_unavailable">اضبط قفل الشاشة أو قياسات حيوية مدعومة في إعدادات Android</string>
     <string name="ms_service_status_notification">إشعار حالة الخدمة الدائم</string>
-    <string name="ms_service_status_notification_hint">اعرض إشعار الحالة أثناء تشغيل الخدمة وبعد توقفها</string>
+    <string name="ms_service_status_notification_hint">عرض آخر حالة مؤكدة للخدمة وتحديثها أثناء تشغيل مدير MonetSU</string>
     <string name="ms_status_running_title">MonetSU قيد التشغيل</string>
     <string name="ms_status_stopped_title">MonetSU متوقف</string>
     <string name="ms_status_notification_text">اضغط لفتح MonetSU أو وسّع الإشعار لخيارات التشغيل</string>

@@ -8,7 +8,23 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) — 2026-12-29
+
+### 启动稳定性与诊断
+
+- 修复部分设备打开 MonetSU 后立即闪退：用户日志中的 42 次崩溃均为状态通知前台服务未及时转入前台所致，与液态玻璃渲染无关
+- 将常驻服务状态改为普通状态通知，避免前台服务启动超时；默认关闭，用户可在设置中主动启用；通知显示最近确认的状态，管理器运行时随连接变化刷新
+- 无线调试局域网权限按需申请，TCP 状态和电池优化查询移至设置及实际操作阶段；读取异常不阻塞首页，服务守护需主动开启
+- 桌面长按的崩溃日志入口使用独立诊断进程与原生界面，不依赖液态玻璃或 ADB 初始化，支持查看、刷新、导出和手动分享本应用的崩溃记录
+- 保持 targetSdk 37、minSdk 31、原有签名与授权安全检查，不改动正常模式及兼容模式的玻璃效果
+
+验证：14 项 JVM 单元测试通过；原签名 APK 在 Android 17/API 37 模拟器撤销通知权限后连续三次冷启动正常，桌面长按崩溃日志入口正常。受影响真机仍需用户复测
+
 ## [54.26.1230](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.26.1230) — 2026-12-29
+
+> **已知问题 / Known issue**：部分设备打开本版本会立即闪退，用户提供的日志确认异常为 `ForegroundServiceDidNotStartInTimeException`（状态通知服务 ServiceStatusNotification），并非液态玻璃渲染故障。建议升级至 [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101)，无需卸载或清除数据
+>
+> On affected devices this version may exit immediately because the status notification foreground service fails to enter the foreground in time. Upgrade to 54.27.0101
 
 ### 液态玻璃与更新交互
 
