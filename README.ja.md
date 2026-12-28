@@ -308,3 +308,7 @@ MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU �
 - 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `52.26.1229` のメジャーバージョンは、最初のドットより前の `52` です。現在の上限は **52** で、`52.x.x` はこの規則に適合しますが、`53.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
 
 本リポジトリへの貢献、AI ツールによるマージ、改変、パッケージ化の際には [AGENTS.md](AGENTS.md) に従ってください。ソースコードのライセンス条項については [LICENSE](LICENSE) と [API ライセンス](api/LICENSE) を参照してください
+
+## 学術的な引用
+
+論文、授業レポート、卒業研究などで MonetSU を引用する場合は、[CITATION.cff](CITATION.cff) のソフトウェア引用情報を使用してください。作者は MonetCarlos、最初の正式リリースは 2026 年 12 月 21 日です。実際に使用したバージョンまたはコミット、該当する [公式リリース](https://github.com/monetcarlos2026/MonetSU/releases)、必要に応じて参照日を明記してください。GitHub の Cite this repository から BibTeX と APA 形式を取得できます

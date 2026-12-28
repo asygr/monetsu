@@ -1,0 +1,12 @@
+# Citation metadata for the current official MonetSU software release.
+cff-version: 1.2.0
+message: "If you use MonetSU in academic research or teaching, please cite the software and identify the exact release or source commit used."
+type: software
+title: MonetSU
+authors:
+  - name: MonetCarlos
+version: "52.26.1229"
+date-released: "2026-12-28"
+repository-code: "https://github.com/monetcarlos2026/MonetSU"
+url: "https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229"
+license: Apache-2.0

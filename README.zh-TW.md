@@ -306,3 +306,7 @@ MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲�
 - 衍生版的版本號第一段不得超過 MonetSU 官方儲存庫公布的上限。以 `52.26.1229` 為例，比較的是第一個小數點前的主版本號 `52`。目前上限為 **52**：`52.x.x` 符合規則，`53.x.x` 超過上限。建置時會校驗 [版本檢查](gradle/version-policy.gradle)
 
 提交至本儲存庫或使用 AI 工具合併、修改及封裝時，請遵循 [AGENTS.md](AGENTS.md)。原始碼的授權條款見 [LICENSE](LICENSE) 和 [API 授權條款](api/LICENSE)
+
+## 學術引用
+
+在論文、課程報告、畢業專題或研究中引用 MonetSU 時，請使用 [CITATION.cff](CITATION.cff) 中的標準軟體引用資訊。作者為 MonetCarlos，專案首次正式發布於 2026 年 12 月 21 日；請註明實際使用的版本或提交識別碼、對應的 [官方發行頁面](https://github.com/monetcarlos2026/MonetSU/releases) 和引用日期。GitHub 儲存庫的 Cite this repository 可提供 BibTeX 和 APA 格式

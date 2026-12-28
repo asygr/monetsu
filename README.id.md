@@ -308,3 +308,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 - Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `52.26.1229`, versi mayor adalah `52`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **52**: `52.x.x` mematuhi aturan ini, sedangkan `53.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
+
+## Sitasi akademik
+
+Saat mengutip MonetSU dalam makalah, laporan kuliah, skripsi, atau penelitian, gunakan metadata sitasi perangkat lunak dalam [CITATION.cff](CITATION.cff). Penulisnya adalah MonetCarlos; rilis resmi pertama diterbitkan pada 21 Desember 2026. Cantumkan versi atau commit yang benar-benar digunakan, [rilis resmi](https://github.com/monetcarlos2026/MonetSU/releases) terkait, serta tanggal akses jika diperlukan. Opsi Cite this repository di GitHub menyediakan format BibTeX dan APA.

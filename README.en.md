@@ -306,3 +306,7 @@ Under [Section 6 of the Apache-2.0 license](LICENSE), using the MonetSU project 
 - The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `52.26.1229`, the major version is `52`, the segment before the first dot. The current limit is **52**: `52.x.x` complies with this rule, while `53.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
 
 When contributing to this repository or using AI tools to merge, modify, or package the project, follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) and the [API license](api/LICENSE) for the source code licensing terms.
+
+## Academic citation
+
+When referencing MonetSU in a paper, course report, thesis or other research, use the software citation metadata in [CITATION.cff](CITATION.cff). MonetCarlos authored the project, whose first official release was published on 21 December 2026. Record the exact version or commit used, the corresponding [official release](https://github.com/monetcarlos2026/MonetSU/releases), and the date accessed where required. GitHub’s Cite this repository provides BibTeX and APA formats.

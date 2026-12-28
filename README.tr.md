@@ -308,3 +308,7 @@ Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc49
 - Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `52.26.1229` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `52`'dır. Mevcut sınır **52**'dır: `52.x.x` bu kurala uygundur, `53.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
+
+## Akademik atıf
+
+MonetSU’yu makalelerde, ders raporlarında, tezlerde veya araştırmalarda kaynak gösterirken [CITATION.cff](CITATION.cff) dosyasındaki yazılım atıf bilgilerini kullanın. Yazar MonetCarlos’tur; ilk resmî sürüm 21 Aralık 2026 tarihinde yayımlanmıştır. Kullandığınız sürümü veya commit kimliğini, ilgili [resmî sürümü](https://github.com/monetcarlos2026/MonetSU/releases) ve gerektiğinde erişim tarihini belirtin. GitHub’ın Cite this repository seçeneği BibTeX ve APA biçimlerini sağlar.
