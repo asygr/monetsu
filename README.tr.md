@@ -34,6 +34,8 @@
 
 > **Önemli güvenlik bildirimi**
 >
+> **Amaçlanan kullanım ve projenin tutumu** — MonetSU yalnızca geliştiricilerin yasal olarak yetkilendirilmiş cihaz ve ortamlarda yazılım geliştirme, hata ayıklama ve test yapmaları için tasarlanmış ve önerilmiştir. Proje bu amaçlarla ilgisiz kullanımları onaylamaz veya teşvik etmez; bu kullanımlara özel destek ya da onay sunmaz. Bu açıklama projenin amacını ve bakım tutumunu belirtir, geçerli açık kaynak lisanslarını değiştirmez.
+>
 > MonetSU’yu yalnızca size ait veya yasal olarak yetkilendirildiğiniz cihazlarda ve ortamlarda, yürürlükteki yasalara uygun kullanın. ADB / Root ayrıcalıkları, üçüncü taraf uygulamalar ve eklentiler güvenlik riski taşır; izin verirken dikkatli olun ve önemli verileri yedekleyin. Proje yasa dışı kullanımı desteklemez; yazılım geçerli açık kaynak lisansları kapsamında sunulur. Yasal olarak hariç tutulamayan sorumluluklar saklıdır. [Sorumluluk ve Güvenlik Bildirimi (English)](DISCLAIMER.en.md) · [简体中文](DISCLAIMER.md).
 >
 > [Güvenlik Politikası](SECURITY.md) · [Güvenlik Önerileri](docs/security-recommendations.md) · [Gizlilik Bildirimi](PRIVACY.md) · [Açık Güvenlik Denetimi](SECURITY_AUDIT.md)

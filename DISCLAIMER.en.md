@@ -2,9 +2,13 @@
 
 [简体中文](DISCLAIMER.md) · [Return to MonetSU](README.en.md)
 
-> MonetSU is an open-source tool for Android device management, application authorization, development and debugging, and lawful research. ADB, Root, and device-owner privileges may affect an entire device and its data. Understand the risks and obtain lawful authorization before using them.
+> **Intended use and project position:** MonetSU is designed and recommended solely for developers conducting software development, debugging and testing on lawfully authorized devices and in authorized environments. The project neither endorses nor encourages uses unrelated to these purposes and does not provide endorsement or dedicated support for them. This statement describes the project’s intended purpose and maintenance position; it does not modify the applicable open-source licenses.
+>
+> ADB, Root, and device-owner privileges may affect an entire device and its data. Understand the risks and obtain lawful authorization before using them.
 
 ## 1. Lawful use and authorization boundaries
+
+- ADB, Root, app authorization and device-management capabilities are technical means for development, debugging and lawful testing; their existence does not imply approval, encouragement or support for other purposes. Public availability, feature documentation and API documentation do not endorse other uses.
 
 - Users and integrating developers should comply with applicable laws, device-management policies, and relevant service terms. Use the software only in environments and on devices that you own or for which you have lawful permission to manage, test, or operate. Respect the scope, duration, and revocation of that permission.
 - Installing MonetSU, receiving Android debugging authorization or Root privileges, or selecting Allow in the app does not by itself establish legal authorization to access another person's device, account, data, network, or other system.

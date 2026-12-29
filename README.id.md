@@ -34,6 +34,8 @@
 
 > **Pemberitahuan keamanan penting**
 >
+> **Tujuan penggunaan dan sikap proyek** — MonetSU dirancang dan direkomendasikan semata-mata bagi pengembang untuk pengembangan perangkat lunak, debugging, dan pengujian pada perangkat dan lingkungan yang diotorisasi secara sah. Proyek tidak mendukung atau menganjurkan penggunaan di luar tujuan tersebut dan tidak memberikan dukungan khusus untuknya. Pernyataan ini menjelaskan tujuan dan sikap pemeliharaan proyek, tanpa mengubah lisensi sumber terbuka yang berlaku.
+>
 > Gunakan MonetSU hanya pada perangkat dan lingkungan yang Anda miliki atau yang telah diizinkan secara sah, serta patuhi hukum yang berlaku. Hak akses ADB / Root, aplikasi pihak ketiga, dan plugin memiliki risiko keamanan; berikan izin secara hati-hati dan cadangkan data penting. Proyek tidak mendukung penggunaan ilegal; perangkat lunak disediakan berdasarkan lisensi sumber terbuka yang berlaku. Tanggung jawab yang tidak dapat dikecualikan secara hukum tetap berlaku. [Penafian dan Pemberitahuan Keselamatan (English)](DISCLAIMER.en.md) · [简体中文](DISCLAIMER.md).
 >
 > [Kebijakan Keamanan](SECURITY.md) · [Rekomendasi Keamanan](docs/security-recommendations.md) · [Pemberitahuan Privasi](PRIVACY.md) · [Audit Keamanan Terbuka](SECURITY_AUDIT.md)

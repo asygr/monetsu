@@ -34,6 +34,8 @@
 
 > **重要安全提示**
 >
+> **项目用途与立场** — MonetSU 仅以开发者在合法授权的设备与环境中进行软件开发、调试和测试为设计与推荐用途。项目不赞同、不鼓励将其用于与上述目的无关的用途，也不为此类用途提供背书或专门支持。本声明仅说明项目定位与维护立场，不修改适用的开源许可证
+>
 > 请仅在本人拥有或已取得合法授权的设备和环境中使用 MonetSU，遵守适用法律。ADB / Root 权限、第三方应用和插件存在安全风险，请谨慎授权并提前备份重要数据。项目不支持违法用途，第三方通过 MonetSU 获得授权后自行执行的操作由相应主体依法负责，软件按适用开源许可证提供，依法不得免除的责任不受本说明影响。详见 [免责声明与安全使用说明](DISCLAIMER.md) · [English](DISCLAIMER.en.md)
 >
 > [安全政策](SECURITY.md) · [安全建议](docs/security-recommendations.md) · [隐私说明](PRIVACY.md) · [开源安全审计](SECURITY_AUDIT.md) · [开发路线图](ROADMAP.md) · [发行验证](docs/release-verification.md) · [兼容性测试记录](docs/compatibility-matrix.md)
