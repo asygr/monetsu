@@ -50,6 +50,29 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
 
+## Panduan untuk Aplikasi dengan Kebutuhan Khusus
+
+### Aplikasi yang hanya mengenali Shizuku
+
+Sebagian aplikasi hanya memeriksa nama paket asli Shizuku, `moe.shizuku.privileged.api`, sehingga dapat menganggap Shizuku tidak tersedia meskipun MonetSU berjalan.
+
+1. Buka MonetSU → Pengaturan → Plugin kompatibilitas → Plugin kompatibilitas Shizuku dan instal melalui dialog Android.
+2. Pastikan plugin berstatus terinstal; stub kompatibilitas sudah aktif tanpa menjalankan layanan Shizuku terpisah.
+3. Jalankan MonetSU, buka kembali aplikasi tujuan, minta otorisasi dan setujui di MonetSU.
+
+Stub hanya untuk pengenalan paket; izin tetap dikelola MonetSU. Selesaikan dahulu konflik dengan Shizuku asli atau stub dengan nama paket sama. Aplikasi yang mendukung MonetSU secara langsung tidak memerlukannya.
+
+### Aplikasi yang memerlukan layanan ADB independen
+
+Beberapa aplikasi membutuhkan layanan ADB sendiri. Saat ini versi Scene (`com.omarea.vtools`) dan Brevent (`me.piebridge.brevent`) yang didukung telah diintegrasikan.
+
+1. Instal aplikasi tujuan. Jalankan MonetSU melalui debugging nirkabel atau ADB komputer dan pastikan mode ADB serta UID 2000.
+2. Buka Pengaturan → Aktivasi perintah ADB, masukkan nama paket lengkap, lalu mulai.
+3. Tunggu pesan layanan ADB independen berjalan dan periksa statusnya di aplikasi tujuan.
+4. Untuk menghentikan, pilih aplikasi di halaman otorisasi aplikasi lalu pilih penghentian layanan ADB independen.
+
+Hanya versi terintegrasi yang lulus verifikasi tanda tangan pada pengguna Android utama yang didukung. Paket sembarang dan aktivasi langsung dalam mode Root tidak didukung. Jika tidak didukung, ikuti petunjuk resmi aplikasi; aktivasi ulang mungkin diperlukan setelah perangkat dimulai ulang atau layanan berhenti.
+
 ## Fitur Utama dan Peningkatan
 
 ### Otorisasi Aplikasi dan Antarmuka Pengembang

@@ -50,6 +50,29 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 ![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
 
+## Özel Gereksinimli Uygulamalar İçin Rehber
+
+### Yalnızca Shizuku'yu tanıyan uygulamalar
+
+Bazı uygulamalar yalnızca orijinal Shizuku paket adını (`moe.shizuku.privileged.api`) denetler ve MonetSU çalışsa bile Shizuku'yu bulamayabilir.
+
+1. MonetSU → Ayarlar → Uyumluluk eklentileri → Shizuku uyumluluk eklentisini açın ve Android yönergeleriyle yükleyin.
+2. Eklentinin yüklü olduğunu doğrulayın; uyumluluk paketi etkindir ve ayrı bir Shizuku hizmeti başlatmanız gerekmez.
+3. MonetSU hizmetini başlatın, hedef uygulamayı yeniden açın, yetki isteyin ve MonetSU'da onaylayın.
+
+Uyumluluk paketi yalnızca paket tanıma içindir; izinleri MonetSU yönetir. Orijinal Shizuku veya aynı paket adlı başka bir uyumluluk paketiyle çakışmayı önce giderin. MonetSU'yu doğrudan destekleyen uygulamalar bu eklentiye ihtiyaç duymaz.
+
+### Bağımsız ADB hizmeti gerektiren uygulamalar
+
+Bazı uygulamaların kendi ADB hizmeti gerekir. Şu anda Scene (`com.omarea.vtools`) ve Brevent (`me.piebridge.brevent`) uygulamalarının desteklenen sürümleri entegredir.
+
+1. Hedef uygulamayı yükleyin. Kablosuz hata ayıklama veya bilgisayar ADB ile MonetSU'yu başlatıp ADB modu ile UID 2000'i doğrulayın.
+2. Ayarlar → ADB komutuyla etkinleştirme bölümüne tam paket adını girip başlatın.
+3. Bağımsız ADB hizmetinin çalıştığı mesajını bekleyip hedef uygulamada durumu doğrulayın.
+4. Durdurmak için uygulama yetkilendirme sayfasında hedefi seçin ve bağımsız ADB hizmetini durdurun.
+
+Yalnızca birincil Android kullanıcısındaki imzası doğrulanmış desteklenen sürümler geçerlidir. Rastgele paketler ve Root modunda doğrudan etkinleştirme desteklenmez. Desteklenmiyorsa hedef uygulamanın resmî yönergelerini izleyin; yeniden başlatma veya hizmet durdurma sonrasında tekrar etkinleştirme gerekebilir.
+
 ## Temel Özellikler ve İyileştirmeler
 
 ### Uygulama Yetkilendirme ve Geliştirici Arayüzleri

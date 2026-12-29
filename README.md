@@ -50,6 +50,29 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 ![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
 
+## 特殊应用的使用教程
+
+### 仅识别 Shizuku 的应用
+
+部分第三方应用只检测原版 Shizuku 的包名 `moe.shizuku.privileged.api`，即使 MonetSU 已启动，也可能提示未安装 Shizuku 或服务不可用
+
+1. 打开 MonetSU → 设置 → 兼容插件 → Shizuku 兼容插件，点击「安装插件」，按系统提示完成安装
+2. 确认该插件显示「已安装」，兼容存根即已启用，无需另外启动 Shizuku 服务
+3. 启动 MonetSU 服务，重新打开目标应用并发起授权，在 MonetSU 中确认授权
+
+兼容存根只负责包名识别，实际权限仍由 MonetSU 单独管理。若已有原版 Shizuku 或其他同包名存根，请先处理安装冲突；原生支持 MonetSU 的应用无需安装此插件
+
+### 需要独立 ADB 服务的应用
+
+部分应用需要启动自身的 ADB 服务，不能只依赖 MonetSU / Shizuku API 授权。当前版本适配 Scene（`com.omarea.vtools`）和黑阈 Brevent（`me.piebridge.brevent`）的受支持版本
+
+1. 安装目标应用，使用无线调试或电脑 ADB 启动 MonetSU，确认首页显示 ADB 模式、UID 2000
+2. 进入「设置 → ADB 命令激活」，输入目标应用的完整包名，点击「启动」
+3. 等待「独立 ADB 服务运行中」提示，打开目标应用确认其服务状态
+4. 如需停止，在「应用授权」中选择对应应用，打开管理菜单并选择「关闭独立 ADB 服务」
+
+该入口仅支持已适配且通过签名检查的应用版本（主用户空间），不支持任意包名，也不能在 Root 模式下直接执行。若提示不支持，请依照目标应用官方指引激活；设备重启或服务停止后可能需要重新激活
+
 ## 核心特性与改进
 
 ### 应用授权与开发接口

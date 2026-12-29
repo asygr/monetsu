@@ -50,6 +50,29 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 ![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
 
+## Guides for Special App Requirements
+
+### Apps that recognize only Shizuku
+
+Some third-party apps check only the original Shizuku package name, `moe.shizuku.privileged.api`, and may report Shizuku as missing or unavailable even while MonetSU is running.
+
+1. Open MonetSU → Settings → Compatibility plugins → Shizuku compatibility plugin. Install the plugin using the Android installation prompt.
+2. Confirm the plugin is marked as installed; the compatibility stub is then active without starting a separate Shizuku service.
+3. Start MonetSU, reopen the target app, request authorization, and approve it in MonetSU.
+
+The stub provides package-name recognition only; MonetSU manages permissions independently. Resolve any conflict with the original Shizuku app or another stub using the same package name first. Native MonetSU clients do not need the stub.
+
+### Apps requiring an independent ADB service
+
+Some apps must start their own ADB service rather than rely solely on MonetSU / Shizuku API authorization. Supported builds of Scene (`com.omarea.vtools`) and Brevent (`me.piebridge.brevent`) are currently integrated.
+
+1. Install the target app. Start MonetSU using wireless debugging or computer ADB; verify ADB mode and UID 2000 on the home screen.
+2. Go to Settings → ADB command activation, enter the full package name, and tap Start.
+3. Wait for the independent ADB service running message and open the target app to verify its service status.
+4. To stop it, select the app in App authorization, open its management menu, and choose to stop the independent ADB service.
+
+Only integrated, signature-verified builds in the primary Android user are supported. Arbitrary packages and direct activation in Root mode are not supported. If activation is unsupported, follow the target app's official instructions. Reactivation may be necessary after a device reboot or service shutdown.
+
 ## Core Features and Improvements
 
 ### App Authorization and Developer Interfaces

@@ -50,6 +50,29 @@ MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대�
 
 ![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
 
+## 특별한 요구 사항이 있는 앱 사용 안내
+
+### Shizuku만 인식하는 앱
+
+일부 앱은 원본 Shizuku의 패키지 이름 `moe.shizuku.privileged.api`만 확인하므로 MonetSU 실행 중에도 Shizuku가 없다고 표시할 수 있습니다.
+
+1. MonetSU → 설정 → 호환 플러그인 → Shizuku 호환 플러그인에서 Android 안내에 따라 설치합니다.
+2. 설치됨 상태를 확인하면 호환 스텁이 활성화됩니다. 별도 Shizuku 서비스는 시작할 필요가 없습니다.
+3. MonetSU 서비스를 시작한 후 대상 앱을 다시 열고 권한을 요청하여 MonetSU에서 승인합니다.
+
+스텁은 패키지 인식 전용이며 권한은 MonetSU가 관리합니다. 원본 Shizuku 또는 동일 패키지의 스텁과 충돌하면 먼저 해결하세요. MonetSU를 직접 지원하는 앱에는 필요하지 않습니다.
+
+### 독립 ADB 서비스가 필요한 앱
+
+일부 앱은 자체 ADB 서비스가 필요합니다. 현재 Scene (`com.omarea.vtools`)과 Brevent (`me.piebridge.brevent`)의 지원 빌드가 통합되어 있습니다.
+
+1. 대상 앱을 설치하고 무선 디버깅 또는 PC ADB로 MonetSU를 시작합니다. ADB 모드와 UID 2000을 확인합니다.
+2. 설정 → ADB 명령 활성화에서 전체 패키지 이름을 입력하고 시작합니다.
+3. 독립 ADB 서비스 실행 메시지를 기다린 후 대상 앱에서 상태를 확인합니다.
+4. 중지하려면 앱 권한 부여 화면에서 대상 앱을 선택해 독립 ADB 서비스를 중지합니다.
+
+기본 Android 사용자의 서명 검증을 통과한 지원 빌드만 사용할 수 있습니다. 임의의 패키지나 Root 모드 직접 활성화는 지원하지 않습니다. 미지원 시 앱 공식 안내를 따르세요. 재부팅 또는 서비스 중지 후 재활성화가 필요할 수 있습니다.
+
 ## 주요 기능 및 개선 사항
 
 ### 앱 권한 부여 및 개발자 인터페이스
