@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- All 12 declared locales have these entries; inherited unsupported locale fragments use the default. -->
+    <string name="ms_restore_defaults" tools:ignore="MissingTranslation">Restore defaults</string>
+    <string name="ms_restore_defaults_hint" tools:ignore="MissingTranslation">Reset appearance, navigation, general preferences and default startup options</string>
+    <string name="ms_restore_defaults_confirm" tools:ignore="MissingTranslation">Restore appearance, navigation, language, updates and general defaults, including the default wireless boot and reconnect options subject to existing permissions and safeguards. Launcher icon, graphics compatibility, security settings, ADB pairing, app authorizations, modules, logs, saved commands and the running service are kept</string>
+    <string name="ms_restore_defaults_success" tools:ignore="MissingTranslation">Default preferences restored</string>
+    <string name="ms_restore_defaults_failed" tools:ignore="MissingTranslation">Unable to restore default preferences</string>
+</resources>

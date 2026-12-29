@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Jalankan perintah di Termux atau melalui rish Shell yang diizinkan</string>
+    <string name="ms_termux_external">Termux eksternal</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">Perintah eksternal berjalan di lingkungan Termux yang terpasang, bukan MonetSU atau Root. Jalankan hanya perintah tepercaya. MonetSU tidak menyimpan keluaran; Termux mungkin menyimpan log sendiri.</string>
+    <string name="ms_termux_setup">Memerlukan Termux resmi 0.109 atau lebih baru. Atur allow-external-apps=true di ~/.termux/termux.properties dan berikan izin MonetSU untuk menjalankan perintah di Termux melalui pengaturan Android. Cabut keduanya jika tidak diperlukan.</string>
+    <string name="ms_termux_install">Pasang atau perbarui Termux</string>
+    <string name="ms_termux_open">Buka Termux</string>
+    <string name="ms_termux_permission">Izinkan perintah di Termux</string>
+    <string name="ms_termux_permission_settings">Izin MonetSU</string>
+    <string name="ms_termux_unavailable">Layanan perintah Termux tidak tersedia. Periksa pemasangan dan versi.</string>
+    <string name="ms_termux_rish_setup">Ekspor rish dan rish_monetsu.dex terkini tanpa modifikasi lalu salin keduanya ke direktori home privat Termux. PKG tidak perlu diubah untuk integrasi ini. Mulai MonetSU sebagai Shell UID 2000 dan izinkan Termux saat diminta. Ini menjalankan Android Shell, bukan paket Termux.</string>
+    <string name="ms_termux_rish_export">Ekspor berkas rish</string>
+    <string name="ms_termux_rish_need_shell">Memerlukan sesi Shell UID 2000 aktif. Sesi Root tidak digunakan.</string>
+    <string name="ms_termux_stop_waiting">Berhenti menunggu</string>
+    <string name="ms_termux_wait_notice">Berhenti menunggu atau meninggalkan halaman tidak menghentikan perintah jarak jauh. Buka Termux untuk menghentikannya jika perlu.</string>
+    <string name="ms_termux_stdout">Keluaran standar</string>
+    <string name="ms_termux_stderr">Galat standar</string>
+    <string name="ms_termux_error_code">Galat Termux · %1$d</string>
+    <string name="ms_termux_output_empty">Belum ada keluaran</string>
+    <string name="ms_termux_command_invalid">Perintah kosong, terlalu panjang, atau berisi karakter tidak valid</string>
+    <string name="ms_termux_result_missing">Termux tidak memberikan hasil eksekusi yang valid</string>
+    <string name="ms_termux_run_failed">Perintah tidak dapat dikirim. Periksa versi Termux, izin, dan allow-external-apps.</string>
+    <string name="ms_termux_default_rish">Termux default rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">Pilih rish Shell yang diotorisasi di sesi perintah Termux baru. Perintah tetap memerlukan tindakan Jalankan, layanan UID 2000 aktif dan izin Termux. Mode normal tetap tersedia.</string>
+</resources>

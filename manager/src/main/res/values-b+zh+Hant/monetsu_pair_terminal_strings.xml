@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">手動配對</string>
+    <string name="ms_pair_manual_hint">輸入 Android 顯示的六位配對碼與配對連接埠，該連接埠不同於無線連線連接埠</string>
+    <string name="ms_terminal_identity">執行身分</string>
+    <string name="ms_terminal_root_identity_hint">Root 指令以 UID 0 執行，請僅執行可信指令</string>
+    <string name="ms_terminal_root_required">請先以 Root 模式啟動 MonetSU，再執行 Root 指令</string>
+    <string name="ms_terminal_root_adb_hint">Root 模式僅支援 adb shell 指令，adb devices 與 adb get-state 請使用 ADB 模式</string>
+    <string name="ms_terminal_adb_identity_hint">指令以 ADB Shell（UID 2000）身分執行</string>
+    <string name="ms_terminal_expand">全螢幕展開</string>
+    <string name="ms_terminal_ready">準備就緒，請在下方輸入指令</string>
+</resources>

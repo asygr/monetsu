@@ -9,6 +9,15 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.lifecycleScope
+import io.github.neoruaa.glasmio.ui.GlasmioTextField
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import java.net.ConnectException
+import com.monetcarlos.monetsu.RuntimeLog
+import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,18 +31,23 @@ import com.monetcarlos.monetsu.manager.starter.StarterActivity
 import com.monetcarlos.monetsu.manager.accessibility.MonetSUAccessibilityService
 
 class AdbPairingTutorialActivity : SubpageActivity() {
+    companion object { const val EXTRA_MANUAL = "manual_pairing" }
+
     private var ready by mutableStateOf(false)
     private var localNetworkGranted by mutableStateOf(false)
     private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         localNetworkGranted = LocalNetworkAccess.granted(this)
-        if (localNetworkGranted && ready && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
+        if (localNetworkGranted && ready && !manualVisible && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
     }
     private var foreground by mutableStateOf(false)
     private var startArmed by mutableStateOf(false)
     private var armedGeneration = -1L
+    private var manualVisible by mutableStateOf(false)
+    private var manualError by mutableStateOf<Int?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        manualVisible = intent.getBooleanExtra(EXTRA_MANUAL, false)
         showSubpage {
             ShakeGuide(lifecycle, R.string.ms_pair_guide, R.string.ms_pair_step_submit)
             val stage by PairingStatus.phase.collectAsState()
@@ -111,6 +125,46 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                         }
                     }
                 }
+                if (localNetworkGranted && stage != PairingStatus.Phase.CONNECTING) {
+                    Block {
+                        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (!manualVisible) {
+                                Action(stringResource(R.string.ms_pair_manual_title), Modifier.fillMaxWidth()) {
+                                    manualVisible = true
+                                    manualError = null
+                                }
+                            } else {
+                                var code by remember { mutableStateOf("") }
+                                var port by remember { mutableStateOf("") }
+                                Label(stringResource(R.string.ms_pair_manual_title), 19, weight = FontWeight.SemiBold)
+                                Description(stringResource(R.string.ms_pair_manual_hint))
+                                Action(stringResource(R.string.ms_open_developer), Modifier.fillMaxWidth()) { openDeveloperSettings(false) }
+                                Label(stringResource(R.string.dialog_adb_pairing_paring_code), 15)
+                                InputFrame {
+                                    GlasmioTextField(value = code, onValueChange = { text ->
+                                        code = text.filter { it in '0'..'9' }.take(6)
+                                        manualError = null
+                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                                }
+                                Label(stringResource(R.string.dialog_adb_port), 15)
+                                InputFrame {
+                                    GlasmioTextField(value = port, onValueChange = { text ->
+                                        port = text.filter { it in '0'..'9' }.take(5)
+                                        manualError = null
+                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                                }
+                                manualError?.let { Description(stringResource(it)) }
+                                val input = ManualPairingInput.parse(code, port)
+                                if (input != null) Action(stringResource(R.string.ms_pair), Modifier.fillMaxWidth(), true) {
+                                    val submitted = input
+                                    code = ""
+                                    port = ""
+                                    manualPair(submitted)
+                                }
+                            }
+                        }
+                    }
+                }
                 Block {
                     Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
                         Label(stringResource(R.string.ms_pair_guide), 19, weight = FontWeight.SemiBold)
@@ -152,8 +206,41 @@ class AdbPairingTutorialActivity : SubpageActivity() {
         }
         return Uri.parse("https://shizuku.rikka.app/${section}guide/setup/")
     }
+    private fun manualPair(input: ManualPairingInput) {
+        if (!foreground || !LocalNetworkAccess.granted(this) || !PairingAttempt.beginManual()) return
+        armedGeneration = PairingStatus.generation.value
+        startArmed = MonetSUSettings.getPreferences().getBoolean(PairingStatus.START_AFTER_PAIR, false)
+        lifecycleScope.launch {
+            try {
+                AdbPairingService.stopForManual(this@AdbPairingTutorialActivity)
+                if (PairingAttempt.pair(input)) {
+                    manualVisible = false
+                    RuntimeLog.add("Manual wireless pairing succeeded")
+                    StartupJournal.record(StartupJournal.Event.PAIR_OK)
+                } else {
+                    manualError = R.string.ms_pair_failed_hint
+                    PairingStatus.update(PairingStatus.Phase.FAILED)
+                    StartupJournal.record(StartupJournal.Event.PAIR_FAILED)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                PairingStatus.update(PairingStatus.Phase.FAILED)
+                manualError = when (error) {
+                    is ConnectException -> R.string.cannot_connect_port
+                    is AdbInvalidPairingCodeException -> R.string.paring_code_is_wrong
+                    is AdbKeyException -> R.string.adb_error_key_store
+                    else -> R.string.ms_pair_failed_hint
+                }
+                StartupJournal.record(StartupJournal.Event.PAIR_FAILED, error.javaClass.simpleName)
+            } finally {
+                PairingAttempt.endManual()
+            }
+        }
+    }
+
     private fun search() {
-        if (!LocalNetworkAccess.granted(this)) return
+        if (!LocalNetworkAccess.granted(this) || PairingAttempt.manualActive) return
         armedGeneration = PairingStatus.generation.value
         val started = runCatching { startForegroundService(AdbPairingService.startIntent(this)) != null }.getOrDefault(false)
         startArmed = started && MonetSUSettings.getPreferences().getBoolean(PairingStatus.START_AFTER_PAIR, false)
@@ -168,7 +255,7 @@ class AdbPairingTutorialActivity : SubpageActivity() {
         val nm = getSystemService(NotificationManager::class.java)
         val channel = nm.getNotificationChannel(AdbPairingService.notificationChannel)
         ready = nm.areNotificationsEnabled() && channel?.importance != NotificationManager.IMPORTANCE_NONE
-        if (ready && localNetworkGranted && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
+        if (!manualVisible && ready && localNetworkGranted && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
     }
 
     override fun onPause() {

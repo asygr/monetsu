@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">تشغيل الأوامر في Termux أو عبر rish Shell المصادق عليه</string>
+    <string name="ms_termux_external">Termux خارجي</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">تعمل الأوامر الخارجية في بيئة Termux المثبتة، وليس في MonetSU أو Root. نفّذ الأوامر الموثوقة فقط. لا يحفظ MonetSU المخرجات، وقد يحتفظ Termux بسجلاته الخاصة.</string>
+    <string name="ms_termux_setup">يتطلب Termux الرسمي بإصدار 0.109 أو أحدث. عيّن allow-external-apps=true في ~/.termux/termux.properties، وامنح MonetSU إذن تشغيل الأوامر في Termux من إعدادات Android. ألغِ الإذنين عند عدم الحاجة.</string>
+    <string name="ms_termux_install">تثبيت أو تحديث Termux</string>
+    <string name="ms_termux_open">فتح Termux</string>
+    <string name="ms_termux_permission">السماح بأوامر Termux</string>
+    <string name="ms_termux_permission_settings">أذونات MonetSU</string>
+    <string name="ms_termux_unavailable">خدمة أوامر Termux غير متاحة. تحقق من التثبيت والإصدار.</string>
+    <string name="ms_termux_rish_setup">صدّر ملفي rish وrish_monetsu.dex الحاليين دون تعديل وانسخهما إلى مجلد Termux الخاص. لا يلزم تغيير PKG لهذا التكامل. شغّل MonetSU بوضع Shell UID 2000 واسمح لـ Termux عند الطلب. تُشغّل هنا Android Shell وليس حزم Termux.</string>
+    <string name="ms_termux_rish_export">تصدير ملفات rish</string>
+    <string name="ms_termux_rish_need_shell">تتطلب جلسة Shell UID 2000 نشطة. لا تُستخدم جلسات Root.</string>
+    <string name="ms_termux_stop_waiting">إيقاف الانتظار</string>
+    <string name="ms_termux_wait_notice">إيقاف الانتظار أو مغادرة الصفحة لا يوقف الأمر البعيد. افتح Termux لإيقافه عند الحاجة.</string>
+    <string name="ms_termux_stdout">المخرجات القياسية</string>
+    <string name="ms_termux_stderr">الأخطاء القياسية</string>
+    <string name="ms_termux_error_code">خطأ Termux · %1$d</string>
+    <string name="ms_termux_output_empty">لا توجد مخرجات</string>
+    <string name="ms_termux_command_invalid">الأمر فارغ أو طويل جدًا أو يتضمن حرفًا غير صالح</string>
+    <string name="ms_termux_result_missing">لم يُرجع Termux نتيجة تنفيذ صالحة</string>
+    <string name="ms_termux_run_failed">تعذر إرسال الأمر. تحقق من إصدار Termux والأذونات وإعداد allow-external-apps.</string>
+    <string name="ms_termux_default_rish">اختيار rish في Termux افتراضيًا (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">يحدد rish Shell المصرح به في جلسات أوامر Termux الجديدة. يلزم تنفيذ يدويًا وخدمة UID 2000 وإذن Termux. الوضع العادي متاح.</string>
+</resources>

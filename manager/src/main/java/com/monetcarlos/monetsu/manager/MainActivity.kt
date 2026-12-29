@@ -77,6 +77,7 @@ import com.monetcarlos.monetsu.MonetSUApiConstants
 import com.monetcarlos.monetsu.manager.adb.*
 import com.monetcarlos.monetsu.manager.tools.SHELL_UID
 import com.monetcarlos.monetsu.manager.tools.ToolsPanels
+import com.monetcarlos.monetsu.manager.tools.TermuxCommandPolicy
 import com.monetcarlos.monetsu.manager.tools.SystemToolsActivity
 import com.monetcarlos.monetsu.manager.tools.WifiShareActivity
 import com.monetcarlos.monetsu.manager.authorization.AuthorizationManager
@@ -181,6 +182,7 @@ private enum class Sheet(@StringRes val title: Int) {
     SERVICE_SUBJECT_GENDER(R.string.ms_gender_personalization),
     DOCK_TABS(R.string.ms_dock_tabs),
     CLEAR_CACHE(R.string.ms_clear_cache),
+    RESTORE_DEFAULTS(R.string.ms_restore_defaults),
     STOP(R.string.ms_stop_service),
     STOP_ACCESSIBILITY(R.string.ms_stop_service),
     COMPUTER(R.string.ms_computer_start),
@@ -283,6 +285,7 @@ class MainActivity : LocalizedActivity() {
     private var installedUpdate = 0L
     private var cacheUsage by mutableStateOf<AppCache.Scan?>(null)
     private var cacheClearing by mutableStateOf(false)
+    private var resettingSettings by mutableStateOf(false)
     private val toolsDelegate = lazy { ToolsPanels(this, lifecycleScope) }
     private val tools by toolsDelegate
     private var localNetworkGranted by mutableStateOf<Boolean?>(null)
@@ -366,10 +369,16 @@ class MainActivity : LocalizedActivity() {
     private var initialResume = true
     private var diagnosticRedirect = false
     private var recoveredStartupCrash = false
+    private var suppressInitialBootRecovery = false
     private val markStartupHealthy = Runnable {
         StartupCrashRecovery.healthyOrStopped(this)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) lifecycleScope.launch {
             optionalStatus("wireless-restore") { DebuggingPreferences.sync(this@MainActivity) }
+            if (suppressInitialBootRecovery) {
+                // Restoring preferences must not itself trigger a new service start.
+                suppressInitialBootRecovery = false
+                return@launch
+            }
             try {
                 BootStartupJob.recoverWirelessOnForeground(this@MainActivity)
             } catch (cancelled: CancellationException) {
@@ -504,6 +513,7 @@ class MainActivity : LocalizedActivity() {
         // ScrollViewport already consumes the animated IME insets.
         window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         tab = state?.getInt("tab") ?: 0
+        suppressInitialBootRecovery = state?.getBoolean("suppress_initial_boot_recovery") == true
         val preferences = MonetSUSettings.getPreferences()
         firstUseHelpSeen = preferences.getBoolean(FIRST_USE_HELP_SEEN_KEY, false)
         hiddenDockTabs = preferences.getStringSet(HIDDEN_DOCK_TABS_KEY, null).orEmpty().toSet()
@@ -569,7 +579,11 @@ class MainActivity : LocalizedActivity() {
             LauncherDestination.CRASH_LOG -> startActivity(Intent(this, com.monetcarlos.monetsu.manager.diagnostics.StartupDiagnosticsActivity::class.java))
         }
     }
-    override fun onSaveInstanceState(state:Bundle) { state.putInt("tab",tab); super.onSaveInstanceState(state) }
+    override fun onSaveInstanceState(state:Bundle) {
+        state.putInt("tab", tab)
+        state.putBoolean("suppress_initial_boot_recovery", suppressInitialBootRecovery)
+        super.onSaveInstanceState(state)
+    }
     override fun onResume() {
         super.onResume()
         if (diagnosticRedirect) return
@@ -802,7 +816,7 @@ class MainActivity : LocalizedActivity() {
                                     }
                                 }
                             }
-                            4 -> item { tools.Terminal(shellAvailable) }
+                            4 -> item { tools.Terminal(service?.uid) }
                         }
                     }
                 }
@@ -1141,6 +1155,11 @@ class MainActivity : LocalizedActivity() {
                 if (!serviceRunning && optionalStatus("tcp-status") { TcpDebugging.selectedPort() } == null && OfflineAccess.canStart()) launchOfflineStarter()
                 else launchWirelessStarter(replaceRunning = serviceRunning)
             }
+        }
+        Action(stringResource(R.string.ms_pair_manual_title), Modifier.fillMaxWidth()) {
+            dismissSheet()
+            startActivity(Intent(this@MainActivity, AdbPairingTutorialActivity::class.java)
+                .putExtra(AdbPairingTutorialActivity.EXTRA_MANUAL, true))
         }
         if (!serviceRunning && !offlineReady && tcpPort == null) {
             if (discoveringTcp) Description(stringResource(R.string.ms_tcp_discovering))
@@ -2119,6 +2138,12 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
+            setting(R.string.ms_termux_default_rish, R.string.ms_termux_default_rish_hint) {
+                PreferenceFlag(TermuxCommandPolicy.DEFAULT_RISH_KEY, false,
+                    R.string.ms_termux_default_rish, R.string.ms_termux_default_rish_hint)
+            }
+        }
+        group {
             setting(R.string.ms_fps_counter, R.string.ms_fps_counter_hint) {
                 PreferenceFlag(InterfaceSettings.FPS, false, R.string.ms_fps_counter, R.string.ms_fps_counter_hint)
             }
@@ -2141,6 +2166,11 @@ class MainActivity : LocalizedActivity() {
             setting(R.string.ms_backup, R.string.ms_backup_hint) {
                 Line(stringResource(R.string.ms_backup), stringResource(R.string.ms_backup_hint)) {
                     backupSettings.launch(Intent(this@MainActivity, BackupActivity::class.java))
+                }
+            }
+            setting(R.string.ms_restore_defaults, R.string.ms_restore_defaults_hint) {
+                Line(stringResource(R.string.ms_restore_defaults), stringResource(R.string.ms_restore_defaults_hint)) {
+                    openSheet(Sheet.RESTORE_DEFAULTS)
                 }
             }
         }
@@ -2177,6 +2207,41 @@ class MainActivity : LocalizedActivity() {
             cacheClearing || usage == null -> getString(R.string.ms_cache_calculating)
             !usage.complete -> getString(R.string.ms_cache_size_unavailable)
             else -> Formatter.formatShortFileSize(this, usage.bytes)
+        }
+    }
+
+    private fun restoreDefaults() {
+        if (resettingSettings) return
+        if (toolsDelegate.isInitialized() && tools.hasActiveTerminal) {
+            toast(getString(R.string.ms_tools_running))
+            return
+        }
+        resettingSettings = true
+        lifecycleScope.launch {
+            try {
+                val wasSystemLanguage = optionalStatus("reset-language") { AppLanguage.current(this@MainActivity) == AppLanguage.SYSTEM } ?: true
+                if (!SettingsDefaults.restore()) {
+                    toast(getString(R.string.ms_restore_defaults_failed))
+                    return@launch
+                }
+                toast(getString(R.string.ms_restore_defaults_success))
+                suppressInitialBootRecovery = true
+                dismissSheet()
+                // App presentation only; do not stop/start the service, clear
+                // authorization state, or write to Android debugging settings.
+                optionalStatus("reset-night-mode") { MonetSUSettings.applyNightMode(this@MainActivity) }
+                optionalStatus("reset-recents") { applyRecentsPreference() }
+                optionalStatus("reset-hdr") { hdr.applyPreferences() }
+                if (!wasSystemLanguage) {
+                    if (optionalStatus("reset-language") { AppLanguage.SYSTEM.applyTo(this@MainActivity); true } != true) recreate()
+                } else recreate()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                toast(getString(R.string.ms_restore_defaults_failed))
+            } finally {
+                resettingSettings = false
+            }
         }
     }
 
@@ -2606,6 +2671,10 @@ class MainActivity : LocalizedActivity() {
                             Sheet.BATCH_REVOKE -> {
                                 Action(stringResource(R.string.ms_batch_revoke), Modifier.fillMaxWidth(), danger = true) { identity.run(action = ::revokeSelection) }
                             }
+                            Sheet.RESTORE_DEFAULTS -> {
+                                if (!resettingSettings) Action(stringResource(R.string.ms_restore_defaults), Modifier.fillMaxWidth(),
+                                    danger = true, click = ::restoreDefaults)
+                            }
                             Sheet.CLEAR_CACHE -> {
                                 if (!cacheClearing && cacheUsage?.let { it.bytes > 0 || !it.complete } == true) {
                                     Action(stringResource(R.string.ms_clear_cache), Modifier.fillMaxWidth(), danger = true,
@@ -2927,6 +2996,9 @@ class MainActivity : LocalizedActivity() {
                             }
                             OptionNote(stringResource(R.string.ms_dock_tabs_settings_hint))
                         }
+                        Sheet.RESTORE_DEFAULTS -> {
+                            Description(stringResource(R.string.ms_restore_defaults_confirm))
+                        }
                         Sheet.CLEAR_CACHE -> {
                             Label(cacheSizeLabel(), 22, weight = FontWeight.SemiBold)
                             Description(stringResource(R.string.ms_cache_clear_hint))
@@ -2970,6 +3042,10 @@ class MainActivity : LocalizedActivity() {
                             Rule()
                             Block {
                                 ComputerAndRoot()
+                                Rule()
+                                Line("TCP · 5555", stringResource(R.string.ms_tcp_legacy_help)) {
+                                    openSheet(Sheet.LEGACY_TCP)
+                                }
                                 Rule()
                                 Line(stringResource(R.string.ms_accessibility_mode), click = ::openAccessibilityMode)
                                 Rule()

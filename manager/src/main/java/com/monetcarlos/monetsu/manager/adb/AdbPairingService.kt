@@ -11,11 +11,10 @@ import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.Observer
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import com.monetcarlos.monetsu.manager.AppLanguage
 import com.monetcarlos.monetsu.RuntimeLog
@@ -63,6 +62,15 @@ class AdbPairingService : Service() {
             val notification = service.onInput(code, port)
             service.getSystemService(NotificationManager::class.java).notify(notificationId, notification)
             return true
+        }
+
+        internal fun stopForManual(context: Context) {
+            MonetSUAccessibilityService.connection.value?.cancelPairingAssist()
+            activeService?.let {
+                runCatching { it.stopSearch() }
+                runCatching { it.stopForeground(Service.STOP_FOREGROUND_REMOVE) }
+            }
+            context.stopService(Intent(context, AdbPairingService::class.java))
         }
 
         fun startIntent(context: Context): Intent {
@@ -122,6 +130,12 @@ class AdbPairingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (PairingAttempt.manualActive) {
+            stopSearch()
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
         if (intent?.action != stopAction && !LocalNetworkAccess.granted(this)) {
             stopSearch()
             PairingStatus.update(PairingStatus.Phase.FAILED)
@@ -196,7 +210,7 @@ class AdbPairingService : Service() {
         }
         scope.cancel()
         stopSearch()
-        PairingStatus.finishSearch()
+        if (!PairingAttempt.manualActive) PairingStatus.finishSearch()
         super.onDestroy()
     }
 
@@ -211,32 +225,18 @@ class AdbPairingService : Service() {
         if (PairingStatus.phase.value == PairingStatus.Phase.CONNECTING) return workingNotification
         PairingStatus.update(PairingStatus.Phase.CONNECTING)
         stopSearch()
+        val input = ManualPairingInput.parse(code, port.toString())
         scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                runCatching {
-                    val key = try {
-                        AdbKey(PreferenceAdbKeyStore(MonetSUSettings.getPreferences()), "monetsu", allowKeyCreation = true)
-                    } catch (e: Exception) {
-                        throw AdbKeyException(e)
-                    }
-                    // Android can advertise the pairing socket before it starts listening.
-                    for (backoff in listOf(400L, 800L)) {
-                        try {
-                            return@runCatching AdbPairingClient("127.0.0.1", port, code, key).use { it.start() }
-                        } catch (_: ConnectException) {
-                            delay(backoff)
-                        }
-                    }
-                    AdbPairingClient("127.0.0.1", port, code, key).use { it.start() }
-                }
+            val result = runCatching {
+                if (input == null) withContext(Dispatchers.IO) { throw AdbInvalidPairingCodeException() }
+                else PairingAttempt.pair(input)
             }
             result.fold(
-                onSuccess = { paired ->
-                    if (!paired) handleResult(false, null)
-                    else if (withContext(Dispatchers.IO) { PairingStatus.confirm() }) handleResult(true, null)
-                    else handleResult(false, AdbKeyException(IllegalStateException("Unable to persist wireless pairing")))
-                },
-                onFailure = { handleResult(false, it) }
+                onSuccess = { paired -> handleResult(paired, null) },
+                onFailure = {
+                    if (it is kotlinx.coroutines.CancellationException) throw it
+                    handleResult(false, it)
+                }
             )
         }
         return workingNotification

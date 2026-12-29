@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">Varsayılanları geri yükle</string>
+    <string name="ms_restore_defaults_hint">Görünüm, gezinme, genel ayarlar ve varsayılan başlatma seçeneklerini sıfırla</string>
+    <string name="ms_restore_defaults_confirm">Görünüm, gezinme, dil, güncelleme ve genel ayarları varsayılanlarına döndürür. Kablosuz açılış ve kablosuz hata ayıklamayı geri yükleme seçenekleri mevcut izinlere ve güvenlik sınırlarına tabidir. Başlatıcı simgesi, grafik uyumluluğu, güvenlik ayarları, ADB eşlemesi, uygulama izinleri, eklentiler, günlükler, kayıtlı komutlar ve çalışan hizmet korunur</string>
+    <string name="ms_restore_defaults_success">Varsayılan ayarlar geri yüklendi</string>
+    <string name="ms_restore_defaults_failed">Varsayılan ayarlar geri yüklenemedi</string>
+</resources>

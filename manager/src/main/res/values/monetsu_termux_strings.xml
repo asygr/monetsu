@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_termux_title" tools:ignore="MissingTranslation">Termux</string>
+    <string name="ms_termux_subtitle" tools:ignore="MissingTranslation">Run commands in Termux or through an authorized rish Shell</string>
+    <string name="ms_termux_external" tools:ignore="MissingTranslation">External Termux</string>
+    <string name="ms_termux_rish" tools:ignore="MissingTranslation">rish · UID 2000</string>
+    <string name="ms_termux_external_notice" tools:ignore="MissingTranslation">External commands run in the installed Termux app, not in MonetSU or Root. Run only trusted commands. MonetSU does not save output; Termux may keep its own logs.</string>
+    <string name="ms_termux_setup" tools:ignore="MissingTranslation">Requires official Termux 0.109 or newer. In Termux, set allow-external-apps=true in ~/.termux/termux.properties and grant MonetSU permission to run commands in Termux in Android settings. Revoke both when no longer needed.</string>
+    <string name="ms_termux_install" tools:ignore="MissingTranslation">Install or update Termux</string>
+    <string name="ms_termux_open" tools:ignore="MissingTranslation">Open Termux</string>
+    <string name="ms_termux_permission" tools:ignore="MissingTranslation">Allow commands in Termux</string>
+    <string name="ms_termux_permission_settings" tools:ignore="MissingTranslation">MonetSU permissions</string>
+    <string name="ms_termux_unavailable" tools:ignore="MissingTranslation">Termux command service is unavailable. Check installation and version.</string>
+    <string name="ms_termux_rish_setup" tools:ignore="MissingTranslation">Export the current unmodified rish and rish_monetsu.dex and copy both into Termux private home. Leave PKG unchanged for this integration. Start MonetSU as Shell UID 2000 and authorize Termux when prompted. This runs Android Shell, not Termux packages.</string>
+    <string name="ms_termux_rish_export" tools:ignore="MissingTranslation">Export rish files</string>
+    <string name="ms_termux_rish_need_shell" tools:ignore="MissingTranslation">Requires a live Shell UID 2000 session. Root sessions are not used.</string>
+    <string name="ms_termux_stop_waiting" tools:ignore="MissingTranslation">Stop waiting</string>
+    <string name="ms_termux_wait_notice" tools:ignore="MissingTranslation">Stopping the wait or leaving this page does not stop a remote command. Open Termux to stop it if needed.</string>
+    <string name="ms_termux_stdout" tools:ignore="MissingTranslation">Standard output</string>
+    <string name="ms_termux_stderr" tools:ignore="MissingTranslation">Standard error</string>
+    <string name="ms_termux_error_code" tools:ignore="MissingTranslation">Termux error · %1$d</string>
+    <string name="ms_termux_output_empty" tools:ignore="MissingTranslation">No output returned</string>
+    <string name="ms_termux_command_invalid" tools:ignore="MissingTranslation">Command is empty, too long or contains an invalid character</string>
+    <string name="ms_termux_result_missing" tools:ignore="MissingTranslation">Termux did not return a valid execution result</string>
+    <string name="ms_termux_run_failed" tools:ignore="MissingTranslation">Could not send the command. Check Termux version, permissions, and allow-external-apps.</string>
+    <string name="ms_termux_default_rish" tools:ignore="MissingTranslation">Default to Termux rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint" tools:ignore="MissingTranslation">Select the authorized rish Shell in new Termux command sessions. Commands still require an explicit Run action, an active UID 2000 service and granted Termux permission. Normal Termux mode remains available.</string>
+</resources>

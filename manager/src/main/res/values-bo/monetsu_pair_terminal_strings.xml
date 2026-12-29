@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">ལག་ཐོག་སྦྲེལ་མཐུད།</string>
+    <string name="ms_pair_manual_hint">Android ནས་སྟོན་པའི་ཨང་ 6 དང་སྦྲེལ་མཐུད་འདྲེན་སྒོ་འཇུག འདི་སྐུད་མེད་འབྲེལ་མཐུད་འདྲེན་སྒོ་མིན།</string>
+    <string name="ms_terminal_identity">ལག་བསྟར་ངོ་བོ།</string>
+    <string name="ms_terminal_root_identity_hint">Root བཀའ་བརྡ་ UID 0 ཡིས་ལག་བསྟར། བློ་གཏད་ཆོག་པའི་བཀའ་བརྡ་ཁོ་ན་སྤྱོད།</string>
+    <string name="ms_terminal_root_required">སྔོན་ལ་ MonetSU ཡི་ Root ཐབས་ལམ་སྤེལ།</string>
+    <string name="ms_terminal_root_adb_hint">Root ཐབས་ལམ་ adb shell ཁོ་ན་རོགས་སྐྱོར། adb devices དང་ adb get-state ལ་ ADB ཐབས་ལམ་སྤྱོད།</string>
+    <string name="ms_terminal_adb_identity_hint">ADB Shell (UID 2000) ཡིས་བཀའ་བརྡ་ལག་བསྟར།</string>
+    <string name="ms_terminal_expand">བརྙན་ངོས་ཆ་ཚང་།</string>
+    <string name="ms_terminal_ready">གཤམ་དུ་བཀའ་བརྡ་འཇུག</string>
+</resources>

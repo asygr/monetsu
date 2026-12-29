@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">मैनुअल पेयरिंग</string>
+    <string name="ms_pair_manual_hint">Android पर दिखाया गया छह अंकों का पेयरिंग कोड और पोर्ट दर्ज करें। यह वायरलेस कनेक्शन पोर्ट से अलग है।</string>
+    <string name="ms_terminal_identity">चलाने की पहचान</string>
+    <string name="ms_terminal_root_identity_hint">Root कमांड UID 0 से चलती हैं। केवल विश्वसनीय कमांड चलाएँ।</string>
+    <string name="ms_terminal_root_required">पहले MonetSU को Root मोड में शुरू करें।</string>
+    <string name="ms_terminal_root_adb_hint">Root मोड केवल adb shell का समर्थन करता है। adb devices और adb get-state के लिए ADB मोड चुनें।</string>
+    <string name="ms_terminal_adb_identity_hint">कमांड ADB Shell (UID 2000) से चलती हैं।</string>
+    <string name="ms_terminal_expand">पूर्ण स्क्रीन</string>
+    <string name="ms_terminal_ready">नीचे कमांड दर्ज करें।</string>
+</resources>

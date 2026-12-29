@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">수동 페어링</string>
+    <string name="ms_pair_manual_hint">Android에 표시된 6자리 페어링 코드와 페어링 포트를 입력하세요. 무선 연결 포트와 다릅니다.</string>
+    <string name="ms_terminal_identity">실행 권한</string>
+    <string name="ms_terminal_root_identity_hint">Root 명령은 UID 0으로 실행합니다. 신뢰하는 명령만 실행하세요.</string>
+    <string name="ms_terminal_root_required">Root 명령을 실행하려면 먼저 MonetSU를 Root 모드로 시작하세요.</string>
+    <string name="ms_terminal_root_adb_hint">Root 모드는 adb shell 명령만 지원합니다. adb devices 및 adb get-state는 ADB 모드를 사용하세요.</string>
+    <string name="ms_terminal_adb_identity_hint">명령은 ADB Shell(UID 2000)로 실행됩니다.</string>
+    <string name="ms_terminal_expand">전체 화면</string>
+    <string name="ms_terminal_ready">아래에 명령을 입력하세요.</string>
+</resources>

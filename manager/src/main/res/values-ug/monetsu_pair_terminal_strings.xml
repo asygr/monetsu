@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">قولدا جۈپلاش</string>
+    <string name="ms_pair_manual_hint">Android كۆرسەتكەن 6 خانىلىق جۈپلاش كودى ۋە جۈپلاش ئېغىزىنى كىرگۈزۈڭ. بۇ سىمسىز ئۇلىنىش ئېغىزى ئەمەس.</string>
+    <string name="ms_terminal_identity">ئىجرا سالاھىيىتى</string>
+    <string name="ms_terminal_root_identity_hint">Root بۇيرۇقى UID 0 بىلەن ئىجرا بولىدۇ. پەقەت ئىشەنچلىك بۇيرۇقنى ئىجرا قىلىڭ.</string>
+    <string name="ms_terminal_root_required">ئالدى بىلەن MonetSU نى Root ھالىتىدە قوزغىتىڭ.</string>
+    <string name="ms_terminal_root_adb_hint">Root ھالىتى پەقەت adb shell نى قوللايدۇ. adb devices ۋە adb get-state ئۈچۈن ADB ھالىتىنى ئىشلىتىڭ.</string>
+    <string name="ms_terminal_adb_identity_hint">بۇيرۇق ADB Shell (UID 2000) بىلەن ئىجرا بولىدۇ.</string>
+    <string name="ms_terminal_expand">پۈتۈن ئېكران</string>
+    <string name="ms_terminal_ready">تۆۋەندە بۇيرۇق كىرگۈزۈڭ.</string>
+</resources>

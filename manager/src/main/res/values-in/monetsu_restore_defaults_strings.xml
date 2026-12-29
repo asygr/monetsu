@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">Pulihkan setelan default</string>
+    <string name="ms_restore_defaults_hint">Setel ulang tampilan, navigasi, pengaturan umum dan opsi mulai default</string>
+    <string name="ms_restore_defaults_confirm">Pulihkan default tampilan, navigasi, bahasa, pembaruan dan setelan umum, termasuk opsi mulai nirkabel saat perangkat menyala dan pulihkan debugging nirkabel sesuai izin serta batas keamanan yang ada. Ikon peluncur, kompatibilitas grafis, setelan keamanan, penyandingan ADB, otorisasi aplikasi, plugin, log, perintah tersimpan dan layanan yang sedang berjalan tetap dipertahankan</string>
+    <string name="ms_restore_defaults_success">Setelan default dipulihkan</string>
+    <string name="ms_restore_defaults_failed">Tidak dapat memulihkan setelan default</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">恢复默认设置</string>
+    <string name="ms_restore_defaults_hint">恢复外观、导航、常规设置及默认启动选项</string>
+    <string name="ms_restore_defaults_confirm">恢复外观、导航、语言、更新及常规默认设置，包括默认无线开机启动和恢复无线调试选项，仍需符合现有权限及安全限制。保留桌面图标、图形兼容模式、安全设置、ADB 配对、应用授权、插件、日志、已保存指令和正在运行的服务</string>
+    <string name="ms_restore_defaults_success">已恢复默认设置</string>
+    <string name="ms_restore_defaults_failed">无法恢复默认设置</string>
+</resources>

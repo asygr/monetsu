@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux 또는 승인된 rish Shell에서 명령 실행</string>
+    <string name="ms_termux_external">외부 Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">외부 명령은 설치된 Termux 환경에서 실행되며 MonetSU나 Root가 아닙니다. 신뢰할 수 있는 명령만 실행하세요. MonetSU는 출력을 저장하지 않지만 Termux는 자체 로그를 보관할 수 있습니다.</string>
+    <string name="ms_termux_setup">공식 Termux 0.109 이상이 필요합니다. Termux의 ~/.termux/termux.properties에서 allow-external-apps=true를 설정하고 Android 설정에서 MonetSU에 Termux 명령 실행 권한을 부여하세요. 사용하지 않을 때 두 권한을 해제할 수 있습니다.</string>
+    <string name="ms_termux_install">Termux 설치 또는 업데이트</string>
+    <string name="ms_termux_open">Termux 열기</string>
+    <string name="ms_termux_permission">Termux 명령 실행 허용</string>
+    <string name="ms_termux_permission_settings">MonetSU 권한 설정</string>
+    <string name="ms_termux_unavailable">Termux 명령 서비스를 사용할 수 없습니다. 설치와 버전을 확인하세요.</string>
+    <string name="ms_termux_rish_setup">현재의 수정되지 않은 rish와 rish_monetsu.dex를 내보내 Termux 전용 홈 폴더에 복사하세요. 이 연동에서는 PKG를 변경하지 않습니다. MonetSU를 Shell UID 2000으로 시작하고 안내에 따라 Termux를 승인하세요. Termux 패키지가 아니라 Android Shell을 실행합니다.</string>
+    <string name="ms_termux_rish_export">rish 파일 내보내기</string>
+    <string name="ms_termux_rish_need_shell">실행 중인 Shell UID 2000 세션이 필요합니다. Root 세션은 사용하지 않습니다.</string>
+    <string name="ms_termux_stop_waiting">대기 중지</string>
+    <string name="ms_termux_wait_notice">대기를 중지하거나 화면을 나가도 원격 명령은 중지되지 않습니다. 필요하면 Termux에서 중지하세요.</string>
+    <string name="ms_termux_stdout">표준 출력</string>
+    <string name="ms_termux_stderr">표준 오류</string>
+    <string name="ms_termux_error_code">Termux 오류 · %1$d</string>
+    <string name="ms_termux_output_empty">출력이 없습니다</string>
+    <string name="ms_termux_command_invalid">명령이 비어 있거나 너무 길거나 잘못된 문자가 있습니다</string>
+    <string name="ms_termux_result_missing">Termux가 유효한 실행 결과를 반환하지 않았습니다</string>
+    <string name="ms_termux_run_failed">명령을 보낼 수 없습니다. Termux 버전, 권한 및 allow-external-apps 설정을 확인하세요.</string>
+    <string name="ms_termux_default_rish">Termux 기본값을 rish(UID 2000)로</string>
+    <string name="ms_termux_default_rish_hint">새 Termux 명령 세션에서 승인된 rish Shell을 선택합니다. 실행 동작, UID 2000 서비스, Termux 권한이 필요합니다. 일반 모드로 전환할 수 있습니다.</string>
+</resources>

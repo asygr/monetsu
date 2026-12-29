@@ -6,6 +6,7 @@ import com.monetcarlos.monetsu.manager.adb.AdbClient
 import com.monetcarlos.monetsu.manager.adb.AdbKey
 import com.monetcarlos.monetsu.manager.adb.PreferenceAdbKeyStore
 import com.monetcarlos.monetsu.manager.starter.ServiceStartup
+import com.monetcarlos.monetsu.manager.starter.TcpDebugging
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -17,22 +18,38 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
 internal class LocalAdbCommand private constructor(private val name: String, private val argument: String) {
+    val shellArgument: String? get() = argument.takeIf { name == "shell" }
+
     suspend fun execute(): ShellSession.Result {
-        val port = ServiceStartup.pairedWirelessPort()
+        val legacy = TcpDebugging.selectedPort()
+        val port = legacy ?: ServiceStartup.pairedWirelessPort()
         val scope = CoroutineScope(currentCoroutineContext())
         return suspendCancellableCoroutine { continuation ->
             scope.launch(Dispatchers.IO) {
                 try {
-                    val key = AdbKey(PreferenceAdbKeyStore(MonetSUSettings.getPreferences()), "monetsu")
-                    AdbClient("127.0.0.1", port, key).use { client ->
+                    val client = if (legacy != null) TcpDebugging.connectSelected(port) else {
+                        val key = AdbKey(PreferenceAdbKeyStore(MonetSUSettings.getPreferences()), "monetsu")
+                        AdbClient("127.0.0.1", port, key)
+                    }
+                    client.use {
                         continuation.invokeOnCancellation { client.close() }
                         if (!continuation.isActive) return@launch
-                        client.connect()
+                        if (legacy == null) client.connect()
                         if (!continuation.isActive) return@launch
                         val result = when (name) {
                             "devices" -> ShellSession.Result("List of devices attached\n127.0.0.1:$port\tdevice", 0, false)
                             "get-state" -> ShellSession.Result("device", 0, false)
-                            else -> readShell(client)
+                            else -> {
+                                // ADB mode is UID 2000, not an accidentally root adbd.
+                                val uid = ByteArrayOutputStream()
+                                client.shellCommand("id -u") { bytes ->
+                                    check(uid.size() + bytes.size <= 32)
+                                    uid.write(bytes)
+                                }
+                                check(uid.toString(Charsets.UTF_8.name()).trim() == SHELL_UID.toString())
+                                if (!continuation.isActive) return@launch
+                                readShell(client)
+                            }
                         }
                         continuation.resume(result)
                     }
@@ -63,6 +80,9 @@ internal class LocalAdbCommand private constructor(private val name: String, pri
     }
 
     companion object {
+        fun forShell(command: String): LocalAdbCommand? =
+            if (command.isNotBlank() && '\u0000' !in command) LocalAdbCommand("shell", command) else null
+
         fun parse(input: String): LocalAdbCommand? {
             val command = input.trim().split(Regex("\\s+"), limit = 2)
             val adb = if (command.first() == "adb") command.getOrNull(1).orEmpty() else input.trim()

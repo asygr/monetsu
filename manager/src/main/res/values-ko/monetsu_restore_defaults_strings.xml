@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">기본 설정 복원</string>
+    <string name="ms_restore_defaults_hint">화면 표시, 탐색, 일반 설정 및 기본 시작 옵션 복원</string>
+    <string name="ms_restore_defaults_confirm">화면 표시, 탐색, 언어, 업데이트와 일반 설정을 기본값으로 복원합니다. 기본 무선 부팅 시작 및 무선 디버깅 복원은 기존 권한과 안전 제한을 따릅니다. 런처 아이콘, 그래픽 호환성, 보안 설정, ADB 페어링, 앱 인증, 플러그인, 로그, 저장한 명령 및 실행 중인 서비스는 유지합니다</string>
+    <string name="ms_restore_defaults_success">기본 설정이 복원되었습니다</string>
+    <string name="ms_restore_defaults_failed">기본 설정을 복원할 수 없습니다</string>
+</resources>

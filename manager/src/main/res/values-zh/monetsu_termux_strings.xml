@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">在 Termux 或已授权的 rish Shell 中执行命令</string>
+    <string name="ms_termux_external">外部 Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">外部命令在已安装的 Termux 应用环境中运行，并非 MonetSU 或 Root；仅执行可信命令，MonetSU 不保存输出，Termux 可能保留自身日志</string>
+    <string name="ms_termux_setup">需要官方 Termux 0.109 或更高版本。在 Termux 的 ~/.termux/termux.properties 中设置 allow-external-apps=true，并在 Android 设置中为 MonetSU 授予在 Termux 中执行命令的权限。不再使用时可撤销两项授权</string>
+    <string name="ms_termux_install">安装或更新 Termux</string>
+    <string name="ms_termux_open">打开 Termux</string>
+    <string name="ms_termux_permission">允许在 Termux 中执行命令</string>
+    <string name="ms_termux_permission_settings">MonetSU 权限设置</string>
+    <string name="ms_termux_unavailable">Termux 命令服务不可用，请检查安装和版本</string>
+    <string name="ms_termux_rish_setup">导出当前未修改的 rish 与 rish_monetsu.dex，将两份文件复制到 Termux 私有主目录，此集成无需修改 PKG。将 MonetSU 启动为 Shell UID 2000，按提示授权 Termux。这里执行的是 Android Shell，而非 Termux 软件包</string>
+    <string name="ms_termux_rish_export">导出 rish 文件</string>
+    <string name="ms_termux_rish_need_shell">需要正在运行的 Shell UID 2000 服务，不使用 Root 会话</string>
+    <string name="ms_termux_stop_waiting">停止等待</string>
+    <string name="ms_termux_wait_notice">停止等待或离开本页不会停止远程命令，如需停止请打开 Termux</string>
+    <string name="ms_termux_stdout">标准输出</string>
+    <string name="ms_termux_stderr">标准错误</string>
+    <string name="ms_termux_error_code">Termux 错误 · %1$d</string>
+    <string name="ms_termux_output_empty">暂无输出</string>
+    <string name="ms_termux_command_invalid">命令为空、过长或包含无效字符</string>
+    <string name="ms_termux_result_missing">Termux 未返回有效执行结果</string>
+    <string name="ms_termux_run_failed">无法发送命令，请检查 Termux 版本、权限和 allow-external-apps 设置</string>
+    <string name="ms_termux_default_rish">Termux 默认使用 UID 2000</string>
+    <string name="ms_termux_default_rish_hint">新建 Termux 命令会话时默认选择已授权的 rish Shell，仍需手动执行命令、运行 UID 2000 服务及授予 Termux 权限。普通 Termux 模式仍可切换</string>
+</resources>

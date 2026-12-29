@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">डिफ़ॉल्ट सेटिंग बहाल करें</string>
+    <string name="ms_restore_defaults_hint">दिखावट, नेविगेशन, सामान्य सेटिंग और डिफ़ॉल्ट स्टार्टअप विकल्प रीसेट करें</string>
+    <string name="ms_restore_defaults_confirm">दिखावट, नेविगेशन, भाषा, अपडेट और सामान्य सेटिंग के डिफ़ॉल्ट बहाल होंगे। वायरलेस बूट स्टार्टअप और वायरलेस डीबगिंग बहाली मौजूदा अनुमतियों और सुरक्षा सीमाओं के अधीन है। लॉन्चर आइकन, ग्राफ़िक्स संगतता, सुरक्षा सेटिंग, ADB पेयरिंग, ऐप प्राधिकरण, प्लगइन, लॉग, सहेजे गए कमांड और चालू सेवा सुरक्षित रहेंगे</string>
+    <string name="ms_restore_defaults_success">डिफ़ॉल्ट सेटिंग बहाल कर दी गई हैं</string>
+    <string name="ms_restore_defaults_failed">डिफ़ॉल्ट सेटिंग बहाल नहीं की जा सकीं</string>
+</resources>

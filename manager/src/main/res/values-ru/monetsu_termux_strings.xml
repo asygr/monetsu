@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Запуск команд в Termux или через авторизованную оболочку rish</string>
+    <string name="ms_termux_external">Внешний Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">Внешние команды выполняются в среде установленного Termux, а не MonetSU или Root. Выполняйте только доверенные команды. MonetSU не сохраняет вывод, но Termux может вести собственные журналы.</string>
+    <string name="ms_termux_setup">Требуется официальный Termux 0.109 или новее. Установите allow-external-apps=true в ~/.termux/termux.properties и разрешите MonetSU запуск команд в Termux в настройках Android. Отзовите оба разрешения, когда они не нужны.</string>
+    <string name="ms_termux_install">Установить или обновить Termux</string>
+    <string name="ms_termux_open">Открыть Termux</string>
+    <string name="ms_termux_permission">Разрешить команды в Termux</string>
+    <string name="ms_termux_permission_settings">Разрешения MonetSU</string>
+    <string name="ms_termux_unavailable">Служба команд Termux недоступна. Проверьте установку и версию.</string>
+    <string name="ms_termux_rish_setup">Экспортируйте текущие неизменённые rish и rish_monetsu.dex и скопируйте оба файла в личную папку Termux. Для этой интеграции PKG менять не нужно. Запустите MonetSU с Shell UID 2000 и разрешите Termux при запросе. Используется оболочка Android, а не пакеты Termux.</string>
+    <string name="ms_termux_rish_export">Экспортировать файлы rish</string>
+    <string name="ms_termux_rish_need_shell">Нужен активный сеанс Shell UID 2000. Сеансы Root не используются.</string>
+    <string name="ms_termux_stop_waiting">Перестать ждать</string>
+    <string name="ms_termux_wait_notice">Прекращение ожидания или выход со страницы не останавливает удалённую команду. При необходимости остановите её в Termux.</string>
+    <string name="ms_termux_stdout">Стандартный вывод</string>
+    <string name="ms_termux_stderr">Стандартный поток ошибок</string>
+    <string name="ms_termux_error_code">Ошибка Termux · %1$d</string>
+    <string name="ms_termux_output_empty">Вывод отсутствует</string>
+    <string name="ms_termux_command_invalid">Команда пуста, слишком длинная или содержит недопустимый символ</string>
+    <string name="ms_termux_result_missing">Termux не вернул корректный результат</string>
+    <string name="ms_termux_run_failed">Не удалось отправить команду. Проверьте версию Termux, разрешения и allow-external-apps.</string>
+    <string name="ms_termux_default_rish">Termux: по умолчанию rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">В новых сеансах Termux выбирается авторизованный rish Shell. Требуются ручной запуск команды, служба UID 2000 и разрешение Termux. Обычный режим доступен.</string>
+</resources>

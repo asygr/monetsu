@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux या अधिकृत rish Shell से कमांड चलाएँ</string>
+    <string name="ms_termux_external">बाहरी Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">बाहरी कमांड स्थापित Termux के वातावरण में चलते हैं, MonetSU या Root में नहीं। केवल विश्वसनीय कमांड चलाएँ। MonetSU आउटपुट सहेजता नहीं है; Termux अपने लॉग रख सकता है।</string>
+    <string name="ms_termux_setup">आधिकारिक Termux 0.109 या नया आवश्यक है। Termux में ~/.termux/termux.properties में allow-external-apps=true सेट करें और Android सेटिंग में MonetSU को Termux कमांड चलाने की अनुमति दें। आवश्यकता न होने पर दोनों हटाएँ।</string>
+    <string name="ms_termux_install">Termux इंस्टॉल या अपडेट करें</string>
+    <string name="ms_termux_open">Termux खोलें</string>
+    <string name="ms_termux_permission">Termux कमांड की अनुमति दें</string>
+    <string name="ms_termux_permission_settings">MonetSU अनुमतियाँ</string>
+    <string name="ms_termux_unavailable">Termux कमांड सेवा उपलब्ध नहीं है। इंस्टॉलेशन और संस्करण जाँचें।</string>
+    <string name="ms_termux_rish_setup">वर्तमान बिना संशोधित rish और rish_monetsu.dex निर्यात करके दोनों को Termux के निजी होम फ़ोल्डर में कॉपी करें। इस इंटीग्रेशन के लिए PKG न बदलें। MonetSU को Shell UID 2000 में शुरू करें और संकेत मिलने पर Termux की अनुमति दें। यह Android Shell चलाता है, Termux पैकेज नहीं।</string>
+    <string name="ms_termux_rish_export">rish फ़ाइलें निर्यात करें</string>
+    <string name="ms_termux_rish_need_shell">सक्रिय Shell UID 2000 सत्र आवश्यक है। Root सत्र का उपयोग नहीं होता।</string>
+    <string name="ms_termux_stop_waiting">प्रतीक्षा रोकें</string>
+    <string name="ms_termux_wait_notice">प्रतीक्षा रोकने या पृष्ठ छोड़ने से दूरस्थ कमांड नहीं रुकता। आवश्यकता पर Termux में रोकें।</string>
+    <string name="ms_termux_stdout">मानक आउटपुट</string>
+    <string name="ms_termux_stderr">मानक त्रुटि</string>
+    <string name="ms_termux_error_code">Termux त्रुटि · %1$d</string>
+    <string name="ms_termux_output_empty">कोई आउटपुट नहीं</string>
+    <string name="ms_termux_command_invalid">कमांड खाली, बहुत लंबा या अमान्य वर्ण वाला है</string>
+    <string name="ms_termux_result_missing">Termux ने वैध निष्पादन परिणाम नहीं दिया</string>
+    <string name="ms_termux_run_failed">कमांड नहीं भेज सका। Termux संस्करण, अनुमतियाँ और allow-external-apps जाँचें।</string>
+    <string name="ms_termux_default_rish">Termux में डिफ़ॉल्ट rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">नए Termux कमांड सत्र में अधिकृत rish Shell चुनें। कमांड चलाने की स्पष्ट कार्रवाई, सक्रिय UID 2000 सेवा और Termux अनुमति आवश्यक है। सामान्य मोड उपलब्ध है।</string>
+</resources>

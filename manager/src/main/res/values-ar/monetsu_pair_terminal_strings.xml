@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">الاقتران اليدوي</string>
+    <string name="ms_pair_manual_hint">أدخل رمز الاقتران المكون من ستة أرقام ومنفذ الاقتران الظاهر في Android. يختلف عن منفذ الاتصال اللاسلكي.</string>
+    <string name="ms_terminal_identity">هوية التنفيذ</string>
+    <string name="ms_terminal_root_identity_hint">تعمل أوامر Root بمعرف UID 0. نفذ الأوامر الموثوقة فقط.</string>
+    <string name="ms_terminal_root_required">شغّل MonetSU بوضع Root أولًا.</string>
+    <string name="ms_terminal_root_adb_hint">يدعم وضع Root أوامر adb shell فقط. استخدم وضع ADB لأوامر adb devices و adb get-state.</string>
+    <string name="ms_terminal_adb_identity_hint">تنفذ الأوامر باستخدام ADB Shell (UID 2000).</string>
+    <string name="ms_terminal_expand">ملء الشاشة</string>
+    <string name="ms_terminal_ready">أدخل أمرًا أدناه.</string>
+</resources>

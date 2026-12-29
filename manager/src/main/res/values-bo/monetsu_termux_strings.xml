@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux ཡང་ན་དབང་སྤྲད་པའི་ rish Shell ནང་བཀའ་བརྡ་ལག་བསྟར།</string>
+    <string name="ms_termux_external">ཕྱི་རོལ་ Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">ཕྱི་རོལ་བཀའ་བརྡ་ Termux ནང་ལག་བསྟར་བྱེད། MonetSU དང་ Root མིན། ཡིད་ཆེས་ཐུབ་པའི་བཀའ་བརྡ་ཁོ་ན་ལག་བསྟར་བྱེད། MonetSU གྲུབ་འབྲས་ཉར་ཚགས་མི་བྱེད། Termux རང་གི་ཟིན་ཐོ་ཉར་སྲིད།</string>
+    <string name="ms_termux_setup">གཞུང་འབྲེལ་ Termux 0.109 ཡང་ན་དེ་ལས་གསར་པ་དགོས། Termux གི་ ~/.termux/termux.properties ནང་ allow-external-apps=true སྒྲིག་དང་ Android སྒྲིག་སྟངས་ནས་ MonetSU ལ་ Termux བཀའ་བརྡའི་དབང་སྤྲོད། མི་དགོས་དུས་གཉིས་ཀ་ཕྱིར་འཐེན་བྱེད།</string>
+    <string name="ms_termux_install">Termux སྒྲིག་འཇུག་གམ་གསར་བསྒྱུར།</string>
+    <string name="ms_termux_open">Termux ཁ་ཕྱེ།</string>
+    <string name="ms_termux_permission">Termux བཀའ་བརྡར་དབང་སྤྲོད།</string>
+    <string name="ms_termux_permission_settings">MonetSU དབང་ཆ།</string>
+    <string name="ms_termux_unavailable">Termux བཀའ་བརྡའི་ཞབས་ཞུ་མེད། སྒྲིག་འཇུག་དང་ཐོན་རིམ་ཞིབ་བཤེར་བྱེད།</string>
+    <string name="ms_termux_rish_setup">ད་ལྟའི་མ་བཅོས་པའི་ rish དང་ rish_monetsu.dex ཕྱིར་འདོན་བྱས་ནས་ Termux སྒེར་གྱི་གཙོ་སྣོད་དུ་འདྲ་བཤུས་བྱེད། PKG བཅོས་མི་དགོས། MonetSU ལ་ Shell UID 2000 འགོ་སློང་བྱས་ནས་ Termux ལ་དབང་སྤྲོད། Android Shell ལག་བསྟར་བྱེད། Termux སྒྲིག་ཆས་མིན།</string>
+    <string name="ms_termux_rish_export">rish ཡིག་ཆ་ཕྱིར་འདོན།</string>
+    <string name="ms_termux_rish_need_shell">Shell UID 2000 འགོ་སློང་ཟིན་པ་དགོས། Root མི་སྤྱོད།</string>
+    <string name="ms_termux_stop_waiting">སྒུག་པ་མཚམས་འཇོག</string>
+    <string name="ms_termux_wait_notice">སྒུག་པ་མཚམས་བཞག་གམ་ཤོག་ངོས་ནས་ཕྱིར་ཐོན་ནའང་བཀའ་བརྡ་མི་འགག དགོས་ན་ Termux ནང་མཚམས་འཇོག</string>
+    <string name="ms_termux_stdout">ཚད་ལྡན་ཕྱིར་འདོན།</string>
+    <string name="ms_termux_stderr">ཚད་ལྡན་ནོར་འཁྲུལ།</string>
+    <string name="ms_termux_error_code">Termux ནོར་འཁྲུལ། · %1$d</string>
+    <string name="ms_termux_output_empty">ཕྱིར་འདོན་མེད།</string>
+    <string name="ms_termux_command_invalid">བཀའ་བརྡ་སྟོང་པ་ཡང་ན་རིང་དྲགས་པ།</string>
+    <string name="ms_termux_result_missing">Termux ནས་གྲུབ་འབྲས་ཚུད་མེད།</string>
+    <string name="ms_termux_run_failed">བཀའ་བརྡ་གཏོང་མ་ཐུབ། Termux ཐོན་རིམ་དང་དབང་ཆ། allow-external-apps ཞིབ་བཤེར་བྱེད།</string>
+    <string name="ms_termux_default_rish">Termux སྔོན་སྒྲིག rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">Termux བཀའ་བརྡ་ཚན་པ་གསར་པར་ཆོག་མཆན་ཐོབ་པའི་ rish Shell འདེམས། UID 2000 ཞབས་ཞུ་དང་ Termux ཆོག་མཆན། ལག་ཐོག་ལག་བསྟར་དགོས། སྤྱིར་བཏང་ཐབས་ལམ་སྤྱོད་ཆོག</string>
+</resources>

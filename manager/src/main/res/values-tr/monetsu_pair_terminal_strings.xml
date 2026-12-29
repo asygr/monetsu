@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">Elle eşleştir</string>
+    <string name="ms_pair_manual_hint">Android üzerinde gösterilen altı haneli kodu ve eşleştirme portunu girin. Bu, kablosuz bağlantı portu değildir.</string>
+    <string name="ms_terminal_identity">Çalıştırma kimliği</string>
+    <string name="ms_terminal_root_identity_hint">Root komutları UID 0 ile çalışır. Yalnızca güvenilir komutları çalıştırın.</string>
+    <string name="ms_terminal_root_required">Önce MonetSU uygulamasını Root modunda başlatın.</string>
+    <string name="ms_terminal_root_adb_hint">Root modu yalnızca adb shell destekler. adb devices ve adb get-state için ADB modunu kullanın.</string>
+    <string name="ms_terminal_adb_identity_hint">Komutlar ADB Shell (UID 2000) ile çalıştırılır.</string>
+    <string name="ms_terminal_expand">Tam ekran</string>
+    <string name="ms_terminal_ready">Aşağıya bir komut girin.</string>
+</resources>

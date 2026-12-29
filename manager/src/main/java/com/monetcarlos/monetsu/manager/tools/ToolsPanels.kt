@@ -40,9 +40,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
+import com.monetcarlos.monetsu.manager.adb.PairingStatus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +61,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     private val moduleProcess = ShellSession(scope)
     private val store = AdbModuleStore(context)
     private var terminalMode by mutableStateOf(TerminalMode.SHELL)
+    private var terminalIdentity by mutableStateOf(TerminalIdentity.ADB)
+    private var terminalExpanded by mutableStateOf(false)
     // Keep each mode's editor independent of its lazy item composition.
     private val commandEditors = mutableStateMapOf<TerminalMode, TextFieldValue>()
     private var modules by mutableStateOf(emptyList<AdbModuleStore.Module>())
@@ -67,6 +72,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     private var busy by mutableStateOf(false)
     private var selectedModule by mutableStateOf<AdbModuleStore.Module?>(null)
     val hasModuleSelection: Boolean get() = selectedModule != null
+    val hasActiveTerminal: Boolean get() = terminal.active || moduleProcess.active
 
     init {
         scope.launch { modules = store.list() }
@@ -77,9 +83,12 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     }
 
     @Composable
-    fun Terminal(shellAvailable: Boolean) {
+    fun Terminal(serviceUid: Int?) {
         val mode = terminalMode
+        val identity = terminalIdentity
         val adb = mode == TerminalMode.ADB
+        val pairedAdb = PairingStatus.isPaired() || PairingStatus.isLegacyAuthorized()
+        val usable = TerminalRoutePolicy.canRun(identity, mode, serviceUid, pairedAdb)
         val editor = commandEditors[mode] ?: TextFieldValue()
         val command = editor.text
         val focus = LocalFocusManager.current
@@ -93,6 +102,10 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 Line(stringResource(R.string.ms_terminal), stringResource(R.string.ms_terminal_subtitle)) {
                     context.startActivity(Intent(context, ShellTutorialActivity::class.java))
                 }
+                Rule()
+                Line(stringResource(R.string.ms_termux_title), stringResource(R.string.ms_termux_subtitle)) {
+                    context.startActivity(Intent(context, TermuxCommandActivity::class.java))
+                }
             }
             SegmentedOptions(TerminalMode.entries, terminalMode, { it.label }) {
                 if (!terminal.active) {
@@ -100,9 +113,21 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     terminal.clear()
                 }
             }
-            if (adb) OptionNote(stringResource(R.string.ms_tools_local_adb_hint))
-            else if (!shellAvailable) OptionNote(stringResource(R.string.ms_tools_need_adb))
-            SavedCommandsPanel(mode, shellAvailable)
+            Label(stringResource(R.string.ms_terminal_identity), 14, muted(), modifier = Modifier.padding(horizontal = 12.dp))
+            SegmentedOptions(TerminalIdentity.entries, identity, { it.label }) {
+                if (!terminal.active) {
+                    terminalIdentity = it
+                    terminal.clear()
+                }
+            }
+            if (identity == TerminalIdentity.ROOT) {
+                OptionNote(stringResource(if (serviceUid == 0) R.string.ms_terminal_root_identity_hint
+                    else R.string.ms_terminal_root_required))
+                if (adb) OptionNote(stringResource(R.string.ms_terminal_root_adb_hint))
+            } else if (adb) OptionNote(stringResource(R.string.ms_tools_local_adb_hint))
+            else if (!usable) OptionNote(stringResource(R.string.ms_tools_need_adb))
+            else OptionNote(stringResource(R.string.ms_terminal_adb_identity_hint))
+            SavedCommandsPanel(mode, identity, serviceUid, usable)
             Block {
                 Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Label(stringResource(if (adb) R.string.ms_saved_command_content else R.string.ms_tools_command),
@@ -125,7 +150,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                             )
                         }
                     }
-                    val examples = if (adb) listOf("adb devices", "adb get-state", "adb shell id")
+                    val examples = if (adb && identity == TerminalIdentity.ROOT) listOf("adb shell id", "adb shell dumpsys battery")
+                        else if (adb) listOf("adb devices", "adb get-state", "adb shell id")
                         else listOf("id", "dumpsys battery")
                     key(mode) {
                         FilterOptions(examples, command, { it }) { selected ->
@@ -137,26 +163,102 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     }
                     if (terminal.active) {
                         Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true, click = terminal::stop)
-                    } else if ((adb || shellAvailable) && command.isNotBlank()) {
-                        Action(stringResource(R.string.ms_tools_run), Modifier.fillMaxWidth(), primary = true) {
-                            executeTerminalCommand(mode, command)
+                    } else if (usable && command.isNotBlank()) {
+                        Action(stringResource(R.string.ms_tools_run) + " · " + identity.label, Modifier.fillMaxWidth(), primary = true) {
+                            executeTerminalCommand(mode, identity, serviceUid, command)
                         }
                     }
                 }
             }
-            OutputPanel(terminal)
+            OutputPanel(terminal) { terminalExpanded = true }
+        }
+        if (terminalExpanded) TerminalExpanded(mode, identity, serviceUid, usable)
+    }
+
+    @Composable
+    private fun TerminalExpanded(mode: TerminalMode, identity: TerminalIdentity, serviceUid: Int?, usable: Boolean) {
+        val editor = commandEditors[mode] ?: TextFieldValue()
+        val outputScroll = rememberScrollState()
+        Dialog(onDismissRequest = { terminalExpanded = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            Column(Modifier.fillMaxSize().background(canvasColor()).systemBarsPadding().imePadding()
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Label(mode.label + " · " + identity.label, 20, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    if (!terminal.result?.output.isNullOrEmpty()) Action(stringResource(R.string.ms_tools_copy), Modifier.widthIn(max = 104.dp)) {
+                        terminal.result?.output?.let(::copyToClipboard)
+                    }
+                    Action(stringResource(R.string.ms_close), Modifier.widthIn(max = 104.dp)) { terminalExpanded = false }
+                }
+                Column(Modifier.weight(1f).fillMaxWidth()
+                    .background(paper(), RoundedCornerShape(16.dp))
+                    .verticalScroll(outputScroll).padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    when {
+                        terminal.active -> Description(stringResource(R.string.ms_tools_running))
+                        terminal.failed -> Description(stringResource(R.string.ms_tools_run_failed))
+                        terminal.stopped -> Description(stringResource(R.string.ms_tools_ended))
+                        else -> {
+                            val result = terminal.result
+                            if (result == null) Description(stringResource(R.string.ms_terminal_ready))
+                            else {
+                                if (result.output.isNotEmpty()) BasicText(result.output,
+                                    Modifier.fillMaxWidth(),
+                                    style = TextStyle(color = ink(), fontSize = 14.sp, lineHeight = 19.sp, fontFamily = FontFamily.Monospace))
+                                val status = when {
+                                    result.exitCode != null -> stringResource(R.string.ms_tools_exit, result.exitCode)
+                                    result.completed -> stringResource(R.string.ms_tools_completed)
+                                    else -> stringResource(R.string.ms_tools_timeout)
+                                }
+                                Label(status, 13, muted())
+                                if (result.truncated) Description(stringResource(R.string.ms_tools_truncated))
+                            }
+                        }
+                    }
+                }
+                if (!usable && identity == TerminalIdentity.ROOT) Description(stringResource(R.string.ms_terminal_root_required))
+                InputFrame {
+                    GlasmioEditableText(value = editor, onValueChange = { value ->
+                        commandEditors[mode] = if (value.text.length <= 8192) value else
+                            value.copy(text = value.text.take(8192), composition = null)
+                    }, modifier = Modifier.fillMaxWidth().padding(12.dp).heightIn(min = 38.dp),
+                        textStyle = TextStyle(color = ink(), fontSize = 15.sp, fontFamily = FontFamily.Monospace),
+                        cursorBrush = SolidColor(accent()), singleLine = false, maxLines = 4)
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (terminal.active) Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true, click = terminal::stop)
+                    else SavedCommandAction(stringResource(R.string.ms_tools_run) + " · " + identity.label, ButtonTone.Primary,
+                        usable && editor.text.isNotBlank(), Modifier.fillMaxWidth(), 16) {
+                        executeTerminalCommand(mode, identity, serviceUid, editor.text)
+                    }
+                }
+            }
         }
     }
 
-    private fun executeTerminalCommand(mode: TerminalMode, command: String) {
-        if (terminal.active || terminalMode != mode || command.isBlank() || '\u0000' in command) return
+    private fun executeTerminalCommand(mode: TerminalMode, identity: TerminalIdentity, serviceUid: Int?, command: String) {
+        if (terminal.active || terminalMode != mode || terminalIdentity != identity ||
+            command.isBlank() || '\u0000' in command) return
         context.identity.run {
-            if (terminal.active || terminalMode != mode) return@run
-            if (mode == TerminalMode.ADB) {
-                val parsed = LocalAdbCommand.parse(command)
-                if (parsed == null) showMessage(R.string.ms_tools_local_adb_hint)
-                else terminal.start { parsed.execute() }
-            } else if (!terminal.start(command)) showMessage(R.string.ms_tools_need_adb)
+            if (terminal.active || terminalMode != mode || terminalIdentity != identity) return@run
+            val parsed = if (mode == TerminalMode.ADB) LocalAdbCommand.parse(command) else LocalAdbCommand.forShell(command)
+            if (parsed == null) {
+                showMessage(R.string.ms_tools_local_adb_hint)
+                return@run
+            }
+            when {
+                identity == TerminalIdentity.ROOT -> {
+                    val shell = parsed.shellArgument
+                    if (shell == null) showMessage(R.string.ms_terminal_root_adb_hint)
+                    else if (serviceUid != 0 || !terminal.start(shell, requiredUid = 0)) showMessage(R.string.ms_terminal_root_required)
+                }
+                mode == TerminalMode.SHELL && serviceUid == SHELL_UID -> {
+                    if (!terminal.start(command, requiredUid = SHELL_UID)) showMessage(R.string.ms_tools_need_adb)
+                }
+                else -> terminal.start { parsed.execute() }
+            }
         }
     }
 
@@ -175,14 +277,14 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     }
 
     @Composable
-    private fun SavedCommandsPanel(mode: TerminalMode, shellAvailable: Boolean) {
+    private fun SavedCommandsPanel(mode: TerminalMode, identity: TerminalIdentity, serviceUid: Int?, usable: Boolean) {
         val entries = savedCommands
         val current = entries.orEmpty().filter { it.mode == mode }
         var expanded by remember(mode) { mutableStateOf(true) }
         var editing by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
         var adding by remember(mode) { mutableStateOf(false) }
         var removing by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
-        var running by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
+        var running by remember(mode, identity) { mutableStateOf<SavedTerminalCommand?>(null) }
         Block {
             Line(stringResource(R.string.ms_saved_commands), stringResource(R.string.ms_saved_commands_hint),
                 value = current.size.toString()) { expanded = !expanded }
@@ -202,7 +304,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                             Description(item.command, lines = 3)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 SavedCommandAction(stringResource(R.string.ms_tools_run), ButtonTone.Primary,
-                                    !terminal.active && !commandMutationBusy && (mode == TerminalMode.ADB || shellAvailable),
+                                    !terminal.active && !commandMutationBusy && usable,
                                     Modifier.weight(1f)) { running = item }
                                 SavedCommandAction(stringResource(R.string.ms_saved_command_edit), ButtonTone.Secondary,
                                     !commandMutationBusy, Modifier.weight(1f)) { editing = item }
@@ -230,14 +332,14 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             }
         }
         running?.let { item ->
-            SavedCommandConfirmation(stringResource(R.string.ms_tools_run), item,
+            SavedCommandConfirmation(stringResource(R.string.ms_tools_run) + " · " + identity.label, item,
                 stringResource(R.string.ms_saved_command_run_hint), stringResource(R.string.ms_tools_run),
                 danger = false, busy = terminal.active || commandMutationBusy, dismiss = { running = null }) { close ->
                 // A saved command never runs merely by loading, editing, or selecting it.
-                if (terminalMode == item.mode && !terminal.active && entries?.contains(item) == true) {
+                if (terminalMode == item.mode && terminalIdentity == identity && !terminal.active && usable && entries?.contains(item) == true) {
                     commandEditors[mode] = TextFieldValue(item.command, selection = TextRange(item.command.length))
                     close()
-                    executeTerminalCommand(mode, item.command)
+                    executeTerminalCommand(mode, identity, serviceUid, item.command)
                 }
             }
         }
@@ -591,10 +693,13 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     }
 
     @Composable
-    private fun OutputPanel(session: ShellSession) {
+    private fun OutputPanel(session: ShellSession, onExpand: (() -> Unit)? = null) {
         Block {
             Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Label(stringResource(R.string.ms_tools_output), 16, weight = FontWeight.SemiBold)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Label(stringResource(R.string.ms_tools_output), 16, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    if (onExpand != null) Action(stringResource(R.string.ms_terminal_expand), Modifier.widthIn(max = 132.dp)) { onExpand() }
+                }
                 when {
                     session.active -> Description(stringResource(R.string.ms_tools_running))
                     session.failed -> Description(stringResource(R.string.ms_tools_run_failed))

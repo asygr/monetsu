@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">初期設定に戻す</string>
+    <string name="ms_restore_defaults_hint">外観、ナビゲーション、一般設定と起動オプションを初期化</string>
+    <string name="ms_restore_defaults_confirm">外観、ナビゲーション、言語、更新および一般設定を既定値に戻します。ワイヤレス起動とワイヤレスデバッグ復元の既定設定にも既存の権限と安全制約が適用されます。ランチャーアイコン、描画互換性、セキュリティ設定、ADB ペアリング、アプリの認証、プラグイン、ログ、保存済みコマンドおよび実行中のサービスは保持します</string>
+    <string name="ms_restore_defaults_success">初期設定に戻しました</string>
+    <string name="ms_restore_defaults_failed">初期設定に戻せませんでした</string>
+</resources>

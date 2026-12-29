@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">Pemasangan manual</string>
+    <string name="ms_pair_manual_hint">Masukkan kode pemasangan enam digit dan port yang ditampilkan Android. Port ini berbeda dari port koneksi nirkabel.</string>
+    <string name="ms_terminal_identity">Identitas eksekusi</string>
+    <string name="ms_terminal_root_identity_hint">Perintah Root berjalan sebagai UID 0. Jalankan hanya perintah tepercaya.</string>
+    <string name="ms_terminal_root_required">Jalankan MonetSU dalam mode Root terlebih dahulu.</string>
+    <string name="ms_terminal_root_adb_hint">Mode Root hanya mendukung adb shell. Gunakan mode ADB untuk adb devices dan adb get-state.</string>
+    <string name="ms_terminal_adb_identity_hint">Perintah dijalankan sebagai ADB Shell (UID 2000).</string>
+    <string name="ms_terminal_expand">Layar penuh</string>
+    <string name="ms_terminal_ready">Masukkan perintah di bawah.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux veya yetkilendirilmiş rish Shell üzerinden komut çalıştırın</string>
+    <string name="ms_termux_external">Harici Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">Harici komutlar MonetSU veya Root yerine kurulu Termux ortamında çalışır. Yalnızca güvendiğiniz komutları çalıştırın. MonetSU çıktıyı kaydetmez; Termux kendi günlüklerini tutabilir.</string>
+    <string name="ms_termux_setup">Resmî Termux 0.109 veya üzeri gerekir. Termux içinde ~/.termux/termux.properties dosyasında allow-external-apps=true ayarlayın ve Android ayarlarında MonetSU uygulamasına Termux komut çalıştırma izni verin. Gerek kalmadığında ikisini de iptal edin.</string>
+    <string name="ms_termux_install">Termux yükle veya güncelle</string>
+    <string name="ms_termux_open">Termux aç</string>
+    <string name="ms_termux_permission">Termux komutlarına izin ver</string>
+    <string name="ms_termux_permission_settings">MonetSU izinleri</string>
+    <string name="ms_termux_unavailable">Termux komut hizmeti kullanılamıyor. Kurulumu ve sürümü kontrol edin.</string>
+    <string name="ms_termux_rish_setup">Güncel ve değiştirilmemiş rish ile rish_monetsu.dex dosyalarını dışa aktarın ve Termux özel ana dizinine kopyalayın. Bu entegrasyon için PKG değiştirilmez. MonetSU uygulamasını Shell UID 2000 olarak başlatın ve istendiğinde Termux için yetki verin. Termux paketleri değil Android Shell kullanılır.</string>
+    <string name="ms_termux_rish_export">rish dosyalarını dışa aktar</string>
+    <string name="ms_termux_rish_need_shell">Etkin Shell UID 2000 oturumu gerekir. Root oturumu kullanılmaz.</string>
+    <string name="ms_termux_stop_waiting">Beklemeyi bırak</string>
+    <string name="ms_termux_wait_notice">Beklemeyi bırakmak veya sayfadan ayrılmak uzak komutu durdurmaz. Gerekirse Termux içinde durdurun.</string>
+    <string name="ms_termux_stdout">Standart çıktı</string>
+    <string name="ms_termux_stderr">Standart hata</string>
+    <string name="ms_termux_error_code">Termux hatası · %1$d</string>
+    <string name="ms_termux_output_empty">Çıktı yok</string>
+    <string name="ms_termux_command_invalid">Komut boş, çok uzun veya geçersiz karakter içeriyor</string>
+    <string name="ms_termux_result_missing">Termux geçerli sonuç döndürmedi</string>
+    <string name="ms_termux_run_failed">Komut gönderilemedi. Termux sürümünü, izinleri ve allow-external-apps ayarını kontrol edin.</string>
+    <string name="ms_termux_default_rish">Termux varsayılan rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">Yeni Termux komut oturumlarında yetkili rish Shell seçilir. Komutun çalıştırılması için açık işlem, etkin UID 2000 hizmeti ve Termux izni gerekir. Normal mod kullanılabilir.</string>
+</resources>

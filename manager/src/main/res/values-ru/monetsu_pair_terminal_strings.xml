@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">Ручное сопряжение</string>
+    <string name="ms_pair_manual_hint">Введите шестизначный код и порт сопряжения, показанные Android. Это не порт беспроводного подключения.</string>
+    <string name="ms_terminal_identity">Права выполнения</string>
+    <string name="ms_terminal_root_identity_hint">Команды Root выполняются с UID 0. Используйте только доверенные команды.</string>
+    <string name="ms_terminal_root_required">Сначала запустите MonetSU в режиме Root.</string>
+    <string name="ms_terminal_root_adb_hint">Режим Root поддерживает только adb shell. Для adb devices и adb get-state используйте ADB.</string>
+    <string name="ms_terminal_adb_identity_hint">Команды выполняются от ADB Shell (UID 2000).</string>
+    <string name="ms_terminal_expand">Развернуть</string>
+    <string name="ms_terminal_ready">Введите команду ниже.</string>
+</resources>

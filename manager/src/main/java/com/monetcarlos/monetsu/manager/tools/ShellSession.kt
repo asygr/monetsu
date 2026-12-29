@@ -35,10 +35,12 @@ internal class ShellSession(private val scope: CoroutineScope) {
         private set
     private var job: Job? = null
 
-    fun start(command: String): Boolean {
+    fun start(command: String, requiredUid: Int = SHELL_UID): Boolean {
         val binder = MonetSU.getBinder() ?: return false
         if (command.isBlank()) return false
-        return start { runShell(IShizukuService.Stub.asInterface(binder), command) }
+        if (requiredUid !in setOf(SHELL_UID, 0)) return false
+        return start { runShell(IShizukuService.Stub.asInterface(binder), command,
+            allowRoot = requiredUid == 0, requiredUid = requiredUid) }
     }
 
     fun start(execute: suspend () -> Result): Boolean {
@@ -76,10 +78,12 @@ internal class ShellSession(private val scope: CoroutineScope) {
 private const val MAX_OUTPUT = 64 * 1024
 private const val EXECUTION_LIMIT_MS = 60_000L
 
-internal suspend fun runShell(service: IShizukuService, command: String, allowRoot: Boolean = false): ShellSession.Result =
+internal suspend fun runShell(service: IShizukuService, command: String, allowRoot: Boolean = false,
+    requiredUid: Int? = null): ShellSession.Result =
     withContext(Dispatchers.IO) {
         val uid = service.uid
         check(uid == SHELL_UID || allowRoot && uid == 0)
+        check(requiredUid == null || uid == requiredUid)
         val process = service.newProcess(
             arrayOf(
                 "/system/bin/setsid", "/system/bin/sh", "-c",

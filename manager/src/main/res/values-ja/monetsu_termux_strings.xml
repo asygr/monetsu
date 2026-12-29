@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux または許可済み rish Shell でコマンドを実行</string>
+    <string name="ms_termux_external">外部 Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">外部コマンドはインストール済み Termux の環境で実行され、MonetSU や Root ではありません。信頼できるコマンドのみ実行してください。MonetSU は出力を保存しませんが、Termux は独自のログを保持する場合があります。</string>
+    <string name="ms_termux_setup">公式 Termux 0.109 以上が必要です。Termux の ~/.termux/termux.properties で allow-external-apps=true を設定し、Android 設定で MonetSU に Termux のコマンド実行権限を付与してください。不要になったら両方を無効にできます。</string>
+    <string name="ms_termux_install">Termux をインストール・更新</string>
+    <string name="ms_termux_open">Termux を開く</string>
+    <string name="ms_termux_permission">Termux コマンド実行を許可</string>
+    <string name="ms_termux_permission_settings">MonetSU の権限</string>
+    <string name="ms_termux_unavailable">Termux のコマンドサービスを利用できません。インストールとバージョンを確認してください。</string>
+    <string name="ms_termux_rish_setup">現在の未変更の rish と rish_monetsu.dex をエクスポートし、Termux のプライベートホームにコピーしてください。この連携では PKG は変更不要です。MonetSU を Shell UID 2000 で起動し、表示されたら Termux を許可します。Termux パッケージではなく Android Shell を実行します。</string>
+    <string name="ms_termux_rish_export">rish ファイルをエクスポート</string>
+    <string name="ms_termux_rish_need_shell">実行中の Shell UID 2000 セッションが必要です。Root セッションは使用しません。</string>
+    <string name="ms_termux_stop_waiting">待機を停止</string>
+    <string name="ms_termux_wait_notice">待機を停止したりこの画面を離れたりしても、リモートコマンドは停止しません。必要な場合は Termux を開いて停止してください。</string>
+    <string name="ms_termux_stdout">標準出力</string>
+    <string name="ms_termux_stderr">標準エラー</string>
+    <string name="ms_termux_error_code">Termux エラー · %1$d</string>
+    <string name="ms_termux_output_empty">出力がありません</string>
+    <string name="ms_termux_command_invalid">コマンドが空か長すぎるか、無効な文字が含まれています</string>
+    <string name="ms_termux_result_missing">Termux から有効な実行結果が返りませんでした</string>
+    <string name="ms_termux_run_failed">コマンドを送信できません。Termux のバージョン、権限、allow-external-apps を確認してください。</string>
+    <string name="ms_termux_default_rish">Termux の既定を rish（UID 2000）にする</string>
+    <string name="ms_termux_default_rish_hint">新しい Termux コマンドセッションで認可済み rish Shell を選択します。実行操作、UID 2000 サービス、Termux の許可が必要です。通常モードにも切り替えられます。</string>
+</resources>

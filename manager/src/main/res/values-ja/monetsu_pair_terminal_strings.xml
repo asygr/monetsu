@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_manual_title">手動ペアリング</string>
+    <string name="ms_pair_manual_hint">Android に表示される6桁のコードとペアリング用ポートを入力してください。無線接続用ポートとは異なります。</string>
+    <string name="ms_terminal_identity">実行ユーザー</string>
+    <string name="ms_terminal_root_identity_hint">Root コマンドは UID 0 で実行します。信頼できるコマンドのみ使用してください。</string>
+    <string name="ms_terminal_root_required">Root コマンドの実行前に MonetSU を Root モードで起動してください。</string>
+    <string name="ms_terminal_root_adb_hint">Root モードは adb shell のみ対応します。adb devices と adb get-state は ADB モードを使用してください。</string>
+    <string name="ms_terminal_adb_identity_hint">ADB Shell（UID 2000）でコマンドを実行します。</string>
+    <string name="ms_terminal_expand">全画面表示</string>
+    <string name="ms_terminal_ready">下にコマンドを入力してください。</string>
+</resources>

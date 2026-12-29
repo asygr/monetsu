@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_restore_defaults">恢復預設設定</string>
+    <string name="ms_restore_defaults_hint">恢復外觀、導覽、一般設定及預設啟動選項</string>
+    <string name="ms_restore_defaults_confirm">恢復外觀、導覽、語言、更新及一般預設設定，包括預設無線開機啟動和恢復無線偵錯選項，仍須符合現有權限及安全限制。保留桌面圖示、圖形相容模式、安全設定、ADB 配對、應用程式授權、外掛程式、日誌、已儲存指令和正在執行的服務</string>
+    <string name="ms_restore_defaults_success">已恢復預設設定</string>
+    <string name="ms_restore_defaults_failed">無法恢復預設設定</string>
+</resources>

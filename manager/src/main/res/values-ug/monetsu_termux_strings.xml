@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_termux_title">Termux</string>
+    <string name="ms_termux_subtitle">Termux ياكى ھوقۇق بېرىلگەن rish Shell دا بۇيرۇق ئىجرا قىلىش</string>
+    <string name="ms_termux_external">سىرتقى Termux</string>
+    <string name="ms_termux_rish">rish · UID 2000</string>
+    <string name="ms_termux_external_notice">سىرتقى بۇيرۇقلار قاچىلانغان Termux مۇھىتىدا ئىجرا قىلىنىدۇ، MonetSU ياكى Root تا ئەمەس. پەقەت ئىشەنچلىك بۇيرۇقلارنى ئىجرا قىلىڭ. MonetSU چىقىرىشنى ساقلىمايدۇ، Termux ئۆز خاتىرىسىنى ساقلىشى مۇمكىن.</string>
+    <string name="ms_termux_setup">رەسمىي Termux 0.109 ياكى يېڭى نەشرى كېرەك. Termux دىكى ~/.termux/termux.properties تا allow-external-apps=true نى تەڭشەپ، Android تەڭشىكىدە MonetSU غا Termux بۇيرۇق ھوقۇقى بېرىڭ. لازىم بولمىغاندا ھەر ئىككىسىنى بىكار قىلىڭ.</string>
+    <string name="ms_termux_install">Termux نى قاچىلاش ياكى يېڭىلاش</string>
+    <string name="ms_termux_open">Termux نى ئېچىش</string>
+    <string name="ms_termux_permission">Termux بۇيرۇقىغا ھوقۇق بېرىش</string>
+    <string name="ms_termux_permission_settings">MonetSU ھوقۇقلىرى</string>
+    <string name="ms_termux_unavailable">Termux بۇيرۇق مۇلازىمىتىنى ئىشلەتكىلى بولمايدۇ. قاچىلىنىش ۋە نەشرىنى تەكشۈرۈڭ.</string>
+    <string name="ms_termux_rish_setup">ھازىرقى ئۆزگەرتىلمىگەن rish ۋە rish_monetsu.dex نى چىقىرىپ، ئىككىسىنى Termux نىڭ شەخسىي باش مۇندەرىجىسىگە كۆچۈرۈڭ. بۇ ئۇلىنىشتا PKG نى ئۆزگەرتىش ھاجەتسىز. MonetSU نى Shell UID 2000 دا قوزغىتىپ، سورالغاندا Termux قا ھوقۇق بېرىڭ. Termux بوغچىلىرى ئەمەس، Android Shell ئىجرا قىلىنىدۇ.</string>
+    <string name="ms_termux_rish_export">rish ھۆججەتلىرىنى چىقىرىش</string>
+    <string name="ms_termux_rish_need_shell">ئىجرا بولۇۋاتقان Shell UID 2000 لازىم. Root ئىشلىتىلمەيدۇ.</string>
+    <string name="ms_termux_stop_waiting">ساقلاشنى توختىتىش</string>
+    <string name="ms_termux_wait_notice">ساقلاشنى توختىتىش ياكى بەتتىن چىقىش يىراقتىكى بۇيرۇقنى توختاتمايدۇ. لازىم بولسا Termux دا توختىتىڭ.</string>
+    <string name="ms_termux_stdout">ئۆلچەملىك چىقىرىش</string>
+    <string name="ms_termux_stderr">ئۆلچەملىك خاتالىق</string>
+    <string name="ms_termux_error_code">Termux خاتالىقى · %1$d</string>
+    <string name="ms_termux_output_empty">چىقىرىش يوق</string>
+    <string name="ms_termux_command_invalid">بۇيرۇق بوش، بەك ئۇزۇن ياكى ئىناۋەتسىز ھەرپ بار</string>
+    <string name="ms_termux_result_missing">Termux ئىناۋەتلىك نەتىجە قايتۇرمىدى</string>
+    <string name="ms_termux_run_failed">بۇيرۇقنى ئەۋەتكىلى بولمىدى. Termux نەشرى، ھوقۇق ۋە allow-external-apps نى تەكشۈرۈڭ.</string>
+    <string name="ms_termux_default_rish">Termux سۈكۈتتىكى rish (UID 2000)</string>
+    <string name="ms_termux_default_rish_hint">يېڭى Termux بۇيرۇق يىغىنىدا ھوقۇق بېرىلگەن rish Shell نى تاللايدۇ. بۇيرۇقنى قولدا ئىجرا قىلىش، UID 2000 مۇلازىمىتى ۋە Termux ئىجازىتى يەنىلا لازىم. ئادەتتىكى ھالەتكە ئالماشتۇرغىلى بولىدۇ.</string>
+</resources>

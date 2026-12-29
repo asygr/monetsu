@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_pair_manual_title" tools:ignore="MissingTranslation">Manual pairing</string>
+    <string name="ms_pair_manual_hint" tools:ignore="MissingTranslation">Enter the six-digit pairing code and pairing port shown by Android. This port is not the wireless connection port.</string>
+    <string name="ms_terminal_identity" tools:ignore="MissingTranslation">Execution identity</string>
+    <string name="ms_terminal_root_identity_hint" tools:ignore="MissingTranslation">Root commands run as UID 0. Use only trusted commands.</string>
+    <string name="ms_terminal_root_required" tools:ignore="MissingTranslation">Start MonetSU with Root before running commands as Root.</string>
+    <string name="ms_terminal_root_adb_hint" tools:ignore="MissingTranslation">Root mode supports adb shell commands only. Use ADB mode for adb devices and adb get-state.</string>
+    <string name="ms_terminal_adb_identity_hint" tools:ignore="MissingTranslation">Commands run as ADB Shell (UID 2000).</string>
+    <string name="ms_terminal_expand" tools:ignore="MissingTranslation">Expand</string>
+    <string name="ms_terminal_ready" tools:ignore="MissingTranslation">Ready for a command. Enter a command below.</string>
+</resources>
