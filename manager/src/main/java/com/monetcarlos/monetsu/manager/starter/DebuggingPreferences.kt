@@ -19,11 +19,14 @@ import com.monetcarlos.monetsu.manager.adb.PairingStatus
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal.Event
 import com.monetcarlos.monetsu.manager.tools.DebugPauseService
+import com.monetcarlos.monetsu.manager.receiver.BootStartupJob
+import com.monetcarlos.monetsu.manager.receiver.BootMode
 
 /** Opt-in real system settings, not a simulated or app-specific debugging state. */
 internal object DebuggingPreferences {
     const val REFRESH_ON_RESUME = "refresh_status_on_resume"
     const val RESTORE_WIRELESS = "restore_wireless_debugging"
+    const val DEFAULT_RESTORE_WIRELESS = true
     const val USB_ON_MANUAL_START = "enable_usb_on_manual_start"
     const val DISABLE_USB_AT_BOOT = "disable_usb_debugging_at_boot"
     const val WIFI_DEBUGGING = "adb_wifi_enabled"
@@ -34,15 +37,17 @@ internal object DebuggingPreferences {
         UserHandleCompat.myUserId() == 0 &&
                 context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
-    fun canRestoreWireless(context: Context): Boolean =
-        canRestoreWireless(context, requested = prefs.getBoolean(RESTORE_WIRELESS, false))
+    fun restoreWirelessEnabled(): Boolean = prefs.getBoolean(RESTORE_WIRELESS, DEFAULT_RESTORE_WIRELESS)
 
-    // An enabled wireless boot-start mode is itself an explicit request to
-    // recover the previously paired transport. Android 12/12L also support
-    // adb_wifi_enabled; do not leave those releases waiting for a manual toggle.
-    // The caller must still be the boot job, after first unlock and Wi-Fi.
+    fun canRestoreWireless(context: Context): Boolean =
+        canRestoreWireless(context, requested = restoreWirelessEnabled())
+
+    // An explicit wireless boot-start selection authorizes restoration. The
+    // implicit default does not override a user's explicit restore-off setting.
+    // The caller must still be a configured boot path, after unlock and Wi-Fi.
     fun canRestoreWirelessAtBoot(context: Context): Boolean =
-        canRestoreWireless(context, requested = true)
+        canRestoreWireless(context, requested = BootMode.mayRestoreWireless(
+            BootStartupJob.hasExplicitBootSelection(context), restoreWirelessEnabled()))
 
     private fun canRestoreWireless(context: Context, requested: Boolean): Boolean {
         if (!requested || !hasPermission(context)) return false
@@ -101,11 +106,29 @@ internal object DebuggingPreferences {
     private fun wifiEnabled(context: Context) =
         Settings.Global.getInt(context.contentResolver, WIFI_DEBUGGING, 0) == 1
 
+    // Optional OEM services and permission changes must not escape an async
+    // network callback as an uncaught exception in the manager process.
+    private inline fun safeObservation(block: () -> Unit) {
+        try {
+            block()
+        } catch (error: Exception) {
+            pending = false
+            lastEnabled = false
+            runCatching { StartupJournal.record(Event.FAILED, "WIFI / ${error.javaClass.simpleName}") }
+        } catch (error: LinkageError) {
+            pending = false
+            lastEnabled = false
+            runCatching { StartupJournal.record(Event.FAILED, "WIFI / ${error.javaClass.simpleName}") }
+        }
+    }
+
     fun sync(context: Context) {
         val app = context.applicationContext
-        val manager = app.getSystemService(ConnectivityManager::class.java)
-        if (!prefs.getBoolean(RESTORE_WIRELESS, false) || !hasPermission(app)) {
-            callback?.let { runCatching { manager.unregisterNetworkCallback(it) } }
+        // No lookup of network services for an unpaired or unauthorized app.
+        if (!runCatching { canRestoreWireless(app) }.getOrDefault(false)) {
+            callback?.let { runCatching {
+                app.getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it)
+            } }
             observer?.let { runCatching { app.contentResolver.unregisterContentObserver(it) } }
             callback = null
             observer = null
@@ -115,16 +138,19 @@ internal object DebuggingPreferences {
             return
         }
         if (callback != null) return
+        val manager = app.getSystemService(ConnectivityManager::class.java)
         val watch = object : ContentObserver(handler) {
-            override fun onChange(selfChange: Boolean) {
-                if (wifi.isNotEmpty()) lastEnabled = wifiEnabled(app)
+            override fun onChange(selfChange: Boolean) = safeObservation {
+                if (observer === this && wifi.isNotEmpty()) lastEnabled = wifiEnabled(app)
             }
         }
         val networkWatch = object : ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(network: Network) {
+            override fun onAvailable(network: Network) = safeObservation {
+                if (callback !== this) return@safeObservation
                 val wasOffline = wifi.isEmpty()
                 wifi.add(network)
-                if (!wasOffline) return
+                if (!wasOffline) return@safeObservation
+                // The first observation does not restore or change any settings.
                 if (pending && canRestoreWireless(app) && !wifiEnabled(app)) {
                     val restored = runCatching {
                         Settings.Global.putInt(app.contentResolver, WIFI_DEBUGGING, 1)
@@ -135,24 +161,36 @@ internal object DebuggingPreferences {
                 lastEnabled = wifiEnabled(app)
             }
 
-            override fun onLost(network: Network) {
-                if (!wifi.remove(network) || wifi.isNotEmpty()) return
+            override fun onLost(network: Network) = safeObservation {
+                if (callback !== this || !wifi.remove(network) || wifi.isNotEmpty()) return@safeObservation
                 pending = lastEnabled && canRestoreWireless(app)
                 lastEnabled = false
             }
         }
         try {
+            observer = watch
+            callback = networkWatch
             app.contentResolver.registerContentObserver(Settings.Global.getUriFor(WIFI_DEBUGGING), false, watch)
             manager.registerNetworkCallback(NetworkRequest.Builder()
                 .addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), networkWatch, handler)
-            observer = watch
-            callback = networkWatch
         } catch (error: RuntimeException) {
             runCatching { app.contentResolver.unregisterContentObserver(watch) }
             runCatching { manager.unregisterNetworkCallback(networkWatch) }
+            observer = null
+            callback = null
             wifi.clear()
             pending = false
-            StartupJournal.record(Event.FAILED, "WIFI / ${error.javaClass.simpleName}")
+            lastEnabled = false
+            runCatching { StartupJournal.record(Event.FAILED, "WIFI / ${error.javaClass.simpleName}") }
+        } catch (error: LinkageError) {
+            runCatching { app.contentResolver.unregisterContentObserver(watch) }
+            runCatching { manager.unregisterNetworkCallback(networkWatch) }
+            observer = null
+            callback = null
+            wifi.clear()
+            pending = false
+            lastEnabled = false
+            runCatching { StartupJournal.record(Event.FAILED, "WIFI / ${error.javaClass.simpleName}") }
         }
     }
 }

@@ -46,6 +46,26 @@ internal enum class BootMode(@param:StringRes val label: Int, @param:StringRes v
     ROOT(R.string.ms_root_start, R.string.ms_boot_root_hint),
     TCP(R.string.ms_boot_tcp, R.string.ms_boot_tcp_hint);
 
+    companion object {
+        val DEFAULT = WIRELESS
+
+        fun resolve(stored: String?, legacyEnabled: Boolean, legacyDisabled: Boolean,
+            disableUsbAtBoot: Boolean): BootMode = when {
+            stored != null -> entries.firstOrNull { it.name == stored } ?: OFF
+            legacyEnabled -> BROADCAST
+            legacyDisabled || disableUsbAtBoot -> OFF
+            else -> DEFAULT
+        }
+
+        // An implicit default must not switch an existing Root installation to
+        // Shell or start a service before the user has successfully used ADB.
+        fun canRun(mode: BootMode, explicit: Boolean, lastWireless: Boolean): Boolean =
+            mode != OFF && (mode != WIRELESS || explicit || lastWireless)
+
+        fun mayRestoreWireless(explicit: Boolean, reconnectEnabled: Boolean): Boolean =
+            explicit || reconnectEnabled
+    }
+
     fun transport(): StartMode? = when (this) {
         OFF -> null
         BROADCAST -> StartMode.last()
@@ -109,7 +129,7 @@ class BootStartupJob : JobService() {
         super.onDestroy()
     }
 
-    private fun allowed(mode: BootMode) = mode != BootMode.OFF && currentMode(this) == mode &&
+    private fun allowed(mode: BootMode) = canRunBootMode(this, mode) && currentMode(this) == mode &&
         (mode != BootMode.WARMUP || OfflineAccess.isEnabled()) && ServiceRecovery.automaticAllowed()
 
     companion object {
@@ -128,22 +148,39 @@ class BootStartupJob : JobService() {
             // Earlier versions disabled the receiver when boot startup was off.
             // Its handler now reads the mode before scheduling any work.
             if (packages.getComponentEnabledSetting(receiver) == PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
+                val prefs = MonetSUSettings.getPreferences()
+                if (!prefs.contains(BOOT_MODE)) prefs.edit().putString(BOOT_MODE, BootMode.OFF.name).apply()
                 packages.setComponentEnabledSetting(receiver, PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
                     PackageManager.DONT_KILL_APP)
             }
         }
 
         internal fun currentMode(context: Context): BootMode {
-            val legacy = if (context.packageManager.getComponentEnabledSetting(receiver(context)) ==
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED) BootMode.BROADCAST else BootMode.OFF
-            val stored = MonetSUSettings.getPreferences().getString(BOOT_MODE, null)
-            return BootMode.entries.firstOrNull { it.name == stored } ?: legacy
+            val prefs = MonetSUSettings.getPreferences()
+            val legacy = context.packageManager.getComponentEnabledSetting(receiver(context))
+            return BootMode.resolve(prefs.getString(BOOT_MODE, null),
+                legacy == PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                legacy == PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                prefs.getBoolean(DebuggingPreferences.DISABLE_USB_AT_BOOT, false))
         }
 
+        internal fun hasExplicitBootSelection(context: Context): Boolean {
+            val stored = MonetSUSettings.getPreferences().getString(BOOT_MODE, null)
+            return BootMode.entries.any { it.name == stored } ||
+                context.packageManager.getComponentEnabledSetting(receiver(context)) ==
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+        }
+
+        private fun canRunBootMode(context: Context, mode: BootMode): Boolean =
+            BootMode.canRun(mode, hasExplicitBootSelection(context), StartMode.last() == StartMode.WIRELESS)
+
         internal fun setMode(context: Context, mode: BootMode) {
-            if (currentMode(context) == mode) return
-            MonetSUSettings.getPreferences().edit().putString(BOOT_MODE, mode.name).apply()
-            cancel(context)
+            val previous = currentMode(context)
+            val prefs = MonetSUSettings.getPreferences()
+            if (prefs.getString(BOOT_MODE, null) == mode.name) return
+            // Selecting the displayed default is an explicit user choice as well.
+            prefs.edit().putString(BOOT_MODE, mode.name).apply()
+            if (previous != mode) cancel(context)
         }
 
         fun cancel(context: Context) {
@@ -171,7 +208,7 @@ class BootStartupJob : JobService() {
             val prefs = MonetSUSettings.getPreferences()
             val boot = ServiceRecovery.bootNumber()
             fun allowed() = currentMode(context) == bootMode &&
-                ServiceRecovery.automaticAllowed() &&
+                canRunBootMode(context, bootMode) && ServiceRecovery.automaticAllowed() &&
                 !MonetSU.pingBinder()
             if (!ForegroundBootRecoveryPolicy.allowed(
                     boot, prefs.getInt(LAST_CONNECTED_BOOT, -1), prefs.getInt(LAST_BOOT, -1),
@@ -205,7 +242,7 @@ class BootStartupJob : JobService() {
                 !PairingStatus.isPaired() && PairingStatus.isLegacyAuthorized() && TcpDebugging.rememberedPort() != null)
 
         internal fun schedule(context: Context, bootMode: BootMode, mode: StartMode) {
-            if (currentMode(context) != bootMode) return
+            if (currentMode(context) != bootMode || !canRunBootMode(context, bootMode)) return
             val prefs = MonetSUSettings.getPreferences()
             val boot = ServiceRecovery.bootNumber()
             if (prefs.getInt(LAST_BOOT, -1) == boot) return

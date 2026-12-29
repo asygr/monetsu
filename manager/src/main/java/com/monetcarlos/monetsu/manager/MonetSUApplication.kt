@@ -10,7 +10,6 @@ import com.monetcarlos.monetsu.manager.diagnostics.Diagnostics
 import com.monetcarlos.monetsu.manager.ktx.logd
 import com.monetcarlos.monetsu.manager.receiver.BootStartupJob
 import com.monetcarlos.monetsu.manager.starter.ServiceRecovery
-import com.monetcarlos.monetsu.manager.starter.DebuggingPreferences
 import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 import org.lsposed.hiddenapibypass.HiddenApiBypass
 import rikka.core.util.BuildUtils.atLeast30
@@ -50,9 +49,7 @@ class MonetSUApplication : Application() {
         BootStartupJob.restoreBootReceiver(this)
         Diagnostics.initialize()
         optionalStartup("service-recovery") { ServiceRecovery.initialize() }
-        if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.RESTORE_WIRELESS, false)) {
-            optionalStartup("wireless-restore") { DebuggingPreferences.sync(this) }
-        }
+        // Wireless network observation is deferred until the foreground UI has settled.
         MonetSUSettings.applyNightMode(this)
     }
 

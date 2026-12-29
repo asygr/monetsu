@@ -345,7 +345,7 @@ class MainActivity : LocalizedActivity() {
             }
         }
     }
-    private var bootMode by mutableStateOf(BootMode.OFF)
+    private var bootMode by mutableStateOf(BootMode.DEFAULT)
     private var serviceSubjectGender by mutableStateOf(ServiceSubjectGender.UNSET)
     private val pluginStatus = mutableStateMapOf<CompatibilityPlugin, CompatibilityPlugin.PluginStatus>()
     private var compatInstalling by mutableStateOf(false)
@@ -369,6 +369,7 @@ class MainActivity : LocalizedActivity() {
     private val markStartupHealthy = Runnable {
         StartupCrashRecovery.healthyOrStopped(this)
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) lifecycleScope.launch {
+            optionalStatus("wireless-restore") { DebuggingPreferences.sync(this@MainActivity) }
             try {
                 BootStartupJob.recoverWirelessOnForeground(this@MainActivity)
             } catch (cancelled: CancellationException) {
@@ -2043,10 +2044,10 @@ class MainActivity : LocalizedActivity() {
         }
         group {
             setting(R.string.ms_restore_wireless_debugging, R.string.ms_restore_wireless_debugging_hint) {
-                PreferenceFlag(DebuggingPreferences.RESTORE_WIRELESS, false, R.string.ms_restore_wireless_debugging,
+                PreferenceFlag(DebuggingPreferences.RESTORE_WIRELESS, DebuggingPreferences.DEFAULT_RESTORE_WIRELESS, R.string.ms_restore_wireless_debugging,
                     R.string.ms_restore_wireless_debugging_hint) {
-                    DebuggingPreferences.sync(this@MainActivity)
-                    if (MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.RESTORE_WIRELESS, false) &&
+                    optionalStatus("wireless-restore") { DebuggingPreferences.sync(this@MainActivity) }
+                    if (DebuggingPreferences.restoreWirelessEnabled() &&
                         !DebuggingPreferences.hasPermission(this@MainActivity)) toast(getString(R.string.ms_debug_settings_permission_missing))
                 }
             }
