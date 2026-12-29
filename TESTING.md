@@ -29,6 +29,8 @@
 | 安装与更新 | 新装及使用同一合法签名覆盖更新，检查设置和授权保留、启动正常；兼容插件包名冲突和签名验证 |
 | 安全与隐私 | 检查最小权限、拒绝/撤销路径、日志脱敏、默认设置、签名校验，安全问题私下提交 |
 
+- 终端自定义命令：以 `id` 和 `adb get-state` 等无破坏性的命令分别验证 Shell/ADB 保存、编辑、删除、退出重进及重启后本地保留，取消执行或身份验证失败时不得运行；保存内容不会随常规设置备份导出，不提供开机自动执行
+
 ## 记录测试结果
 
 每次 PR 记录实际版本/提交、构建类型、设备和系统版本、测试步骤、期望与实测、失败原因和未覆盖场景。区分模拟器与实机，未测品牌、系统和 Root 路径应注明未验证。成功编译不代表功能、安全或兼容性已全部通过
@@ -53,6 +55,8 @@ Build release separately if needed. Debug builds are not official releases; do n
 Run Android Lint separately with `./gradlew :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug`. The client registry regression tests use fake Binder clients and in-memory configuration, not real privileged device calls. See the [compatibility test record](docs/compatibility-matrix.md) and [release verification guide](docs/release-verification.md).
 
 Test the minimum Android API 31 and newer/API 37 environments, startup and recovery using authorized identities, allow/deny/revoke and Binder disconnect, supported compatibility modes, reversible operations on disposable test apps, light/dark and Glass fallback, RTL and text scaling in all locales, installation/update behavior and signing. Record the actual version, device or emulator, Android version, build variant, steps, observed results, and untested areas.
+
+Saved terminal commands: test harmless Shell and ADB commands separately, create/edit/delete and reopen/reboot persistence, cancellation and identity denial. Saved commands must never auto-run or be included in settings backups.
 
 CI checks source builds and available automated tests without official credentials or publication. Physical-device rendering, OEM policies and privileged behavior require separate validation; a successful build is not a guarantee of runtime correctness or security.
 

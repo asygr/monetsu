@@ -689,4 +689,16 @@
     <string name="ms_module_confirm_off_warning">ཁ་བརྒྱབ་ན་ལག་ཐོག་ Action ལག་བསྟར་སྐབས་ཐེངས་གཉིས་པའི་གཏན་འཁེལ་མི་སྟོན། ངོ་སྤྲོད་ད་དུང་ནུས་པ་ཡོད། ཡིད་ཆེས་ཡོད་པ་ཁོ་ན་ལག་བསྟར་བྱེད</string>
     <string name="ms_module_access_blocked">ད་ལྟའི་མོ་དུལ་འཛུལ་སྤྱོད་རྣམ་པས་བྱ་བ་འདི་འགོག</string>
     <string name="ms_glass_startup_recovered">སྔོན་མའི་འགོ་སློང་སྐབས་མཉེན་ཆས་བརྡབས་ཤིང་། ཤེལ་གྱི་མཐུན་སྒྲིག་རྣམ་པ་རང་འགུལ་གྱིས་ཁ་ཕྱེ་ཟིན།</string>
+    <string name="ms_saved_commands">ཉར་ཚགས་བྱས་པའི་བཀའ་བརྡ།</string>
+    <string name="ms_saved_commands_hint">སྒྲིག་ཆས་འདིར་ཉར་ཚགས་བྱེད་ཅིང་རང་འགུལ་གྱིས་མི་འཁོར།</string>
+    <string name="ms_saved_command_add">བཀའ་བརྡ་ཁ་སྣོན།</string>
+    <string name="ms_saved_command_edit">རྩོམ་སྒྲིག</string>
+    <string name="ms_saved_command_delete">སུབ།</string>
+    <string name="ms_saved_command_name">བཀའ་བརྡའི་མིང་།</string>
+    <string name="ms_saved_command_content">བཀའ་བརྡ།</string>
+    <string name="ms_saved_command_save">བཀའ་བརྡ་ཉར་ཚགས།</string>
+    <string name="ms_saved_command_run_hint">དབང་ཆ་ཐོབ་པའི Shell ཡང་ན ADB འབྲེལ་མཐུད་ནས་བཀའ་བརྡ་འདི་སྤྱོད། ཡིད་ཆེས་པའི་བཀའ་བརྡ་ཁོ་ན་སྤྱོད།</string>
+    <string name="ms_saved_command_delete_hint">ཉར་ཚགས་བྱས་པའི་བཀའ་བརྡ་འདི་སུབ་བམ། བཀའ་བརྡ་གང་ཡང་མི་འཁོར།</string>
+    <string name="ms_saved_command_storage_error">བཀའ་བརྡ་ཀློག་པའམ་ཉར་ཚགས་བྱེད་མ་ཐུབ། སྔར་གྱི་གཞི་གྲངས་བསམ་བཞིན་བརྗེས་མེད།</string>
+    <string name="ms_saved_command_limit">བཀའ་བརྡ 50 བར་ཉར་ཚགས་བྱེད་ཐུབ།</string>
 </resources>

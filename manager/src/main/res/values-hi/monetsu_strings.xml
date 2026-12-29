@@ -690,4 +690,16 @@
     <string name="ms_module_confirm_off_warning">इसे बंद करने से मैन्युअल Action चलाने के लिए दूसरा पूर्वावलोकन प्रॉम्प्ट हट जाता है, पहचान का सत्यापन नहीं। केवल भरोसेमंद मॉड्यूल चलाएँ</string>
     <string name="ms_module_access_blocked">वर्तमान एक्सेस मोड ने इस मॉड्यूल कार्य को रोक दिया है</string>
     <string name="ms_glass_startup_recovered">पिछली बार ऐप शुरू होते समय क्रैश हुआ था। ग्लास संगतता मोड अपने आप चालू हो गया है।</string>
+    <string name="ms_saved_commands">सहेजे गए कमांड</string>
+    <string name="ms_saved_commands_hint">इस डिवाइस पर सहेजे जाते हैं, अपने आप नहीं चलते</string>
+    <string name="ms_saved_command_add">कमांड जोड़ें</string>
+    <string name="ms_saved_command_edit">संपादित करें</string>
+    <string name="ms_saved_command_delete">हटाएँ</string>
+    <string name="ms_saved_command_name">कमांड का नाम</string>
+    <string name="ms_saved_command_content">कमांड</string>
+    <string name="ms_saved_command_save">कमांड सहेजें</string>
+    <string name="ms_saved_command_run_hint">दिखाया गया कमांड मौजूदा अधिकृत Shell या ADB कनेक्शन से चलेगा। केवल विश्वसनीय कमांड चलाएँ।</string>
+    <string name="ms_saved_command_delete_hint">यह सहेजा गया कमांड हटाएँ? कोई कमांड नहीं चलेगा।</string>
+    <string name="ms_saved_command_storage_error">कमांड पढ़ना या सहेजना विफल रहा। मौजूदा डेटा जानबूझकर नहीं बदला गया।</string>
+    <string name="ms_saved_command_limit">अधिकतम 50 कमांड सहेजे जा सकते हैं।</string>
 </resources>

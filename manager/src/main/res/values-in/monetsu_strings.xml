@@ -689,4 +689,16 @@
     <string name="ms_module_confirm_off_warning">Menonaktifkannya melewati konfirmasi pratinjau kedua untuk Action manual, bukan verifikasi identitas. Hanya jalankan modul tepercaya</string>
     <string name="ms_module_access_blocked">Operasi modul ini diblokir oleh mode akses saat ini</string>
     <string name="ms_glass_startup_recovered">Aplikasi mengalami crash saat terakhir dibuka. Mode kompatibilitas kaca telah diaktifkan otomatis.</string>
+    <string name="ms_saved_commands">Perintah tersimpan</string>
+    <string name="ms_saved_commands_hint">Disimpan di perangkat ini, tidak dijalankan otomatis</string>
+    <string name="ms_saved_command_add">Tambah perintah</string>
+    <string name="ms_saved_command_edit">Edit</string>
+    <string name="ms_saved_command_delete">Hapus</string>
+    <string name="ms_saved_command_name">Nama perintah</string>
+    <string name="ms_saved_command_content">Perintah</string>
+    <string name="ms_saved_command_save">Simpan perintah</string>
+    <string name="ms_saved_command_run_hint">Perintah yang ditampilkan akan dijalankan melalui koneksi Shell atau ADB yang sudah diotorisasi. Hanya jalankan perintah yang Anda percayai.</string>
+    <string name="ms_saved_command_delete_hint">Hapus perintah tersimpan ini? Tidak ada perintah yang dijalankan.</string>
+    <string name="ms_saved_command_storage_error">Perintah tidak dapat dibaca atau disimpan. Data yang ada tidak sengaja ditimpa.</string>
+    <string name="ms_saved_command_limit">Maksimal 50 perintah dapat disimpan.</string>
 </resources>

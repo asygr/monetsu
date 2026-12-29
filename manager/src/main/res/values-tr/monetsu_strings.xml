@@ -690,4 +690,16 @@
     <string name="ms_module_confirm_off_warning">Kapatıldığında elle Action çalıştırmadan önce ikinci önizleme onayı atlanır; kimlik doğrulaması geçerlidir. Yalnızca güvenilir modülleri çalıştırın</string>
     <string name="ms_module_access_blocked">Bu modül işlemi geçerli erişim modu tarafından engellendi</string>
     <string name="ms_glass_startup_recovered">Önceki başlatmada uygulama çöktü. Cam uyumluluk modu otomatik olarak etkinleştirildi.</string>
+    <string name="ms_saved_commands">Kayıtlı komutlar</string>
+    <string name="ms_saved_commands_hint">Bu cihazda saklanır, otomatik çalıştırılmaz</string>
+    <string name="ms_saved_command_add">Komut ekle</string>
+    <string name="ms_saved_command_edit">Düzenle</string>
+    <string name="ms_saved_command_delete">Sil</string>
+    <string name="ms_saved_command_name">Komut adı</string>
+    <string name="ms_saved_command_content">Komut</string>
+    <string name="ms_saved_command_save">Komutu kaydet</string>
+    <string name="ms_saved_command_run_hint">Gösterilen komut mevcut yetkilendirilmiş Shell veya ADB bağlantısıyla çalıştırılır. Yalnızca güvendiğiniz komutları çalıştırın.</string>
+    <string name="ms_saved_command_delete_hint">Kayıtlı komut silinsin mi? Hiçbir komut çalıştırılmaz.</string>
+    <string name="ms_saved_command_storage_error">Komutlar okunamadı veya kaydedilemedi. Mevcut veriler kasıtlı olarak değiştirilmedi.</string>
+    <string name="ms_saved_command_limit">En fazla 50 komut kaydedilebilir.</string>
 </resources>

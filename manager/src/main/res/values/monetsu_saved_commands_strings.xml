@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_saved_commands" tools:ignore="MissingTranslation">Saved commands</string>
+    <string name="ms_saved_commands_hint" tools:ignore="MissingTranslation">Saved on this device, never run automatically</string>
+    <string name="ms_saved_command_add" tools:ignore="MissingTranslation">Add command</string>
+    <string name="ms_saved_command_edit" tools:ignore="MissingTranslation">Edit</string>
+    <string name="ms_saved_command_delete" tools:ignore="MissingTranslation">Delete</string>
+    <string name="ms_saved_command_name" tools:ignore="MissingTranslation">Command name</string>
+    <string name="ms_saved_command_content" tools:ignore="MissingTranslation">Command</string>
+    <string name="ms_saved_command_save" tools:ignore="MissingTranslation">Save command</string>
+    <string name="ms_saved_command_run_hint" tools:ignore="MissingTranslation">This runs the displayed command with the existing authorized Shell or ADB connection. Run only commands you trust.</string>
+    <string name="ms_saved_command_delete_hint" tools:ignore="MissingTranslation">Delete this saved command? No command will be executed.</string>
+    <string name="ms_saved_command_storage_error" tools:ignore="MissingTranslation">Could not read or save commands. Existing stored data was not intentionally replaced.</string>
+    <string name="ms_saved_command_limit" tools:ignore="MissingTranslation">Up to 50 commands can be saved.</string>
+</resources>

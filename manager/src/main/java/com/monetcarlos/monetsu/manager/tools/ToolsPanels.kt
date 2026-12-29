@@ -46,12 +46,16 @@ import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 internal class ToolsPanels(private val context: LocalizedActivity, private val scope: CoroutineScope) {
-    private enum class TerminalMode(val label: String) { SHELL("Shell"), ADB("ADB") }
-
     private val terminal = ShellSession(scope)
+    private val commandStore = SavedTerminalCommandStore(context)
+    private var savedCommands by mutableStateOf<List<SavedTerminalCommand>?>(null)
+    private var commandsLoaded by mutableStateOf(false)
+    private var commandMutationBusy by mutableStateOf(false)
     private val moduleProcess = ShellSession(scope)
     private val store = AdbModuleStore(context)
     private var terminalMode by mutableStateOf(TerminalMode.SHELL)
@@ -69,6 +73,10 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
 
     init {
         scope.launch { modules = store.list() }
+        scope.launch {
+            savedCommands = withContext(Dispatchers.IO) { commandStore.read() }
+            commandsLoaded = true
+        }
     }
 
     @Composable
@@ -97,9 +105,11 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
             }
             if (adb) OptionNote(stringResource(R.string.ms_tools_local_adb_hint))
             else if (!shellAvailable) OptionNote(stringResource(R.string.ms_tools_need_adb))
+            SavedCommandsPanel(mode, shellAvailable)
             Block {
                 Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Label(stringResource(R.string.ms_tools_command), 16, weight = FontWeight.SemiBold)
+                    Label(stringResource(if (adb) R.string.ms_saved_command_content else R.string.ms_tools_command),
+                        16, weight = FontWeight.SemiBold)
                     InputFrame {
                         key(mode) {
                             GlasmioEditableText(
@@ -132,18 +142,112 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                         Action(stringResource(R.string.ms_stop), Modifier.fillMaxWidth(), danger = true, click = terminal::stop)
                     } else if ((adb || shellAvailable) && command.isNotBlank()) {
                         Action(stringResource(R.string.ms_tools_run), Modifier.fillMaxWidth(), primary = true) {
-                            context.identity.run {
-                                if (adb) {
-                                    val parsed = LocalAdbCommand.parse(command)
-                                    if (parsed == null) showMessage(R.string.ms_tools_local_adb_hint)
-                                    else terminal.start { parsed.execute() }
-                                } else if (!terminal.start(command)) showMessage(R.string.ms_tools_need_adb)
-                            }
+                            executeTerminalCommand(mode, command)
                         }
                     }
                 }
             }
             OutputPanel(terminal)
+        }
+    }
+
+    private fun executeTerminalCommand(mode: TerminalMode, command: String) {
+        if (terminal.active || terminalMode != mode || command.isBlank() || '\u0000' in command) return
+        context.identity.run {
+            if (terminal.active || terminalMode != mode) return@run
+            if (mode == TerminalMode.ADB) {
+                val parsed = LocalAdbCommand.parse(command)
+                if (parsed == null) showMessage(R.string.ms_tools_local_adb_hint)
+                else terminal.start { parsed.execute() }
+            } else if (!terminal.start(command)) showMessage(R.string.ms_tools_need_adb)
+        }
+    }
+
+    private fun updateSavedCommands(updated: List<SavedTerminalCommand>, onSuccess: () -> Unit) {
+        val expected = savedCommands ?: return
+        if (commandMutationBusy) return
+        commandMutationBusy = true
+        scope.launch {
+            try {
+                if (withContext(Dispatchers.IO) { commandStore.replace(expected, updated) }) {
+                    savedCommands = updated
+                    onSuccess()
+                } else showMessage(R.string.ms_saved_command_storage_error)
+            } finally { commandMutationBusy = false }
+        }
+    }
+
+    @Composable
+    private fun SavedCommandsPanel(mode: TerminalMode, shellAvailable: Boolean) {
+        val entries = savedCommands
+        val current = entries.orEmpty().filter { it.mode == mode }
+        var expanded by remember(mode) { mutableStateOf(true) }
+        var editing by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
+        var adding by remember(mode) { mutableStateOf(false) }
+        var removing by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
+        var running by remember(mode) { mutableStateOf<SavedTerminalCommand?>(null) }
+        Block {
+            Line(stringResource(R.string.ms_saved_commands), stringResource(R.string.ms_saved_commands_hint),
+                value = current.size.toString()) { expanded = !expanded }
+            if (commandsLoaded && entries == null) {
+                OptionNote(stringResource(R.string.ms_saved_command_storage_error))
+            } else if (commandsLoaded) {
+                Column(Modifier.padding(horizontal = ListRowInset, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (entries.orEmpty().size < SavedTerminalCommands.MAX_COUNT) {
+                        Action(stringResource(R.string.ms_saved_command_add), Modifier.fillMaxWidth(), primary = false) {
+                            if (!commandMutationBusy) { expanded = true; adding = true }
+                        }
+                    } else OptionNote(stringResource(R.string.ms_saved_command_limit))
+                    if (expanded) current.forEach { item ->
+                        key(item.id) {
+                            Rule()
+                            Label(item.name, 16, weight = FontWeight.SemiBold, lines = 2)
+                            Description(item.command, lines = 3)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                MonetButton(onClick = { running = item }, modifier = Modifier.weight(1f),
+                                    enabled = !terminal.active && !commandMutationBusy && (mode == TerminalMode.ADB || shellAvailable),
+                                    tone = ButtonTone.Primary) { Label(stringResource(R.string.ms_tools_run), 14, color = ButtonTone.Primary.labelColor(), lines = 1) }
+                                MonetButton(onClick = { editing = item }, modifier = Modifier.weight(1f),
+                                    enabled = !commandMutationBusy, tone = ButtonTone.Secondary) {
+                                    Label(stringResource(R.string.ms_saved_command_edit), 14, color = ButtonTone.Secondary.labelColor(), lines = 1)
+                                }
+                                MonetButton(onClick = { removing = item }, modifier = Modifier.weight(1f),
+                                    enabled = !commandMutationBusy, tone = ButtonTone.Destructive) {
+                                    Label(stringResource(R.string.ms_saved_command_delete), 14, color = ButtonTone.Destructive.labelColor(), lines = 1)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (adding || editing != null) {
+            val original = editing
+            SavedCommandEditor(mode, original, commandEditors[mode]?.text.orEmpty(), commandMutationBusy, dismiss = { adding = false; editing = null }) { name, command, close ->
+                val item = original?.copy(name = name.trim(), command = command) ?: SavedTerminalCommands.create(mode, name, command)
+                val updated = entries?.let { SavedTerminalCommands.upsert(it, item) }
+                if (updated != null) updateSavedCommands(updated, close)
+            }
+        }
+        removing?.let { item ->
+            SavedCommandConfirmation(stringResource(R.string.ms_saved_command_delete), item,
+                stringResource(R.string.ms_saved_command_delete_hint), stringResource(R.string.ms_saved_command_delete),
+                danger = true, busy = commandMutationBusy, dismiss = { removing = null }) { close ->
+                entries?.let { updateSavedCommands(it.filterNot { saved -> saved.id == item.id }, close) }
+            }
+        }
+        running?.let { item ->
+            SavedCommandConfirmation(stringResource(R.string.ms_tools_run), item,
+                stringResource(R.string.ms_saved_command_run_hint), stringResource(R.string.ms_tools_run),
+                danger = false, busy = terminal.active || commandMutationBusy, dismiss = { running = null }) { close ->
+                // A saved command never runs merely by loading, editing, or selecting it.
+                if (terminalMode == item.mode && !terminal.active && entries?.contains(item) == true) {
+                    commandEditors[mode] = TextFieldValue(item.command, selection = TextRange(item.command.length))
+                    close()
+                    executeTerminalCommand(mode, item.command)
+                }
+            }
         }
     }
 
@@ -571,5 +675,68 @@ private fun ModuleDialogBody(
         },
     ) {
         content()
+    }
+}
+
+/** A local command is only saved after the user explicitly confirms the editor. */
+@Composable
+private fun SavedCommandEditor(
+    mode: TerminalMode, original: SavedTerminalCommand?, draft: String, busy: Boolean, dismiss: () -> Unit,
+    save: (String, String, () -> Unit) -> Unit,
+) {
+    var name by remember(original) { mutableStateOf(TextFieldValue(original?.name.orEmpty())) }
+    var command by remember(original) { mutableStateOf(TextFieldValue(original?.command ?: draft)) }
+    val valid = SavedTerminalCommands.valid(name.text.trim(), command.text, mode)
+    AnimatedGlassDialog(onDismissRequest = dismiss) { entrance, close ->
+        GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
+            FixedDialogLayout(header = {
+                DialogHeading(stringResource(if (original == null) R.string.ms_saved_command_add else R.string.ms_saved_command_edit))
+            }, footer = {
+                MonetButton(onClick = { save(name.text, command.text, close) }, modifier = Modifier.fillMaxWidth(),
+                    enabled = valid && !busy, tone = ButtonTone.Primary) {
+                    Label(stringResource(R.string.ms_saved_command_save), 16, ButtonTone.Primary.labelColor(), FontWeight.SemiBold)
+                }
+                Action(stringResource(android.R.string.cancel), Modifier.fillMaxWidth(), click = close)
+            }) {
+                Label(mode.label, 14, muted())
+                Label(stringResource(R.string.ms_saved_command_name), 14, weight = FontWeight.SemiBold)
+                InputFrame {
+                    GlasmioEditableText(value = name, onValueChange = { if (it.text.length <= SavedTerminalCommands.MAX_NAME) name = it },
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        textStyle = TextStyle(color = ink(), fontSize = 16.sp), cursorBrush = SolidColor(accent()), singleLine = true)
+                }
+                Label(stringResource(R.string.ms_saved_command_content), 14, weight = FontWeight.SemiBold)
+                InputFrame {
+                    GlasmioEditableText(value = command, onValueChange = { if (it.text.length <= SavedTerminalCommands.MAX_COMMAND) command = it },
+                        modifier = Modifier.fillMaxWidth().padding(12.dp).heightIn(min = 72.dp),
+                        textStyle = TextStyle(color = ink(), fontSize = 15.sp, fontFamily = FontFamily.Monospace),
+                        cursorBrush = SolidColor(accent()), singleLine = false, maxLines = 7)
+                }
+                if (mode == TerminalMode.ADB) Description(stringResource(R.string.ms_tools_local_adb_hint))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedCommandConfirmation(
+    title: String, item: SavedTerminalCommand, detail: String, action: String,
+    danger: Boolean, busy: Boolean, dismiss: () -> Unit, confirm: (() -> Unit) -> Unit,
+) {
+    AnimatedGlassDialog(onDismissRequest = dismiss) { entrance, close ->
+        GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
+            FixedDialogLayout(header = { DialogHeading(title) }, footer = {
+                val tone = if (danger) ButtonTone.DestructivePrimary else ButtonTone.Primary
+                MonetButton(onClick = { confirm(close) }, modifier = Modifier.fillMaxWidth(), enabled = !busy, tone = tone) {
+                    Label(action, 16, tone.labelColor(), FontWeight.SemiBold)
+                }
+                Action(stringResource(android.R.string.cancel), Modifier.fillMaxWidth(), click = close)
+            }) {
+                Label(item.name, 16, weight = FontWeight.SemiBold)
+                Label(item.mode.label, 14, muted())
+                ConsoleText(item.command, 220)
+                Description(detail)
+            }
+        }
     }
 }

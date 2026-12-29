@@ -692,4 +692,16 @@
     <string name="ms_module_confirm_off_warning">Отключение пропускает второе подтверждение при ручном запуске Action, но не проверку личности. Запускайте только доверенные модули</string>
     <string name="ms_module_access_blocked">Текущий режим доступа запрещает эту операцию модуля</string>
     <string name="ms_glass_startup_recovered">При предыдущем запуске произошёл сбой. Режим совместимости стекла включён автоматически.</string>
+    <string name="ms_saved_commands">Сохранённые команды</string>
+    <string name="ms_saved_commands_hint">Хранятся на устройстве и не запускаются автоматически</string>
+    <string name="ms_saved_command_add">Добавить команду</string>
+    <string name="ms_saved_command_edit">Изменить</string>
+    <string name="ms_saved_command_delete">Удалить</string>
+    <string name="ms_saved_command_name">Название команды</string>
+    <string name="ms_saved_command_content">Команда</string>
+    <string name="ms_saved_command_save">Сохранить команду</string>
+    <string name="ms_saved_command_run_hint">Показанная команда будет выполнена через уже авторизованное подключение Shell или ADB. Выполняйте только доверенные команды.</string>
+    <string name="ms_saved_command_delete_hint">Удалить сохранённую команду? Команда не будет выполнена.</string>
+    <string name="ms_saved_command_storage_error">Не удалось прочитать или сохранить команды. Существующие данные не были намеренно перезаписаны.</string>
+    <string name="ms_saved_command_limit">Можно сохранить до 50 команд.</string>
 </resources>

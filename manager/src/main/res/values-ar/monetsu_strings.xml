@@ -694,4 +694,16 @@
     <string name="ms_module_confirm_off_warning">يعطل تأكيد المعاينة الثاني عند تشغيل Action يدويًا، لا المصادقة. شغّل الوحدات الموثوقة فقط</string>
     <string name="ms_module_access_blocked">وضع الوصول الحالي يمنع هذه العملية</string>
     <string name="ms_glass_startup_recovered">تعطّل التطبيق عند بدء التشغيل السابق. تم تفعيل وضع توافق الزجاج تلقائيًا.</string>
+    <string name="ms_saved_commands">الأوامر المحفوظة</string>
+    <string name="ms_saved_commands_hint">تُحفظ على هذا الجهاز ولا تُشغّل تلقائيًا</string>
+    <string name="ms_saved_command_add">إضافة أمر</string>
+    <string name="ms_saved_command_edit">تعديل</string>
+    <string name="ms_saved_command_delete">حذف</string>
+    <string name="ms_saved_command_name">اسم الأمر</string>
+    <string name="ms_saved_command_content">الأمر</string>
+    <string name="ms_saved_command_save">حفظ الأمر</string>
+    <string name="ms_saved_command_run_hint">سيُنفّذ الأمر المعروض عبر اتصال Shell أو ADB المصرّح به مسبقًا. شغّل الأوامر التي تثق بها فقط.</string>
+    <string name="ms_saved_command_delete_hint">حذف هذا الأمر المحفوظ؟ لن يُنفّذ أي أمر.</string>
+    <string name="ms_saved_command_storage_error">تعذّرت قراءة الأوامر أو حفظها. لم تُستبدل البيانات المحفوظة الحالية عمدًا.</string>
+    <string name="ms_saved_command_limit">يمكن حفظ 50 أمرًا كحد أقصى.</string>
 </resources>

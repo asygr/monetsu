@@ -690,4 +690,16 @@
     <string name="ms_module_confirm_off_warning">بۇنى تاقاش قولدا Action ئىجرا قىلغاندا ئىككىنچى ئالدىن كۆرۈش ئەسكەرتمىسىنى ئاتلايدۇ، كىملىك دەلىللەشنى ئەمەس. پەقەت ئىشەنچلىك مودۇللارنى ئىجرا قىلىڭ</string>
     <string name="ms_module_access_blocked">بۇ مودۇل مەشغۇلاتى نۆۋەتتىكى زىيارەت ھالىتى تەرىپىدىن توسۇلدى</string>
     <string name="ms_glass_startup_recovered">ئالدىنقى قېتىم ئەپ قوزغالغاندا تاقىلىپ قالدى. ئەينەك ماسلىشىش ھالىتى ئاپتوماتىك ئېچىلدى.</string>
+    <string name="ms_saved_commands">ساقلانغان بۇيرۇقلار</string>
+    <string name="ms_saved_commands_hint">بۇ ئۈسكۈنىدە ساقلىنىدۇ، ئاپتوماتىك ئىجرا قىلىنمايدۇ</string>
+    <string name="ms_saved_command_add">بۇيرۇق قوشۇش</string>
+    <string name="ms_saved_command_edit">تەھرىرلەش</string>
+    <string name="ms_saved_command_delete">ئۆچۈرۈش</string>
+    <string name="ms_saved_command_name">بۇيرۇق نامى</string>
+    <string name="ms_saved_command_content">بۇيرۇق</string>
+    <string name="ms_saved_command_save">بۇيرۇقنى ساقلاش</string>
+    <string name="ms_saved_command_run_hint">كۆرسىتىلگەن بۇيرۇق مەۋجۇت ھوقۇق بېرىلگەن Shell ياكى ADB ئۇلىنىشى ئارقىلىق ئىجرا قىلىنىدۇ. پەقەت ئىشەنچلىك بۇيرۇقلارنى ئىجرا قىلىڭ.</string>
+    <string name="ms_saved_command_delete_hint">بۇ ساقلانغان بۇيرۇقنى ئۆچۈرەمسىز؟ ھېچقانداق بۇيرۇق ئىجرا قىلىنمايدۇ.</string>
+    <string name="ms_saved_command_storage_error">بۇيرۇقنى ئوقۇش ياكى ساقلاش مەغلۇپ بولدى. مەۋجۇت ساقلانغان سانلىق مەلۇمات قەستەن ئالماشتۇرۇلمىدى.</string>
+    <string name="ms_saved_command_limit">ئەڭ كۆپ بولغاندا 50 بۇيرۇق ساقلىغىلى بولىدۇ.</string>
 </resources>

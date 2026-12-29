@@ -689,4 +689,16 @@
     <string name="ms_module_confirm_off_warning">關閉後手動執行 Action 不再顯示再次預覽確認，身分驗證仍有效，請僅執行信任的模組</string>
     <string name="ms_module_access_blocked">目前模組存取模式禁止此操作</string>
     <string name="ms_glass_startup_recovered">偵測到上次啟動閃退，已自動開啟玻璃相容模式</string>
+    <string name="ms_saved_commands">已儲存指令</string>
+    <string name="ms_saved_commands_hint">僅儲存在本機，不會自動執行</string>
+    <string name="ms_saved_command_add">新增指令</string>
+    <string name="ms_saved_command_edit">編輯</string>
+    <string name="ms_saved_command_delete">刪除</string>
+    <string name="ms_saved_command_name">指令名稱</string>
+    <string name="ms_saved_command_content">指令內容</string>
+    <string name="ms_saved_command_save">儲存指令</string>
+    <string name="ms_saved_command_run_hint">將使用現有已授權的 Shell 或 ADB 連線執行顯示的指令，請只執行你信任的指令</string>
+    <string name="ms_saved_command_delete_hint">刪除此快捷指令？不會執行任何指令</string>
+    <string name="ms_saved_command_storage_error">讀取或儲存指令失敗，原有儲存資料未被主動取代</string>
+    <string name="ms_saved_command_limit">最多儲存 50 條指令</string>
 </resources>

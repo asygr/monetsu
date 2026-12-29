@@ -689,4 +689,16 @@
     <string name="ms_module_confirm_off_warning">关闭后手动运行 Action 时不再显示二次预览确认，身份验证仍然有效，请仅运行信任的模块</string>
     <string name="ms_module_access_blocked">当前模块访问模式禁止此操作</string>
     <string name="ms_glass_startup_recovered">检测到上次启动闪退，已自动开启玻璃兼容模式</string>
+    <string name="ms_saved_commands">已保存命令</string>
+    <string name="ms_saved_commands_hint">仅保存在本机，不会自动执行</string>
+    <string name="ms_saved_command_add">添加命令</string>
+    <string name="ms_saved_command_edit">编辑</string>
+    <string name="ms_saved_command_delete">删除</string>
+    <string name="ms_saved_command_name">命令名称</string>
+    <string name="ms_saved_command_content">命令内容</string>
+    <string name="ms_saved_command_save">保存命令</string>
+    <string name="ms_saved_command_run_hint">将使用现有已授权的 Shell 或 ADB 连接执行所显示的命令，请只执行你信任的命令</string>
+    <string name="ms_saved_command_delete_hint">删除此快捷命令？不会执行任何命令</string>
+    <string name="ms_saved_command_storage_error">读取或保存命令失败，原有保存数据未被主动替换</string>
+    <string name="ms_saved_command_limit">最多保存 50 条命令</string>
 </resources>
