@@ -3,6 +3,21 @@ import groovy.json.JsonOutput
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 
+def lockScope = [':manager', ':shell', ':shizuku-compat', ':dhizuku-compat']
+// Generate candidates only with explicit request. Review and verify lock state before enforcing it.
+if (providers.gradleProperty('monetsuGenerateLockCandidate').isPresent()) {
+    if (!gradle.startParameter.isWriteDependencyLocks()) {
+        throw new GradleException('Use --write-locks only when explicitly generating lock candidates')
+    }
+    subprojects {
+        if (path in lockScope) {
+            configurations.configureEach {
+                if (name == 'releaseRuntimeClasspath') resolutionStrategy.activateDependencyLocking()
+            }
+        }
+    }
+}
+
 tasks.register('generateReleaseSbom') {
     group = 'verification'
     description = 'Export resolved release runtime Maven components for all packaged applications.'
@@ -11,8 +26,7 @@ tasks.register('generateReleaseSbom') {
     outputs.upToDateWhen { false }
     doLast {
         def components = new TreeMap<String, Map>()
-        def scopes = [':manager', ':shell', ':shizuku-compat', ':dhizuku-compat']
-        scopes.each { scope ->
+        lockScope.each { scope ->
             def target = rootProject.project(scope)
             def conf = target.configurations.getByName('releaseRuntimeClasspath')
             def result = conf.incoming.resolutionResult

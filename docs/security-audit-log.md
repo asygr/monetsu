@@ -10,6 +10,8 @@ This record distinguishes planned checks, automated scans, manual reviews, remed
 | --- | --- | --- | --- |
 | 2026-12-29 | [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 与当前公开源码 / current public source | 社区基线审计计划 / Community baseline review | 待完整人工审计及设备验证 / Full manual review and device validation pending |
 | 2026-12-29 | [c922b88](https://github.com/monetcarlos2026/MonetSU/commit/c922b88821349620581984a519947b3104ccb98f) | [CodeQL Java/Kotlin + C/C++](https://github.com/monetcarlos2026/MonetSU/actions/runs/52472643492) | 两项扫描执行成功，告警需人工评估 / Both analyses completed successfully; findings require review |
+| 2026-12-29 | [6aaa29c](https://github.com/monetcarlos2026/MonetSU/commit/6aaa29c32ce2a1745670e855ea5eaa444f37115a) | [供应链验证与 SBOM](https://github.com/monetcarlos2026/MonetSU/actions/runs/52474369541) | 203 个 Maven 组件已解析；依赖告警待私下评估。密钥扫描 1 个文档误报已复核 / 203 resolved components; dependency alerts pending private triage; one documentation false positive reviewed |
+| 2026-12-29 | 54.27.0101 正式发行版 / stable release | [APK 双仓自动验证](https://github.com/monetcarlos2026/MonetSU/actions/runs/52474369527) | 包名、版本、原签名、校验和兼容存根均通过 / Identity, signer, checksums and stubs verified |
 
 ### 自动化结果 / Automated checks
 

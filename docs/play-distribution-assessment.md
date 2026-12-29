@@ -12,4 +12,4 @@
 
 此文是待验证的评估清单，不构成合规结论、法律意见或上架保证
 
-MonetSU is currently distributed officially via GitHub and Gitee. No Play-specific build or listing has been established. Review the policies effective at submission, actual high-privilege behavior, target API, permission/declaration requirements, data safety, signing/package migration and channel-specific updates before designing or submitting a Play variant. No policy compliance or listing approval is implied.
+MonetSU is currently distributed officially via GitHub and Gitee. No Play-specific build or listing has been established. Review the policies effective at submission, actual high-privilege behavior, Android target level and permission declarations, data safety, signing/package migration and channel-specific updates before designing or submitting a Play variant. No policy compliance or listing approval is implied.

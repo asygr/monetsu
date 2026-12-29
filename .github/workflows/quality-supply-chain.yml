@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: quality-supply-chain-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   lint-and-sbom:
@@ -54,11 +54,24 @@ jobs:
           path: build/reports/sbom/monetsu-release.cdx.json
           if-no-files-found: error
           retention-days: 14
+      - name: Generate dependency lock candidate
+        run: ./gradlew --no-daemon --console=plain -PmonetsuGenerateLockCandidate generateReleaseSbom --write-locks
+      - name: Upload dependency lock candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: monetsu-runtime-lock-candidate-${{ github.sha }}
+          path: |
+            manager/gradle.lockfile
+            shell/gradle.lockfile
+            shizuku-compat/gradle.lockfile
+            dhizuku-compat/gradle.lockfile
+          if-no-files-found: error
+          retention-days: 14
       - name: Screen resolved dependencies against OSV
         run: python3 scripts/check-sbom-osv.py build/reports/sbom/monetsu-release.cdx.json
       - name: Run Android Lint
         if: success() || failure()
-        run: ./gradlew --no-daemon --console=plain :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug
+        run: ./gradlew --no-daemon --console=plain --continue :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug
       - name: Upload Lint reports
         if: success() || failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -93,7 +106,7 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          "$RUNNER_TEMP/gitleaks" git --log-opts="--all" --redact=100 --no-banner --exit-code 10 . > "$RUNNER_TEMP/gitleaks-private.log" 2>&1
+          "$RUNNER_TEMP/gitleaks" git --log-opts="--all" --redact=100 --no-banner --exit-code 10 --gitleaks-ignore-path .gitleaksignore . > "$RUNNER_TEMP/gitleaks-private.log" 2>&1
           status=$?
           set -e
           if [[ "$status" == 10 ]]; then

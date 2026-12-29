@@ -31,7 +31,7 @@ python3 scripts/check-sbom-osv.py build/reports/sbom/monetsu-release.cdx.json
 
 CycloneDX SBOM 记录本次解析出的 releaseRuntimeClasspath Maven 直接及传递组件版本，覆盖 manager、shell 与两份兼容插件工程。CI 将 SBOM 保存为可下载的构建记录，使用公共 OSV 数据库检查已知依赖告警；告警需要维护者复核，查询失败与无匹配必须区分。SBOM 不等同于 APK 完整二进制物料、原生源码或全部构建工具清单。下载 [CI SBOM](https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml) 时注意对应源码提交
 
-Gradle 构建和插件版本已有固定声明，完整的依赖锁定仍需在真实构建环境解析并审阅锁文件后启用。禁止为了通过检查随意删除依赖、跳过校验或改动运行时行为
+Gradle 构建和插件版本已有固定声明。CI 使用 `./gradlew -PmonetsuGenerateLockCandidate generateReleaseSbom --write-locks` 生成四个应用工程的运行时依赖锁候选文件；需审阅与实际构建验证后再启用锁定。第一份 [已解析的 SBOM](sbom/54.27.0101-source-6aaa29c.cdx.json) 包含 203 个 Maven 组件，来自提交 `6aaa29c32ce2a1745670e855ea5eaa444f37115a` 的 CI 解析，不代表对现有签名 APK 的逆向二进制物料审计。禁止为了通过检查随意删除依赖、跳过校验或改动运行时行为
 
 ## 可复现构建的评估
 
