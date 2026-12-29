@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.*
@@ -231,20 +232,25 @@ internal fun <T> FilterOptions(
 ) {
     // Keep the viewport stationary at a real content offset. A short row may
     // have very little overflow; stretching past it looks like a reset on release.
-    Row(Modifier.fillMaxWidth().swipeBackExcluded()
-        .horizontalScroll(scrollState, overscrollEffect = null)
-        .padding(horizontal = 4.dp, vertical = 4.dp).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
-        options.forEach { option ->
-            key(option) {
-                val active = option == selected
-                val tone = if (active) ButtonTone.Primary else ButtonTone.Secondary
-                MonetButton(
-                    onClick = { onSelect(option) }, tone = tone,
-                    modifier = Modifier.semantics { this.selected = active },
-                    size = GlasmioButtonSize.Medium,
-                ) {
-                    Label(label(option), 14, tone.labelColor(), FontWeight.SemiBold, lines = 1)
+    // The screen-wide lens host deliberately lifts pressed buttons above ancestor
+    // clips. Give this scroll viewport its own host, and clip that host rather
+    // than only the scrolling row, so both the resting and lifted surfaces stay
+    // inside the card while the anchor follows the real scroll position.
+    LiftedControlHost(Modifier.fillMaxWidth().clipToBounds().swipeBackExcluded()) {
+        Row(Modifier.fillMaxWidth().horizontalScroll(scrollState, overscrollEffect = null)
+            .padding(horizontal = 4.dp, vertical = 8.dp).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
+            options.forEach { option ->
+                key(option) {
+                    val active = option == selected
+                    val tone = if (active) ButtonTone.Primary else ButtonTone.Secondary
+                    MonetButton(
+                        onClick = { onSelect(option) }, tone = tone,
+                        modifier = Modifier.semantics { this.selected = active },
+                        size = GlasmioButtonSize.Medium,
+                    ) {
+                        Label(label(option), 14, tone.labelColor(), FontWeight.SemiBold, lines = 1)
+                    }
                 }
             }
         }
