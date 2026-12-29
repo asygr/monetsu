@@ -8,8 +8,10 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.UserManager
 import android.provider.Settings
 import com.monetcarlos.monetsu.manager.MonetSUSettings
 import com.monetcarlos.monetsu.manager.utils.UserHandleCompat
@@ -33,9 +35,31 @@ internal object DebuggingPreferences {
                 context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED
 
     fun canRestoreWireless(context: Context): Boolean =
-        prefs.getBoolean(RESTORE_WIRELESS, false) && hasPermission(context) &&
-            PairingStatus.isPaired() && !DebugPauseService.isPausingDeveloperOptions(context) &&
-            Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+        canRestoreWireless(context, requested = prefs.getBoolean(RESTORE_WIRELESS, false))
+
+    // An enabled wireless boot-start mode is itself an explicit request to
+    // recover the previously paired transport. Android 12/12L also support
+    // adb_wifi_enabled; do not leave those releases waiting for a manual toggle.
+    // The caller must still be the boot job, after first unlock and Wi-Fi.
+    fun canRestoreWirelessAtBoot(context: Context): Boolean =
+        canRestoreWireless(context, requested = true)
+
+    private fun canRestoreWireless(context: Context, requested: Boolean): Boolean {
+        if (!requested || !hasPermission(context)) return false
+        val user = context.getSystemService(UserManager::class.java)
+        return WirelessRestorePolicy.allowed(
+            sdk = Build.VERSION.SDK_INT,
+            requested = requested,
+            primaryUser = UserHandleCompat.myUserId() == 0,
+            unlocked = user.isUserUnlocked,
+            paired = PairingStatus.isPaired(),
+            hasSettingsPermission = hasPermission(context),
+            developerOptionsEnabled = Settings.Global.getInt(context.contentResolver,
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
+            developerOptionsPaused = DebugPauseService.isPausingDeveloperOptions(context),
+            debuggingRestricted = user.hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES),
+        )
+    }
 
     // Never watch or re-enable USB after the user manually turns it off.
     // Only apply at a successful user-initiated start; respect existing disable rules.

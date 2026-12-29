@@ -2690,6 +2690,22 @@ class MainActivity : LocalizedActivity() {
                                 bootMode = mode
                             }
                             OptionNote(stringResource(bootMode.hint))
+                            val wirelessBoot = bootMode == BootMode.WIRELESS || bootMode == BootMode.WARMUP ||
+                                (bootMode == BootMode.BROADCAST && StartMode.last() == StartMode.WIRELESS && PairingStatus.isPaired())
+                            if (wirelessBoot && !debugSettingsAllowed) {
+                                val grant = "adb shell pm grant $packageName android.permission.WRITE_SECURE_SETTINGS"
+                                Block {
+                                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 16.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Description(stringResource(R.string.ms_debug_settings_permission_missing))
+                                        Label(grant, 13, accent())
+                                        Action(stringResource(R.string.ms_copy_command), Modifier.fillMaxWidth()) {
+                                            getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("MonetSU", grant))
+                                            toast(getString(R.string.ms_command_copied))
+                                        }
+                                    }
+                                }
+                            }
                         }
                         Sheet.APP_ACCESS -> page.app?.let { AppAccessOptions(it, close) }
                         Sheet.AUTHORIZATION_DIAGNOSTICS -> page.app?.let { AuthorizationDiagnostics(it) }

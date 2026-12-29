@@ -3,7 +3,6 @@ package com.monetcarlos.monetsu.manager.starter
 import android.Manifest.permission.WRITE_SECURE_SETTINGS
 import android.content.pm.PackageManager
 import android.net.Network
-import android.os.Build
 import android.os.IBinder
 import android.os.Parcel
 import android.os.UserManager
@@ -27,7 +26,6 @@ import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal.Event
 import com.monetcarlos.monetsu.manager.utils.UserHandleCompat
 import com.monetcarlos.monetsu.manager.utils.EnvironmentUtils
-import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -492,13 +490,17 @@ internal object ServiceStartup {
             }
             val resolver = application.contentResolver
             if (Settings.Global.getInt(resolver, WIFI_DEBUGGING, 0) != 1) {
-                // Existing boot behavior is preserved; manual startup can restore
-                // only when the user has explicitly enabled the new preference.
-                val bootRestore = source == StartSource.BOOT && Build.VERSION.SDK_INT >= 33 &&
-                    application.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED &&
-                    !DebugPauseService.isPausingDeveloperOptions(application)
+                // A configured boot start may restore a previously authorized
+                // wireless transport on all supported Android versions. Manual
+                // startup still requires the separate restore preference.
+                val bootRestore = source == StartSource.BOOT &&
+                    DebuggingPreferences.canRestoreWirelessAtBoot(application)
                 val manualRestore = allowManualRestore && DebuggingPreferences.canRestoreWireless(application)
-                if (!bootRestore && !manualRestore) throw StartException(StartFailure.DEBUGGING_OFF)
+                if (!bootRestore && !manualRestore) {
+                    if (source == StartSource.BOOT && !DebuggingPreferences.hasPermission(application))
+                        StartupJournal.record(Event.FAILED, "BOOT / WIRELESS_RESTORE_PERMISSION_REQUIRED")
+                    throw StartException(StartFailure.DEBUGGING_OFF)
+                }
                 ensureAllowed(allowed)
                 val enabled = try {
                     Settings.Global.putInt(resolver, WIFI_DEBUGGING, 1)
