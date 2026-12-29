@@ -7,6 +7,7 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.Build
@@ -16,9 +17,11 @@ import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.manager.MonetSUSettings
 import com.monetcarlos.monetsu.manager.R
 import com.monetcarlos.monetsu.manager.adb.PairingStatus
+import com.monetcarlos.monetsu.manager.adb.LocalNetworkAccess
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal.Event
 import com.monetcarlos.monetsu.manager.starter.ServiceRecovery
+import com.monetcarlos.monetsu.manager.starter.DebuggingPreferences
 import com.monetcarlos.monetsu.manager.starter.OfflineAccess
 import com.monetcarlos.monetsu.manager.starter.ServiceStartup
 import com.monetcarlos.monetsu.manager.starter.StartException
@@ -114,6 +117,8 @@ class BootStartupJob : JobService() {
         private const val MODE = "mode"
         private const val BOOT_MODE = "startup_boot_mode"
         private const val LAST_BOOT = "startup_last_boot_job"
+        private const val LAST_CONNECTED_BOOT = "startup_last_connected_boot"
+        private const val FOREGROUND_BOOT = "startup_foreground_attempt_boot"
         private const val ATTEMPTS = "startup_boot_attempt_count"
         private const val MAX_ATTEMPTS = 3
 
@@ -143,6 +148,56 @@ class BootStartupJob : JobService() {
 
         fun cancel(context: Context) {
             context.getSystemService(JobScheduler::class.java).cancel(ID)
+        }
+
+        // Remember the actual binder connection, not just the scheduling of a job.
+        // A user turning wireless debugging off after a successful start must not
+        // cause the manager to turn it back on repeatedly during this same boot.
+        internal fun recordConnectedBoot() {
+            val boot = ServiceRecovery.bootNumber()
+            if (boot > 0) MonetSUSettings.getPreferences().edit()
+                .putInt(LAST_CONNECTED_BOOT, boot).apply()
+        }
+
+        // OEMs may deliver the boot broadcast late or suppress its job. Once the
+        // user foregrounds the app, allow one additional attempt for an explicitly
+        // configured wireless boot start (not a general-purpose reconnect loop).
+        internal suspend fun recoverWirelessOnForeground(context: Context) {
+            val bootMode = currentMode(context)
+            val mode = bootMode.transport()
+            if (mode != StartMode.WIRELESS ||
+                (bootMode != BootMode.WIRELESS && bootMode != BootMode.BROADCAST) ||
+                isTcpBoot(bootMode, mode)) return
+            val prefs = MonetSUSettings.getPreferences()
+            val boot = ServiceRecovery.bootNumber()
+            fun allowed() = currentMode(context) == bootMode &&
+                ServiceRecovery.automaticAllowed() &&
+                !MonetSU.pingBinder()
+            if (!ForegroundBootRecoveryPolicy.allowed(
+                    boot, prefs.getInt(LAST_CONNECTED_BOOT, -1), prefs.getInt(LAST_BOOT, -1),
+                    prefs.getInt(FOREGROUND_BOOT, -1), allowed()
+                )) return
+            if (!DebuggingPreferences.canRestoreWirelessAtBoot(context)) return
+            if (MonetSUSettings.getWirelessPort() == null && !LocalNetworkAccess.granted(context)) return
+            val manager = context.getSystemService(ConnectivityManager::class.java)
+            val wifi = manager.allNetworks.firstOrNull {
+                manager.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+            } ?: return
+            if (!allowed()) return
+            // A durable marker prevents a force-close or repeated resumes from
+            // consuming repeated automatic attempts. The existing startup mutex
+            // also serializes this against an already queued boot job.
+            if (!prefs.edit().putInt(FOREGROUND_BOOT, boot).commit()) return
+            StartupJournal.record(Event.RETRY, "BOOT / FOREGROUND_WIRELESS")
+            try {
+                ServiceStartup.start(mode, StartSource.BOOT, network = wifi,
+                    allowed = ::allowed, temporaryWireless = bootMode == BootMode.WIRELESS)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: StartException) {
+                // ServiceStartup already records the actual failure. No new pairing
+                // or permission requests are initiated by this fallback.
+            }
         }
 
         private fun isTcpBoot(bootMode: BootMode, mode: StartMode) =

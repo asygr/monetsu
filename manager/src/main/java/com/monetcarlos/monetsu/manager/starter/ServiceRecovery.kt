@@ -164,6 +164,7 @@ internal object ServiceRecovery {
         mode = activeMode
         connectedAt = SystemClock.elapsedRealtime()
         MonetSUSettings.setLastLaunchMode(activeMode.preference)
+        BootStartupJob.recordConnectedBoot()
         IndependentAdbAutoStart.onConnected(binder)
         updateGuard()
     }

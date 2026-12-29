@@ -366,7 +366,18 @@ class MainActivity : LocalizedActivity() {
     private var initialResume = true
     private var diagnosticRedirect = false
     private var recoveredStartupCrash = false
-    private val markStartupHealthy = Runnable { StartupCrashRecovery.healthyOrStopped(this) }
+    private val markStartupHealthy = Runnable {
+        StartupCrashRecovery.healthyOrStopped(this)
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) lifecycleScope.launch {
+            try {
+                BootStartupJob.recoverWirelessOnForeground(this@MainActivity)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                android.util.Log.w("MonetSUStartup", "foreground-boot: ${error.javaClass.simpleName}")
+            }
+        }
+    }
     private var firstUseHelpSeen by mutableStateOf(false)
     private var debugSettingsAllowed by mutableStateOf(false)
     private var batteryExempt by mutableStateOf<Boolean?>(null)
