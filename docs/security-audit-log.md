@@ -9,6 +9,7 @@ This record distinguishes planned checks, automated scans, manual reviews, remed
 | 日期 / Date | 版本与范围 / Version & scope | 方法 / Method | 状态 / Status |
 | --- | --- | --- | --- |
 | 2026-12-29 | [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 与当前公开源码 / current public source | 社区基线审计计划 / Community baseline review | 待完整人工审计及设备验证 / Full manual review and device validation pending |
+| 2026-12-29 | [c922b88](https://github.com/monetcarlos2026/MonetSU/commit/c922b88821349620581984a519947b3104ccb98f) | [CodeQL Java/Kotlin + C/C++](https://github.com/monetcarlos2026/MonetSU/actions/runs/52472643492) | 两项扫描执行成功，告警需人工评估 / Both analyses completed successfully; findings require review |
 
 ### 自动化结果 / Automated checks
 

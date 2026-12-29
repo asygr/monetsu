@@ -10,10 +10,12 @@
 
 ```sh
 ./gradlew --no-daemon :manager:assembleDebug
-./gradlew --no-daemon :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest
+./gradlew --no-daemon :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest :server-shared:testDebugUnitTest
 ```
 
 调试包用于测试，不作为发行包。需要验证正式构建时，单独执行 `./gradlew :manager:assembleRelease`，不得在公开 CI 或非正式环境提供官方签名凭据。没有测试源码的任务可能显示 NO-SOURCE；不能把该结果视作实际功能验证
+
+独立 Lint：`./gradlew :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug`。新增本机 JVM 客户端授权回归测试使用模拟 Binder 和配置，不调用高权限命令；真实系统权限路径仍需在授权设备验证。实际结果记录见 [兼容性测试记录](docs/compatibility-matrix.md)，供应链检查见 [发行验证](docs/release-verification.md)
 
 ## 回归测试矩阵
 
@@ -43,10 +45,12 @@ Build with the repository Gradle Wrapper, JDK 21, Android SDK 36/37.0, Build Too
 
 ```sh
 ./gradlew --no-daemon :manager:assembleDebug
-./gradlew --no-daemon :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest
+./gradlew --no-daemon :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest :server-shared:testDebugUnitTest
 ```
 
 Build release separately if needed. Debug builds are not official releases; do not supply official release credentials to public CI. A Gradle NO-SOURCE result means no tests ran, not functional verification.
+
+Run Android Lint separately with `./gradlew :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug`. The client registry regression tests use fake Binder clients and in-memory configuration, not real privileged device calls. See the [compatibility test record](docs/compatibility-matrix.md) and [release verification guide](docs/release-verification.md).
 
 Test the minimum Android API 31 and newer/API 37 environments, startup and recovery using authorized identities, allow/deny/revoke and Binder disconnect, supported compatibility modes, reversible operations on disposable test apps, light/dark and Glass fallback, RTL and text scaling in all locales, installation/update behavior and signing. Record the actual version, device or emulator, Android version, build variant, steps, observed results, and untested areas.
 

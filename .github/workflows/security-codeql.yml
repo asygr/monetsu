@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: security-codeql-${{ github.ref }}
+  group: security-codeql-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:

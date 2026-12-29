@@ -1,6 +1,6 @@
 # MonetSU 隐私说明 · Privacy Notice
 
-更新日期：2026 年 12 月 28 日 · 适用范围：[MonetSU 官方 52.26.1229 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) 的公开源码所描述的数据处理行为
+更新日期：2026 年 12 月 29 日 · 适用范围：[MonetSU 官方 52.26.1229 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) 的源码隐私基线，及 [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 的启动诊断、通知与局域网权限变更补充；并非独立运行时流量审计
 
 [English](#english) · [安全政策](SECURITY.md) · [安全使用建议](docs/security-recommendations.md) · [免责声明](DISCLAIMER.md)
 
@@ -38,6 +38,8 @@ MonetSU 是由 MonetCarlos 维护的开源 Android 授权管理器（应用包�
 
 依据：[日志设置](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/Diagnostics.kt)、[本机录制](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/ConsoleRecordings.kt)、[闪退记录](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/CrashJournal.kt)、[设置备份](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SettingsBackup.kt)
 
+- **54.27.0101 独立启动诊断与状态通知**：桌面长按崩溃日志入口在独立进程中展示本应用版本、Android/API、型号、targetSdk、最近崩溃记录及最多 5 条主进程退出时间、原因、状态和 PID，不读取退出描述或系统跟踪，导出和分享由用户主动触发。服务状态通知默认为关闭，用户启用后仅显示最近确认状态和时间，不再使用此前的状态通知前台服务；局域网权限检查按无线调试需要进行。源码见 [独立诊断](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/StartupDiagnosticsActivity.kt) 与 [状态通知](manager/src/main/java/com/monetcarlos/monetsu/manager/starter/ServiceStatusNotification.kt)
+
 ## 四、用户选择与数据控制
 
 - 在设置中关闭自动检查更新、运行日志或不需要的启动、后台及调试功能；通过系统设置管理本地网络访问、使用情况访问、无障碍及其他权限
@@ -57,7 +59,7 @@ MonetSU 提供经用户授权的接口。第三方应用、脚本、模块及自
 
 ## English
 
-Updated: December 28, 2026. Scope: the data-handling behavior described by the public source of the [official MonetSU 52.26.1229 release](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229).
+Updated: December 29, 2026. Scope: the public-source privacy baseline for [52.26.1229](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) supplemented by reviewed startup diagnostics, status notification and local network permission changes in [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101). This is not an independent runtime traffic audit.
 
 MonetSU is an open-source Android authorization manager maintained by MonetCarlos (package `com.monetcarlos.monetsu`). This notice describes information handled by the official release to provide app authorization, service startup, and on-device tools, along with available user controls. It does not cover the independent data practices of third-party apps, plugins, or unofficial modified builds.
 
@@ -92,6 +94,8 @@ See the [manifest](manager/src/main/AndroidManifest.xml), [service authorization
 - **Sharing and export:** logs, backups and other file exports are initiated by the user and may be sent to destinations chosen through the Android file picker, file provider or share sheet. Inspect and redact account details, keys, pairing codes, third-party personal information, and potentially sensitive terminal outputs before sharing.
 
 Source references: [diagnostics settings](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/Diagnostics.kt), [local recordings](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/ConsoleRecordings.kt), [crash journal](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/CrashJournal.kt), [settings backup](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SettingsBackup.kt).
+
+- **54.27.0101 independent startup diagnostics and status notification:** the launcher crash-log shortcut runs in a separate process and displays the app version, Android/API, device model, target SDK, latest crash record and up to five main-process exit timestamps, reasons, statuses and PIDs; exit descriptions and system traces are omitted. Sharing and export require explicit user action. The optional service status notification is off by default and displays the last confirmed status and timestamp rather than operating as a foreground service. Local network permission is checked as needed for wireless debugging. See [startup diagnostics](manager/src/main/java/com/monetcarlos/monetsu/manager/diagnostics/StartupDiagnosticsActivity.kt) and [status notification](manager/src/main/java/com/monetcarlos/monetsu/manager/starter/ServiceStatusNotification.kt).
 
 ### 4. User controls
 

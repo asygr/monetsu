@@ -1,0 +1,53 @@
+// Read-only dependency inventory; never modifies the dependency graph or signs APKs.
+import groovy.json.JsonOutput
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+tasks.register('generateReleaseSbom') {
+    group = 'verification'
+    description = 'Export resolved release runtime Maven components for all packaged applications.'
+    def destination = layout.buildDirectory.file('reports/sbom/monetsu-release.cdx.json')
+    outputs.file(destination)
+    outputs.upToDateWhen { false }
+    doLast {
+        def components = new TreeMap<String, Map>()
+        def scopes = [':manager', ':shell', ':shizuku-compat', ':dhizuku-compat']
+        scopes.each { scope ->
+            def target = rootProject.project(scope)
+            def conf = target.configurations.getByName('releaseRuntimeClasspath')
+            def result = conf.incoming.resolutionResult
+            def failures = result.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+            if (!failures.isEmpty()) {
+                throw new GradleException("Unresolved dependencies in ${scope}: ${failures.size()}")
+            }
+            result.allComponents.each { component ->
+                def id = component.id
+                if (id instanceof ModuleComponentIdentifier) {
+                    def encode = { value -> java.net.URLEncoder.encode(value, 'UTF-8').replace('+', '%20') }
+                    def purl = "pkg:maven/${encode(id.group)}/${encode(id.module)}@${encode(id.version)}"
+                    def row = components.computeIfAbsent(purl) {
+                        [type: 'library', 'bom-ref': purl, group: id.group,
+                         name: id.module, version: id.version, purl: purl,
+                         properties: []]
+                    }
+                    row.properties.add([name: 'monetsu:runtimeConfiguration', value: "${scope}:releaseRuntimeClasspath"])
+                }
+            }
+        }
+        if (components.isEmpty()) throw new GradleException('No Maven components resolved')
+        components.values().each { it.properties = it.properties.unique().sort { a, b -> a.value <=> b.value } }
+        def source = providers.environmentVariable('GITHUB_SHA').orElse('local-unrecorded').get()
+        def inventory = [
+                bomFormat: 'CycloneDX', specVersion: '1.5', version: 1,
+                metadata: [component: [type: 'application', name: 'MonetSU', version: rootProject.ext.versionName,
+                                       'bom-ref': 'monetsu-source-build'],
+                           properties: [[name: 'monetsu:sourceCommit', value: source],
+                                        [name: 'monetsu:scope', value: 'Resolved release runtime Maven modules; not a binary-level inventory; native/vendored code and build tooling may require separate review']]],
+                components: components.values().toList()
+        ]
+        def output = destination.get().asFile
+        output.parentFile.mkdirs()
+        output.text = JsonOutput.prettyPrint(JsonOutput.toJson(inventory)) + '\n'
+        logger.lifecycle("Resolved ${components.size()} Maven components into ${output.name}")
+    }
+}
