@@ -29,6 +29,7 @@ apply from: 'api/manifest.gradle'
 ext {
     versionCode = 54270102
     versionName = '54.27.0102'
+    bouncyCastleVersion = '1.87'
 }
 
 apply from: 'gradle/version-policy.gradle'

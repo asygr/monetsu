@@ -53,7 +53,7 @@ jobs:
           set -euo pipefail
           ./gradlew --no-daemon --console=plain \
             :manager:assembleDebug \
-            :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest :server-shared:testDebugUnitTest
+            :crypto-regression:test :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest :server-shared:testDebugUnitTest
       - name: Check debug APK output
         shell: bash
         run: |
