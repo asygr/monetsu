@@ -364,6 +364,11 @@
     <string name="ms_dock_tabs">تبويبات الشريط السفلي</string>
     <string name="ms_dock_tabs_settings_hint">تظهر الإعدادات دائمًا</string>
     <plurals name="ms_days_in_use">
+        <item quantity="zero">أيام استخدام هذه الأداة · %1$d</item>
+        <item quantity="one">أيام استخدام هذه الأداة · %1$d</item>
+        <item quantity="two">أيام استخدام هذه الأداة · %1$d</item>
+        <item quantity="few">أيام استخدام هذه الأداة · %1$d</item>
+        <item quantity="many">أيام استخدام هذه الأداة · %1$d</item>
         <item quantity="other">أيام استخدام هذه الأداة · %1$d</item>
     </plurals>
     <string name="ms_tools_view_code">عرض الشفرة</string>

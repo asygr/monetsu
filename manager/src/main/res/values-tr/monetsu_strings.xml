@@ -364,6 +364,7 @@
     <string name="ms_dock_tabs">Alt çubuk sekmeleri</string>
     <string name="ms_dock_tabs_settings_hint">Ayarlar her zaman görünür</string>
     <plurals name="ms_days_in_use">
+        <item quantity="one">Bu araç %1$d gündür kullanılıyor</item>
         <item quantity="other">Bu araç %1$d gündür kullanılıyor</item>
     </plurals>
     <string name="ms_tools_view_code">Kodu görüntüle</string>

@@ -125,10 +125,16 @@ class WifiShareActivity : SubpageActivity() {
                     !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
             }
         }.getOrNull()
-        val mobileData = runCatching {
+        val mobileData = try {
             if (!packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) null
             else telephony?.isDataEnabled
-        }.getOrNull()
+        } catch (_: SecurityException) {
+            // A SIM/carrier permission may be unavailable; never request extra privileges.
+            null
+        } catch (_: RuntimeException) {
+            // Telephony may be unavailable on some devices.
+            null
+        }
         val restricted = runCatching {
             getSystemService(UserManager::class.java).hasUserRestriction(UserManager.DISALLOW_CONFIG_TETHERING)
         }.getOrDefault(false)

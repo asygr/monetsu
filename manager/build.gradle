@@ -60,6 +60,8 @@ android {
     }
     lint {
         checkReleaseBuilds false
+        // Existing partial upstream locales only; all other Lint checks remain active.
+        baseline = file("lint-baseline.xml")
     }
 }
 

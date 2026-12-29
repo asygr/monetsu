@@ -43,6 +43,7 @@
     <string name="home_learn_more_title">Naučte se MonetSU</string>
     <string name="home_app_management_view_authorized_apps">Klepnutím můžete spravovat autorizované aplikace</string>
     <plurals name="home_app_management_authorized_apps_count">
+        <item quantity="many">Autorizováno %d aplikace</item>
         <item quantity="one">Autorizovaná %d aplikace</item>
         <item quantity="few">Autorizováno %d aplikací</item>
         <item quantity="other">Autorizovány %d aplikace</item>
