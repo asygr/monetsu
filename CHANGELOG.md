@@ -12,6 +12,31 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [57.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101) — 2026-12-30
+
+### 启动、授权及设备兼容
+
+- 改善已配对无线调试的开机恢复：未设置过启动模式时默认无线调试自启，并默认恢复无线调试；保留已有明确选择，遵守主动停止、系统设置授权与网络限制。开机任务未完成时，首次打开应用可在满足条件后补偿一次，延续 [#13 · @Xiaoxi1185](https://github.com/monetcarlos2026/MonetSU/issues/13) 对重启后服务恢复的反馈
+- 华为、荣耀等支持 Android ADB 的设备增加手动输入六位配对码及实际配对端口的入口，适用于通知栏或自动发现不可用的情况；增加 TCP 5555 接入入口，兼容已开启的本机传统 TCP，仍需要系统真实 RSA 授权。纯血鸿蒙及卓易通环境不保证可访问原生 Android 调试服务
+- 优化已授权本机 TCP 端口发现，区分连接端口与配对端口，检测失败时显示结果，不扫描局域网或自动授予权限
+- 新增「无线调试以 Root 身份运行」及「无线启动后启用 TCP」可选开关，均默认关闭，需用户确认。前者仅在主动启动且真实获得 su 授权时以 Root 运行，明确失败时回退 Shell；后者仅在手动 TLS 启动成功后尝试所配置的 TCP 监听，开启传统 TCP 可能暴露到本地网络
+
+### 终端、命令与设置
+
+- 新增本地保存、编辑、删除和主动执行自定义命令，Shell 和 ADB 命令分开管理；预设快捷命令超出一行自动换行，不横向滑动。回应酷安用户「昵称可否不填」关于 Scene 的使用建议；已有 Scene/黑阈独立 ADB 自动激活仍在设置中按需开启，不会自动运行自定义命令
+- 终端支持明确选择 ADB/Shell（UID 2000）或 Root（UID 0）执行身份，全屏展开输出并保留输入；仅在实际授权和对应服务身份有效时执行，不伪造 ADB 连接状态。回应酷安用户「ZXBHELLO」关于仅通过 Root 启动时命令使用的反馈
+- 增加外部 Termux 命令集成及可选 rish UID 2000 模式，需要安装 Termux 且用户主动授权；默认不自动进入 rish，不包含完整内嵌 Termux 环境
+- 模块访问模式默认为安全模式，保留已有明确选择；新增可关闭的首次使用帮助卡片及设置帮助入口，不与首次个性化选择冲突
+- 设置页靠近底部新增恢复默认设置功能，需确认；保留现有配对密钥、应用授权、已保存命令、插件、日志、正在运行的服务及设备专用兼容保护
+- 修复设置卡片分组间距、命令输入弹窗禁用按钮文字对比度，以及滚动按压时玻璃控件意外盖住顶部/底部固定栏的问题；共享滚动页面与固定操作栏弹窗同步修正，保留玻璃按压、主题与兼容模式
+- 新增功能文案覆盖全部 12 种支持语言，保留原签名、Android 12 起的最低支持范围与既有机型兼容规则
+
+### 验证与安装
+
+75 项 JVM 单测、语言完整性检查、Android Debug/Release 构建与 Lint 检查通过；小米 18 Pro Android 17 上的原签名测试包覆盖安装校验通过，用户此前确认重启后可手动离线启动且无需再次配对。开机全自动恢复、华为/荣耀或卓易通实际启动、Root/TCP 组合及各设备的完整视觉行为仍需对应真机持续反馈，不作全机型保证
+
+**English summary:** Improve authorized wireless startup recovery and manual TLS pairing, local TCP discovery and explicit optional Root/TCP startup modes. Add saved terminal commands, verified ADB/Shell and Root identities, expandable output, external Termux integration, first-use help, safe module defaults and preference-only reset. Fix settings spacing, readable disabled actions and lifted glass controls overlapping fixed navigation or dialog actions. Preserve authorization, original signatures and supported-device rendering policies. Device-specific startup and privileged pathways require real-device verification.
+
 ## [56.27.0102](https://github.com/monetcarlos2026/MonetSU/releases/tag/v56.27.0102) — 2026-12-29
 
 ### 启动恢复、兼容性与授权

@@ -334,7 +334,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 ### Versi Turunan dan Atribusi Penulis Asli
 
 - Fork, versi yang dimodifikasi, versi gabungan, dan build yang dikemas ulang harus mempertahankan nama penulis asli **MonetCarlos** dan [repositori asli MonetSU](https://github.com/monetcarlos2026/MonetSU). Pertahankan keduanya dalam README proyek dan kredit distribusi yang berlaku, beserta isi [NOTICE](NOTICE) yang relevan. Proyek turunan juga dapat mencantumkan pengelola dan repositorinya sendiri.
-- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `56.27.0102`, versi mayor adalah `56`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **56**: `56.x.x` mematuhi aturan ini, sedangkan `57.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
+- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `57.27.0101`, versi mayor adalah `57`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **57**: `57.x.x` mematuhi aturan ini, sedangkan `58.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
 

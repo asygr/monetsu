@@ -332,7 +332,7 @@ Under [Section 6 of the Apache-2.0 license](LICENSE), using the MonetSU project 
 ### Derivative Versions and Original Author Attribution
 
 - Forks, modified versions, merged versions, and repackaged builds must retain the original author name **MonetCarlos** and the [original MonetSU repository](https://github.com/monetcarlos2026/MonetSU). Retain both in the project's README and applicable distribution credits, together with the relevant [NOTICE](NOTICE) contents. Downstream projects may also credit their own maintainers and repositories.
-- The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `56.27.0102`, the major version is `56`, the segment before the first dot. The current limit is **56**: `56.x.x` complies with this rule, while `57.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
+- The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `57.27.0101`, the major version is `57`, the segment before the first dot. The current limit is **57**: `57.x.x` complies with this rule, while `58.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
 
 When contributing to this repository or using AI tools to merge, modify, or package the project, follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) and the [API license](api/LICENSE) for the source code licensing terms.
 

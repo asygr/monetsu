@@ -334,7 +334,7 @@ Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc49
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `56.27.0102` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `56`'dır. Mevcut sınır **56**'dır: `56.x.x` bu kurala uygundur, `57.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
+- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `57.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `57`'dır. Mevcut sınır **57**'dır: `57.x.x` bu kurala uygundur, `58.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
 
