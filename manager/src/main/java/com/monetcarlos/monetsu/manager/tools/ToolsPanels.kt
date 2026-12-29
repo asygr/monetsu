@@ -9,7 +9,6 @@ import com.monetcarlos.monetsu.manager.shell.ShellTutorialActivity
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.background
@@ -59,10 +58,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
     private val moduleProcess = ShellSession(scope)
     private val store = AdbModuleStore(context)
     private var terminalMode by mutableStateOf(TerminalMode.SHELL)
-    // The terminal is a lazy item. Keep each mode's editor and chip position
-    // independent of its composition so an off-screen item cannot reset a draft.
+    // Keep each mode's editor independent of its lazy item composition.
     private val commandEditors = mutableStateMapOf<TerminalMode, TextFieldValue>()
-    private val exampleScrolls = TerminalMode.entries.associateWith { ScrollState(0) }
     private var modules by mutableStateOf(emptyList<AdbModuleStore.Module>())
     private var moduleId by mutableStateOf<String?>(null)
     private var runningEntry: ModuleEntry? = null
@@ -131,7 +128,7 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                     val examples = if (adb) listOf("adb devices", "adb get-state", "adb shell id")
                         else listOf("id", "dumpsys battery")
                     key(mode) {
-                        FilterOptions(examples, command, { it }, scrollState = exampleScrolls.getValue(mode)) { selected ->
+                        FilterOptions(examples, command, { it }) { selected ->
                             // A released tap only fills the editor; execution still requires Run
                             // and the existing identity/connection checks.
                             focus.clearFocus(force = true)
@@ -195,9 +192,8 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                 Column(Modifier.padding(horizontal = ListRowInset, vertical = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (entries.orEmpty().size < SavedTerminalCommands.MAX_COUNT) {
-                        Action(stringResource(R.string.ms_saved_command_add), Modifier.fillMaxWidth(), primary = false) {
-                            if (!commandMutationBusy) { expanded = true; adding = true }
-                        }
+                        SavedCommandAction(stringResource(R.string.ms_saved_command_add), ButtonTone.Secondary,
+                            !commandMutationBusy, Modifier.fillMaxWidth(), 16) { expanded = true; adding = true }
                     } else OptionNote(stringResource(R.string.ms_saved_command_limit))
                     if (expanded) current.forEach { item ->
                         key(item.id) {
@@ -205,17 +201,13 @@ internal class ToolsPanels(private val context: LocalizedActivity, private val s
                             Label(item.name, 16, weight = FontWeight.SemiBold, lines = 2)
                             Description(item.command, lines = 3)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                MonetButton(onClick = { running = item }, modifier = Modifier.weight(1f),
-                                    enabled = !terminal.active && !commandMutationBusy && (mode == TerminalMode.ADB || shellAvailable),
-                                    tone = ButtonTone.Primary) { Label(stringResource(R.string.ms_tools_run), 14, color = ButtonTone.Primary.labelColor(), lines = 1) }
-                                MonetButton(onClick = { editing = item }, modifier = Modifier.weight(1f),
-                                    enabled = !commandMutationBusy, tone = ButtonTone.Secondary) {
-                                    Label(stringResource(R.string.ms_saved_command_edit), 14, color = ButtonTone.Secondary.labelColor(), lines = 1)
-                                }
-                                MonetButton(onClick = { removing = item }, modifier = Modifier.weight(1f),
-                                    enabled = !commandMutationBusy, tone = ButtonTone.Destructive) {
-                                    Label(stringResource(R.string.ms_saved_command_delete), 14, color = ButtonTone.Destructive.labelColor(), lines = 1)
-                                }
+                                SavedCommandAction(stringResource(R.string.ms_tools_run), ButtonTone.Primary,
+                                    !terminal.active && !commandMutationBusy && (mode == TerminalMode.ADB || shellAvailable),
+                                    Modifier.weight(1f)) { running = item }
+                                SavedCommandAction(stringResource(R.string.ms_saved_command_edit), ButtonTone.Secondary,
+                                    !commandMutationBusy, Modifier.weight(1f)) { editing = item }
+                                SavedCommandAction(stringResource(R.string.ms_saved_command_delete), ButtonTone.Destructive,
+                                    !commandMutationBusy, Modifier.weight(1f)) { removing = item }
                             }
                         }
                     }
@@ -692,10 +684,8 @@ private fun SavedCommandEditor(
             FixedDialogLayout(header = {
                 DialogHeading(stringResource(if (original == null) R.string.ms_saved_command_add else R.string.ms_saved_command_edit))
             }, footer = {
-                MonetButton(onClick = { save(name.text, command.text, close) }, modifier = Modifier.fillMaxWidth(),
-                    enabled = valid && !busy, tone = ButtonTone.Primary) {
-                    Label(stringResource(R.string.ms_saved_command_save), 16, ButtonTone.Primary.labelColor(), FontWeight.SemiBold)
-                }
+                SavedCommandAction(stringResource(R.string.ms_saved_command_save), ButtonTone.Primary,
+                    valid && !busy, Modifier.fillMaxWidth(), 16) { save(name.text, command.text, close) }
                 Action(stringResource(android.R.string.cancel), Modifier.fillMaxWidth(), click = close)
             }) {
                 Label(mode.label, 14, muted())
@@ -727,9 +717,7 @@ private fun SavedCommandConfirmation(
         GlassDialogPanel(Modifier.dialogEntrance(entrance)) {
             FixedDialogLayout(header = { DialogHeading(title) }, footer = {
                 val tone = if (danger) ButtonTone.DestructivePrimary else ButtonTone.Primary
-                MonetButton(onClick = { confirm(close) }, modifier = Modifier.fillMaxWidth(), enabled = !busy, tone = tone) {
-                    Label(action, 16, tone.labelColor(), FontWeight.SemiBold)
-                }
+                SavedCommandAction(action, tone, !busy, Modifier.fillMaxWidth(), 16) { confirm(close) }
                 Action(stringResource(android.R.string.cancel), Modifier.fillMaxWidth(), click = close)
             }) {
                 Label(item.name, 16, weight = FontWeight.SemiBold)
@@ -738,5 +726,15 @@ private fun SavedCommandConfirmation(
                 Description(detail)
             }
         }
+    }
+}
+
+/** Match the disabled surface and label, in both Glass and compatibility mode. */
+@Composable
+private fun SavedCommandAction(text: String, tone: ButtonTone, enabled: Boolean, modifier: Modifier,
+    textSize: Int = 14, onClick: () -> Unit) {
+    val surface = if (enabled) tone else ButtonTone.Secondary
+    MonetButton(onClick = onClick, modifier = modifier, enabled = enabled, tone = surface) {
+        Label(text, textSize, if (enabled) tone.labelColor() else muted(), FontWeight.Medium, lines = 2)
     }
 }

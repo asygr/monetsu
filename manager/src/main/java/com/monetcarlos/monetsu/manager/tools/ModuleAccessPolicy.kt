@@ -12,7 +12,11 @@ internal enum class ModuleEntry(val path: String, @param:StringRes val label: In
 internal enum class ModuleAccessMode(@param:StringRes val label: Int, @param:StringRes val hint: Int) {
     SAFE(R.string.ms_module_mode_safe, R.string.ms_module_mode_safe_hint),
     CUSTOM(R.string.ms_module_mode_custom, R.string.ms_module_mode_custom_hint),
-    FULL(R.string.ms_module_mode_full, R.string.ms_module_mode_full_hint)
+    FULL(R.string.ms_module_mode_full, R.string.ms_module_mode_full_hint);
+
+    companion object {
+        fun fromStored(value: String?): ModuleAccessMode = entries.firstOrNull { it.name == value } ?: SAFE
+    }
 }
 
 /** This gates only MonetSU's existing, manually initiated, bounded Shell-UID module runner.
@@ -25,8 +29,9 @@ internal object ModuleAccessPolicy {
     private const val CONFIRM_ACTION = "module_confirm_action"
     private val prefs get() = MonetSUSettings.getPreferences()
 
-    fun mode() = ModuleAccessMode.entries.firstOrNull { it.name == prefs.getString(MODE, null) }
-        ?: ModuleAccessMode.CUSTOM // Preserve the previous manual, confirmed behavior.
+    // No persisted explicit choice (including an unknown value) is safe mode.
+    // Existing deliberate CUSTOM/FULL selections are not rewritten.
+    fun mode() = ModuleAccessMode.fromStored(prefs.getString(MODE, null))
     fun setMode(value: ModuleAccessMode) { prefs.edit().putString(MODE, value.name).apply() }
     fun customAllowed(entry: ModuleEntry) = prefs.getBoolean(if (entry == ModuleEntry.ACTION) ACTION else SERVICE, true)
     fun setCustom(entry: ModuleEntry, value: Boolean) {

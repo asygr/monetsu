@@ -225,21 +225,18 @@ internal fun OptionNote(text: String) {
         .glasmioGroupedListSeparator(GlasmioTheme.colors.separator, horizontalInset = ListRowInset))
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun <T> FilterOptions(
     options: List<T>, selected: T, label: @Composable (T) -> String,
-    scrollState: ScrollState = rememberScrollState(), onSelect: (T) -> Unit,
+    onSelect: (T) -> Unit,
 ) {
-    // Keep the viewport stationary at a real content offset. A short row may
-    // have very little overflow; stretching past it looks like a reset on release.
-    // The screen-wide lens host deliberately lifts pressed buttons above ancestor
-    // clips. Give this scroll viewport its own host, and clip that host rather
-    // than only the scrolling row, so both the resting and lifted surfaces stay
-    // inside the card while the anchor follows the real scroll position.
+    // Presets always stay visible: wrap whole buttons rather than scrolling.
+    // The local clipped lens host also confines press feedback on every row.
     LiftedControlHost(Modifier.fillMaxWidth().clipToBounds().swipeBackExcluded()) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(scrollState, overscrollEffect = null)
-            .padding(horizontal = 4.dp, vertical = 8.dp).selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(ControlGap)) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(ControlGap),
+            verticalArrangement = Arrangement.spacedBy(ControlGap)) {
             options.forEach { option ->
                 key(option) {
                     val active = option == selected

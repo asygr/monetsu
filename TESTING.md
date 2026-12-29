@@ -29,7 +29,8 @@
 | 安装与更新 | 新装及使用同一合法签名覆盖更新，检查设置和授权保留、启动正常；兼容插件包名冲突和签名验证 |
 | 安全与隐私 | 检查最小权限、拒绝/撤销路径、日志脱敏、默认设置、签名校验，安全问题私下提交 |
 
-- 终端自定义命令：以 `id` 和 `adb get-state` 等无破坏性的命令分别验证 Shell/ADB 保存、编辑、删除、退出重进及重启后本地保留，取消执行或身份验证失败时不得运行；保存内容不会随常规设置备份导出，不提供开机自动执行
+- 模块访问模式：首次安装或未设置模式默认为安全模式，原显式选择保留；安全模式下禁止运行模块脚本，切换到其他模式依旧要求已有的授权与确认
+- 终端自定义命令：以 `id` 和 `adb get-state` 等无破坏性的命令分别验证 Shell/ADB 保存、编辑、删除、退出重进及重启后本地保留，取消执行或身份验证失败时不得运行；保存内容不会随常规设置备份导出，不提供开机自动执行；窄屏和大字体下预设命令自动换行，不横滑或越界，禁用操作保持可辨认的文字颜色
 
 ## 记录测试结果
 
@@ -56,7 +57,9 @@ Run Android Lint separately with `./gradlew :manager:lintDebug :shell:lintDebug 
 
 Test the minimum Android API 31 and newer/API 37 environments, startup and recovery using authorized identities, allow/deny/revoke and Binder disconnect, supported compatibility modes, reversible operations on disposable test apps, light/dark and Glass fallback, RTL and text scaling in all locales, installation/update behavior and signing. Record the actual version, device or emulator, Android version, build variant, steps, observed results, and untested areas.
 
-Saved terminal commands: test harmless Shell and ADB commands separately, create/edit/delete and reopen/reboot persistence, cancellation and identity denial. Saved commands must never auto-run or be included in settings backups.
+Module access: check safe mode for unset or unknown modes and preservation of explicit selections; script execution remains gated by the existing permission and confirmation path.
+
+Saved terminal commands: test harmless Shell and ADB commands separately, create/edit/delete and reopen/reboot persistence, cancellation and identity denial. Saved commands must never auto-run or be included in settings backups. Preset buttons wrap instead of scrolling, and disabled action text must remain readable in both color themes and Glass modes.
 
 CI checks source builds and available automated tests without official credentials or publication. Physical-device rendering, OEM policies and privileged behavior require separate validation; a successful build is not a guarantee of runtime correctness or security.
 
