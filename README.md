@@ -46,6 +46,10 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 通过无线调试、电脑 ADB 或已有的 Root 环境启动 MonetSU 服务后，获得用户授权的第三方应用可以通过服务调用其运行身份允许的系统 API，无需应用本身取得 Root 权限。MonetSU 支持 Android 12（API 31）及以上版本，推荐在 Android 17 或更新版本上体验
 
+## 界面预览
+
+![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
+
 ## 核心特性与改进
 
 ### 应用授权与开发接口

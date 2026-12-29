@@ -46,6 +46,10 @@ MonetSU, [Shizuku](https://github.com/RikkaApps/Shizuku) temel alınarak kapsaml
 
 MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut bir Root ortamı ile başlatıldıktan sonra, yetkilendirilmiş üçüncü taraf uygulamalar kendileri Root erişimi edinmeden hizmetin çalıştığı kimliğe açık sistem API'lerini kullanabilir. MonetSU, Android 12 (API 31) ve sonraki sürümleri destekler. Android 17 veya üzeri önerilir.
 
+## Arayüz Önizlemesi
+
+![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
+
 ## Temel Özellikler ve İyileştirmeler
 
 ### Uygulama Yetkilendirme ve Geliştirici Arayüzleri

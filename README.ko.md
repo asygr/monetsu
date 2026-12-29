@@ -46,6 +46,10 @@ MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대�
 
 무선 디버깅, PC ADB 또는 기존 Root 환경을 통해 MonetSU 서비스를 시작하면, 사용자가 승인한 서드파티 앱은 자체적으로 Root 권한을 얻을 필요 없이 서비스의 실행 신원에 허용된 시스템 API를 사용할 수 있습니다. MonetSU는 Android 12(API 31) 이상을 지원하며 Android 17 이상에서 사용하는 것을 권장합니다.
 
+## 인터페이스 미리보기
+
+![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
+
 ## 주요 기능 및 개선 사항
 
 ### 앱 권한 부여 및 개발자 인터페이스

@@ -46,6 +46,10 @@ MonetSU is an extensively customized Android authorization manager based on [Shi
 
 Once the MonetSU service is started through wireless debugging, computer ADB, or an existing Root environment, authorized third-party apps can use system APIs available to the service's execution identity without obtaining Root themselves. MonetSU supports Android 12 (API 31) and later. Android 17 or later is recommended.
 
+## Interface Preview
+
+![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
+
 ## Core Features and Improvements
 
 ### App Authorization and Developer Interfaces

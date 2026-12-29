@@ -46,6 +46,10 @@ MonetSU adalah pengelola otorisasi Android yang dimodifikasi secara luas berdasa
 
 Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau lingkungan Root yang sudah ada, aplikasi pihak ketiga yang telah diberi otorisasi dapat menggunakan API sistem yang tersedia bagi identitas eksekusi layanan tanpa harus memperoleh Root sendiri. MonetSU mendukung Android 12 (API 31) dan versi yang lebih baru. Android 17 atau versi yang lebih baru disarankan.
 
+## Pratinjau Antarmuka
+
+![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
+
 ## Fitur Utama dan Peningkatan
 
 ### Otorisasi Aplikasi dan Antarmuka Pengembang
