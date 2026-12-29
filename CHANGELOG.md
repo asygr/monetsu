@@ -6,7 +6,12 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 ## 未发布 / Unreleased
 
-尚无新的正式发行记录 / No new official release recorded.
+- 修复独立 ADB 激活在 Android 12/13 的路径 API 兼容问题，保留原有应用签名检查及授权逻辑
+- 更新 ADB 证书生成所用加密依赖，保留已有 ADB 密钥、证书身份和配对数据
+- 正常玻璃模式保留 vivo/iQOO 专用修复，红米 Note 与努比亚恢复通用正常渲染规则；所有机型仍保留手动兼容模式与通用异常检测
+- 增加证书签名及旧密钥读取的回归测试；本段为未发行源码变更，正式 APK 尚未替换
+
+- Address legacy Android path API compatibility and update cryptographic dependencies without changing the ADB key storage or authorization model. Keep vivo/iQOO-specific optics in normal mode; use the general normal renderer on Redmi Note and Nubia. Compatibility mode remains available on all devices. Source changes are unreleased until a separately verified signed APK is published.
 
 ## [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) — 2026-12-29
 

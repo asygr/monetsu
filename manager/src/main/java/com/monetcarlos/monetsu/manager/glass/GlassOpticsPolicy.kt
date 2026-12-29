@@ -13,35 +13,14 @@ internal data class GlassDeviceProfile(
     val brand: String,
     val model: String,
     val soc: String,
-    val marketName: String = "",
-    val device: String = "",
 ) {
     val vivoFamily: Boolean
         get() = isVivoFamily(manufacturer) || isVivoFamily(brand)
 
-    val nubiaFamily: Boolean
-        get() = isNubiaFamily(manufacturer) || isNubiaFamily(brand) ||
-            ((manufacturer.equals("ZTE", true) || brand.equals("ZTE", true)) &&
-                (model.contains("nubia", true) || marketName.contains("nubia", true) ||
-                    model.contains("努比亚") || marketName.contains("努比亚")))
-
-    val redmiNoteFamily: Boolean
-        get() {
-            // Numeric model IDs on some China ROMs do not carry the retail name.
-            // Do not classify other Xiaomi/Redmi families or POCO by their SoC.
-            if (brand.equals("POCO", true)) return false
-            if (!isXiaomiFamily(manufacturer) && !isXiaomiFamily(brand)) return false
-            if (redmiNoteName.containsMatchIn(model) || redmiNoteName.containsMatchIn(marketName)) return true
-            if (brand.equals("Redmi", true) &&
-                (noteOnlyName.containsMatchIn(model) || noteOnlyName.containsMatchIn(marketName))) return true
-            // Redmi Note 10 Pro regional variants; do not include POCO's shared chopin device.
-            if (device.equals("sweet", true) || device.equals("sweetin", true)) return true
-            if (brand.equals("Redmi", true) && device.equals("chopin", true)) return true
-            return false
-        }
-
+    // Only vivo/iQOO keep the dedicated normal-mode optical path.
+    // Other brands use the same renderer, probe and compatibility controls.
     val stableVendorFamily: Boolean
-        get() = vivoFamily || nubiaFamily || redmiNoteFamily
+        get() = vivoFamily
 
     val vendorCompositorRisk: Boolean
         get() = sdk >= 33 && stableVendorFamily
@@ -70,13 +49,3 @@ internal data class GlassDeviceProfile(
 
 private fun isVivoFamily(value: String): Boolean =
     value.trim().equals("vivo", true) || value.trim().equals("iQOO", true)
-
-private fun isNubiaFamily(value: String): Boolean =
-    value.trim().equals("nubia", true) || value.trim() == "努比亚"
-
-private fun isXiaomiFamily(value: String): Boolean =
-    value.trim().equals("xiaomi", true) || value.trim().equals("redmi", true) ||
-        value.trim() == "小米" || value.trim() == "红米"
-
-private val redmiNoteName = Regex("(?:redmi|红米)\\s*note(?:\\s|\\d|$)", RegexOption.IGNORE_CASE)
-private val noteOnlyName = Regex("(?:^|[; ]+)note\\s*\\d", RegexOption.IGNORE_CASE)

@@ -5,6 +5,7 @@ import android.os.SystemClock;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.PosixFilePermissions;
 
@@ -12,7 +13,7 @@ import static com.monetcarlos.monetsu.server.IndependentAdbApp.NULL;
 import static com.monetcarlos.monetsu.server.IndependentAdbApp.Result;
 
 final class BreventAdbStarter {
-    private static final Path WORK = Path.of("/data/local/tmp/monetsu-brevent");
+    private static final Path WORK = Paths.get("/data/local/tmp/monetsu-brevent");
     private static final Path DAEMON = WORK.resolve("brevent");
     private static final String[] SERVER_EXECUTABLES = {"/system/bin/app_process64", "/system/bin/app_process32"};
 
@@ -24,7 +25,7 @@ final class BreventAdbStarter {
 
     static void stop(ApplicationInfo info) throws Exception {
         if (info != null && info.nativeLibraryDir != null) {
-            IndependentAdbApp.stopShellProcesses("brevent_daemon", Path.of(info.nativeLibraryDir, "libbrevent.so").toString());
+            IndependentAdbApp.stopShellProcesses("brevent_daemon", Paths.get(info.nativeLibraryDir, "libbrevent.so").toString());
         }
         // Terminate the loader before the server so it cannot restart the server.
         IndependentAdbApp.stopShellProcesses("brevent_daemon", DAEMON.toString(), "/data/local/tmp/brevent");
@@ -33,7 +34,7 @@ final class BreventAdbStarter {
 
     static Result start(ApplicationInfo info) throws Exception {
         if (info.nativeLibraryDir == null) return Result.UNSUPPORTED;
-        Path loader = Path.of(info.nativeLibraryDir, "libbrevent.so");
+        Path loader = Paths.get(info.nativeLibraryDir, "libbrevent.so");
         if (!Files.isRegularFile(loader)) return Result.UNSUPPORTED;
 
         // Brevent's ADB bootstrap selects this packaged loader. Stage it directly in a private directory.

@@ -63,27 +63,39 @@ class GlassOpticsPolicyTest {
             assertFalse(other.copy(sdk = sdk).useLegacyDock(false))
         }
     }
-    @Test fun nubiaSharesStableRendererWithoutChangingAutomaticLayout() {
-        val nubia = GlassDeviceProfile(37, "nubia", "nubia", "NX-test", "test")
-        assertTrue(nubia.stableOptics(false))
-        assertTrue(nubia.useLegacyDock(false))
-        assertFalse(nubia.automaticLayout(false))
-        assertTrue(nubia.copy(manufacturer = "ZTE", brand = "ZTE", marketName = "nubia Z series").useLegacyDock(false))
-        assertFalse(nubia.copy(manufacturer = "ZTE", brand = "ZTE", marketName = "ZTE Axon").useLegacyDock(false))
+    @Test fun nubiaAndRedmiNoteUseTheSameNormalPolicyAsOtherBrands() {
+        val profiles = listOf(
+            GlassDeviceProfile(37, "nubia", "nubia", "NX-test", "test"),
+            GlassDeviceProfile(37, "ZTE", "ZTE", "nubia Z series", "test"),
+            GlassDeviceProfile(37, "Xiaomi", "Redmi", "Redmi Note 10 Pro", "test"),
+            GlassDeviceProfile(37, "Xiaomi", "Redmi", "REDMI Note 15 Pro", "test"),
+            GlassDeviceProfile(37, "Xiaomi", "Redmi", "numeric-test", "test"),
+            GlassDeviceProfile(37, "ZTE", "ZTE", "ZTE Axon", "test"),
+            GlassDeviceProfile(37, "Xiaomi", "POCO", "chopin", "test"),
+        )
+        for (profile in profiles) for (sdk in 31..37) {
+            val device = profile.copy(sdk = sdk)
+            val generic = other.copy(sdk = sdk)
+            assertFalse(device.stableVendorFamily)
+            assertFalse(device.vendorCompositorRisk)
+            assertFalse(device.useLegacyDock(false))
+            assertTrue(device.useLegacyDock(true))
+            assertFalse(device.stableOptics(false))
+            assertFalse(device.automaticLayout(false))
+            assertTrue(device.compatibilityLayout(true, false))
+            assertFalse(device.compatibilityLayout(false, true))
+            assertTrue(device.stableOptics(true) == generic.stableOptics(true))
+            assertTrue(device.automaticLayout(true) == generic.automaticLayout(true))
+        }
     }
 
-    @Test fun redmiNoteRetailNamesAndKnownNote10DevicesAreScoped() {
-        val note = GlassDeviceProfile(37, "Xiaomi", "Redmi", "numeric-test", "test", "REDMI Note 15 Pro")
-        assertTrue(note.stableOptics(false))
-        assertTrue(note.useLegacyDock(false))
-        assertTrue(note.copy(marketName = "", model = "Redmi Note 10 Pro").useLegacyDock(false))
-        assertTrue(note.copy(marketName = "红米Note 12 Pro").useLegacyDock(false))
-        assertTrue(note.copy(marketName = "", device = "sweet").useLegacyDock(false))
-        assertTrue(note.copy(marketName = "", device = "chopin").useLegacyDock(false))
-        assertFalse(note.copy(brand = "POCO", marketName = "", device = "chopin").useLegacyDock(false))
-        assertFalse(note.copy(brand = "Xiaomi", marketName = "Xiaomi 18 Pro").useLegacyDock(false))
-        assertFalse(note.copy(marketName = "Redmi K series").useLegacyDock(false))
-        assertFalse(note.copy(marketName = "", model = "Redmi 15").useLegacyDock(false))
-        assertFalse(note.copy(manufacturer = "Other", brand = "Other", marketName = "Note 15").useLegacyDock(false))
+    @Test fun vivoSpecificBehaviorIsIndependentOfOtherVendorChanges() {
+        for (sdk in 31..37) {
+            val device = iqoo.copy(sdk = sdk)
+            assertTrue(device.stableVendorFamily)
+            assertTrue(device.useLegacyDock(false))
+            assertTrue(device.vendorCompositorRisk == (sdk >= 33))
+            assertTrue(device.stableOptics(false) == (sdk >= 33))
+        }
     }
 }

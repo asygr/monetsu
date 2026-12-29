@@ -35,7 +35,6 @@ internal object GlassCompatibility {
     // Keep the optical safety decision independent from classic/normal layout.
     private val profile = GlassDeviceProfile(
         Build.VERSION.SDK_INT, Build.MANUFACTURER, Build.BRAND, Build.MODEL, Build.SOC_MODEL,
-        marketName = readRetailMarketNames(), device = Build.DEVICE,
     )
     val vendorCompositorRisk: Boolean = profile.vendorCompositorRisk
     val stableVendorFamily: Boolean = profile.stableVendorFamily
@@ -86,29 +85,6 @@ internal object GlassCompatibility {
         enabled = automaticDefault()
         android.util.Log.i("GlassProbe", "Auto compatibility=$enabled, stable optics=$needsStableOptics, vendor risk=$vendorCompositorRisk")
     }
-}
-
-// Read only known, non-sensitive commercial model-name properties. The process
-// is unprivileged, bounded, and runs once when the glass profile is created.
-private fun readRetailMarketNames(): String {
-    val manufacturer = Build.MANUFACTURER.trim().lowercase(java.util.Locale.ROOT)
-    val brand = Build.BRAND.trim().lowercase(java.util.Locale.ROOT)
-    val candidates = setOf("xiaomi", "redmi", "zte", "nubia", "小米", "红米", "努比亚")
-    if (manufacturer !in candidates && brand !in candidates) return ""
-    val properties = listOf("ro.product.marketname", "ro.product.vendor.marketname",
-        "ro.product.odm.marketname", "ro.product.product.marketname", "ro.product.system.marketname")
-    return properties.mapNotNull { property ->
-        runCatching {
-            val process = ProcessBuilder("/system/bin/getprop", property).redirectErrorStream(true).start()
-            try {
-                if (process.waitFor(80, java.util.concurrent.TimeUnit.MILLISECONDS)) {
-                    process.inputStream.bufferedReader().use { it.readLine()?.trim()?.take(100) }
-                } else null
-            } finally {
-                process.destroy()
-            }
-        }.getOrNull()?.takeIf { it.isNotBlank() }
-    }.distinct().joinToString("; ")
 }
 
 internal val useGlassCompatibility: Boolean get() = GlassCompatibility.enabled

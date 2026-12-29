@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.PosixFilePermissions;
 import java.security.MessageDigest;
@@ -22,7 +23,7 @@ import static com.monetcarlos.monetsu.server.IndependentAdbApp.NULL;
 import static com.monetcarlos.monetsu.server.IndependentAdbApp.Result;
 
 final class SceneAdbStarter {
-    private static final Path WORK = Path.of("/data/local/tmp/monetsu-scene");
+    private static final Path WORK = Paths.get("/data/local/tmp/monetsu-scene");
     private static final Path DAEMON = WORK.resolve("scene-daemon");
     private static final String SCENE_DAEMON = "/data/local/tmp/scene-daemon";
     // This test-signed Scene 9.4.18 Alpha build was checked on the Xiaomi 18 Pro.
@@ -46,7 +47,7 @@ final class SceneAdbStarter {
             throws IOException, NoSuchAlgorithmException {
         if (info.getLongVersionCode() != version) return false;
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
-        try (var input = Files.newInputStream(Path.of(info.applicationInfo.sourceDir))) {
+        try (var input = Files.newInputStream(Paths.get(info.applicationInfo.sourceDir))) {
             byte[] buffer = new byte[64 * 1024];
             int length;
             while ((length = input.read(buffer)) != -1) {
@@ -138,6 +139,6 @@ final class SceneAdbStarter {
     private static void linkApplet(Path toolkit, String applet) throws java.io.IOException {
         Path link = toolkit.resolve(applet);
         Files.deleteIfExists(link);
-        Files.createSymbolicLink(link, Path.of("busybox"));
+        Files.createSymbolicLink(link, Paths.get("busybox"));
     }
 }
