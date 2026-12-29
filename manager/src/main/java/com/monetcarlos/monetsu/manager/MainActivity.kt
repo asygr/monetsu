@@ -54,6 +54,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import io.github.neoruaa.glasmio.scaffold.rememberGlasmioNavigationScrollState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
@@ -162,14 +163,6 @@ private const val SERVICE_SUBJECT_GENDER_KEY = "service_subject_gender"
 private const val SETUP_COMPLETED_FOR_KEY = "setup_completed_for_update"
 private const val FIRST_OPENED_AT_KEY = "first_opened_at"
 private const val MILLIS_PER_DAY = 86_400_000L
-
-private enum class ServiceSubjectGender(@StringRes val label: Int) {
-    FEMALE(R.string.ms_gender_female),
-    MALE(R.string.ms_gender_male),
-    INTERSEX(R.string.ms_gender_intersex),
-    OTHER(R.string.ms_gender_other),
-    UNSET(R.string.ms_gender_unset)
-}
 
 private enum class Sheet(@StringRes val title: Int) {
     GESTURES(R.string.ms_gestures),
@@ -2824,12 +2817,12 @@ class MainActivity : LocalizedActivity() {
                             )
                             OptionNote(stringResource(R.string.ms_display_mode_hint))
                             Label(stringResource(R.string.ms_gender_first_title), 17, weight = FontWeight.SemiBold)
-                            ChoiceOptions(ServiceSubjectGender.entries, serviceSubjectGender,
+                            ChoiceOptions(ServiceSubjectGender.optionsFor(LocalConfiguration.current.locales[0]), serviceSubjectGender,
                                 label = { stringResource(it.label) }, onSelect = ::saveServiceSubjectGender)
                             OptionNote(stringResource(R.string.ms_gender_first_hint))
                         }
                         Sheet.SERVICE_SUBJECT_GENDER -> {
-                            ChoiceOptions(ServiceSubjectGender.entries, serviceSubjectGender,
+                            ChoiceOptions(ServiceSubjectGender.optionsFor(LocalConfiguration.current.locales[0]), serviceSubjectGender,
                                 label = { stringResource(it.label) }
                             ) { option ->
                                 saveServiceSubjectGender(option)
