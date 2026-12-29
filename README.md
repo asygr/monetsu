@@ -130,7 +130,7 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 - **工作原理**：服务启动后，通过兼容的客户端 Provider（`.monetsu` 或 `.shizuku`）交付 Android Binder。服务校验调用应用的身份，经用户在 MonetSU 内授权后才允许特权调用，与 Shizuku 的授权记录相互独立
 - **启用方式**：内置协议兼容支持许多 Shizuku API 客户端。如果客户端必须识别原版包名，可在「设置 → 兼容插件」安装可选的 Shizuku 兼容插件，启动 MonetSU 后重新打开客户端申请授权。插件用于包名识别，并非第二个 Shizuku 服务；原版与同包名插件无法同时安装
-- **Dhizuku**：自 44.26.1224 起支持部分兼容。可选插件提供包名识别，但兼容服务要求 MonetSU 已成为 Android 设备或资料所有者、管理员处于有效状态且兼容服务已开启。获得本次会话授权的客户端仅可隐藏、暂停或恢复符合条件的应用，并非完整 Dhizuku API，也不会自动取得所有者身份或替代 Root/ADB。配置前请先阅读设备所有者解除引导；原版 Dhizuku 与其插件无法共存
+- **Dhizuku**：自 44.26.1224 起支持部分兼容。可选插件提供包名识别，但兼容服务要求 MonetSU 已成为 Android 设备或资料所有者、管理员处于有效状态且兼容服务已开启。已获得授权的客户端仅可隐藏、暂停或恢复符合条件的应用，并非完整 Dhizuku API，也不会自动取得所有者身份或替代 Root/ADB。配置前请先阅读设备所有者解除引导；原版 Dhizuku 与其插件无法共存
 
 ### 支持的核心 API
 
@@ -332,7 +332,7 @@ MonetSU 由 MonetCarlos 维护，源码发布于 [MonetSU 官方 GitHub 仓库](
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库
-- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `54.27.0101` 为例，比较的是第一个点前的主版本号 `54`。当前上限为 **54**，`54.x.x` 符合本项规则，`55.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
+- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `56.27.0102` 为例，比较的是第一个点前的主版本号 `56`。当前上限为 **56**，`56.x.x` 符合本项规则，`57.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)
 
