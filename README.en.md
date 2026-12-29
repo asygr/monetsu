@@ -37,6 +37,8 @@
 > Use MonetSU only on devices and in environments that you own or have lawful authorization to operate, and comply with applicable law. ADB / Root privileges, third-party apps, and plugins carry security risks; grant access carefully and back up important data. The project does not endorse unlawful use. Third-party developers and actual actors are independently responsible under applicable law for operations performed by their software after MonetSU authorization. The software is provided under its applicable open-source licenses. Liability that cannot lawfully be excluded is unaffected. See the [Disclaimer and Safety Notice](DISCLAIMER.en.md) · [简体中文](DISCLAIMER.md).
 >
 > [Security Policy](SECURITY.md) · [Security Recommendations](docs/security-recommendations.md) · [Privacy Notice](PRIVACY.md) · [Open Security Audit](SECURITY_AUDIT.md) · [Roadmap](ROADMAP.md) · [Release verification](docs/release-verification.md) · [Compatibility test record](docs/compatibility-matrix.md)
+>
+> **Global compliance and review requirements**: MonetSU serves users worldwide and continually strives to accommodate applicable laws and regulations, privacy and data-protection requirements, and app distribution platforms’ review and security policies across different countries and regions. Requirements may vary and change over time; the project does not claim to have received approval in every jurisdiction or on every platform. If anything is missing or could be improved, please contribute relevant local requirements and references through [Issues](https://github.com/monetcarlos2026/MonetSU/issues) or a [Pull Request](https://github.com/monetcarlos2026/MonetSU/pulls) to help improve the project.
 
 ## Overview
 

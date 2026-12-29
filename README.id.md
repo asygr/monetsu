@@ -37,6 +37,8 @@
 > Gunakan MonetSU hanya pada perangkat dan lingkungan yang Anda miliki atau yang telah diizinkan secara sah, serta patuhi hukum yang berlaku. Hak akses ADB / Root, aplikasi pihak ketiga, dan plugin memiliki risiko keamanan; berikan izin secara hati-hati dan cadangkan data penting. Proyek tidak mendukung penggunaan ilegal; perangkat lunak disediakan berdasarkan lisensi sumber terbuka yang berlaku. Tanggung jawab yang tidak dapat dikecualikan secara hukum tetap berlaku. [Penafian dan Pemberitahuan Keselamatan (English)](DISCLAIMER.en.md) · [简体中文](DISCLAIMER.md).
 >
 > [Kebijakan Keamanan](SECURITY.md) · [Rekomendasi Keamanan](docs/security-recommendations.md) · [Pemberitahuan Privasi](PRIVACY.md) · [Audit Keamanan Terbuka](SECURITY_AUDIT.md)
+>
+> **Kepatuhan global dan persyaratan peninjauan**: MonetSU ditujukan bagi pengguna di seluruh dunia dan terus berupaya menyesuaikan diri dengan hukum dan peraturan yang berlaku, persyaratan privasi serta perlindungan data, dan kebijakan peninjauan serta keamanan platform distribusi aplikasi di berbagai negara dan wilayah. Persyaratan dapat berbeda dan berubah seiring waktu; proyek ini tidak mengklaim telah memperoleh persetujuan di semua wilayah hukum atau platform. Jika ada hal yang terlewat atau dapat diperbaiki, silakan tambahkan persyaratan setempat beserta rujukan terkait melalui [Issues](https://github.com/monetcarlos2026/MonetSU/issues) atau [Pull Request](https://github.com/monetcarlos2026/MonetSU/pulls) untuk membantu menyempurnakan proyek.
 
 ## Gambaran Umum
 

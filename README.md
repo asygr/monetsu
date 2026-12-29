@@ -37,6 +37,8 @@
 > 请仅在本人拥有或已取得合法授权的设备和环境中使用 MonetSU，遵守适用法律。ADB / Root 权限、第三方应用和插件存在安全风险，请谨慎授权并提前备份重要数据。项目不支持违法用途，第三方通过 MonetSU 获得授权后自行执行的操作由相应主体依法负责，软件按适用开源许可证提供，依法不得免除的责任不受本说明影响。详见 [免责声明与安全使用说明](DISCLAIMER.md) · [English](DISCLAIMER.en.md)
 >
 > [安全政策](SECURITY.md) · [安全建议](docs/security-recommendations.md) · [隐私说明](PRIVACY.md) · [开源安全审计](SECURITY_AUDIT.md) · [开发路线图](ROADMAP.md) · [发行验证](docs/release-verification.md) · [兼容性测试记录](docs/compatibility-matrix.md)
+>
+> **全球合规与审核适配**：MonetSU 面向全球用户，持续努力遵循不同国家和地区适用的法律法规、隐私与数据保护要求，以及应用分发平台的审核与安全政策。各地和各平台的要求可能不同并持续变化，本项目不声称已通过所有地区或平台的审核；如有遗漏或可改进之处，欢迎通过 [Issues](https://github.com/monetcarlos2026/MonetSU/issues) 或 [Pull Request](https://github.com/monetcarlos2026/MonetSU/pulls) 补充当地要求及参考依据，共同完善项目
 
 ## 项目简介
 

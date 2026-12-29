@@ -37,6 +37,8 @@
 > MonetSU’yu yalnızca size ait veya yasal olarak yetkilendirildiğiniz cihazlarda ve ortamlarda, yürürlükteki yasalara uygun kullanın. ADB / Root ayrıcalıkları, üçüncü taraf uygulamalar ve eklentiler güvenlik riski taşır; izin verirken dikkatli olun ve önemli verileri yedekleyin. Proje yasa dışı kullanımı desteklemez; yazılım geçerli açık kaynak lisansları kapsamında sunulur. Yasal olarak hariç tutulamayan sorumluluklar saklıdır. [Sorumluluk ve Güvenlik Bildirimi (English)](DISCLAIMER.en.md) · [简体中文](DISCLAIMER.md).
 >
 > [Güvenlik Politikası](SECURITY.md) · [Güvenlik Önerileri](docs/security-recommendations.md) · [Gizlilik Bildirimi](PRIVACY.md) · [Açık Güvenlik Denetimi](SECURITY_AUDIT.md)
+>
+> **Küresel uyum ve inceleme gereklilikleri**: MonetSU dünya genelindeki kullanıcılara yöneliktir ve farklı ülke ve bölgelerde geçerli yasa ve düzenlemelere, gizlilik ve veri koruma gerekliliklerine, uygulama dağıtım platformlarının inceleme ve güvenlik politikalarına uyum sağlamak için sürekli çaba gösterir. Gereklilikler farklılık gösterebilir ve zamanla değişebilir; proje her ülkede, bölgede veya platformda onaylandığını iddia etmez. Eksik veya geliştirilebilecek bir konu varsa, yerel gereklilikleri ve ilgili kaynakları [Issues](https://github.com/monetcarlos2026/MonetSU/issues) ya da [Pull Request](https://github.com/monetcarlos2026/MonetSU/pulls) üzerinden paylaşarak projeyi geliştirmeye katkıda bulunabilirsiniz.
 
 ## Genel Bakış
 
