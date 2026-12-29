@@ -2,6 +2,13 @@
 
 [测试指南](../TESTING.md) · [审计计划](../SECURITY_AUDIT.md) · [路线图](../ROADMAP.md)
 
+## CI 与正式发行权限边界
+
+- 外部 PR 仅运行检查，不能自动合并、修改官方源码或创建正式发行。以维护者审查、分支保护及实际校验结果为准
+- 使用 GitHub 托管 Runner；所有现行工作流的 `contents` 权限为 `read`，CodeQL 仅额外写入扫描结果。不使用 `pull_request_target` 或自托管 Runner。第三方 Actions 固定完整提交 SHA
+- 未签名候选包仅从官方 `main` 构建，供维护者复核，不能作为已签名正式发行。正式签名私钥、Gitee 发布令牌不提供给公共 CI
+- README 下载量采用只读动态徽章，已淘汰原 `badge-data` 自动提交工作流，保留历史分支及现有版本徽章
+
 ## 正式版本检查
 
 1. 使用真实源码提交和版本标签记录版本号、versionCode、构建环境（JDK、Gradle、Android SDK、NDK、CMake）及构建输入
@@ -40,6 +47,8 @@ Gradle 构建和插件版本已有固定声明。CI 使用 `./gradlew -PmonetsuG
 ---
 
 ## English
+
+External pull requests run checks only; they do not grant merge or release approval. All current workflows use GitHub-hosted runners and read-only repository content permissions. CodeQL may additionally write scan results. Third-party actions are pinned to full commit SHAs. The unsigned candidate is built only from the official `main` branch and is not an official release. Signing keys and Gitee publishing tokens remain outside public CI. README download counts use a read-only dynamic badge; the obsolete badge-data commit workflow has been removed.
 
 Use pinned toolchain and dependency versions, record the actual source commit, tag, build inputs and results, keep signing credentials off public CI, and distribute identical original-signed packages and hashes on GitHub and Gitee. The release verification workflow validates official APK package/version, SHA-256, original signer and signed bundled compatibility stubs; it never signs or publishes an APK. Run manually after both mirrors have published if necessary.
 

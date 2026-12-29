@@ -15,6 +15,8 @@
 
 维护者会根据项目方向、安全性、兼容性和验证结果评估 PR，不承诺合并、固定响应时间或维护第三方修改版。只有维护者可以决定官方版本、标签、签名、发行包与发布时机
 
+外部 PR 仅作为修改提案，自动构建与检查不等于合并批准。所有文件的代码所有者为官方维护者 `@monetcarlos2026`；未经维护者审查不得合并。CI 使用 GitHub 托管 Runner，代码仓库权限只读，不自动合并、签名或发布；CodeQL 仅额外写入安全扫描结果。正式发行须经维护者审核并使用原签名独立发布
+
 ## 问题反馈
 
 - 使用 [Bug 报告或功能建议模板](https://github.com/monetcarlos2026/MonetSU/issues/new/choose)，同一问题只提交一次
@@ -37,5 +39,7 @@ Thank you for contributing to MonetSU. Feature development, bug fixes, device ad
 5. Open a pull request against official `main` describing the change, rationale, test steps and real results, tested Android/device versions, compatibility and security impact.
 
 Maintainers review contributions based on project needs, security and compatibility. Merge, response times and support for third-party builds are not guaranteed. Official versioning, signing and release publication require maintainer authorization.
+
+External pull requests are proposals; automated checks are not merge approval. The code owner for all files is the official maintainer `@monetcarlos2026`, and changes must be reviewed by the maintainer before merge. CI runs on GitHub-hosted runners with read-only repository content permissions; CodeQL has the additional permission needed to submit security scan results. CI does not merge code, sign official APKs, or publish releases. Official releases are reviewed, signed and published separately by the maintainer.
 
 Use the [issue templates](https://github.com/monetcarlos2026/MonetSU/issues/new/choose) for normal bugs and features, the [private vulnerability reporting form](https://github.com/monetcarlos2026/MonetSU/security/advisories/new) for vulnerabilities, and [SUPPORT.md](SUPPORT.md) for help. Contributions follow their applicable open-source licenses. Submit only material that you have permission to contribute; no copyright assignment is required by this guide.
