@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">自動發現本機連接埠並啟動</string>
     <string name="ms_tcp_discovering">正在檢查本機候選連接埠…</string>
     <string name="ms_tcp_discover_hint">僅使用現有 ADB 金鑰檢查本機已知連接埠，不掃描區域網路其他裝置、不開放連接埠或跳過配對授權</string>
-    <string name="ms_tcp_discover_none">未發現已授權本機 TCP 連接埠，請先無線配對或使用已授權連線</string>
+    <string name="ms_tcp_discover_none">未發現已授權的本機非 TLS TCP 監聽連接埠；原生無線偵錯使用 TLS，設定連接埠不表示已開啟</string>
     <string name="ms_tcp_persist">持久 TCP（Root）</string>
     <string name="ms_tcp_persist_hint">選用功能：透過 Root 跨重啟保留已驗證的 MonetSU TCP 連接埠，預設關閉，不會繞過 ADB 授權</string>
     <string name="ms_tcp_persist_recorded">連接埠 %1$d · 上次驗證通過</string>

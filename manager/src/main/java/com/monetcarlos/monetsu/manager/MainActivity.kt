@@ -14,6 +14,7 @@ import android.os.UserHandle
 import android.provider.Settings
 import android.text.format.Formatter
 import android.widget.Toast
+import androidx.core.content.edit
 import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
@@ -162,6 +163,7 @@ private enum class Appearance(@StringRes val label: Int, val nightMode: Int) {
 private const val SERVICE_SUBJECT_GENDER_KEY = "service_subject_gender"
 private const val SETUP_COMPLETED_FOR_KEY = "setup_completed_for_update"
 private const val FIRST_OPENED_AT_KEY = "first_opened_at"
+private const val FIRST_USE_HELP_SEEN_KEY = "first_use_help_seen_v1"
 private const val MILLIS_PER_DAY = 86_400_000L
 
 private enum class Sheet(@StringRes val title: Int) {
@@ -175,6 +177,7 @@ private enum class Sheet(@StringRes val title: Int) {
     BOOT_MODE(R.string.ms_boot_modes),
     LANGUAGE(R.string.ms_language),
     INITIAL_SETUP(R.string.ms_setup_title),
+    FIRST_USE_HELP(R.string.ms_first_use_help),
     SERVICE_SUBJECT_GENDER(R.string.ms_gender_personalization),
     DOCK_TABS(R.string.ms_dock_tabs),
     CLEAR_CACHE(R.string.ms_clear_cache),
@@ -364,6 +367,7 @@ class MainActivity : LocalizedActivity() {
     private var diagnosticRedirect = false
     private var recoveredStartupCrash = false
     private val markStartupHealthy = Runnable { StartupCrashRecovery.healthyOrStopped(this) }
+    private var firstUseHelpSeen by mutableStateOf(false)
     private var debugSettingsAllowed by mutableStateOf(false)
     private var batteryExempt by mutableStateOf<Boolean?>(null)
     private var tcpReadyPort by mutableStateOf<Int?>(null)
@@ -489,6 +493,7 @@ class MainActivity : LocalizedActivity() {
         window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         tab = state?.getInt("tab") ?: 0
         val preferences = MonetSUSettings.getPreferences()
+        firstUseHelpSeen = preferences.getBoolean(FIRST_USE_HELP_SEEN_KEY, false)
         hiddenDockTabs = preferences.getStringSet(HIDDEN_DOCK_TABS_KEY, null).orEmpty().toSet()
         val installedPackage = try {
             packageManager.getPackageInfo(packageName, 0)
@@ -894,6 +899,18 @@ class MainActivity : LocalizedActivity() {
                 Rule()
                 Line(stringResource(R.string.ms_debug_status), stringResource(R.string.ms_debug_status_hint)) {
                     openSheet(Sheet.DEBUG_STATUS)
+                }
+            }
+            // A dismissible card, not a second onboarding dialog. The existing
+            // personalization flow keeps sole priority on first launch/update.
+            if (!firstUseHelpSeen && detailPage?.sheet != Sheet.INITIAL_SETUP) {
+                Block {
+                    Line(stringResource(R.string.ms_first_use_help), stringResource(R.string.ms_first_use_help_hint),
+                        click = ::openFirstUseHelp)
+                    Rule()
+                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 10.dp)) {
+                        Action(stringResource(R.string.ms_first_use_help_hide), Modifier.fillMaxWidth(), click = ::hideFirstUseHelp)
+                    }
                 }
             }
             if (activeService == null) {
@@ -1770,6 +1787,14 @@ class MainActivity : LocalizedActivity() {
             add(SettingsSearchEntry(labels.first(), content))
         }
         group {
+            setting(R.string.ms_first_use_help, R.string.ms_first_use_help_hint,
+                R.string.ms_help_wireless, R.string.ms_help_root, R.string.ms_help_tcp,
+                R.string.ms_help_independent, R.string.ms_help_compat, R.string.ms_help_modules) {
+                Line(stringResource(R.string.ms_first_use_help), stringResource(R.string.ms_first_use_help_hint),
+                    click = ::openFirstUseHelp)
+            }
+        }
+        group {
             setting(
                 R.string.ms_gestures, R.string.ms_gestures_hint, R.string.ms_shake_guide, R.string.ms_shake_guide_hint,
                 R.string.ms_predictive_back, R.string.ms_predictive_back_hint,
@@ -2184,6 +2209,16 @@ class MainActivity : LocalizedActivity() {
         ) { openSheet(Sheet.APP_STATUS_FILTER) }
     }
 
+    private fun hideFirstUseHelp() {
+        firstUseHelpSeen = true
+        MonetSUSettings.getPreferences().edit { putBoolean(FIRST_USE_HELP_SEEN_KEY, true) }
+    }
+
+    private fun openFirstUseHelp() {
+        hideFirstUseHelp()
+        openSheet(Sheet.FIRST_USE_HELP)
+    }
+
     private fun openSheet(sheet: Sheet, document: String? = null, app: Client? = null) {
         val replacesDialog = detailPage != null
         detailPage?.back?.dispose()
@@ -2295,7 +2330,7 @@ class MainActivity : LocalizedActivity() {
                         3 -> TcpDebugging.deactivate()
                         4 -> if (!TcpDebugging.verify()) result = R.string.ms_tcp_unverified
                         5 -> {
-                            val found = TcpDebugging.discoverExisting()
+                            val found = TcpDebugging.discoverExisting(enteredPort = port)
                             if (found == null) result = R.string.ms_tcp_discover_none
                             else portText = found.toString()
                         }
@@ -2898,6 +2933,26 @@ class MainActivity : LocalizedActivity() {
                             Description(stringResource(R.string.ms_root_details))
                         }
                         Sheet.DEBUG_STATUS -> DebugStatus(lifecycle)
+                        Sheet.FIRST_USE_HELP -> {
+                            val sections = listOf(
+                                R.string.ms_wireless_debugging to R.string.ms_help_wireless,
+                                R.string.ms_root_start to R.string.ms_help_root,
+                                R.string.ms_tcp_mode to R.string.ms_help_tcp,
+                                R.string.ms_huawei_compat_title to R.string.ms_tcp_legacy_help,
+                                R.string.ms_adb_activation to R.string.ms_help_independent,
+                                R.string.ms_compat_plugins to R.string.ms_help_compat,
+                                R.string.ms_tools_addons to R.string.ms_help_modules,
+                            )
+                            sections.forEach { (title, detail) ->
+                                Block {
+                                    Column(Modifier.padding(horizontal = ListRowInset, vertical = 15.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Label(stringResource(title), 17, weight = FontWeight.SemiBold)
+                                        Description(stringResource(detail))
+                                    }
+                                }
+                            }
+                        }
                         Sheet.STARTUP_OPTIONS -> {
                             WirelessStartup(serviceRunning = service != null)
                             Rule()

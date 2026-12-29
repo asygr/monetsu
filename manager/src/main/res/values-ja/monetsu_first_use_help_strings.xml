@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_first_use_help">初回利用ガイド</string>
+    <string name="ms_first_use_help_hint">起動方式と認証方法を確認</string>
+    <string name="ms_first_use_help_hide">今後表示しない</string>
+    <string name="ms_help_wireless">Root なしではワイヤレスデバッグを推奨します。開発者向けオプションとワイヤレスデバッグを有効にし、初回にシステムでペア設定して MonetSU を起動します。起動時の自動起動には設定でワイヤレス自動起動を選び、必要な安全設定の権限を許可してください。初回ロック解除と信頼済み Wi-Fi が必要です</string>
+    <string name="ms_help_root">通常の Root モードは UID 0 です。Shell 専用機能を使うには設定で権限降格を有効にし、サービスを停止して Root 起動し直します。ワイヤレスペア設定なしで Shell UID 2000 として動作し、Root 専用権限はなくなります。コマンドには Shell を選択し、ADB 端末は別途ワイヤレスペア設定が必要です</string>
+    <string name="ms_help_tcp">従来の TCP は認証済みで待受中のローカル非 TLS ポートだけを使います。設定したポート番号だけでは待受開始を意味しません。通常の Android は TLS、一部のネイティブ HarmonyOS は ADB ではなく HDC を使います。信頼できないネットワークで TCP ポートを開かないでください</string>
+    <string name="ms_help_independent">対応する署名済み Scene と Brevent は独立 ADB サービスが必要です。Shell UID 2000 で MonetSU を起動し、設定の ADB コマンド有効化から選択します。自動有効化は次回の MonetSU サービス起動時に試行します</string>
+    <string name="ms_help_compat">Shizuku のみ認識するアプリには互換スタブが必要な場合があります。MonetSU の設定で互換プラグインをインストールして有効にし、対象アプリで認証します。同一パッケージの原版と互換プラグインは共存できません</string>
+    <string name="ms_help_modules">モジュールアクセスは既定で安全モードです。信頼できるモジュールのみ別のモードを選択してください。保存済みコマンドは端末内に保存され、確認後に実行されます。起動時に自動実行されません</string>
+</resources>

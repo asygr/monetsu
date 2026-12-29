@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADB 命令激活</string>
     <string name="ms_adb_activation_package">应用包名</string>
     <string name="ms_adb_activation_hint">输入已适配独立 ADB 激活的应用包名</string>
-    <string name="ms_adb_activation_needs_shell">请先使用 ADB 模式启动 MonetSU</string>
+    <string name="ms_adb_activation_needs_shell">请使用 ADB 模式启动 MonetSU，或开启「降权启动」后通过 Root 重新启动服务</string>
     <string name="ms_adb_activation_unsupported">当前版本请打开应用并按它的指引激活</string>
     <string name="ms_adb_activation_starting">正在启动 ADB 服务</string>
     <string name="ms_adb_activation_failed">无法通过 ADB 激活该应用</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADB 插件</string>
     <string name="ms_tools_addons_tab">插件</string>
     <string name="ms_tools_terminal">终端</string>
-    <string name="ms_tools_need_adb">请先以 ADB 模式启动 MonetSU，再执行命令</string>
+    <string name="ms_tools_need_adb">请使用 ADB 模式启动 MonetSU，或开启「降权启动」后通过 Root 重新启动服务</string>
     <string name="ms_tools_command">Shell 命令</string>
     <string name="ms_tools_run">执行</string>
     <string name="ms_tools_modules_hint">导入包含 module.prop 和独立 service.sh 或 action.sh 的 ZIP</string>

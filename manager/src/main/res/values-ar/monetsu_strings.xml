@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">التفعيل بأمر ADB</string>
     <string name="ms_adb_activation_package">اسم حزمة التطبيق</string>
     <string name="ms_adb_activation_hint">أدخل اسم حزمة تطبيق يدعم التشغيل المستقل عبر ADB</string>
-    <string name="ms_adb_activation_needs_shell">ابدأ MonetSU في وضع ADB أولاً</string>
+    <string name="ms_adb_activation_needs_shell">شغّل MonetSU في وضع ADB أو فعّل خفض امتيازات Root ثم أعد تشغيل الخدمة</string>
     <string name="ms_adb_activation_unsupported">يتطلب هذا الإصدار اتباع تعليمات التفعيل في التطبيق</string>
     <string name="ms_adb_activation_starting">جارٍ بدء خدمة ADB</string>
     <string name="ms_adb_activation_failed">تعذر تفعيل التطبيق عبر ADB</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">وحدات ADB</string>
     <string name="ms_tools_addons_tab">الوحدات</string>
     <string name="ms_tools_terminal">الطرفية</string>
-    <string name="ms_tools_need_adb">شغّل MonetSU في وضع ADB لتنفيذ الأوامر</string>
+    <string name="ms_tools_need_adb">شغّل MonetSU في وضع ADB أو فعّل خفض امتيازات Root ثم أعد تشغيل الخدمة</string>
     <string name="ms_tools_command">أمر Shell</string>
     <string name="ms_tools_run">تشغيل</string>
     <string name="ms_tools_modules_hint">استورد ملف ZIP يحتوي على module.prop وملف service.sh أو action.sh مستقل</string>

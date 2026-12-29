@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">로컬 포트를 검색하고 시작</string>
     <string name="ms_tcp_discovering">로컬 포트 후보 확인 중…</string>
     <string name="ms_tcp_discover_hint">기존 ADB 키를 사용하여 이 기기의 알려진 포트만 확인합니다. LAN 스캔, 새 리스너 생성 또는 페어링 우회는 하지 않습니다</string>
-    <string name="ms_tcp_discover_none">승인된 로컬 TCP 포트를 찾지 못했습니다. 무선 페어링 또는 기존의 승인된 연결을 사용하세요</string>
+    <string name="ms_tcp_discover_none">승인된 로컬 비 TLS TCP 수신 포트를 찾지 못했습니다. 기본 무선 디버깅은 TLS를 사용하며 포트 번호 설정만으로는 열리지 않습니다</string>
     <string name="ms_tcp_persist">영구 TCP (루트 권한)</string>
     <string name="ms_tcp_persist_hint">선택 사항: 루트 권한을 사용해 재부팅 후에도 인증된 MonetSU TCP 포트를 유지합니다. 기본값은 꺼짐이며 ADB 인증을 우회하지 않습니다</string>
     <string name="ms_tcp_persist_recorded">포트 %1$d · 마지막 확인됨</string>

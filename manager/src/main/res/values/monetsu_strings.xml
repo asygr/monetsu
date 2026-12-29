@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADB command activation</string>
     <string name="ms_adb_activation_package">App package name</string>
     <string name="ms_adb_activation_hint">Enter the package name of an app with a supported independent ADB launcher</string>
-    <string name="ms_adb_activation_needs_shell">Start MonetSU in ADB mode first</string>
+    <string name="ms_adb_activation_needs_shell">Start MonetSU in ADB mode or enable Root privilege drop to Shell, then restart the service</string>
     <string name="ms_adb_activation_unsupported">This version requires the app’s own activation instructions</string>
     <string name="ms_adb_activation_starting">Starting ADB service</string>
     <string name="ms_adb_activation_failed">Could not activate the app via ADB</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADB modules</string>
     <string name="ms_tools_addons_tab">Modules</string>
     <string name="ms_tools_terminal">Terminal</string>
-    <string name="ms_tools_need_adb">Start MonetSU in ADB mode to run commands</string>
+    <string name="ms_tools_need_adb">Start MonetSU in ADB mode or enable Root privilege drop to Shell, then restart the service</string>
     <string name="ms_tools_command">Shell command</string>
     <string name="ms_tools_run">Run</string>
     <string name="ms_tools_modules_hint">Import a ZIP with module.prop and a standalone service.sh or action.sh</string>

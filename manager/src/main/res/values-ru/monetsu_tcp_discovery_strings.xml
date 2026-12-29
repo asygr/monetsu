@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">Обнаружить локальный порт и запустить</string>
     <string name="ms_tcp_discovering">Проверка известных локальных портов…</string>
     <string name="ms_tcp_discover_hint">Проверять только известные порты своего устройства с существующим ключом ADB; без сканирования сети, открытия порта или обхода сопряжения</string>
-    <string name="ms_tcp_discover_none">Авторизованный локальный TCP-порт не найден. Используйте беспроводное сопряжение или авторизованное подключение</string>
+    <string name="ms_tcp_discover_none">Авторизованный локальный TCP-порт без TLS не найден. Беспроводная отладка использует TLS; заданный номер порта не означает, что он открыт.</string>
     <string name="ms_tcp_persist">Постоянный TCP (Root)</string>
     <string name="ms_tcp_persist_hint">Необязательно: сохранять авторизованный TCP-порт MonetSU после перезагрузки через root. Выключено по умолчанию, без обхода авторизации ADB</string>
     <string name="ms_tcp_persist_recorded">Порт %1$d · последняя проверка успешна</string>

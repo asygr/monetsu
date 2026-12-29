@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">يەرلىك ئېغىزنى بايقاپ قوزغىتىش</string>
     <string name="ms_tcp_discovering">يەرلىك ئېغىز تاللاشلىرى تەكشۈرۈلۈۋاتىدۇ…</string>
     <string name="ms_tcp_discover_hint">مەۋجۇت ADB ئاچقۇچى بىلەن بۇ ئۈسكۈنىدىكى مەلۇم ئېغىزلارنىلا تەكشۈرۈش. LAN ئىزدەش، يېڭى تىڭشىغۇچى ياكى جۈپلەشتىن ئايلىنىپ ئۆتۈش يوق</string>
-    <string name="ms_tcp_discover_none">ھوقۇقلۇق يەرلىك TCP ئېغىزى تېپىلمىدى. سىمسىز جۈپلەش ياكى مەۋجۇت ھوقۇقلۇق ئۇلىنىشنى ئىشلىتىڭ</string>
+    <string name="ms_tcp_discover_none">ھوقۇق بېرىلگەن يەرلىك TLS بولمىغان TCP ئاڭلاش ئېغىزى تېپىلمىدى. ئەسلى سىمسىز تەڭشەش TLS ئىشلىتىدۇ؛ ئېغىز نومۇرىنى تەڭشەش ئۇنىڭ ئوچۇقلىقىنى بىلدۈرمەيدۇ.</string>
     <string name="ms_tcp_persist">داۋاملىق TCP (Root)</string>
     <string name="ms_tcp_persist_hint">ئىختىيارىي: Root ئارقىلىق قايتا قوزغالغاندا دەلىللەنگەن MonetSU TCP ئېغىزىنى ساقلاش. كۆڭۈلدىكى ھالەتتە تاقاق؛ ADB ھوقۇقىدىن ئايلىنىپ ئۆتمەيدۇ</string>
     <string name="ms_tcp_persist_recorded">ئېغىز %1$d · ئاخىرقى جەزملەشتۈرۈلگەن</string>

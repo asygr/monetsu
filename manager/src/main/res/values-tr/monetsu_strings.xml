@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADB komutuyla etkinleştirme</string>
     <string name="ms_adb_activation_package">Uygulama paket adı</string>
     <string name="ms_adb_activation_hint">Bağımsız ADB etkinleştirmeyi destekleyen uygulamanın paket adını girin</string>
-    <string name="ms_adb_activation_needs_shell">Önce MonetSU’yu ADB modunda başlatın</string>
+    <string name="ms_adb_activation_needs_shell">MonetSU uygulamasını ADB modunda başlatın veya Root ayrıcalık düşürmeyi etkinleştirip hizmeti yeniden başlatın</string>
     <string name="ms_adb_activation_unsupported">Bu sürüm için uygulamanın kendi etkinleştirme talimatlarını izleyin</string>
     <string name="ms_adb_activation_starting">ADB hizmeti başlatılıyor</string>
     <string name="ms_adb_activation_failed">Uygulama ADB üzerinden etkinleştirilemedi</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADB modülleri</string>
     <string name="ms_tools_addons_tab">Modüller</string>
     <string name="ms_tools_terminal">Terminal</string>
-    <string name="ms_tools_need_adb">Komutları çalıştırmak için MonetSU’yu ADB modunda başlatın</string>
+    <string name="ms_tools_need_adb">MonetSU uygulamasını ADB modunda başlatın veya Root ayrıcalık düşürmeyi etkinleştirip hizmeti yeniden başlatın</string>
     <string name="ms_tools_command">Shell komutu</string>
     <string name="ms_tools_run">Çalıştır</string>
     <string name="ms_tools_modules_hint">module.prop ve bağımsız service.sh ya da action.sh içeren bir ZIP içe aktarın</string>

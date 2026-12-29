@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_first_use_help">İlk kullanım kılavuzu</string>
+    <string name="ms_first_use_help_hint">Başlatma ve yetkilendirme yöntemlerini öğrenin</string>
+    <string name="ms_first_use_help_hide">Bir daha gösterme</string>
+    <string name="ms_help_wireless">Root yoksa kablosuz hata ayıklama önerilir. Geliştirici seçeneklerini ve kablosuz hata ayıklamayı açın, önce sistem eşleştirmesini yapıp MonetSU uygulamasını başlatın. Açılışta otomatik başlatmayı seçin ve istenirse güvenli ayarları değiştirme izni verin. İlk kilit açma ve güvenilir Wi-Fi gerekir.</string>
+    <string name="ms_help_root">Normal Root modu UID 0 olarak çalışır. Yalnızca Shell işlevleri için ayarlarda ayrıcalık düşürmeyi etkinleştirin, hizmeti durdurun ve Root ile yeniden başlatın. Kablosuz eşleştirme olmadan Shell UID 2000 olur ve Root yetkileri kalkar. Komutlar için Shell seçin; ADB terminali ayrı kablosuz eşleştirme ister.</string>
+    <string name="ms_help_tcp">Geleneksel TCP, yalnızca dinleyen ve yetkilendirilmiş yerel TLS olmayan porta bağlanır. Port numarasını ayarlamak onu açmaz. Android kablosuz hata ayıklama TLS, bazı HarmonyOS sürümleri ise ADB yerine HDC kullanır. Güvenilmeyen ağda TCP portu açmayın.</string>
+    <string name="ms_help_independent">Desteklenen Scene ve Brevent sürümleri bağımsız ADB hizmeti ister. MonetSU uygulamasını Shell UID 2000 ile başlatıp ayarlardaki ADB komut etkinleştirmeden uygulamayı seçin. Otomatik etkinleştirme sonraki hizmet başlangıcında denenir.</string>
+    <string name="ms_help_compat">Yalnızca Shizuku tanıyan uygulamalar uyumluluk parçasına ihtiyaç duyabilir. MonetSU ayarlarından uyumluluk eklentisini kurup etkinleştirin, ardından hedef uygulamada izni onaylayın. Aynı paket adlı orijinal ve eklenti birlikte kullanılamaz.</string>
+    <string name="ms_help_modules">Modül erişimi varsayılan olarak güvenli moddur; yalnızca güvendiğiniz modüller için değiştirin. Kayıtlı komutlar cihazda kalır ve onaydan sonra çalışır; açılışta otomatik çalışmaz.</string>
+</resources>

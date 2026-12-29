@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADB بۇيرۇقى بىلەن قوزغىتىش</string>
     <string name="ms_adb_activation_package">ئەپ بوغچا ئىسمى</string>
     <string name="ms_adb_activation_hint">مۇستەقىل ADB قوزغاتقۇچىسى قوللىنىدىغان ئەپنىڭ بوغچا ئىسمىنى كىرگۈزۈڭ</string>
-    <string name="ms_adb_activation_needs_shell">ئالدى بىلەن MonetSU نى ADB ھالىتىدە قوزغىتىڭ</string>
+    <string name="ms_adb_activation_needs_shell">MonetSU نى ADB ھالىتىدە قوزغىتىڭ ياكى Root ھوقۇقىنى تۆۋەنلىتىشنى قوزغىتىپ مۇلازىمەتنى قايتا قوزغىتىڭ</string>
     <string name="ms_adb_activation_unsupported">بۇ نەشر ئەپنىڭ ئۆز قوزغىتىش كۆرسەتمىلىرىگە ئەگىشىشنى تەلەپ قىلىدۇ</string>
     <string name="ms_adb_activation_starting">ADB مۇلازىمىتى قوزغىتىلىۋاتىدۇ</string>
     <string name="ms_adb_activation_failed">ئەپنى ADB ئارقىلىق قوزغاتقىلى بولمىدى</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADB مودۇللىرى</string>
     <string name="ms_tools_addons_tab">مودۇللار</string>
     <string name="ms_tools_terminal">تېرمىنال</string>
-    <string name="ms_tools_need_adb">بۇيرۇق ئىجرا قىلىش ئۈچۈن MonetSU نى ADB ھالىتىدە قوزغىتىڭ</string>
+    <string name="ms_tools_need_adb">MonetSU نى ADB ھالىتىدە قوزغىتىڭ ياكى Root ھوقۇقىنى تۆۋەنلىتىشنى قوزغىتىپ مۇلازىمەتنى قايتا قوزغىتىڭ</string>
     <string name="ms_tools_command">Shell بۇيرۇقى</string>
     <string name="ms_tools_run">ئىجرا قىلىش</string>
     <string name="ms_tools_modules_hint">module.prop ۋە مۇستەقىل service.sh ياكى action.sh بار ZIP نى ئەكىرىش</string>

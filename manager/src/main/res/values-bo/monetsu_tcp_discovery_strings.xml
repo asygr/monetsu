@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">ས་གནས་མཐུད་སྒོ་རང་འགུལ་འཚོལ་ནས་འགོ་འཛུགས</string>
     <string name="ms_tcp_discovering">ས་གནས་མཐུད་སྒོ་བརྟག་བཞིན་ཡོད…</string>
     <string name="ms_tcp_discover_hint">ADB ལྡེ་མིག་ཡོད་པས་སྒྲིག་ཆས་རང་གི་མཐུད་སྒོ་བརྟག དྲ་རྒྱ་གཞན་མི་འཚོལ། སྒོ་གསར་པ་མི་ཕྱེ། སྦྲེལ་མཐུད་ཆོག་མཆན་མི་བརྒལ</string>
-    <string name="ms_tcp_discover_none">ཆོག་མཆན་ཡོད་པའི་ས་གནས་ TCP མཐུད་སྒོ་མ་རྙེད། སྐུད་མེད་སྦྲེལ་མཐུད་དམ་ཆོག་མཆན་ཡོད་པའི་སྦྲེལ་མཐུད་སྤྱོད</string>
+    <string name="ms_tcp_discover_none">དབང་ཆ་ཐོབ་པའི་སྒྲིག་ཆས་འདིའི TLS མེད་པའི TCP སྒོ་མ་རྙེད། སྐུད་མེད་ཚོད་ལྟས TLS སྤྱོད། སྒོའི་ཨང་སྒྲིག་པས་སྒོ་ཕྱེ་ཟིན་པ་མི་མཚོན།</string>
     <string name="ms_tcp_persist">རྒྱུན་གནས་ TCP (Root)</string>
     <string name="ms_tcp_persist_hint">གདམ་ཁ། Root ཐོག་ནས་སྒྲིག་ཆས་བསྐྱར་འབྱེད་རྗེས་ཀྱང་ MonetSU TCP གནས་པར་བྱེད། སྔོན་སྒྲིག་ཁ་རྒྱག་པ། ADB ཆོག་མཆན་མི་བརྒལ</string>
     <string name="ms_tcp_persist_recorded">མཐུད་སྒོ་ %1$d · སྔོན་མ་བདེན་དཔང་བྱས</string>

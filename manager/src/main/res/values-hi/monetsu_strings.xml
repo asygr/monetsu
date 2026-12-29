@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADB कमांड सक्रियण</string>
     <string name="ms_adb_activation_package">ऐप का पैकेज नाम</string>
     <string name="ms_adb_activation_hint">समर्थित स्वतंत्र ADB लॉन्चर वाले ऐप का पैकेज नाम डालें</string>
-    <string name="ms_adb_activation_needs_shell">पहले MonetSU को ADB मोड में शुरू करें</string>
+    <string name="ms_adb_activation_needs_shell">MonetSU को ADB मोड में शुरू करें या Root अधिकार कम करना चालू करके सेवा फिर शुरू करें</string>
     <string name="ms_adb_activation_unsupported">इस संस्करण में ऐप के अपने सक्रियण निर्देशों की आवश्यकता है</string>
     <string name="ms_adb_activation_starting">ADB सेवा शुरू हो रही है</string>
     <string name="ms_adb_activation_failed">ADB से ऐप सक्रिय नहीं हो सका</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADB मॉड्यूल</string>
     <string name="ms_tools_addons_tab">मॉड्यूल</string>
     <string name="ms_tools_terminal">टर्मिनल</string>
-    <string name="ms_tools_need_adb">कमांड चलाने के लिए MonetSU को ADB मोड में शुरू करें</string>
+    <string name="ms_tools_need_adb">MonetSU को ADB मोड में शुरू करें या Root अधिकार कम करना चालू करके सेवा फिर शुरू करें</string>
     <string name="ms_tools_command">Shell कमांड</string>
     <string name="ms_tools_run">चलाएँ</string>
     <string name="ms_tools_modules_hint">module.prop और स्वतंत्र service.sh या action.sh वाली ZIP आयात करें</string>

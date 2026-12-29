@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">Detect local port and start</string>
     <string name="ms_tcp_discovering">Checking local port candidates…</string>
     <string name="ms_tcp_discover_hint">Check only known ports on this device with the existing ADB key. No LAN scan, new listener or pairing bypass</string>
-    <string name="ms_tcp_discover_none">No authorized local TCP port found. Use wireless pairing or an existing authorized connection</string>
+    <string name="ms_tcp_discover_none">No authorized non-TLS local TCP listener found. Native wireless debugging uses TLS; a configured TCP port is not necessarily open.</string>
     <string name="ms_tcp_persist">Persistent TCP (Root)</string>
     <string name="ms_tcp_persist_hint">Optional: keep an authenticated MonetSU TCP port across reboots using Root. Off by default; does not bypass ADB authorization</string>
     <string name="ms_tcp_persist_recorded">Port %1$d · last verified</string>

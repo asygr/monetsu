@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_first_use_help">Panduan penggunaan awal</string>
+    <string name="ms_first_use_help_hint">Kenali metode mulai dan otorisasi</string>
+    <string name="ms_first_use_help_hide">Jangan tampilkan lagi</string>
+    <string name="ms_help_wireless">Tanpa Root, gunakan debugging nirkabel. Aktifkan opsi pengembang dan debugging nirkabel, pasangkan melalui sistem, lalu mulai MonetSU. Untuk mulai saat boot, pilih mulai otomatis debugging nirkabel dan berikan izin pengaturan aman bila diminta. Perangkat harus dibuka kuncinya terlebih dahulu dan tersambung ke Wi-Fi tepercaya.</string>
+    <string name="ms_help_root">Mode Root biasa berjalan sebagai UID 0. Untuk fitur khusus Shell, aktifkan penurunan hak akses di pengaturan, hentikan layanan, lalu mulai ulang melalui Root. Layanan berjalan sebagai Shell UID 2000 tanpa hak Root dan tanpa pemasangan nirkabel. Pilih Shell untuk perintah; terminal ADB memerlukan pemasangan nirkabel tersendiri.</string>
+    <string name="ms_help_tcp">TCP lama hanya tersambung ke port lokal non-TLS yang sudah mendengarkan dan diotorisasi. Mengatur nomor port tidak membukanya. Android memakai TLS untuk debugging nirkabel; beberapa HarmonyOS native memakai HDC, bukan ADB. Jangan membuka port TCP pada jaringan yang tidak tepercaya.</string>
+    <string name="ms_help_independent">Versi Scene dan Brevent yang didukung memerlukan layanan ADB independen. Mulai MonetSU sebagai Shell UID 2000, buka aktivasi perintah ADB di pengaturan, lalu pilih aplikasi. Aktivasi otomatis dicoba saat layanan MonetSU berikutnya dimulai.</string>
+    <string name="ms_help_compat">Aplikasi yang hanya mengenali Shizuku mungkin membutuhkan stub kompatibilitas. Instal dan aktifkan plugin kompatibilitas di pengaturan MonetSU, buka aplikasi tujuan, lalu setujui permintaannya. Versi asli dan plugin dengan nama paket sama tidak dapat hidup berdampingan.</string>
+    <string name="ms_help_modules">Akses modul secara default menggunakan mode aman; pilih mode lain hanya untuk modul tepercaya. Perintah tersimpan tetap di perangkat dan dijalankan setelah konfirmasi, tidak otomatis saat boot.</string>
+</resources>

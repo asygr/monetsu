@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">Активация через ADB</string>
     <string name="ms_adb_activation_package">Имя пакета приложения</string>
     <string name="ms_adb_activation_hint">Введите имя пакета приложения с поддержкой отдельной активации ADB</string>
-    <string name="ms_adb_activation_needs_shell">Сначала запустите MonetSU в режиме ADB</string>
+    <string name="ms_adb_activation_needs_shell">Запустите MonetSU в режиме ADB или включите понижение привилегий Root и перезапустите службу</string>
     <string name="ms_adb_activation_unsupported">Для этой версии следуйте инструкциям по активации в самом приложении</string>
     <string name="ms_adb_activation_starting">Запуск службы ADB</string>
     <string name="ms_adb_activation_failed">Не удалось активировать приложение через ADB</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">Модули ADB</string>
     <string name="ms_tools_addons_tab">Модули</string>
     <string name="ms_tools_terminal">Терминал</string>
-    <string name="ms_tools_need_adb">Запустите MonetSU в режиме ADB для выполнения команд</string>
+    <string name="ms_tools_need_adb">Запустите MonetSU в режиме ADB или включите понижение привилегий Root и перезапустите службу</string>
     <string name="ms_tools_command">Команда Shell</string>
     <string name="ms_tools_run">Выполнить</string>
     <string name="ms_tools_modules_hint">Импортируйте ZIP с module.prop и самостоятельным скриптом service.sh или action.sh</string>

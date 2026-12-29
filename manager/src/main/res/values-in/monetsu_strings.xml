@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">Aktivasi perintah ADB</string>
     <string name="ms_adb_activation_package">Nama paket aplikasi</string>
     <string name="ms_adb_activation_hint">Masukkan nama paket aplikasi yang mendukung aktivasi ADB mandiri</string>
-    <string name="ms_adb_activation_needs_shell">Mulai MonetSU dalam mode ADB terlebih dahulu</string>
+    <string name="ms_adb_activation_needs_shell">Mulai MonetSU dalam mode ADB atau aktifkan penurunan hak akses Root lalu mulai ulang layanan</string>
     <string name="ms_adb_activation_unsupported">Ikuti petunjuk aktivasi di aplikasi untuk versi ini</string>
     <string name="ms_adb_activation_starting">Memulai layanan ADB</string>
     <string name="ms_adb_activation_failed">Aplikasi tidak dapat diaktifkan melalui ADB</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">Modul ADB</string>
     <string name="ms_tools_addons_tab">Modul</string>
     <string name="ms_tools_terminal">Terminal</string>
-    <string name="ms_tools_need_adb">Jalankan MonetSU dalam mode ADB untuk menjalankan perintah</string>
+    <string name="ms_tools_need_adb">Mulai MonetSU dalam mode ADB atau aktifkan penurunan hak akses Root lalu mulai ulang layanan</string>
     <string name="ms_tools_command">Perintah Shell</string>
     <string name="ms_tools_run">Jalankan</string>
     <string name="ms_tools_modules_hint">Impor ZIP yang berisi module.prop dan service.sh atau action.sh mandiri</string>

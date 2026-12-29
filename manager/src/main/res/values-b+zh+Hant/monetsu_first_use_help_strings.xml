@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_first_use_help">首次使用說明</string>
+    <string name="ms_first_use_help_hint">了解不同啟動方式及授權方法</string>
+    <string name="ms_first_use_help_hide">不再提示</string>
+    <string name="ms_help_wireless">無 Root 使用者建議使用無線偵錯。啟用開發人員選項及無線偵錯，首次完成系統配對後啟動 MonetSU。需要開機自動啟動時，在設定選擇無線偵錯自啟，依提示授予修改安全設定的權限；仍需首次解鎖並連線至可信 Wi-Fi</string>
+    <string name="ms_help_root">已 Root 的裝置可使用一般 Root 模式（UID 0）。如需僅支援 Shell 的功能，在設定搜尋降權啟動，啟用後停止服務並重新使用 Root 啟動，無需無線配對；此時是 Shell UID 2000，不再具有 Root 專屬權限。執行指令請選 Shell，ADB 終端則需要獨立的無線配對連線</string>
+    <string name="ms_help_tcp">傳統 TCP 僅連線至已監聽且已授權的本機非 TLS 連接埠，輸入的設定值不表示已開啟。一般 Android 無線偵錯使用 TLS；部分原生鴻蒙使用 HDC 而非 ADB。不要在不可信網路開放 TCP 連接埠</string>
+    <string name="ms_help_independent">Scene 和黑閾的受支援版本需要獨立 ADB 服務。先以 Shell UID 2000 啟動 MonetSU，在設定開啟 ADB 指令啟用並選擇應用；自動啟用會在下次 MonetSU 服務啟動時嘗試</string>
+    <string name="ms_help_compat">只識別 Shizuku 的應用可能需要相容存根。在 MonetSU 設定安裝並啟用相容外掛，再開啟應用主動授權；相同套件名稱的原版與相容外掛不能共存</string>
+    <string name="ms_help_modules">模組存取預設安全模式，僅對可信模組切換其他模式。終端自訂指令僅儲存在本機，經確認才執行，不會隨開機自動運行</string>
+</resources>

@@ -1,6 +1,9 @@
 package com.monetcarlos.monetsu.manager.starter
 
 import android.provider.Settings
+import com.monetcarlos.monetsu.MonetSU
+import com.monetcarlos.monetsu.manager.tools.runShell
+import moe.shizuku.server.IShizukuService
 import com.monetcarlos.monetsu.manager.MonetSUSettings
 import com.monetcarlos.monetsu.manager.R
 import com.monetcarlos.monetsu.manager.adb.AdbClient
@@ -15,6 +18,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.ConnectException
@@ -71,14 +75,29 @@ internal object TcpDebugging {
         record(port, true, owned = previouslyOwned || persistentOwned)
         return true
     }
+    // The app's property reader can be restricted by an OEM. When an already
+    // connected Shell identity exists, read only the two documented TCP port
+    // properties via that same service. This is read-only and never enables adbd.
+    private suspend fun shellReportedTcpPorts(): List<Int> {
+        val binder = MonetSU.getBinder() ?: return emptyList()
+        return try {
+            val service = IShizukuService.Stub.asInterface(binder)
+            val result = withTimeoutOrNull(3_000L) {
+                runShell(service, "getprop service.adb.tcp.port; getprop persist.adb.tcp.port")
+            } ?: return emptyList()
+            if (result.exitCode != 0 || !result.completed || result.truncated) emptyList()
+            else LegacyTcpDiscoveryPolicy.parseReportedPorts(result.output)
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { emptyList() }
+    }
+
     /** Only known local ports are considered; no LAN or range scan, no new key enrollment. */
-    suspend fun discoverExisting(): Int? = ServiceStartup.withTcpChange {
+    suspend fun discoverExisting(enteredPort: Int? = null): Int? = ServiceStartup.withTcpChange {
         safeContext()
         val current = recordedPort()
-        val candidates = if (current != null) listOf(current) else
-            (EnvironmentUtils.getAdbTcpCandidatePorts() + listOfNotNull(
-                rememberedPort(), PersistentTcpDebugging.recordedPort(), configuredPort(), 5555
-            )).filter { it in 1024..65535 }.distinct().take(5)
+        val candidates = LegacyTcpDiscoveryPolicy.candidates(current, enteredPort,
+            EnvironmentUtils.getAdbTcpCandidatePorts(), if (current == null) shellReportedTcpPorts() else emptyList(),
+            rememberedPort(), PersistentTcpDebugging.recordedPort(), configuredPort())
         val found = withContext(Dispatchers.IO) {
             for (port in candidates) {
                 if (portClosed(port)) continue

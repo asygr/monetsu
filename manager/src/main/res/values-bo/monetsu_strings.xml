@@ -269,7 +269,7 @@
     <string name="ms_adb_activation">ADBབཀའ་ཚིག་ཤུགས་སྣོན་རྒྱག་པ།</string>
     <string name="ms_adb_activation_package">མཉེན་ཆས་ཐུམ་སྒྲིལ་གྱི་མིང་།</string>
     <string name="ms_adb_activation_hint">རྒྱབ་སྐྱོར་བྱེད་པའི་རང་དབང་ཅན་གྱི་ADB འགོ་འཛུགས་ཆས་ཡོད་པའི་མཉེན་ཆས་ཀྱི་ཐུམ་སྒྲིལ་མིང་བླུགས།</string>
-    <string name="ms_adb_activation_needs_shell">MonetSU ADB ཐབས་ལམ་ནང་ཐོག་མར་འགོ་འཛུགས།</string>
+    <string name="ms_adb_activation_needs_shell">MonetSU ནི ADB རྣམ་པར་འགོ་སློང་། ཡང་ན Root དབང་ཆ་དམའ་རུ་གཏོང་བ་སྒོ་ཕྱེ་ནས་ཞབས་ཞུ་བསྐྱར་འགོ་སློང་།</string>
     <string name="ms_adb_activation_unsupported">ཐོན་རིམ་འདི་ལ་མཉེན་ཆས་རང་ཉིད་ཀྱི་ཤུགས་སྣོན་གཏོང་བའི་བཀའ་སློབ་དགོས།</string>
     <string name="ms_adb_activation_starting">ADBཞབས་ཞུ་འགོ་ཚུགས་པ།</string>
     <string name="ms_adb_activation_failed">ADB བརྒྱུད་ནས་མཉེན་ཆས་དེ་ཤུགས་སྣོན་གཏོང་མ་ཐུབ།</string>
@@ -340,7 +340,7 @@
     <string name="ms_tools_addons">ADBཚད་གཞི།</string>
     <string name="ms_tools_addons_tab">ཚད་གཞི།</string>
     <string name="ms_tools_terminal">མཐའ་སྣེ།</string>
-    <string name="ms_tools_need_adb">MonetSU ADB ཐབས་ལམ་ནང་འགོ་འཛུགས་ནས་བཀའ་ཚིག་བཀོལ་སྤྱོད་བྱེད།</string>
+    <string name="ms_tools_need_adb">MonetSU ནི ADB རྣམ་པར་འགོ་སློང་། ཡང་ན Root དབང་ཆ་དམའ་རུ་གཏོང་བ་སྒོ་ཕྱེ་ནས་ཞབས་ཞུ་བསྐྱར་འགོ་སློང་།</string>
     <string name="ms_tools_command">Shell བཀའ་བཀོད།</string>
     <string name="ms_tools_run">བརྒྱུགས།</string>
     <string name="ms_tools_modules_hint">ZIP module.prop དང་རང་དབང་ཅན་གྱི་ service.sh ཡང་ན་ action.sh ནང་འདྲེན་བྱེད།</string>

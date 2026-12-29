@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">Deteksi port lokal dan mulai</string>
     <string name="ms_tcp_discovering">Memeriksa kandidat port lokal…</string>
     <string name="ms_tcp_discover_hint">Periksa hanya port yang diketahui pada perangkat ini dengan kunci ADB yang ada; tanpa pemindaian LAN, listener baru, atau melewati penyandingan</string>
-    <string name="ms_tcp_discover_none">Port TCP lokal terotorisasi tidak ditemukan. Gunakan penyandingan nirkabel atau koneksi terotorisasi</string>
+    <string name="ms_tcp_discover_none">Port TCP lokal non-TLS terotorisasi yang mendengarkan tidak ditemukan. Debugging nirkabel bawaan menggunakan TLS; port yang dikonfigurasi belum tentu terbuka.</string>
     <string name="ms_tcp_persist">TCP persisten (Root)</string>
     <string name="ms_tcp_persist_hint">Opsional: pertahankan port TCP MonetSU terautentikasi setelah reboot melalui Root. Nonaktif secara default; tidak melewati otorisasi ADB</string>
     <string name="ms_tcp_persist_recorded">Port %1$d · terakhir terverifikasi</string>

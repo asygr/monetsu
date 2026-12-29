@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">اكتشاف المنفذ المحلي والتشغيل</string>
     <string name="ms_tcp_discovering">جارٍ فحص المنافذ المحلية المحتملة…</string>
     <string name="ms_tcp_discover_hint">افحص فقط المنافذ المعروفة على هذا الجهاز باستخدام مفتاح ADB الحالي؛ دون مسح الشبكة أو فتح منفذ جديد أو تجاوز الاقتران</string>
-    <string name="ms_tcp_discover_none">لم يُعثر على منفذ TCP محلي مصرح به. استخدم الاقتران اللاسلكي أو اتصالًا مصرحًا به</string>
+    <string name="ms_tcp_discover_none">لم يُعثر على منفذ TCP محلي غير TLS يستمع ومصرّح به. يستخدم التصحيح اللاسلكي الأصلي TLS؛ لا يعني إعداد رقم المنفذ أنه مفتوح.</string>
     <string name="ms_tcp_persist">TCP دائم (Root)</string>
     <string name="ms_tcp_persist_hint">اختياري: الحفاظ على منفذ TCP مصرح به لـ MonetSU بعد إعادة التشغيل عبر Root. معطل افتراضيًا ولا يتجاوز ترخيص ADB</string>
     <string name="ms_tcp_persist_recorded">المنفذ %1$d · آخر تحقق ناجح</string>

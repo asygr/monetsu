@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">自动发现本机端口并启动</string>
     <string name="ms_tcp_discovering">正在检查本机候选端口…</string>
     <string name="ms_tcp_discover_hint">仅使用已有 ADB 密钥检查本机已知端口，不扫描局域网其他设备、不开放端口或跳过配对授权</string>
-    <string name="ms_tcp_discover_none">未发现已授权本机 TCP 端口，请先无线配对或使用已授权连接</string>
+    <string name="ms_tcp_discover_none">未发现已授权的本机非 TLS TCP 监听端口；原生无线调试使用 TLS，填写 TCP 端口并不表示端口已经开启</string>
     <string name="ms_tcp_persist">持久 TCP（Root）</string>
     <string name="ms_tcp_persist_hint">可选功能：通过 Root 跨重启保留已验证的 MonetSU TCP 端口，默认关闭，不会绕过 ADB 授权</string>
     <string name="ms_tcp_persist_recorded">端口 %1$d · 上次验证通过</string>

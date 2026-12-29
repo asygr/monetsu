@@ -4,7 +4,7 @@
     <string name="ms_tcp_discover_start">Yerel bağlantı noktasını bul ve başlat</string>
     <string name="ms_tcp_discovering">Yerel bağlantı noktaları denetleniyor…</string>
     <string name="ms_tcp_discover_hint">Yalnızca bu cihazın bilinen bağlantı noktalarını mevcut ADB anahtarıyla denetle. LAN taraması, yeni dinleyici veya eşleştirme atlama yok</string>
-    <string name="ms_tcp_discover_none">Yetkili yerel TCP bağlantı noktası bulunamadı. Kablosuz eşleştirme veya mevcut yetkili bağlantıyı kullanın</string>
+    <string name="ms_tcp_discover_none">Yetkili yerel TLS olmayan TCP dinleyicisi bulunamadı. Yerleşik kablosuz hata ayıklama TLS kullanır; yapılandırılmış port açık olmayabilir.</string>
     <string name="ms_tcp_persist">Kalıcı TCP (Root)</string>
     <string name="ms_tcp_persist_hint">İsteğe bağlı: Root ile yetkili MonetSU TCP bağlantı noktasını yeniden başlatmalar boyunca açık tut. Varsayılan kapalıdır; ADB yetkisi atlanmaz</string>
     <string name="ms_tcp_persist_recorded">Bağlantı noktası %1$d · son doğrulama başarılı</string>
