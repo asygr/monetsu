@@ -14,6 +14,7 @@ MonetSU 管理的是高权限操作。请始终遵循合法授权、最小权限
 | 身份验证 | 需要保护授权和服务控制等敏感操作时，可设置身份验证，并确保设备拥有可用的安全解锁方式 |
 | 无线调试与 TCP | 仅连接可信电脑及网络，不向他人泄露配对码、密钥或调试端口，不在公共网络开启持久 ADB TCP 监听；不再需要时关闭调试与服务 |
 | 插件与脚本 | 优先选择安全模式，检查模块来源、内容及执行权限，仅运行可信且必要的代码。不要执行来源不明或无法理解的 Shell 命令 |
+| 终端与 Termux | 运行前核对命令及实际 UID，只执行可信代码；避免在本机保存敏感凭据。Termux 外部命令授权及 rish 仅按需开启，不使用时撤销；停止等待不表示外部命令已终止 |
 | 自动化与后台操作 | 仅允许明确需要的任务，谨慎启用后台执行及自动恢复；不再使用时停止服务、移除对应任务和授权 |
 | 设备所有者与无障碍 | 授予此类高影响权限前应理解适用条件、影响和解除步骤，不要在未经合法管理授权的设备上操作 |
 | 系统管理操作 | 冻结、修改权限、系统设置或删除数据前备份重要内容，确认目标与恢复办法，避免批量执行不确定的操作 |
@@ -55,6 +56,8 @@ MonetSU manages high-privilege operations. Follow lawful authorization, least pr
 | Device owner and accessibility | Understand eligibility, impact and removal procedures before granting high-impact privileges. Never operate on devices without lawful management authorization. |
 | System management | Back up important data, verify targets and understand recovery before freezing apps, changing permissions or settings, or deleting data. Avoid uncertain bulk operations. |
 | Logs and feedback | Inspect and redact logs, screenshots and configuration before sharing. Remove account information, pairing details, access tokens, private keys and personal data. |
+
+For Terminal and Termux, verify the command and actual UID first. Never store secrets in saved commands; revoke Termux external-command access when no longer needed. Stopping the wait for a result does not terminate an external command. See the [terminal guide](terminal-guide.md).
 
 ### Recommendations for integrating developers
 

@@ -52,6 +52,28 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
 
+## Panduan lanjutan pemulaian, otorisasi, dan terminal
+
+- **Mode mulai saat boot** — Jika belum ada pilihan, mulai otomatis melalui debugging nirkabel dan pemulihannya aktif secara bawaan. Pilihan sebelumnya tetap disimpan. Jika tugas boot terlewat, pembukaan aplikasi dapat mencoba pemulihan sekali setelah izin, buka kunci, dan jaringan terpenuhi. Mulai otomatis tidak dijamin di semua perangkat. Saat diaktifkan, pulihkan debugging nirkabel yang sebelumnya aktif dan telah dipasangkan ketika Wi-Fi terhubung kembali saat MonetSU berjalan, atau saat Anda memulai ADB nirkabel secara manual. Memerlukan izin untuk mengubah setelan perangkat; persyaratan pemasangan dan persetujuan jaringan Android tetap berlaku.
+- **Pemasangan manual** — Jika notifikasi tidak tersedia, gunakan penyandingan manual di MonetSU. Masukkan kode pemasangan enam digit dan port yang ditampilkan Android. Port ini berbeda dari port koneksi nirkabel.
+- **Bantuan penyandingan nirkabel** — Nonaktif secara default. Hanya setelah Anda mengetuk tombol bantuan penyandingan, aksesibilitas membaca kode penyandingan ADB enam digit yang terlihat dan port terkait di setelan Android satu kali. Kode tidak disimpan atau dibagikan
+- **Mulai TCP lama (Huawei / HONOR)** — Untuk perangkat tanpa menu debugging nirkabel. Terhubung ke port TCP lokal yang sudah aktif (biasanya 5555). Jika tertutup, aktifkan dahulu dengan USB ADB yang diotorisasi atau pengaturan perangkat. ADB tanpa TLS mungkin terbuka ke jaringan; gunakan jaringan tepercaya saja. Port tidak dibuka secara otomatis TCP lama hanya tersambung ke port lokal non-TLS yang sudah mendengarkan dan diotorisasi. Mengatur nomor port tidak membukanya. Android memakai TLS untuk debugging nirkabel; beberapa HarmonyOS native memakai HDC, bukan ADB. Jangan membuka port TCP pada jaringan yang tidak tepercaya.
+- **Deteksi port TCP lokal terotorisasi** — Periksa hanya port yang diketahui pada perangkat ini dengan kunci ADB yang ada; tanpa pemindaian LAN, listener baru, atau melewati penyandingan
+- **Mulai ADB nirkabel sebagai Root** — Default nonaktif. Pada mulai nirkabel manual yang terautentikasi, coba su yang diotorisasi; jika tidak gunakan Shell. Boot, pemulihan dan mulai offline tidak berubah. Penurunan hak Root lebih diutamakan.
+- **Aktifkan TCP setelah mulai nirkabel** — Nonaktif secara bawaan. Setelah ADB nirkabel berhasil dimulai secara manual, aktifkan port TCP tetap atau acak yang dikonfigurasi. Mematikan opsi ini hanya mencegah aktivasi berikutnya; gunakan tindakan penutupan yang ada untuk menutup listener.
+- **Identitas eksekusi** — Perintah dijalankan sebagai ADB Shell (UID 2000). Perintah Root berjalan sebagai UID 0. Jalankan hanya perintah tepercaya. Jalankan MonetSU dalam mode Root terlebih dahulu. Mode Root hanya mendukung adb shell. Gunakan mode ADB untuk adb devices dan adb get-state.
+- **Perintah tersimpan** — Maksimal 50 perintah dapat disimpan. Disimpan di perangkat ini, tidak dijalankan otomatis Akses modul secara default menggunakan mode aman; pilih mode lain hanya untuk modul tepercaya. Perintah tersimpan tetap di perangkat dan dijalankan setelah konfirmasi, tidak otomatis saat boot. Versi Scene dan Brevent yang didukung memerlukan layanan ADB independen. Mulai MonetSU sebagai Shell UID 2000, buka aktivasi perintah ADB di pengaturan, lalu pilih aplikasi. Aktivasi otomatis dicoba saat layanan MonetSU berikutnya dimulai.
+- **Termux** — Perintah eksternal berjalan di lingkungan Termux yang terpasang, bukan MonetSU atau Root. Jalankan hanya perintah tepercaya. MonetSU tidak menyimpan keluaran; Termux mungkin menyimpan log sendiri. Memerlukan Termux resmi 0.109 atau lebih baru. Atur allow-external-apps=true di ~/.termux/termux.properties dan berikan izin MonetSU untuk menjalankan perintah di Termux melalui pengaturan Android. Cabut keduanya jika tidak diperlukan. Ekspor rish dan rish_monetsu.dex terkini tanpa modifikasi lalu salin keduanya ke direktori home privat Termux. PKG tidak perlu diubah untuk integrasi ini. Mulai MonetSU sebagai Shell UID 2000 dan izinkan Termux saat diminta. Ini menjalankan Android Shell, bukan paket Termux.
+- **Termux default rish (UID 2000)** — Nonaktif · Pilih rish Shell yang diotorisasi di sesi perintah Termux baru. Perintah tetap memerlukan tindakan Jalankan, layanan UID 2000 aktif dan izin Termux. Mode normal tetap tersedia.
+- **Panduan penggunaan awal** — Perintah prasetel pindah ke baris baru; saat keluaran diperbesar, masukan tetap tersedia. Bantuan awal tersedia di Pengaturan; pemulihan bawaan di dekat bagian bawah memerlukan konfirmasi.
+- **Pulihkan setelan default** — Pulihkan default tampilan, navigasi, bahasa, pembaruan dan setelan umum, termasuk opsi mulai nirkabel saat perangkat menyala dan pulihkan debugging nirkabel sesuai izin serta batas keamanan yang ada. Ikon peluncur, kompatibilitas grafis, setelan keamanan, penyandingan ADB, otorisasi aplikasi, plugin, log, perintah tersimpan dan layanan yang sedang berjalan tetap dipertahankan
+- **Dhizuku** — Aplikasi ini dapat menyembunyikan, menangguhkan, atau memulihkan aplikasi yang memenuhi syarat lewat peran pemilik Android MonetSU. Selalu izinkan menyimpan akses untuk instalasi aplikasi ini hingga dicabut
+- **Personalisasi gender** — Laki-laki, perempuan, atau tidak diatur (bukan jenis kelamin).
+
+[Startup / ADB](docs/startup-recovery.md) · [Terminal / Termux](docs/terminal-guide.md) · [Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
+
+Pembaruan jarang dirilis, menanggapi masalah, saran yang wajar, atau pemeliharaan keamanan yang diperlukan. Sertakan versi aplikasi/OS, model perangkat, kondisi dan langkah reproduksi, tangkapan layar, rekaman, atau log yang disamarkan. Nomor Issue publik dan pelapor dicantumkan pada entri terkait.
+
 ## Panduan untuk Aplikasi dengan Kebutuhan Khusus
 
 ### Aplikasi yang hanya mengenali Shizuku
@@ -166,10 +188,10 @@ Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android 
 
 API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Repositori ini belum menyediakan koordinat dependensi Maven publik yang telah diverifikasi. Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
 
-Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 54.27.0101:
+Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 57.27.0101:
 
 ```sh
-git clone --depth 1 --branch v54.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Tambahkan konfigurasi berikut ke `settings.gradle` Groovy proyek Anda tanpa menghapus konfigurasi yang sudah ada:
@@ -277,7 +299,7 @@ Klien Shizuku yang sudah ada dapat menggunakan dukungan kompatibilitas MonetSU. 
 ## Penggunaan
 
 1. Pasang dan buka MonetSU, lalu pilih metode pemulaian. Untuk memulai melalui komputer, salin perintah perangkat saat ini dari layar pemulaian komputer, aktifkan debugging USB, lalu jalankan perintah pada komputer yang telah diotorisasi. Jalur pemasangan dapat berubah setelah pembaruan, jadi salin ulang perintah setelah meningkatkan versi.
-2. Untuk memulai melalui debugging nirkabel, izinkan notifikasi dan, pada Android 17 atau lebih baru, akses jaringan lokal. Aktifkan Debugging nirkabel di Opsi pengembang Android, pilih penyandingan dengan kode, lalu masukkan kode pada notifikasi MonetSU. Setelah penyandingan, layanan dapat dimulai otomatis atau Anda dapat kembali ke beranda dan mengetuk Mulai.
+2. Tanpa Root, gunakan debugging nirkabel. Aktifkan opsi pengembang dan debugging nirkabel, pasangkan melalui sistem, lalu mulai MonetSU. Untuk mulai saat boot, pilih mulai otomatis debugging nirkabel dan berikan izin pengaturan aman bila diminta. Perangkat harus dibuka kuncinya terlebih dahulu dan tersambung ke Wi-Fi tepercaya. Izinkan akses jaringan lokal untuk menemukan layanan debug nirkabel Android; mulai melalui Root atau komputer tidak memerlukan izin ini Jika notifikasi tidak tersedia, gunakan penyandingan manual di MonetSU. Masukkan kode pemasangan enam digit dan port yang ditampilkan Android. Port ini berbeda dari port koneksi nirkabel.
 
    Saat pemulaian luring diaktifkan, satu pemulaian debugging nirkabel yang berhasil mempersiapkan pemulaian luring untuk sesi boot saat ini. Setelah menghentikan layanan dan memutus Wi-Fi, ketuk Mulai luring di beranda untuk memulainya kembali. Reboot atau pembaruan MonetSU dapat membatalkan persiapan tersebut; ulangi pemulaian yang sah sesuai kebutuhan perangkat. Koneksi TCP yang telah diotorisasi merupakan alternatif opsional.
 3. Minta akses dari aplikasi yang memerlukan layanan, lalu periksa nama dan nama paketnya sebelum memberikan otorisasi. Otorisasi memungkinkan aplikasi menggunakan hak istimewa ADB atau Root layanan. Pencabutan otorisasi menghentikan aplikasi terkait dan layanan jarak jauhnya, jadi simpan pekerjaan Anda terlebih dahulu.

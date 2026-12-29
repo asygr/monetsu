@@ -52,6 +52,28 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 ![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
 
+## Advanced startup, authorization and terminal guide
+
+- **Boot startup mode** — Wireless boot startup and wireless restoration are defaults only where no explicit choices exist. If boot startup was missed, opening the app can make one guarded recovery attempt once existing authorization, unlock and network requirements are met. Automatic startup is not guaranteed on every device. When enabled, restore previously enabled, paired wireless debugging after Wi-Fi reconnects while MonetSU is running, or when you manually start wireless ADB. Requires device settings permission; Android pairing and network approvals still apply.
+- **Manual pairing** — If the notification is unavailable, use manual pairing inside MonetSU. Enter the six-digit pairing code and pairing port shown by Android. This port is not the wireless connection port.
+- **Assisted wireless pairing** — Off by default. Only after you tap the assisted pairing button, accessibility reads the visible six-digit ADB pairing code and matching port from Android Settings once. The code is not saved or shared
+- **Legacy TCP startup (Huawei / HONOR)** — For devices without wireless debugging. Connect to an already enabled local TCP port (usually 5555). If it is closed, enable it using authorized USB ADB or the device settings first. Non-TLS ADB may be exposed to the network; use a trusted network. No port is opened automatically. Find only an already listening, authorized local non-TLS TCP port. A configured port is not proof of a listener. Native Android wireless debugging uses TLS; some native HarmonyOS systems use HDC instead of ADB. Do not open a TCP port on an untrusted network.
+- **Detect authorized local TCP ports** — Check only known ports on this device with the existing ADB key. No LAN scan, new listener or pairing bypass
+- **Start wireless ADB as Root** — Off by default. On a manual authenticated wireless start, try authorized su, otherwise use Shell. Boot, recovery and offline starts are unchanged. Root privilege drop takes priority.
+- **Enable TCP after wireless startup** — Off by default. After a successful manual wireless ADB startup, enable the configured fixed or random TCP port. Turning this off only prevents future activation; use the existing close action to close the listener.
+- **Execution identity** — Commands run as ADB Shell (UID 2000). Root commands run as UID 0. Use only trusted commands. Start MonetSU with Root before running commands as Root. Root mode supports adb shell commands only. Use ADB mode for adb devices and adb get-state.
+- **Saved commands** — Up to 50 commands can be saved. Saved on this device, never run automatically Module access defaults to Safe mode; choose another mode only for trusted modules. Saved terminal commands stay on this device and run only after explicit confirmation; they do not run at boot. Scene and Brevent need their own independent ADB service on supported signed versions. Start MonetSU with Shell UID 2000, open ADB command activation in Settings and choose the supported app. Auto-activation applies on the next MonetSU service start.
+- **Termux** — External commands run in the installed Termux app, not in MonetSU or Root. Run only trusted commands. MonetSU does not save output; Termux may keep its own logs. Requires official Termux 0.109 or newer. In Termux, set allow-external-apps=true in ~/.termux/termux.properties and grant MonetSU permission to run commands in Termux in Android settings. Revoke both when no longer needed. Export the current unmodified rish and rish_monetsu.dex and copy both into Termux private home. Leave PKG unchanged for this integration. Start MonetSU as Shell UID 2000 and authorize Termux when prompted. This runs Android Shell, not Termux packages.
+- **Default to Termux rish (UID 2000)** — Off · Select the authorized rish Shell in new Termux command sessions. Commands still require an explicit Run action, an active UID 2000 service and granted Termux permission. Normal Termux mode remains available.
+- **First-use help** — Preset commands wrap, and expanded output supports continued input. First-use help is dismissible and available in Settings; Restore defaults is near the bottom of Settings and requires confirmation.
+- **Restore defaults** — Restore appearance, navigation, language, updates and general defaults, including the default wireless boot and reconnect options subject to existing permissions and safeguards. Launcher icon, graphics compatibility, security settings, ADB pairing, app authorizations, modules, logs, saved commands and the running service are kept
+- **Dhizuku** — This app can hide, suspend and restore eligible apps through MonetSU’s Android owner role. Always allow remembers access for this installed app until revoked
+- **Gender personalization** — Male, female or not set (not set is not a gender option).
+
+[Startup / ADB](docs/startup-recovery.md) · [Terminal / Termux](docs/terminal-guide.md) · [Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
+
+Releases are generally infrequent and driven by user-reported issues, reasonable suggestions or necessary security maintenance. Include app/OS versions, device model, reproduction conditions and steps, screenshots, recordings or redacted logs. Public issue numbers and reporters correspond to changelog entries.
+
 ## Guides for Special App Requirements
 
 ### Apps that recognize only Shizuku
@@ -166,10 +188,10 @@ If you are developing an ADB utility, app manager, or other Android app, you can
 
 The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. This repository does not currently provide verified public Maven dependency coordinates. We recommend pinning a release tag of the source modules for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
 
-For example, run this from the root of your own Android project to use version 54.27.0101:
+For example, run this from the root of your own Android project to use version 57.27.0101:
 
 ```sh
-git clone --depth 1 --branch v54.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Add the following to your project's Groovy `settings.gradle`, preserving its existing configuration:
@@ -277,7 +299,7 @@ Existing Shizuku clients may use MonetSU's compatibility support. Some clients t
 ## Usage
 
 1. Install and open MonetSU, then choose a startup method. For computer startup, copy the current device's command from the computer startup screen, enable USB debugging, and run the command on an authorized computer. The installation path may change after an update, so copy the command again after upgrading.
-2. To start through wireless debugging, allow notifications and, on Android 17 and later, local network access. Enable Wireless debugging in Android Developer options, select pairing with a pairing code, and enter the code in the MonetSU notification. After pairing, the service can start automatically or you can return home and tap Start.
+2. Recommended without Root. Turn on developer options and wireless debugging, pair once through the system, then start MonetSU. For boot startup, select Wireless debugging auto-start and grant the indicated secure settings permission if needed. First unlock and trusted Wi-Fi are still required. Allow local network access to discover the Android wireless debugging service; Root and computer startup do not require this If the notification is unavailable, use manual pairing inside MonetSU. Enter the six-digit pairing code and pairing port shown by Android. This port is not the wireless connection port.
 
    When offline startup is enabled, one successful wireless-debugging startup prepares offline startup for the current boot session. After stopping the service and disconnecting Wi-Fi, tap Offline startup on the home screen to restart it. A reboot or MonetSU update may invalidate the preparation; repeat an authorized startup as required by your device. An already authorized TCP connection is an optional alternative.
 3. Request access from an app that needs the service, then verify its name and package name before granting authorization. Authorization allows the app to use the service's ADB or Root privileges. Revoking authorization stops the affected app and its remote services, so save your work first.

@@ -52,6 +52,28 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 ![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
 
+## Gelişmiş başlatma, yetkilendirme ve terminal rehberi
+
+- **Açılış modu** — Daha önce seçim yapılmadıysa kablosuz otomatik başlatma ve geri yükleme varsayılan olarak açıktır. Önceki seçimler korunur. Açılış görevi atlanırsa izin, kilit açma ve ağ koşulları sağlandığında uygulama açılırken bir kez kurtarma denenebilir. Her cihazda garanti edilmez. Etkinleştirildiğinde, MonetSU çalışırken Wi-Fi yeniden bağlandığında veya kablosuz ADB elle başlatıldığında daha önce etkinleştirilmiş ve eşleştirilmiş kablosuz hata ayıklamayı geri yükler. Cihaz ayarlarını değiştirme izni gerekir; Android eşleştirme ve ağ onayı koşulları geçerliliğini korur.
+- **Elle eşleştir** — Bildirim yoksa MonetSU içinde elle eşleştirin. Android üzerinde gösterilen altı haneli kodu ve eşleştirme portunu girin. Bu, kablosuz bağlantı portu değildir.
+- **Erişilebilirlikle kablosuz eşleme yardımı** — Varsayılan olarak kapalıdır. Yalnızca yardım düğmesine dokunduğunuzda erişilebilirlik, Android ayarlarında görünen altı haneli ADB eşleme kodunu ve ilgili bağlantı noktasını bir kez okur. Kod kaydedilmez veya paylaşılmaz
+- **Geleneksel TCP başlatma (Huawei / HONOR)** — Kablosuz hata ayıklama menüsü olmayan cihazlar içindir. Zaten açık olan yerel TCP bağlantı noktasına (genellikle 5555) bağlanır. Kapalıysa, önce yetkilendirilmiş USB ADB veya sistem ayarlarıyla açın. TLS olmayan ADB ağa açık olabilir; yalnızca güvenilir ağ kullanın. Bağlantı noktası otomatik açılmaz Geleneksel TCP, yalnızca dinleyen ve yetkilendirilmiş yerel TLS olmayan porta bağlanır. Port numarasını ayarlamak onu açmaz. Android kablosuz hata ayıklama TLS, bazı HarmonyOS sürümleri ise ADB yerine HDC kullanır. Güvenilmeyen ağda TCP portu açmayın.
+- **Yetkili yerel TCP bağlantı noktalarını bul** — Yalnızca bu cihazın bilinen bağlantı noktalarını mevcut ADB anahtarıyla denetle. LAN taraması, yeni dinleyici veya eşleştirme atlama yok
+- **Kablosuz ADB ile Root başlat** — Varsayılan kapalı. Elle yetkilendirilmiş kablosuz başlatmada su denenir, aksi halde Shell kullanılır. Önyükleme, kurtarma ve çevrimdışı başlatma değişmez. Yetki düşürme önceliklidir.
+- **Kablosuz başlatmadan sonra TCP etkinleştir** — Varsayılan olarak kapalıdır. Başarılı bir elle kablosuz ADB başlatmasının ardından yapılandırılmış sabit veya rastgele TCP bağlantı noktasını etkinleştirir. Bu anahtarı kapatmak yalnızca gelecekteki etkinleştirmeyi engeller; mevcut dinleyiciyi kapatma işlemini kullanın.
+- **Çalıştırma kimliği** — Komutlar ADB Shell (UID 2000) ile çalıştırılır. Root komutları UID 0 ile çalışır. Yalnızca güvenilir komutları çalıştırın. Önce MonetSU uygulamasını Root modunda başlatın. Root modu yalnızca adb shell destekler. adb devices ve adb get-state için ADB modunu kullanın.
+- **Kayıtlı komutlar** — En fazla 50 komut kaydedilebilir. Bu cihazda saklanır, otomatik çalıştırılmaz Modül erişimi varsayılan olarak güvenli moddur; yalnızca güvendiğiniz modüller için değiştirin. Kayıtlı komutlar cihazda kalır ve onaydan sonra çalışır; açılışta otomatik çalışmaz. Desteklenen Scene ve Brevent sürümleri bağımsız ADB hizmeti ister. MonetSU uygulamasını Shell UID 2000 ile başlatıp ayarlardaki ADB komut etkinleştirmeden uygulamayı seçin. Otomatik etkinleştirme sonraki hizmet başlangıcında denenir.
+- **Termux** — Harici komutlar MonetSU veya Root yerine kurulu Termux ortamında çalışır. Yalnızca güvendiğiniz komutları çalıştırın. MonetSU çıktıyı kaydetmez; Termux kendi günlüklerini tutabilir. Resmî Termux 0.109 veya üzeri gerekir. Termux içinde ~/.termux/termux.properties dosyasında allow-external-apps=true ayarlayın ve Android ayarlarında MonetSU uygulamasına Termux komut çalıştırma izni verin. Gerek kalmadığında ikisini de iptal edin. Güncel ve değiştirilmemiş rish ile rish_monetsu.dex dosyalarını dışa aktarın ve Termux özel ana dizinine kopyalayın. Bu entegrasyon için PKG değiştirilmez. MonetSU uygulamasını Shell UID 2000 olarak başlatın ve istendiğinde Termux için yetki verin. Termux paketleri değil Android Shell kullanılır.
+- **Termux varsayılan rish (UID 2000)** — Kapalı · Yeni Termux komut oturumlarında yetkili rish Shell seçilir. Komutun çalıştırılması için açık işlem, etkin UID 2000 hizmeti ve Termux izni gerekir. Normal mod kullanılabilir.
+- **İlk kullanım kılavuzu** — Hazır komutlar satıra sığmazsa alt satıra geçer; tam ekran çıktıda giriş sürebilir. İlk kullanım yardımı ayarlardan açılabilir; ayarların sonundaki varsayılanları geri yükleme onay gerektirir.
+- **Varsayılanları geri yükle** — Görünüm, gezinme, dil, güncelleme ve genel ayarları varsayılanlarına döndürür. Kablosuz açılış ve kablosuz hata ayıklamayı geri yükleme seçenekleri mevcut izinlere ve güvenlik sınırlarına tabidir. Başlatıcı simgesi, grafik uyumluluğu, güvenlik ayarları, ADB eşlemesi, uygulama izinleri, eklentiler, günlükler, kayıtlı komutlar ve çalışan hizmet korunur
+- **Dhizuku** — Bu izinle uygulama, MonetSU’nun Android sahip rolü üzerinden uygun uygulamaları gizleyebilir, askıya alabilir ve geri yükleyebilir. Her zaman izin ver, izin iptal edilene kadar bu kuruluma ait erişimi saklar
+- **Cinsiyet kişiselleştirme** — Erkek, kadın veya belirtilmemiş (cinsiyet seçeneği değildir).
+
+[Startup / ADB](docs/startup-recovery.md) · [Terminal / Termux](docs/terminal-guide.md) · [Changelog](CHANGELOG.md) · [Support](SUPPORT.md)
+
+Güncellemeler sık yayımlanmaz; sorun bildirimleri, makul öneriler veya gerekli güvenlik bakımı doğrultusunda yayımlanır. Uygulama/OS sürümü, cihaz modeli, yeniden üretme koşulları ve adımları, ekran görüntüsü, kayıt veya arındırılmış günlükleri ekleyin. Açık Issue numarası ve bildiren kişi ilgili değişiklik kaydında yer alır.
+
 ## Özel Gereksinimli Uygulamalar İçin Rehber
 
 ### Yalnızca Shizuku'yu tanıyan uygulamalar
@@ -166,10 +188,10 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
-Örneğin, 54.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
+Örneğin, 57.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 
 ```sh
-git clone --depth 1 --branch v54.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Mevcut yapılandırmayı koruyarak projenizin Groovy `settings.gradle` dosyasına şunları ekleyin:
@@ -277,7 +299,7 @@ Mevcut Shizuku istemcileri MonetSU'nun uyumluluk desteğini kullanabilir. Shizuk
 ## Kullanım
 
 1. MonetSU'yu yükleyip açın ve bir başlatma yöntemi seçin. Bilgisayar aracılığıyla başlatmak için ilgili ekrandan mevcut cihazın komutunu kopyalayın, USB hata ayıklamayı etkinleştirin ve komutu yetkilendirilmiş bir bilgisayarda çalıştırın. Güncellemeden sonra kurulum yolu değişebileceğinden komutu yeniden kopyalayın.
-2. Kablosuz hata ayıklama ile başlatmak için bildirimlere ve Android 17 veya sonrasında yerel ağ erişimine izin verin. Android Geliştirici seçeneklerinde Kablosuz hata ayıklamayı etkinleştirin, eşleştirme koduyla eşleştirmeyi seçin ve kodu MonetSU bildirimine girin. Eşleştirmeden sonra hizmet otomatik olarak başlayabilir veya ana ekrana dönüp Başlat düğmesine dokunabilirsiniz.
+2. Root yoksa kablosuz hata ayıklama önerilir. Geliştirici seçeneklerini ve kablosuz hata ayıklamayı açın, önce sistem eşleştirmesini yapıp MonetSU uygulamasını başlatın. Açılışta otomatik başlatmayı seçin ve istenirse güvenli ayarları değiştirme izni verin. İlk kilit açma ve güvenilir Wi-Fi gerekir. Android kablosuz hata ayıklama hizmetini bulmak için yerel ağ erişimine izin verin; Root ve bilgisayarla başlatma bu izni gerektirmez Bildirim yoksa MonetSU içinde elle eşleştirin. Android üzerinde gösterilen altı haneli kodu ve eşleştirme portunu girin. Bu, kablosuz bağlantı portu değildir.
 
    Çevrimdışı başlatma etkinleştirildiğinde, bir başarılı kablosuz hata ayıklama başlatması mevcut açılış oturumu için çevrimdışı başlatmayı hazırlar. Hizmeti durdurup Wi-Fi bağlantısını kestikten sonra yeniden başlatmak için ana ekrandaki Çevrimdışı başlat seçeneğine dokunun. Cihazı yeniden başlatmak veya MonetSU'yu güncellemek bu hazırlığı geçersiz kılabilir; cihazınız gerektirdiğinde yetkili bir başlatmayı tekrarlayın. Önceden yetkilendirilmiş TCP bağlantısı isteğe bağlı bir alternatiftir.
 3. Hizmete ihtiyaç duyan bir uygulamadan erişim isteyin, ardından yetkilendirmeden önce uygulama adını ve paket adını doğrulayın. Yetkilendirme, uygulamanın hizmetin ADB veya Root ayrıcalıklarını kullanmasına izin verir. Yetkiyi iptal etmek etkilenen uygulamayı ve uzak hizmetlerini durdurur; önce çalışmalarınızı kaydedin.

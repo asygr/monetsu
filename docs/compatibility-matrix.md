@@ -6,6 +6,9 @@
 
 | 版本 / Version | 环境 / Environment | 验证内容 / Coverage | 结果 / Status |
 | --- | --- | --- | --- |
+| 57.27.0101 | Android Debug / Release 工程 | 75 项 JVM 单测、12 语言完整性、Lint、构建 | 通过，据[发行说明](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101)；不是全部真机功能通过 |
+| 57.27.0101 发行前测试包 | Xiaomi 18 Pro / Android 17 | 原签名覆盖安装；此前用户反馈重启后可手动离线启动，无需重新配对 | 安装和用户反馈已记录；无人干预开机恢复及完整视觉仍待实际验证 |
+| 57.27.0101 | Huawei / HONOR / 原生 HarmonyOS 与卓易通、Root/TCP、其他 OEM | 手动配对、真实 RSA 认证、开机恢复、终端执行身份、视觉兼容 | 设备专项复测待补齐；不保证原生 HarmonyOS 提供 Android ADB |
 | 54.27.0101 | Android 17 / API 37 模拟器 | 撤销通知权限后三次冷启动、独立日志入口 | 通过，据[发行说明](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101)；受影响真机仍需复测 |
 | 54.27.0101 | Android 12–16（API 31+） | 授权、调试服务、不同系统限制、回归 | 待版本专项验证 / Pending |
 | 54.27.0101 | Xiaomi / HyperOS | 玻璃正常模式、兼容模式、授权回归 | 待版本真机结果 / Pending |

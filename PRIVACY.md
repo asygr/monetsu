@@ -1,6 +1,6 @@
 # MonetSU 隐私说明 · Privacy Notice
 
-更新日期：2026 年 12 月 29 日 · 适用范围：[MonetSU 官方 52.26.1229 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) 的源码隐私基线，及 [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 的启动诊断、通知与局域网权限变更补充；并非独立运行时流量审计
+更新日期：2026 年 12 月 30 日 · 适用范围：[MonetSU 官方 52.26.1229 发行版](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) 的源码隐私基线，及 [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 的启动诊断、通知与局域网权限变更补充，以及 [57.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101) 新增的终端命令、Termux 与恢复选项的源码核对；并非独立运行时流量审计
 
 [English](#english) · [安全政策](SECURITY.md) · [安全使用建议](docs/security-recommendations.md) · [免责声明](DISCLAIMER.md)
 
@@ -18,6 +18,8 @@ MonetSU 是由 MonetCarlos 维护的开源 Android 授权管理器（应用包�
 | 使用情况访问 | 在用户启用有关调试状态控制并授予使用情况访问权限时，读取前台应用使用事件，用于判断选定应用的运行状态；该功能不是远程行为统计 |
 | 无障碍与设备管理 | 查看设备无障碍服务的安装、启用和锁定状态以及设备管理状态，用于本机管理与监控；可选的无线调试辅助配对默认关闭。只有用户在配对教程主动选择辅助配对时，才在最长 60 秒内识别经签名校验的系统设置无线配对窗口，并在本机端口匹配后读取六位配对码；仅用于本机 ADB 配对，不存储、记录、上传或分享配对码，不自动点击系统授权，不持续读取窗口内容，可随时关闭 |
 | 用户选择的文件及操作内容 | 导入插件 ZIP、选择备份或恢复文件、使用终端及系统工具时，处理用户选择的文件、操作命令、运行结果和必要的本机状态。第三方插件或已授权应用的独立行为不属于 MonetSU 自身的数据处理范围 |
+
+自定义终端命令的名称、类型和内容以本机应用私有文件保存，最多 50 条，独立于设置备份，不会自动执行或上传。用户可在终端编辑或删除。外部 Termux 模式需要主动授予 Termux 执行权限，用户提交的命令会经 Android 本机 Intent 传递给已安装的 Termux；返回输出与状态仅在 MonetSU 进程内存中展示，Termux 及实际命令可能自行保存信息或联网。可选 rish UID 2000 仍须当前授权的 Shell 服务与用户操作。详见 [保存命令源码](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SavedTerminalCommands.kt)、[Termux 集成源码](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/TermuxCommandRunner.kt) 及 [操作指南](docs/terminal-guide.md)
 
 相关权限及用途可在 [应用 Manifest](manager/src/main/AndroidManifest.xml)、[服务授权配置](server/src/main/java/com/monetcarlos/monetsu/server/MonetSUConfig.java)、[ADB 密钥管理](manager/src/main/java/com/monetcarlos/monetsu/manager/adb/AdbKey.kt)、[身份验证](manager/src/main/java/com/monetcarlos/monetsu/manager/IdentityProtection.kt) 及 [无障碍服务](manager/src/main/java/com/monetcarlos/monetsu/manager/accessibility/MonetSUAccessibilityService.kt) 中核查。实际可用能力受 Android 版本、厂商系统、已授予权限及服务身份限制
 
@@ -44,6 +46,7 @@ MonetSU 是由 MonetCarlos 维护的开源 Android 授权管理器（应用包�
 
 - 在设置中关闭自动检查更新、运行日志或不需要的启动、后台及调试功能；通过系统设置管理本地网络访问、使用情况访问、无障碍及其他权限
 - 在 MonetSU 授权列表中检查或撤销已授予第三方应用的权限，停止服务，并在不需要时删除插件及自动化任务
+- 可在终端删除已保存的命令；不使用 Termux 集成时，在 Android 设置撤销执行命令权限并在 Termux 内关闭外部应用访问。「恢复默认设置」仅恢复列入清单的偏好，保留配对、应用授权、日志、插件及已保存命令等，不等同于清除应用数据
 - 清除日志和本机快照；如不再使用应用，可在撤销授权、停止服务并按需解除设备所有者等影响系统的配置之后，通过系统设置清除应用数据或卸载。服务端授权记录、外部导出的文件、系统备份和第三方软件保存的信息可能位于不同位置，不保证随应用卸载自动删除；请分别通过相应功能和系统设置管理
 - 在 Android 的开发者选项中管理或撤销无线调试配对及电脑调试授权；不需要该功能时关闭相关调试开关
 
@@ -59,7 +62,7 @@ MonetSU 提供经用户授权的接口。第三方应用、脚本、模块及自
 
 ## English
 
-Updated: December 29, 2026. Scope: the public-source privacy baseline for [52.26.1229](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) supplemented by reviewed startup diagnostics, status notification and local network permission changes in [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101). This is not an independent runtime traffic audit.
+Updated: December 30, 2026. Scope: the public-source privacy baseline for [52.26.1229](https://github.com/monetcarlos2026/MonetSU/releases/tag/v52.26.1229) supplemented by reviewed startup diagnostics, status notification and local network permission changes in [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101), and the reviewed saved commands, Termux and recovery preferences in [57.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101). This is not an independent runtime traffic audit.
 
 MonetSU is an open-source Android authorization manager maintained by MonetCarlos (package `com.monetcarlos.monetsu`). This notice describes information handled by the official release to provide app authorization, service startup, and on-device tools, along with available user controls. It does not cover the independent data practices of third-party apps, plugins, or unofficial modified builds.
 
@@ -77,6 +80,8 @@ MonetSU is an open-source Android authorization manager maintained by MonetCarlo
 | User-selected files and operations | Importing plugin ZIPs, selecting backup/restore files, and using terminal or system tools involves processing the selected files, commands, outputs and necessary local state. Independent third-party behavior is outside this notice. |
 
 See the [manifest](manager/src/main/AndroidManifest.xml), [service authorization configuration](server/src/main/java/com/monetcarlos/monetsu/server/MonetSUConfig.java), [ADB key handling](manager/src/main/java/com/monetcarlos/monetsu/manager/adb/AdbKey.kt), [identity verification](manager/src/main/java/com/monetcarlos/monetsu/manager/IdentityProtection.kt), and [accessibility service](manager/src/main/java/com/monetcarlos/monetsu/manager/accessibility/MonetSUAccessibilityService.kt). Actual capabilities depend on Android version, ROM, granted permissions and service identity.
+
+Saved commands (name, mode and content) remain in an app-private file on the device, up to 50, outside settings backups. They are not automatically run or uploaded; users can edit or delete them. For external Termux integration, the user grants Termux execution permission and explicitly sends the command by local Android Intent to the installed Termux app. MonetSU displays returned output/status in process memory only. Termux and the executed commands may independently retain data or use the network. Optional rish UID 2000 requires a current authorized Shell service and explicit execution. See the [saved-command store](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SavedTerminalCommands.kt), [Termux integration](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/TermuxCommandRunner.kt) and [guide](docs/terminal-guide.md).
 
 ### 2. Network connections and external services
 
@@ -101,6 +106,7 @@ Source references: [diagnostics settings](manager/src/main/java/com/monetcarlos/
 
 - Disable automatic update checks, runtime logging and unnecessary startup, background and debugging functionality in settings; manage local network access, usage access, accessibility and other permissions through Android settings.
 - Review and revoke third-party authorization in MonetSU, stop the service, and remove unnecessary plugins and automation tasks.
+- Delete saved commands in Terminal; when Termux integration is not needed, revoke the Android command permission and disable external-app access in Termux. Restore defaults resets only allowlisted preferences and keeps pairing, grants, logs, plugins and saved commands; it does not erase application data.
 - Clear logs and local snapshots. Before clearing app data or uninstalling, revoke grants, stop the service and remove device-owner or other system-level configuration where applicable. Service-side records, exported files, OS backups and third-party data may reside separately and are not guaranteed to be deleted by uninstalling the app; manage those separately through the relevant feature or system setting.
 - Manage or revoke wireless debugging pairings and computer debugging authorizations in Android Developer Options; turn off debugging when no longer needed.
 

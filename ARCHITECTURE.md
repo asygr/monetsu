@@ -34,6 +34,12 @@ manager / starter → server（ADB Shell UID 2000 或已有 Root UID 0）
 
 收到 Binder、声明兼容权限名称或安装兼容插件不等于获得授权。服务断开或用户撤销授权后，客户端必须停止或重新检查对应操作。Root 降权启动会将服务切换至 Shell 身份，仍受到系统安全策略限制。Dhizuku 兼容仅实现部分能力，依赖有效的设备或资料所有者状态及用户授权
 
+## 终端与恢复边界
+
+- 启动恢复按已保存 ADB 身份和明确用户设置尝试，开机任务及首次前台补偿均受系统权限、实际解锁、手动停止和网络条件限制，详见 [启动恢复](docs/startup-recovery.md)
+- Shell/ADB 终端按实际身份路由；自定义命令只存储、编辑和主动执行，不是自动化任务。Termux 通过已安装应用的 RUN_COMMAND 接口及明确授权接收非交互式命令，rish 只接入真实 UID 2000，详见 [终端指南](docs/terminal-guide.md)
+- 恢复默认设置只移除明确的偏好键，保留配对密钥、应用授权、模块、日志和已保存命令
+
 ## 兼容与安全边界
 
 - 无线调试依赖系统配对及已有授权；传统 TCP 模式可能暴露在网络中，不应默认开放新端口。启动重试与进程守护必须尊重手动停止及系统后台限制
@@ -57,5 +63,7 @@ MonetSU is an independently maintained Shizuku derivative with separate manager,
 The user initiates startup; the service runs under Shell UID 2000 or authorized Root UID 0. A compatible provider receives a Binder, but the app must separately request user authorization. The server checks authorization and caller identity; all operations remain restricted by the service identity and Android policies. Reduced-privilege Root startup operates as Shell; Dhizuku compatibility is partial and requires the applicable owner state and authorization.
 
 Wireless debugging is based on existing pairing. Traditional TCP may expose a network listener. Recovery must honor manual stop and OS restrictions. Manufacturer and Android differences can prevent operations; do not bypass authorization checks. Glass UI changes should preserve shared controls and fallback rendering, with the integration in [manager/glasmio.gradle](manager/glasmio.gradle).
+
+Guarded boot recovery can reuse the existing identity and retry once after a missed boot task, respecting permissions and manual stop. Terminal routes use actual service identities. Saved commands do not run automatically. External Termux integration uses the installed app’s authorized RUN_COMMAND interface, with rish restricted to UID 2000. Restore defaults removes only allowlisted preferences. See [startup recovery](docs/startup-recovery.md) and [terminal guide](docs/terminal-guide.md).
 
 Read the [security policy](SECURITY.md), [privacy notice](PRIVACY.md), [security recommendations](docs/security-recommendations.md) and [client integration example](docs/developer/MonetSUAuthorizationActivity.java).
