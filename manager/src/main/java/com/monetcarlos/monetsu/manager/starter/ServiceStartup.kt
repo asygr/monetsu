@@ -6,6 +6,8 @@ import android.net.Network
 import android.os.IBinder
 import android.os.Parcel
 import android.os.UserManager
+import android.os.SystemClock
+import com.monetcarlos.monetsu.manager.tools.DebugPauseService
 import android.provider.Settings
 import androidx.annotation.StringRes
 import com.monetcarlos.monetsu.MonetSU
@@ -111,7 +113,7 @@ internal object ServiceStartup {
     private const val SERVICE_READY_TIMEOUT_MS = 18_000L
     private val launchLock = Mutex()
     private val exitLine = Regex("monetsu_starter exit with (-?\\d+)")
-    private data class AdbRoute(val port: Int, val legacy: Boolean)
+    private data class AdbRoute(val port: Int, val legacy: Boolean, val launchMode: StartMode = StartMode.WIRELESS)
 
     suspend fun <T> withTcpChange(block: suspend () -> T): T = launchLock.withLock { block() }
 
@@ -174,7 +176,9 @@ internal object ServiceStartup {
                     }
                     StartupJournal.record(Event.WAIT_BINDER, origin)
                     output(application.getString(R.string.ms_waiting_service))
-                    if (!awaitNewBinder(before, mode, acceptAnyMode = !replace)) {
+                    val expectedMode = route?.launchMode ?: mode
+                    var staleRecovery = false
+                    if (!awaitNewBinder(before, expectedMode, acceptAnyMode = !replace && expectedMode == mode)) {
                         val candidate = recoveryOutput.candidate()
                         // One manual retry only after the native starter proved it
                         // skipped this particular process, not after an uncertain send.
@@ -185,6 +189,7 @@ internal object ServiceStartup {
                                     candidate != null && (mode == StartMode.ROOT || route != null))) {
                                 throw StartException(StartFailure.SERVICE_TIMEOUT)
                             }
+                            staleRecovery = true
                             StartupJournal.record(Event.RETRY, "$origin / STALE_SERVER")
                             withContext(Dispatchers.IO) {
                                 ensureAllowed(allowed)
@@ -201,7 +206,11 @@ internal object ServiceStartup {
                                             }
                                     client.use {
                                         ensureAllowed(allowed)
-                                        if (liveBinder() == null) sendWirelessCommand(it, output, false, false, token)
+                                        if (liveBinder() == null) sendAdbStarter(it, output, allowed, false, false,
+                                            rootRequested = previous.launchMode == StartMode.ROOT &&
+                                                wirelessRootRequested(StartSource.MANUAL, offline = false, prepareOnly = false),
+                                            rootProbe = { openProbe(previous.port, previous.legacy) },
+                                            recoverPid = token)
                                     }
                                 }
                             }
@@ -211,7 +220,8 @@ internal object ServiceStartup {
                     StartupJournal.record(Event.CONNECTED, origin)
                     // A successful service binder can arrive before the authorized
                     // offline helper. Let it publish before displaying startup success.
-                    if (mode == StartMode.WIRELESS && OfflineAccess.isEnabled() && !OfflineAccess.canStart()) {
+                    if (mode == StartMode.WIRELESS && StartMode.connected() == StartMode.WIRELESS &&
+                        OfflineAccess.isEnabled() && !OfflineAccess.canStart()) {
                         val ready = withTimeoutOrNull(5_000L) { OfflineAccess.connection.filterNotNull().first() }
                         if (ready != null && OfflineAccess.canStart()) {
                             StartupJournal.record(Event.OFFLINE_READY, origin)
@@ -222,6 +232,12 @@ internal object ServiceStartup {
                     }
                     disableUsbDebuggingIfRequested()
                     if (source == StartSource.MANUAL) DebuggingPreferences.enableUsbAfterManualStart(application)
+                    // Only a genuinely successful explicit TLS start can invoke
+                    // the independently opted-in, existing authenticated TCP path.
+                    if (source == StartSource.MANUAL && !offline && !prepareOnly && !temporaryWireless &&
+                        !staleRecovery && route != null && !route.legacy) {
+                        TcpDebugging.maybeActivateAfterWirelessStartLocked(route.port, allowed, output)
+                    }
                     true
                 } finally {
                     if (temporaryWireless && enabledByMonetSU) {
@@ -334,6 +350,7 @@ internal object ServiceStartup {
         requireTcp: Boolean, onWirelessEnabled: () -> Unit
     ): AdbRoute? {
         val manualFallback = source == StartSource.MANUAL && !prepareOnly && !replace && !requireTcp
+        val rootRequested = wirelessRootRequested(source, offline, prepareOnly)
         suspend fun startOffline(): Boolean {
             ensureAllowed(allowed)
             if (!OfflineAccess.canStart()) return false
@@ -380,13 +397,10 @@ internal object ServiceStartup {
             if (client != null) {
                 client.use {
                     ensureAllowed(allowed)
-                    try {
-                        sendWirelessCommand(it, output, false, replace)
-                    } catch (_: SocketTimeoutException) {
-                        // The shell may have received the command; await binder.
-                    }
+                    val actual = sendAdbStarter(it, output, allowed, false, replace,
+                        rootRequested, rootProbe = { openProbe(port, legacy = true) })
+                    return AdbRoute(port, true, actual)
                 }
-                return AdbRoute(port, true)
             }
         }
         if (requireTcp || (!prepareOnly && PairingStatus.isLegacyAuthorized() && !PairingStatus.isPaired()))
@@ -398,7 +412,7 @@ internal object ServiceStartup {
         // No new pairing or debugging authorization is granted automatically.
         // Existing preferences still govern restoration of wireless debugging.
         output(application.getString(R.string.ms_wireless_start))
-        return startWirelessCommand(network, output, allowed, source, prepareOnly, replace, onWirelessEnabled)
+        return startWirelessCommand(network, output, allowed, source, prepareOnly, replace, rootRequested, onWirelessEnabled)
     }
 
     private suspend fun startWirelessCommand(
@@ -408,6 +422,7 @@ internal object ServiceStartup {
         source: StartSource,
         prepareOnly: Boolean,
         replace: Boolean,
+        rootRequested: Boolean,
         onWirelessEnabled: () -> Unit,
     ): AdbRoute? {
         val key by lazy(LazyThreadSafetyMode.NONE) {
@@ -439,16 +454,110 @@ internal object ServiceStartup {
                 if (!PairingStatus.confirm()) throw StartException(StartFailure.KEY_STORE)
                 ensureAllowed(allowed)
                 if (!replace && !prepareOnly && liveBinder() != null) return null
-                try {
-                    sendWirelessCommand(client, output, prepareOnly, replace)
-                } catch (_: SocketTimeoutException) {
-                    // A delayed shell reply does not mean the launch failed. Wait for the binder.
-                }
-                return AdbRoute(endpoint, false)
+                val actual = sendAdbStarter(client, output, allowed, prepareOnly, replace, rootRequested,
+                    rootProbe = { openProbe(endpoint, legacy = false) })
+                return AdbRoute(endpoint, false, actual)
             }
             delay(600L * (attempt + 1))
         }
         throw StartException(StartFailure.CONNECTION)
+    }
+
+    private fun wirelessRootRequested(source: StartSource, offline: Boolean, prepareOnly: Boolean): Boolean =
+        WirelessRootPolicy.eligible(
+            optedIn = MonetSUSettings.getPreferences().getBoolean(WirelessRootPolicy.ENABLED, WirelessRootPolicy.DEFAULT),
+            manual = source == StartSource.MANUAL,
+            offline = offline,
+            prepareOnly = prepareOnly,
+            dropRoot = MonetSUSettings.getPreferences().getBoolean(MonetSUSettings.ROOT_DROP_TO_SHELL, false),
+        ) && runCatching {
+            val manager = application.getSystemService(UserManager::class.java)
+            UserHandleCompat.myUserId() == 0 && manager.isUserUnlocked &&
+                !manager.hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES) &&
+                !DebugPauseService.isPausingDeveloperOptions(application) &&
+                Settings.Global.getInt(application.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+        }.getOrDefault(false)
+
+    private fun openProbe(port: Int, legacy: Boolean): AdbClient =
+        if (legacy) TcpDebugging.connectSelected(port) else {
+            AdbClient("127.0.0.1", port, AdbKey(PreferenceAdbKeyStore(MonetSUSettings.getPreferences()), "monetsu")).also {
+                try { it.connect() } catch (error: Exception) { it.close(); throw error }
+            }
+        }
+
+    private fun boundedRead(client: AdbClient, command: String): String {
+        val start = SystemClock.elapsedRealtime()
+        val result = StringBuilder()
+        client.shellCommand(command) { chunk ->
+            if (result.length + chunk.size > 4096 || SystemClock.elapsedRealtime() - start > 15_000L)
+                throw SocketTimeoutException("Root authorization probe limit")
+            result.append(chunk.toString(Charsets.UTF_8))
+        }
+        return result.toString().trim()
+    }
+
+    private suspend fun sendAdbStarter(
+        client: AdbClient, output: (String) -> Unit, allowed: () -> Boolean,
+        prepareOnly: Boolean, replace: Boolean, rootRequested: Boolean,
+        rootProbe: () -> AdbClient, recoverPid: String? = null,
+    ): StartMode {
+        if (rootRequested && !prepareOnly && wirelessRootRequested(StartSource.MANUAL, false, false)) {
+            ensureAllowed(allowed)
+            output(application.getString(R.string.ms_wireless_root_try))
+            // Probe only id on a separate authenticated connection. If the user
+            // denies su, or the probe times out, no starter has been sent and
+            // the original Shell connection remains available.
+            val approved = try {
+                rootProbe().use { probe ->
+                    val shell = boundedRead(probe, "/system/bin/id -u") == "2000"
+                    ensureAllowed(allowed)
+                    shell && wirelessRootRequested(StartSource.MANUAL, false, false) &&
+                        boundedRead(probe, "su -c '/system/bin/id -u'") == "0"
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) { false }
+            ensureAllowed(allowed)
+            if (approved && wirelessRootRequested(StartSource.MANUAL, false, false)) {
+                val before = liveBinder()
+                val command = buildString {
+                    append(Starter.internalCommand)
+                    if (recoverPid != null) append(" --recover-pid=").append(recoverPid)
+                    else if (!replace) append(" --if-stopped")
+                    // Never prepare an offline Shell helper from a Root starter.
+                }
+                val observation = WirelessRootPolicy.Observation()
+                var completed = false
+                val start = SystemClock.elapsedRealtime()
+                try {
+                    client.shellCommand(WirelessRootPolicy.command(command)) { bytes ->
+                        val line = bytes.toString(Charsets.UTF_8)
+                        observation.append(line)
+                        output(line)
+                        if (SystemClock.elapsedRealtime() - start > 30_000L) throw SocketTimeoutException()
+                    }
+                    completed = true
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    // Root starter may already have been sent. Never send a
+                    // second service start following an ambiguous socket exit.
+                }
+                when (observation.decision(completed, liveBinder()?.let { it != before } == true)) {
+                    WirelessRootPolicy.Decision.ROOT_PENDING -> return StartMode.ROOT
+                    WirelessRootPolicy.Decision.FAILED_AFTER_ENTRY -> throw StartException(StartFailure.STARTER_FAILED)
+                    WirelessRootPolicy.Decision.SAFE_FALLBACK -> Unit
+                }
+            }
+            output(application.getString(R.string.ms_wireless_root_fallback))
+        }
+        ensureAllowed(allowed)
+        try {
+            sendWirelessCommand(client, output, prepareOnly, replace, recoverPid)
+        } catch (_: SocketTimeoutException) {
+            // The Shell starter may already be executing. Await its binder.
+        }
+        return StartMode.WIRELESS
     }
 
     private fun sendWirelessCommand(client: AdbClient, output: (String) -> Unit, prepareOnly: Boolean, replace: Boolean,

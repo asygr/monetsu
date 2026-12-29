@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_wireless_root_title" tools:ignore="MissingTranslation">Start wireless ADB as Root</string>
+    <string name="ms_wireless_root_hint" tools:ignore="MissingTranslation">Off by default. On a manual authenticated wireless start, try authorized su, otherwise use Shell. Boot, recovery and offline starts are unchanged. Root privilege drop takes priority.</string>
+    <string name="ms_wireless_root_confirm" tools:ignore="MissingTranslation">Allow a manual wireless start to request Root from the device Root manager? Only approve requests you trust. Root mode has elevated privileges; unavailable or denied su falls back to Shell.</string>
+    <string name="ms_wireless_root_try" tools:ignore="MissingTranslation">Checking authorized Root access…</string>
+    <string name="ms_wireless_root_fallback" tools:ignore="MissingTranslation">Root unavailable or denied; starting as Shell</string>
+</resources>

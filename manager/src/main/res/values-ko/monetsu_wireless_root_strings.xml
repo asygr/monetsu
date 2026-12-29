@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">무선 ADB를 Root로 시작</string>
+    <string name="ms_wireless_root_hint">기본값은 꺼짐입니다. 인증된 수동 무선 시작에서 su를 시도하고 허용되지 않으면 Shell을 사용합니다. 부팅, 복구 및 오프라인 시작은 그대로이며 권한 하향이 우선합니다.</string>
+    <string name="ms_wireless_root_confirm">수동 무선 시작 시 Root 관리자에 Root 권한을 요청할까요? 신뢰하는 요청만 승인하세요. 사용할 수 없거나 거부되면 Shell로 전환합니다.</string>
+    <string name="ms_wireless_root_try">승인된 Root 권한 확인 중…</string>
+    <string name="ms_wireless_root_fallback">Root를 사용할 수 없어 Shell로 시작합니다</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">वायरलेस ADB को Root से शुरू करें</string>
+    <string name="ms_wireless_root_hint">डिफ़ॉल्ट रूप से बंद। प्रमाणित मैनुअल वायरलेस स्टार्ट पर अधिकृत su का प्रयास करें, अन्यथा Shell उपयोग करें। बूट, रिकवरी और ऑफ़लाइन स्टार्ट नहीं बदलते। Root अधिकार घटाने को प्राथमिकता है।</string>
+    <string name="ms_wireless_root_confirm">मैनुअल वायरलेस स्टार्ट पर Root मैनेजर से अनुमति माँगने दें? केवल विश्वसनीय अनुरोध स्वीकार करें। अनुमति न मिलने पर Shell उपयोग होगा।</string>
+    <string name="ms_wireless_root_try">अधिकृत Root की जाँच हो रही है…</string>
+    <string name="ms_wireless_root_fallback">Root अनुपलब्ध या अस्वीकृत; Shell से शुरू हो रहा है</string>
+</resources>

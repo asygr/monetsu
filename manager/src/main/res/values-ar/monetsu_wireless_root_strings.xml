@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">تشغيل ADB اللاسلكي بصلاحية Root</string>
+    <string name="ms_wireless_root_hint">مغلق افتراضيًا. عند التشغيل اللاسلكي اليدوي المصرح به، يجرب su المصرح به وإلا يستخدم Shell. لا يتغير تشغيل الإقلاع أو الاسترداد أو التشغيل دون اتصال. خفض الصلاحيات له الأولوية.</string>
+    <string name="ms_wireless_root_confirm">هل تسمح بطلب Root من مدير صلاحيات الجهاز عند التشغيل اللاسلكي اليدوي؟ وافق على الطلبات الموثوقة فقط. عند الرفض أو عدم التوفر يستخدم Shell.</string>
+    <string name="ms_wireless_root_try">جارٍ التحقق من صلاحية Root…</string>
+    <string name="ms_wireless_root_fallback">Root غير متاح أو مرفوض؛ التشغيل باستخدام Shell</string>
+</resources>

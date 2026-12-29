@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">वायरलेस शुरू होने के बाद TCP सक्षम करें</string>
+    <string name="ms_tcp_auto_after_wireless_description">डिफ़ॉल्ट रूप से बंद। मैन्युअल वायरलेस ADB सफलतापूर्वक शुरू होने के बाद सेट किया गया निश्चित या यादृच्छिक TCP पोर्ट सक्षम होगा। इसे बंद करने से केवल आगे का स्वचालित सक्षम होना रुकेगा; मौजूदा लिसनर को बंद करने के लिए बंद करें वाले विकल्प का उपयोग करें।</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">क्या मैन्युअल वायरलेस स्टार्ट सफल होने के बाद TCP लिसनर स्वचालित रूप से सक्षम करें? स्थानीय नेटवर्क से पोर्ट तक पहुँच संभव है और adbd पुनः शुरू होने से कनेक्शन टूट सकते हैं। केवल विश्वसनीय नेटवर्क पर उपयोग करें।</string>
+    <string name="ms_tcp_auto_after_wireless_success">TCP पोर्ट %1$d पर लिसनर सत्यापित है</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU शुरू हो गया, लेकिन स्वचालित TCP सक्रियण सत्यापित नहीं हो सका: %1$s</string>
+</resources>

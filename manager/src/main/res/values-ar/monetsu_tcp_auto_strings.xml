@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">تمكين TCP بعد التشغيل اللاسلكي</string>
+    <string name="ms_tcp_auto_after_wireless_description">معطل افتراضيًا. بعد نجاح تشغيل ADB اللاسلكي يدويًا، يتم تمكين منفذ TCP الثابت أو العشوائي المحدد. إيقاف هذا الخيار يمنع التمكين اللاحق فقط؛ استخدم إجراء الإغلاق الحالي لإغلاق المنفذ المفتوح.</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">هل تريد تمكين الاستماع عبر TCP تلقائيًا بعد نجاح التشغيل اللاسلكي اليدوي؟ قد يكون المنفذ متاحًا للشبكة المحلية وقد تؤدي إعادة تشغيل adbd إلى قطع الاتصالات. استخدمه فقط على الشبكات الموثوقة.</string>
+    <string name="ms_tcp_auto_after_wireless_success">تم التحقق من الاستماع عبر TCP على المنفذ %1$d</string>
+    <string name="ms_tcp_auto_after_wireless_failed">تم تشغيل MonetSU، ولكن تعذر التحقق من التمكين التلقائي لـ TCP: %1$s</string>
+</resources>

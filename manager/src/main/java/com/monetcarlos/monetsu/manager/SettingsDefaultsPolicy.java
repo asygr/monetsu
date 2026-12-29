@@ -41,6 +41,8 @@ final class SettingsDefaultsPolicy {
             "check_updates_automatically",
             "update_channel",
             "termux_default_rish_uid_2000",
+            "wireless_start_with_root",
+            "tcp_auto_enable_after_wireless_start",
             // Guarded implicit defaults. Do not store an explicit WIRELESS
             // selection, which is additional consent to override last launch mode.
             // Existing legacy receiver state and USB opt-outs remain untouched.

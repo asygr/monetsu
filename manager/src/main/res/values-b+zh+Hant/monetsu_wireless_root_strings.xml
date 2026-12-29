@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">無線偵錯以 Root 身分執行</string>
+    <string name="ms_wireless_root_hint">預設關閉，手動無線啟動並完成 ADB 授權後嘗試 su；未獲授權時使用 Shell。開機、復原和離線啟動不受影響，降權啟動優先</string>
+    <string name="ms_wireless_root_confirm">是否允許手動無線啟動時向裝置 Root 管理員要求 Root 權限？Root 模式具有更高權限，請僅批准可信要求；不可用或拒絕時回退 Shell</string>
+    <string name="ms_wireless_root_try">正在檢查已授權的 Root 權限…</string>
+    <string name="ms_wireless_root_fallback">Root 不可用或未獲授權，改用 Shell 啟動</string>
+</resources>

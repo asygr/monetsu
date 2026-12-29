@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">Kablosuz başlatmadan sonra TCP etkinleştir</string>
+    <string name="ms_tcp_auto_after_wireless_description">Varsayılan olarak kapalıdır. Başarılı bir elle kablosuz ADB başlatmasının ardından yapılandırılmış sabit veya rastgele TCP bağlantı noktasını etkinleştirir. Bu anahtarı kapatmak yalnızca gelecekteki etkinleştirmeyi engeller; mevcut dinleyiciyi kapatma işlemini kullanın.</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">Elle kablosuz başlatma başarılı olunca TCP dinlemeyi otomatik etkinleştirmek ister misiniz? Dinleyici yerel ağdan erişilebilir olabilir ve adbd yeniden başlatılırsa bağlantılar kesilebilir. Yalnızca güvenilir ağlarda kullanın.</string>
+    <string name="ms_tcp_auto_after_wireless_success">%1$d TCP bağlantı noktasında dinleme doğrulandı</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU başlatıldı ancak otomatik TCP etkinleştirmesi doğrulanamadı: %1$s</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.monetcarlos.monetsu.manager.starter
 
 import android.provider.Settings
+import android.os.UserManager
 import com.monetcarlos.monetsu.MonetSU
 import com.monetcarlos.monetsu.manager.tools.runShell
 import moe.shizuku.server.IShizukuService
@@ -17,6 +18,8 @@ import com.monetcarlos.monetsu.manager.utils.EnvironmentUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
@@ -32,6 +35,9 @@ import java.security.SecureRandom
  * leaves a listener falsely labelled disabled.
  */
 internal object TcpDebugging {
+    const val AUTO_ENABLE_AFTER_WIRELESS_START = "tcp_auto_enable_after_wireless_start"
+    fun autoEnableAfterWirelessStart(): Boolean = prefs.getBoolean(AUTO_ENABLE_AFTER_WIRELESS_START, false)
+
     private const val CONFIG_PORT = "tcp_config_port"
     private const val RANDOM = "tcp_random_port"
     private const val PORT = "tcp_requested_port"
@@ -137,7 +143,9 @@ internal object TcpDebugging {
     private fun forget() { check(prefs.edit().remove(PORT).remove(BOOT).remove(VERIFIED).remove(OWNED).remove(LAST_AUTHENTICATED).commit()) }
     private fun key(allowKeyCreation: Boolean = false) = AdbKey(PreferenceAdbKeyStore(prefs), "monetsu", allowKeyCreation = allowKeyCreation)
     private fun safeContext(requireTls: Boolean = false, allowEnrollment: Boolean = false) {
-        if (UserHandleCompat.myUserId() != 0 || boot() < 0 ||
+        val user = application.getSystemService(UserManager::class.java)
+        if (UserHandleCompat.myUserId() != 0 || boot() < 0 || !user.isUserUnlocked ||
+            user.hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES) ||
             (!allowEnrollment && !(if (requireTls) PairingStatus.isPaired() else hasAuthorization())) ||
             DebugPauseService.isPausingDeveloperOptions(application) ||
             Settings.Global.getInt(application.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 1) {
@@ -194,13 +202,58 @@ internal object TcpDebugging {
 
     /** Uses TLS only for activation, never a fallback to cleartext. */
     suspend fun activate(fixed: Int, random: Boolean) = ServiceStartup.withTcpChange {
+        activateLocked(fixed, random, tlsPort = null)
+    }
+
+    /**
+     * The caller holds the launch lock and supplies the exact authenticated TLS
+     * endpoint from a successful, user-initiated wireless launch. This method
+     * never discovers a new endpoint or enrolls keys, or retries on a legacy route.
+     * A TCP activation error is distinct from successful service startup.
+     */
+    suspend fun maybeActivateAfterWirelessStartLocked(
+        tlsPort: Int,
+        allowed: () -> Boolean,
+        output: (String) -> Unit,
+    ) {
+        val binder = MonetSU.getBinder()
+        fun permitted(): Boolean = TcpAutoActivationPolicy.permitted(
+            optedIn = autoEnableAfterWirelessStart(),
+            allowed = allowed(),
+            tlsPort = tlsPort,
+            sameBinder = binder != null && binder == MonetSU.getBinder(),
+            binderUid = runCatching {
+                if (MonetSU.pingBinder()) MonetSU.getUid() else -1
+            }.getOrDefault(-1),
+        )
+        if (!permitted() || recordedPort() != null) return
+        try {
+            activateLocked(configuredPort(), random(), tlsPort) {
+                if (!permitted()) throw TcpFailure(R.string.ms_tcp_pair_required)
+            }
+            output(application.getString(R.string.ms_tcp_auto_after_wireless_success, recordedPort() ?: -1))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            val detail = application.getString((error as? TcpFailure)?.label ?: R.string.ms_tcp_unverified)
+            output(application.getString(R.string.ms_tcp_auto_after_wireless_failed, detail))
+        }
+    }
+
+    private suspend fun activateLocked(
+        fixed: Int,
+        random: Boolean,
+        tlsPort: Int?,
+        guard: () -> Unit = {},
+    ) {
         safeContext(requireTls = true)
+        guard()
         require(fixed in 1024..65535)
         if (recordedPort() != null) throw TcpFailure(R.string.ms_tcp_unverified)
         val port = withContext(Dispatchers.IO) { pickPort(fixed, random) }
-        val tlsPort = ServiceStartup.pairedWirelessPort()
+        val wirelessPort = tlsPort ?: ServiceStartup.pairedWirelessPort()
         withContext(Dispatchers.IO) {
-            AdbClient("127.0.0.1", tlsPort, key()).use { client ->
+            AdbClient("127.0.0.1", wirelessPort, key()).use { client ->
                 client.connect()
                 client.checkSecureShell()
                 // Don't take ownership of a listener configured independently.
@@ -211,7 +264,15 @@ internal object TcpDebugging {
                     throw TcpFailure(R.string.ms_tcp_existing)
                 }
                 if (!portClosed(port)) throw TcpFailure(R.string.ms_tcp_port_busy)
+                // Recheck the user's choice and system debugging policy immediately
+                // before journalling and changing adbd. Keep the ownership journal
+                // if verification is interrupted or the listener fails to reply.
+                currentCoroutineContext().ensureActive()
+                safeContext(requireTls = true)
+                guard()
                 record(port, false, owned = true)
+                currentCoroutineContext().ensureActive()
+                guard()
                 // adbd restart may drop this socket before its reply closes.
                 runCatching { client.switchTcpPort(port) {} }
             }

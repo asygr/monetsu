@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">سىمسىز قوزغىتىشتىن كېيىن TCP نى قوزغىتىش</string>
+    <string name="ms_tcp_auto_after_wireless_description">سۈكۈتتىكى ھالەتتە تاقاق. سىمسىز ADB قولدا مۇۋەپپەقىيەتلىك قوزغىتىلغاندىن كېيىن تەڭشەلگەن مۇقىم ياكى ئىختىيارىي TCP ئېغىزىنى قوزغىتىدۇ. بۇنى تاقاش پەقەت كېيىنكى ئاپتوماتىك قوزغىتىشنى توسىدۇ؛ ئېچىلغان ئېغىزنى ھازىرقى تاقاش ئىقتىدارى ئارقىلىق تاقاڭ.</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">قولدا سىمسىز قوزغىتىش مۇۋەپپەقىيەتلىك بولغاندىن كېيىن TCP ئېغىزىنى ئاپتوماتىك ئاچامسىز؟ يەرلىك تور ئارقىلىق بۇ ئېغىزغا كىرگىلى بولۇشى، adbd قايتا قوزغىتىلغاندا ئۇلىنىش ئۈزۈلۈشى مۇمكىن. پەقەت ئىشەنچلىك توردا ئىشلىتىڭ.</string>
+    <string name="ms_tcp_auto_after_wireless_success">TCP نىڭ %1$d ئېغىزى دەلىللەندى</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU قوزغىتىلدى، ئەمما TCP نىڭ ئاپتوماتىك قوزغىتىلىشى دەلىللەنمىدى: %1$s</string>
+</resources>

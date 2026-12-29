@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">Kablosuz ADB ile Root başlat</string>
+    <string name="ms_wireless_root_hint">Varsayılan kapalı. Elle yetkilendirilmiş kablosuz başlatmada su denenir, aksi halde Shell kullanılır. Önyükleme, kurtarma ve çevrimdışı başlatma değişmez. Yetki düşürme önceliklidir.</string>
+    <string name="ms_wireless_root_confirm">Elle kablosuz başlatmada Root yöneticisinden Root izni istenmesine izin verilsin mi? Yalnızca güvenilir istekleri onaylayın. İzin yoksa Shell kullanılır.</string>
+    <string name="ms_wireless_root_try">Yetkili Root erişimi kontrol ediliyor…</string>
+    <string name="ms_wireless_root_fallback">Root kullanılamıyor veya reddedildi; Shell olarak başlatılıyor</string>
+</resources>

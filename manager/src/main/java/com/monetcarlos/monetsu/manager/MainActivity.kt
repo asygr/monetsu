@@ -78,6 +78,7 @@ import com.monetcarlos.monetsu.manager.adb.*
 import com.monetcarlos.monetsu.manager.tools.SHELL_UID
 import com.monetcarlos.monetsu.manager.tools.ToolsPanels
 import com.monetcarlos.monetsu.manager.tools.TermuxCommandPolicy
+import com.monetcarlos.monetsu.manager.starter.WirelessRootPolicy
 import com.monetcarlos.monetsu.manager.tools.SystemToolsActivity
 import com.monetcarlos.monetsu.manager.tools.WifiShareActivity
 import com.monetcarlos.monetsu.manager.authorization.AuthorizationManager
@@ -176,6 +177,8 @@ private enum class Sheet(@StringRes val title: Int) {
     APP_ICON_PIN(R.string.ms_app_icon_pin_title),
     UPDATES(R.string.ms_update_title),
     BOOT_MODE(R.string.ms_boot_modes),
+    WIRELESS_ROOT_OPT_IN(R.string.ms_wireless_root_title),
+    TCP_AUTO_OPT_IN(R.string.ms_tcp_auto_after_wireless_title),
     LANGUAGE(R.string.ms_language),
     INITIAL_SETUP(R.string.ms_setup_title),
     FIRST_USE_HELP(R.string.ms_first_use_help),
@@ -349,6 +352,8 @@ class MainActivity : LocalizedActivity() {
         }
     }
     private var bootMode by mutableStateOf(BootMode.DEFAULT)
+    private var wirelessRootEnabled by mutableStateOf(false)
+    private var autoTcpEnabled by mutableStateOf(false)
     private var serviceSubjectGender by mutableStateOf(ServiceSubjectGender.UNSET)
     private val pluginStatus = mutableStateMapOf<CompatibilityPlugin, CompatibilityPlugin.PluginStatus>()
     private var compatInstalling by mutableStateOf(false)
@@ -529,6 +534,8 @@ class MainActivity : LocalizedActivity() {
         }
         loggingEnabled = Diagnostics.isLoggingEnabled()
         bootMode = BootStartupJob.currentMode(this)
+        wirelessRootEnabled = preferences.getBoolean(WirelessRootPolicy.ENABLED, WirelessRootPolicy.DEFAULT)
+        autoTcpEnabled = TcpDebugging.autoEnableAfterWirelessStart()
         appearance = Appearance.entries.first { it.nightMode == MonetSUSettings.getNightMode() }
         val savedGender = preferences.getString(SERVICE_SUBJECT_GENDER_KEY, null)
         serviceSubjectGender = ServiceSubjectGender.fromStored(savedGender)
@@ -2060,6 +2067,17 @@ class MainActivity : LocalizedActivity() {
                 extra = { TcpDebugging.configuredPort().toString() }) {
                 TcpDebuggingPanel(tcpPanel.value)
             }
+            setting(R.string.ms_tcp_auto_after_wireless_title, R.string.ms_tcp_auto_after_wireless_description) {
+                Block {
+                    PreferenceSwitch(R.string.ms_tcp_auto_after_wireless_title, R.string.ms_tcp_auto_after_wireless_description, autoTcpEnabled) { enabled ->
+                        if (enabled) openSheet(Sheet.TCP_AUTO_OPT_IN)
+                        else {
+                            MonetSUSettings.getPreferences().edit().putBoolean(TcpDebugging.AUTO_ENABLE_AFTER_WIRELESS_START, false).apply()
+                            autoTcpEnabled = false
+                        }
+                    }
+                }
+            }
         }
         group {
             setting(R.string.ms_restore_wireless_debugging, R.string.ms_restore_wireless_debugging_hint) {
@@ -2109,6 +2127,15 @@ class MainActivity : LocalizedActivity() {
             }
         }
         group {
+            setting(R.string.ms_wireless_root_title, R.string.ms_wireless_root_hint) {
+                PreferenceSwitch(R.string.ms_wireless_root_title, R.string.ms_wireless_root_hint, wirelessRootEnabled) { enabled ->
+                    if (enabled) openSheet(Sheet.WIRELESS_ROOT_OPT_IN)
+                    else {
+                        MonetSUSettings.getPreferences().edit().putBoolean(WirelessRootPolicy.ENABLED, false).apply()
+                        wirelessRootEnabled = false
+                    }
+                }
+            }
             setting(R.string.ms_root_drop, R.string.ms_root_drop_hint) {
                 PreferenceFlag(MonetSUSettings.ROOT_DROP_TO_SHELL, false, R.string.ms_root_drop, R.string.ms_root_drop_hint)
             }
@@ -2671,6 +2698,20 @@ class MainActivity : LocalizedActivity() {
                             Sheet.BATCH_REVOKE -> {
                                 Action(stringResource(R.string.ms_batch_revoke), Modifier.fillMaxWidth(), danger = true) { identity.run(action = ::revokeSelection) }
                             }
+                            Sheet.WIRELESS_ROOT_OPT_IN -> {
+                                Action(stringResource(R.string.ms_wireless_root_title), Modifier.fillMaxWidth(), primary = true) {
+                                    MonetSUSettings.getPreferences().edit().putBoolean(WirelessRootPolicy.ENABLED, true).apply()
+                                    wirelessRootEnabled = true
+                                    close()
+                                }
+                            }
+                            Sheet.TCP_AUTO_OPT_IN -> {
+                                Action(stringResource(R.string.ms_tcp_auto_after_wireless_title), Modifier.fillMaxWidth(), primary = true) {
+                                    MonetSUSettings.getPreferences().edit().putBoolean(TcpDebugging.AUTO_ENABLE_AFTER_WIRELESS_START, true).apply()
+                                    autoTcpEnabled = true
+                                    close()
+                                }
+                            }
                             Sheet.RESTORE_DEFAULTS -> {
                                 if (!resettingSettings) Action(stringResource(R.string.ms_restore_defaults), Modifier.fillMaxWidth(),
                                     danger = true, click = ::restoreDefaults)
@@ -2996,6 +3037,8 @@ class MainActivity : LocalizedActivity() {
                             }
                             OptionNote(stringResource(R.string.ms_dock_tabs_settings_hint))
                         }
+                        Sheet.WIRELESS_ROOT_OPT_IN -> Description(stringResource(R.string.ms_wireless_root_confirm))
+                        Sheet.TCP_AUTO_OPT_IN -> Description(stringResource(R.string.ms_tcp_auto_after_wireless_confirmation))
                         Sheet.RESTORE_DEFAULTS -> {
                             Description(stringResource(R.string.ms_restore_defaults_confirm))
                         }

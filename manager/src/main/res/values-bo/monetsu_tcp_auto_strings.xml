@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">སྐུད་མེད་འགོ་འཛུགས་རྗེས་ TCP སྤྱོད་འགོ་ཚུགས།</string>
+    <string name="ms_tcp_auto_after_wireless_description">སྔོན་སྒྲིག་ཏུ་ཁ་བརྒྱབ་ཡོད། ལག་ཐོག་ནས་སྐུད་མེད་ ADB འགོ་འཛུགས་ལེགས་གྲུབ་རྗེས་སྒྲིག་ཟིན་ TCP སྒོ་ཁ་གཏན་འཁེལ་ལམ་སྟེས་དབང་གི་སྒོ་ཁ་ཁ་ཕྱེ། འདི་ཁ་བརྒྱབ་ན་ཕྱིས་སུ་རང་འགུལ་གྱིས་ཁ་ཕྱེ་བ་འགོག་རྒྱུ་ཙམ་ཡིན། ཁ་ཕྱེ་ཟིན་པའི་སྒོ་ཁ་ཁ་བརྒྱབ་རྒྱུར་སྔར་ཡོད་བྱེད་ནུས་སྤྱོད།</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">ལག་ཐོག་ནས་སྐུད་མེད་འགོ་འཛུགས་ལེགས་གྲུབ་རྗེས་ TCP རང་འགུལ་གྱིས་སྒོ་ཁ་ཕྱེ་བ་ཡིན་ནམ། ས་གནས་དྲ་རྒྱ་ནས་སྒོ་ཁར་འཇུག་ཐུབ་སྲིད། adbd བསྐྱར་འགོ་འཛུགས་སྐབས་འབྲེལ་མཐུད་ཆད་སྲིད། ཡིད་ཆེས་ཅན་གྱི་དྲ་རྒྱ་ཁོ་ནར་སྤྱོད།</string>
+    <string name="ms_tcp_auto_after_wireless_success">TCP སྒོ་ཁ་ %1$d ཞིབ་བཤེར་ལེགས་གྲུབ།</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU འགོ་བཙུགས་ཟིན། འོན་ཀྱང་ TCP རང་འགུལ་ཁ་ཕྱེ་བ་ཞིབ་བཤེར་མ་ཐུབ། %1$s</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">Aktifkan TCP setelah mulai nirkabel</string>
+    <string name="ms_tcp_auto_after_wireless_description">Nonaktif secara bawaan. Setelah ADB nirkabel berhasil dimulai secara manual, aktifkan port TCP tetap atau acak yang dikonfigurasi. Mematikan opsi ini hanya mencegah aktivasi berikutnya; gunakan tindakan penutupan yang ada untuk menutup listener.</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">Aktifkan listener TCP secara otomatis setelah berhasil memulai secara nirkabel? Listener dapat diakses dari jaringan lokal dan memulai ulang adbd dapat memutus koneksi. Gunakan hanya di jaringan tepercaya.</string>
+    <string name="ms_tcp_auto_after_wireless_success">Listener TCP pada port %1$d telah diverifikasi</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU berhasil dimulai, tetapi aktivasi TCP otomatis tidak dapat diverifikasi: %1$s</string>
+</resources>

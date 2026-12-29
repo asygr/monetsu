@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">Запуск беспроводного ADB от Root</string>
+    <string name="ms_wireless_root_hint">По умолчанию выключено. При ручном авторизованном беспроводном запуске проверяется su, иначе используется Shell. Автозапуск, восстановление и офлайн не изменяются. Понижение прав имеет приоритет.</string>
+    <string name="ms_wireless_root_confirm">Разрешить запрашивать Root у менеджера Root при ручном беспроводном запуске? Подтверждайте только доверенные запросы. При отказе используется Shell.</string>
+    <string name="ms_wireless_root_try">Проверка разрешения Root…</string>
+    <string name="ms_wireless_root_fallback">Root недоступен или не разрешён; запуск от Shell</string>
+</resources>

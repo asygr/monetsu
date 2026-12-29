@@ -16,7 +16,7 @@ public class SettingsDefaultsPolicyTest {
                 "hdr_button_brightness", "hdr_header_brightness", "hdr_header_edge_brightness",
                 "hdr_slider_brightness", "hdr_dock_brightness", "show_fps", "hide_from_recents",
                 "refresh_status_on_resume", "keep_screen_on_during_startup", "check_updates_automatically",
-                "update_channel", "termux_default_rish_uid_2000", "startup_boot_mode", "restore_wireless_debugging");
+                "update_channel", "termux_default_rish_uid_2000", "wireless_start_with_root", "tcp_auto_enable_after_wireless_start", "startup_boot_mode", "restore_wireless_debugging");
         assertEquals(expected, Set.copyOf(SettingsDefaultsPolicy.removalKeys()));
         assertEquals(expected.size(), SettingsDefaultsPolicy.removalKeys().size());
     }

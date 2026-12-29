@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">ワイヤレス起動後に TCP を有効化</string>
+    <string name="ms_tcp_auto_after_wireless_description">既定では無効です。手動のワイヤレス ADB 起動が成功すると、設定済みの固定またはランダム TCP ポートを有効にします。このスイッチをオフにしても既存の待受は閉じません。既存の終了操作を使用してください。</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">手動ワイヤレス起動の成功後に TCP 待受を自動的に有効にしますか？ローカルネットワークからアクセスできる可能性があり、adbd の再起動で接続が切断されることがあります。信頼できるネットワークでのみ使用してください。</string>
+    <string name="ms_tcp_auto_after_wireless_success">TCP ポート %1$d の待受を確認しました</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU は起動しましたが、自動 TCP 有効化を確認できませんでした：%1$s</string>
+</resources>

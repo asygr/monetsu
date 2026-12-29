@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_tcp_auto_after_wireless_title">無線啟動後啟用 TCP</string>
+    <string name="ms_tcp_auto_after_wireless_description">預設關閉，手動無線 ADB 啟動成功後啟用已設定的固定或隨機 TCP 連接埠；關閉此開關僅阻止後續自動啟用，已開啟的監聽請透過現有關閉操作關閉</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation">是否在手動無線啟動成功後自動啟用 TCP 監聽？監聽連接埠可能被區域網路存取，重新啟動 adbd 可能中斷連線，請僅在可信任的網路中使用</string>
+    <string name="ms_tcp_auto_after_wireless_success">TCP 監聽已驗證，連接埠 %1$d</string>
+    <string name="ms_tcp_auto_after_wireless_failed">MonetSU 已啟動，但無法驗證自動啟用 TCP 的結果：%1$s</string>
+</resources>

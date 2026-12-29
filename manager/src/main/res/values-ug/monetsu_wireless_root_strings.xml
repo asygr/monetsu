@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_wireless_root_title">سىمسىز ADB نى Root بىلەن قوزغىتىش</string>
+    <string name="ms_wireless_root_hint">سۈكۈتتىكى ھالەتتە ئېتىك. ھوقۇق بېرىلگەن قولدا سىمسىز قوزغىتىشتا su سىناپ بېقىلىدۇ، بولمىسا Shell ئىشلىتىلىدۇ. قوزغىلىش، ئەسلىگە كەلتۈرۈش ۋە تورسىز ھالەت ئۆزگەرمەيدۇ.</string>
+    <string name="ms_wireless_root_confirm">قولدا سىمسىز قوزغىتىشتا Root باشقۇرغۇچىدىن ھوقۇق سوراشقا رۇخسەت بېرەمسىز؟ پەقەت ئىشەنچلىك تەلەپنى قوبۇل قىلىڭ. رەت قىلىنسا Shell ئىشلىتىلىدۇ.</string>
+    <string name="ms_wireless_root_try">Root ئىجازىتى تەكشۈرۈلۈۋاتىدۇ…</string>
+    <string name="ms_wireless_root_fallback">Root ئىشلەتكىلى بولمايدۇ ياكى رەت قىلىندى؛ Shell بىلەن قوزغىتىش</string>
+</resources>

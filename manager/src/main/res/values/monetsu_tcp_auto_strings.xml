@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_tcp_auto_after_wireless_title" tools:ignore="MissingTranslation">Enable TCP after wireless startup</string>
+    <string name="ms_tcp_auto_after_wireless_description" tools:ignore="MissingTranslation">Off by default. After a successful manual wireless ADB startup, enable the configured fixed or random TCP port. Turning this off only prevents future activation; use the existing close action to close the listener.</string>
+    <string name="ms_tcp_auto_after_wireless_confirmation" tools:ignore="MissingTranslation">Enable automatic TCP listening after manual wireless startup? The listener may be reachable from the local network, and restarting adbd can interrupt connections. Only use it on trusted networks.</string>
+    <string name="ms_tcp_auto_after_wireless_success" tools:ignore="MissingTranslation">TCP listening verified on port %1$d</string>
+    <string name="ms_tcp_auto_after_wireless_failed" tools:ignore="MissingTranslation">MonetSU started, but automatic TCP activation could not be verified: %1$s</string>
+</resources>
