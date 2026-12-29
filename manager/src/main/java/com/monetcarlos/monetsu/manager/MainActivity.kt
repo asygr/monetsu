@@ -1799,10 +1799,14 @@ class MainActivity : LocalizedActivity() {
             val entries = mutableListOf<SettingsSearchEntry>().apply(build)
             if (entries.isEmpty()) return
             hasResults = true
-            item(key = entries.first().id) {
-                if (standalone) {
-                    entries.forEach { it.content() }
-                } else {
+            if (standalone) {
+                // Each self-contained card needs its own lazy item so the list's
+                // section spacing applies between cards, even during search.
+                entries.forEach { entry ->
+                    item(key = entry.id) { entry.content() }
+                }
+            } else {
+                item(key = entries.first().id) {
                     Block {
                         entries.forEachIndexed { index, entry ->
                             if (index > 0) Rule()
