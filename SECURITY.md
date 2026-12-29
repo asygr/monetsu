@@ -1,6 +1,6 @@
 # MonetSU 安全政策 · Security Policy
 
-[English](#english) · [安全使用建议 / Security Recommendations](docs/security-recommendations.md) · [免责声明 / Disclaimer](DISCLAIMER.md)
+[English](#english) · [安全使用建议 / Security Recommendations](docs/security-recommendations.md) · [免责声明 / Disclaimer](DISCLAIMER.md) · [开源安全审计 / Open Security Audit](SECURITY_AUDIT.md)
 
 ## 支持的版本
 

@@ -1,0 +1,27 @@
+# MonetSU 安全审计记录 · Security Audit Record
+
+[审计入口 / Audit initiative](../SECURITY_AUDIT.md) · [安全政策 / Security policy](../SECURITY.md) · [已公开安全公告 / Published advisories](https://github.com/monetcarlos2026/MonetSU/security/advisories)
+
+此记录区分计划、自动化扫描、人工审阅、修复与真实设备验证，只有可核验的结果才被标记为完成。尚无公开记录不能解释为没有漏洞
+
+This record distinguishes planned checks, automated scans, manual reviews, remediation and device verification. Only evidenced results are marked complete. A lack of published findings is not proof of absence of vulnerabilities.
+
+| 日期 / Date | 版本与范围 / Version & scope | 方法 / Method | 状态 / Status |
+| --- | --- | --- | --- |
+| 2026-12-29 | [54.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v54.27.0101) 与当前公开源码 / current public source | 社区基线审计计划 / Community baseline review | 待完整人工审计及设备验证 / Full manual review and device validation pending |
+
+### 自动化结果 / Automated checks
+
+- [GitHub Actions 安全扫描记录 / Security scan runs](https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml)
+- [Code scanning alerts（维护者可查看 / maintainer access）](https://github.com/monetcarlos2026/MonetSU/security/code-scanning)
+
+### 后续记录规范 / Future record template
+
+- 日期、正式版本、标签及实际审阅提交 / Date, stable version, tag and reviewed commit
+- 审计类型、工具版本、覆盖范围、限制与未完成项 / Method, tool version, coverage, limitations and pending items
+- 已修复且可公开的问题、修复提交/版本与复验结果 / Disclosed patched findings, fix commit/version and verification
+- 经同意的贡献者署名 / Consenting contributor credit
+
+避免记录未修复漏洞细节、密钥、用户资料或未经同意的研究员身份
+
+Do not include unpatched vulnerability details, secrets, user data or reviewer identities without consent.
