@@ -350,7 +350,9 @@ internal fun FixedDialogLayout(
         )
         // Extend the viewport behind the fixed controls. Matching scroll padding
         // preserves the visible bounds of the first/last item and the scroll range.
-        Column(
+        // Scope the lifted lenses to the same masked scrolling body. The
+        // fixed title and footer remain above the body, including press feedback.
+        LiftedControlHost(
             Modifier.fillMaxWidth().weight(1f, fill = false)
                 .layout { measurable, bounds ->
                     val start = before.roundToPx()
@@ -361,11 +363,14 @@ internal fun FixedDialogLayout(
                 }
                 .clipToBounds()
                 .then(if (overflowing) Modifier.dialogScrollEdges(before, after) else Modifier)
-                .verticalScroll(scroll)
-                .padding(start = gutter, top = before, end = gutter, bottom = after),
-            verticalArrangement = Arrangement.spacedBy(spacing),
-            content = content,
-        )
+        ) {
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(scroll)
+                    .padding(start = gutter, top = before, end = gutter, bottom = after),
+                verticalArrangement = Arrangement.spacedBy(spacing),
+                content = content,
+            )
+        }
         CompositionLocalProvider(LocalDialogFooter provides true) {
             Column(
                 Modifier.fillMaxWidth().zIndex(1f).consumePanelTaps().padding(top = spacing),

@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import io.github.neoruaa.glasmio.glass.render.Backdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.layerBackdrop
 import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
+import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import com.monetcarlos.monetsu.manager.glass.progressiveEdgeBackdrop
 
@@ -51,8 +52,13 @@ internal fun ScrollViewport(
         val inset = toolbar.height.toDp() + 15.dp
         val body = subcompose(ViewportSlot.Scene) {
             Box(Modifier.fillMaxSize()) {
+                // Lifted controls may escape card/scroll clips for press feedback,
+                // but must stay in the scene sampled by the pinned header and dock.
+                // Rendering them in the outer page host would paint over both bars.
                 Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true).background(scene)) {
-                    content(inset, bottom + if (dockVisible) 116.dp else 18.dp)
+                    LiftedControlHost(Modifier.fillMaxSize()) {
+                        content(inset, bottom + if (dockVisible) 116.dp else 18.dp)
+                    }
                 }
                 Box(
                     Modifier.align(Alignment.TopCenter).fillMaxWidth().height(inset)
