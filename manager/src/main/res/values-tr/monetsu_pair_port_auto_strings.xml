@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">Yerel kablosuz eşleştirme bağlantı noktası aranıyor (en fazla 10 saniye)…</string>
+    <string name="ms_pair_port_auto_found">Geçerli yerel eşleştirme bağlantı noktası bulundu. Elle değiştirebilirsiniz.</string>
+    <string name="ms_pair_port_auto_manual">Android tarafından gösterilen eşleştirme bağlantı noktasını elle girin. Otomatik arama düzenlediğiniz veya temizlediğiniz alanı değiştirmez.</string>
+</resources>

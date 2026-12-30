@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">旁路供電</string>
+    <string name="ms_charge_bypass_hint" formatted="false">廠商支援情況與開啟指引</string>
+    <string name="ms_charge_limit" formatted="false">充電上限保護</string>
+    <string name="ms_charge_limit_hint" formatted="false">進入系統原生電池保護設定</string>
+    <string name="ms_charge_native_only" formatted="false">支援情況取決於裝置及韌體，Android 公開電池介面無法確認或控制充電硬體，MonetSU 不會自行修改充電設定</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">支援的 vivo/iQOO 機型可在遊戲中開啟遊戲助手側欄，啟用直驅供電</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">支援的三星 Galaxy 機型可在 Game Booster 設定中暫停遊戲時 USB PD 充電，需要相容的 25W 以上 PPS 充電器、執行中的遊戲及至少 20% 電量</string>
+    <string name="ms_charge_bypass_other" formatted="false">請在廠商遊戲或電池設定中尋找旁路供電，若沒有對應選項，則尚未確認支援</string>
+    <string name="ms_charge_limit_samsung" formatted="false">進入系統設定的電池保護，選擇最大保護及可用充電上限</string>
+    <string name="ms_charge_limit_pixel" formatted="false">進入系統的電池與充電最佳化，在支援的裝置上選擇限制至 80%</string>
+    <string name="ms_charge_limit_other" formatted="false">進入系統電池設定，尋找充電保護或充電上限，可用選項取決於機型；無相應選項時 MonetSU 無法強制執行充電上限</string>
+</resources>

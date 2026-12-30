@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">バイパス充電</string>
+    <string name="ms_charge_bypass_hint" formatted="false">メーカーの対応状況と設定案内</string>
+    <string name="ms_charge_limit" formatted="false">充電上限保護</string>
+    <string name="ms_charge_limit_hint" formatted="false">端末のバッテリー保護設定を開く</string>
+    <string name="ms_charge_native_only" formatted="false">対応状況は端末とファームウェアに依存します。Android の公開 API では充電ハードウェアの確認や制御はできません。MonetSU は充電設定を変更しません。</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">対応する vivo/iQOO 端末では、ゲーム中にゲームアシスタントのサイドバーから直接給電を有効にします。</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">対応する Galaxy 端末では Game Booster でゲーム中の USB PD 充電停止を有効にします。25 W 以上の対応 PPS 充電器、実行中のゲーム、20% 以上の電池残量が必要です。</string>
+    <string name="ms_charge_bypass_other" formatted="false">メーカーのゲーム設定または電池設定でバイパス充電を探してください。項目がなければ対応は未確認です。</string>
+    <string name="ms_charge_limit_samsung" formatted="false">システムの電池設定からバッテリー保護を開き、最大と利用可能な上限を選択します。</string>
+    <string name="ms_charge_limit_pixel" formatted="false">システムの電池設定の充電最適化で、対応端末では 80% に制限を選びます。</string>
+    <string name="ms_charge_limit_other" formatted="false">電池設定から充電保護または上限を探してください。設定がない場合、MonetSU は充電上限を強制できません。</string>
+</resources>

@@ -12,6 +12,38 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [58.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v58.27.0101) — 2026-12-30
+
+### 启动与授权
+
+- 智能自动重连默认开启，新增等待 Wi-Fi，优先使用已授权的本机离线助手或 TCP，与开机任务、异常恢复和进程守护互斥，尊重手动停止、调试暂停及系统授权
+- 新增凯撒模式，提供已有 Root、USB ADB/OTG、已授权本机 TCP、连接另一台设备提供的 Wi-Fi 热点等合法启动指引；首次授权仍需 Android 系统确认
+- 新增 Root 启动失败时回退到已授权无线 ADB 的可选项、旧版 rish 连接兼容及保活选项、配对数字键盘和应用内自动发现配对端口，失败时可手动填写；配对后自动启动保持独立开关
+- 原生 MonetSU 权限接口接入教程，提供实际项目依赖、Manifest、授权与连接生命周期示例，区分原生 API、Shizuku 兼容、Shell 及 Root
+- 可选独立 LSPosed 启动辅助入口仅限匹配签名和版本、已安装现代 LSPosed 且具备正常 Root 授权的设备，不提供绕过系统授权的能力
+- Shizuku 和 Dhizuku 内置兼容插件版本统一为 2027.01.01，保留原包名与签名
+
+### 系统工具与设置
+
+- 首页新增系统信息和 NFC 读写工具；普通 NDEF 文本和 HTTP(S) 网址支持读取、确认覆盖、目标标识校验与写后回读，不需要 ADB 或 Root，不格式化、破解或克隆受保护标签
+- 电源管理新增重启、Recovery、Bootloader/Fastboot、关机、熄屏；按设备支持与服务实际身份授权并逐项确认
+- 新增旁路供电开启指引、原生充电上限保护设置入口；实际硬件功能取决于厂商和机型，不模拟拔电或写入未验证的系统参数
+- 增加电池优化、Termux 配套应用及授权期限等系统设置指引，提供禁用检测更新总开关
+
+### 界面
+
+- iOS 风格应用授权弹窗过渡；清除缓存的按钮放大、淡出和收起动画去除误裁切，预设命令按钮同样修复
+- vivo/iQOO 正常模式渲染、清透档、开关一致性及三档触觉反馈改进；兼容模式和其他品牌原有渲染路径保持独立
+
+### 许可证及兼容
+
+- Android LumaGlass glass 与 UIKit 两库及库修改部分采用独立 MIT 许可，主项目 Apache-2.0 及其他第三方许可不变。公开仓库包含原始及修改后的 AAR、SHA-256 校验和补丁工具；原始完整 Kotlin 源码尚未随此发行提供
+- 仅 Android 13 及以上的 vivo/iQOO 正常模式使用该渲染器；Android 12/12L、其他机型与兼容模式继续使用原渲染路径
+
+候选验证：126 项 JVM 单测、12 语言覆盖、Android 12 模拟器冷启动、首页与设置页通过。真实 NFC、Root、LSPosed、电源操作及全机型兼容仍需对应真机验证
+
+**English summary:** Add authorized foreground reconnect and waiting for Wi-Fi, Caesar Mode, optional Root fallback, legacy rish compatibility, pairing improvements, API help, NFC NDEF tools, system information, power controls, battery settings guidance, update-check controls and smoother animations. The two Android LumaGlass binaries and their modifications use MIT; MonetSU remains Apache-2.0. The renderer is scoped to Android 13+ vivo/iQOO normal mode; Android 12/12L and other device paths remain supported.
+
 ## [57.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101) — 2026-12-30
 
 ### 启动、授权及设备兼容

@@ -14,7 +14,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.lifecycleScope
 import io.github.neoruaa.glasmio.ui.GlasmioTextField
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.net.ConnectException
 import com.monetcarlos.monetsu.RuntimeLog
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
@@ -31,28 +36,56 @@ import com.monetcarlos.monetsu.manager.starter.StarterActivity
 import com.monetcarlos.monetsu.manager.accessibility.MonetSUAccessibilityService
 
 class AdbPairingTutorialActivity : SubpageActivity() {
-    companion object { const val EXTRA_MANUAL = "manual_pairing" }
+    companion object {
+        const val EXTRA_MANUAL = "manual_pairing"
+        const val NUMERIC_KEYBOARD = "pair_numeric_keyboard"
+        const val PREFER_MANUAL_PAIRING = "pair_prefer_manual"
+        private const val SAVED_MANUAL = "pair_manual_visible"
+        private const val SAVED_EDITED_PORT = "pair_edited_port"
+        private const val SAVED_SCAN_REQUEST = "pair_scan_request"
+        private const val DISCOVERY_TIMEOUT_MS = 10_000L
+        private const val RESULT_WATCH_TIMEOUT_MS = 60_000L
+    }
+
+    private enum class PortStatus { SEARCHING, FOUND, MANUAL }
 
     private var ready by mutableStateOf(false)
     private var localNetworkGranted by mutableStateOf(false)
     private val permissionRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
         localNetworkGranted = LocalNetworkAccess.granted(this)
-        if (localNetworkGranted && ready && !manualVisible && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
+        if (localNetworkGranted && manualVisible) requestManualPortScan()
+        else if (localNetworkGranted && ready && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
     }
     private var foreground by mutableStateOf(false)
     private var startArmed by mutableStateOf(false)
     private var armedGeneration = -1L
     private var manualVisible by mutableStateOf(false)
     private var manualError by mutableStateOf<Int?>(null)
+    private var manualPort by mutableStateOf(ManualPairingPort())
+    private var portStatus by mutableStateOf(PortStatus.MANUAL)
+    private var manualScanRequested = false
+    private var manualScan: Job? = null
+    private var independentMdns: AdbMdns? = null
+    private var scanGeneration = 0L
+    private var autoPortObservation: PairingPortObservation? = null
+    private var livePortObservation: (() -> PairingPortObservation)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        manualVisible = intent.getBooleanExtra(EXTRA_MANUAL, false)
+        manualVisible = savedInstanceState?.getBoolean(SAVED_MANUAL) ?: (
+            intent.getBooleanExtra(EXTRA_MANUAL, false) ||
+                MonetSUSettings.getPreferences().getBoolean(PREFER_MANUAL_PAIRING, false))
+        savedInstanceState?.getString(SAVED_EDITED_PORT)?.let { manualPort = manualPort.edited(it) }
+        manualScanRequested = savedInstanceState?.getBoolean(SAVED_SCAN_REQUEST) ?: manualVisible
         showSubpage {
-            ShakeGuide(lifecycle, R.string.ms_pair_guide, R.string.ms_pair_step_submit)
+            ShakeGuide(lifecycle, R.string.ms_pair_guide,
+                if (manualVisible) R.string.ms_pair_manual_hint else R.string.ms_pair_step_submit)
             val stage by PairingStatus.phase.collectAsState()
             val generation by PairingStatus.generation.collectAsState()
             val accessibility by MonetSUAccessibilityService.connection.collectAsState()
+            LaunchedEffect(stage) {
+                if (stage == PairingStatus.Phase.CONNECTING) stopManualPortScan()
+            }
             LaunchedEffect(stage, foreground, startArmed, generation) {
                 if (foreground && startArmed && stage == PairingStatus.Phase.PAIRED && generation > armedGeneration) {
                     startArmed = false
@@ -85,7 +118,7 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                             Description(stringResource(R.string.notification_adb_pairing_succeed_text))
                             Action(stringResource(R.string.ms_return_home), Modifier.fillMaxWidth(), true) { returnToParent() }
                             Action(stringResource(R.string.ms_pair_again), Modifier.fillMaxWidth()) { search() }
-                        } else if (!ready) {
+                        } else if (!ready && !manualVisible) {
                             Label(stringResource(R.string.ms_allow_notifications),19,weight=FontWeight.SemiBold)
                             Description(stringResource(R.string.ms_notification_hint))
                             Action(stringResource(R.string.ms_notification_settings),Modifier.fillMaxWidth(),true) {
@@ -104,7 +137,7 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                                 MonetSUAccessibilityService.connection.value?.cancelPairingAssist()
                                 openDeveloperSettings(assisted = false)
                             }
-                            if (accessibility != null && PairingAssistSettings.enabled() &&
+                            if (!manualVisible && accessibility != null && PairingAssistSettings.enabled() &&
                                 stage in setOf(PairingStatus.Phase.SEARCHING, PairingStatus.Phase.CODE_FOUND)) {
                                 Description(stringResource(R.string.ms_pair_assist_session_hint))
                                 Action(stringResource(R.string.ms_pair_assist_open), Modifier.fillMaxWidth()) {
@@ -127,15 +160,29 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                 }
                 if (localNetworkGranted && stage != PairingStatus.Phase.CONNECTING) {
                     Block {
+                        PreferenceFlag(PairingStatus.START_AFTER_PAIR, false,
+                            R.string.ms_start_after_pair, R.string.ms_start_after_pair_hint) {
+                            if (!MonetSUSettings.getPreferences().getBoolean(PairingStatus.START_AFTER_PAIR, false)) {
+                                startArmed = false
+                            } else if (AdbPairingService.hasLocalPairingSession()) {
+                                // Only arm the active, real notification pairing session.
+                                // Manual discovery never changes the pairing generation.
+                                armedGeneration = PairingStatus.generation.value
+                                startArmed = true
+                            }
+                        }
+                    }
+                    Block {
                         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             if (!manualVisible) {
                                 Action(stringResource(R.string.ms_pair_manual_title), Modifier.fillMaxWidth()) {
                                     manualVisible = true
+                                    manualPort = ManualPairingPort()
                                     manualError = null
+                                    requestManualPortScan()
                                 }
                             } else {
                                 var code by remember { mutableStateOf("") }
-                                var port by remember { mutableStateOf("") }
                                 Label(stringResource(R.string.ms_pair_manual_title), 19, weight = FontWeight.SemiBold)
                                 Description(stringResource(R.string.ms_pair_manual_hint))
                                 Action(stringResource(R.string.ms_open_developer), Modifier.fillMaxWidth()) { openDeveloperSettings(false) }
@@ -144,22 +191,42 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                                     GlasmioTextField(value = code, onValueChange = { text ->
                                         code = text.filter { it in '0'..'9' }.take(6)
                                         manualError = null
-                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = if (MonetSUSettings.getPreferences().getBoolean(NUMERIC_KEYBOARD, true)) KeyboardType.Number else KeyboardType.Text))
                                 }
                                 Label(stringResource(R.string.dialog_adb_port), 15)
                                 InputFrame {
-                                    GlasmioTextField(value = port, onValueChange = { text ->
-                                        port = text.filter { it in '0'..'9' }.take(5)
+                                    GlasmioTextField(value = manualPort.text, onValueChange = { text ->
+                                        manualPort = manualPort.edited(text)
                                         manualError = null
-                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                                    }, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = if (MonetSUSettings.getPreferences().getBoolean(NUMERIC_KEYBOARD, true)) KeyboardType.Number else KeyboardType.Text))
+                                }
+                                Description(stringResource(when {
+                                    manualPort.userEdited -> R.string.ms_pair_port_auto_manual
+                                    portStatus == PortStatus.SEARCHING -> R.string.ms_pair_port_auto_searching
+                                    portStatus == PortStatus.FOUND -> R.string.ms_pair_port_auto_found
+                                    else -> R.string.ms_pair_port_auto_manual
+                                }))
+                                if (portStatus != PortStatus.SEARCHING) {
+                                    Action(stringResource(R.string.ms_scan_again), Modifier.fillMaxWidth()) {
+                                        requestManualPortScan()
+                                    }
+                                }
+                                if (ready) Action(stringResource(R.string.ms_pair_use_notification), Modifier.fillMaxWidth()) {
+                                    code = ""
+                                    stopManualPortScan()
+                                    manualScanRequested = false
+                                    manualPort = ManualPairingPort()
+                                    manualError = null
+                                    manualVisible = false
+                                    search()
                                 }
                                 manualError?.let { Description(stringResource(it)) }
-                                val input = ManualPairingInput.parse(code, port)
+                                val input = ManualPairingInput.parse(code, manualPort.text)
                                 if (input != null) Action(stringResource(R.string.ms_pair), Modifier.fillMaxWidth(), true) {
-                                    val submitted = input
-                                    code = ""
-                                    port = ""
-                                    manualPair(submitted)
+                                    // Re-read the live field in case a loss callback arrived
+                                    // before Compose rendered the new disabled state.
+                                    val submitted = ManualPairingInput.parse(code, manualPort.text)
+                                    if (submitted != null && manualPair(submitted)) code = ""
                                 }
                             }
                         }
@@ -170,7 +237,8 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                         Label(stringResource(R.string.ms_pair_guide), 19, weight = FontWeight.SemiBold)
                         val steps = listOf(
                             R.string.ms_pair_step_developer, R.string.ms_pair_step_wifi,
-                            R.string.ms_pair_step_code, R.string.ms_pair_step_submit,
+                            R.string.ms_pair_step_code,
+                            if (manualVisible) R.string.ms_pair_manual_hint else R.string.ms_pair_step_submit,
                         )
                         steps.forEachIndexed { index, step ->
                             Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -191,6 +259,9 @@ class AdbPairingTutorialActivity : SubpageActivity() {
             .putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
         if (assisted) intent.setPackage(PairingAssistGate.SETTINGS_PACKAGE)
         startActivity(intent)
+        // The explicit navigation may open a new Android pairing dialog. Allow
+        // one fresh bounded scan on return; simply resuming the app does not retry.
+        if (manualVisible && !assisted) manualScanRequested = true
         true
     }.getOrElse {
         if (!assisted) Toast.makeText(this, R.string.ms_enable_developer, Toast.LENGTH_SHORT).show()
@@ -206,8 +277,21 @@ class AdbPairingTutorialActivity : SubpageActivity() {
         }
         return Uri.parse("https://shizuku.rikka.app/${section}guide/setup/")
     }
-    private fun manualPair(input: ManualPairingInput) {
-        if (!foreground || !LocalNetworkAccess.granted(this) || !PairingAttempt.beginManual()) return
+    private fun manualPair(input: ManualPairingInput): Boolean {
+        if (!foreground || !LocalNetworkAccess.granted(this)) return false
+        if (!manualPort.userEdited) {
+            // Validate the immutable observation before submitting even if a
+            // loss callback has not yet been rendered in Compose.
+            val current = livePortObservation?.invoke()
+            if (current == null || autoPortObservation?.stillCurrent(current) != true || current.port != input.port) {
+                stopManualPortScan()
+                return false
+            }
+        }
+        if (!PairingAttempt.beginManual()) return false
+        stopManualPortScan()
+        manualScanRequested = false
+        manualPort = ManualPairingPort()
         armedGeneration = PairingStatus.generation.value
         startArmed = MonetSUSettings.getPreferences().getBoolean(PairingStatus.START_AFTER_PAIR, false)
         lifecycleScope.launch {
@@ -237,10 +321,119 @@ class AdbPairingTutorialActivity : SubpageActivity() {
                 PairingAttempt.endManual()
             }
         }
+        return true
+    }
+
+    private fun requestManualPortScan() {
+        stopManualPortScan()
+        manualScanRequested = true
+        maybeStartManualPortScan()
+    }
+
+    private fun stopIndependentMdns() {
+        val previous = independentMdns
+        independentMdns = null
+        AdbPairingService.releaseManualDiscovery(this)
+        previous?.discoveryFailed = null
+        runCatching { previous?.stop() }
+    }
+
+    private fun stopManualPortScan() {
+        ++scanGeneration
+        manualScan?.cancel()
+        manualScan = null
+        stopIndependentMdns()
+        autoPortObservation = null
+        livePortObservation = null
+        manualPort = manualPort.discovered(null)
+        portStatus = PortStatus.MANUAL
+    }
+
+    private fun maybeStartManualPortScan() {
+        if (!manualScanRequested || !foreground || !manualVisible ||
+            !LocalNetworkAccess.granted(this) || PairingAttempt.manualActive ||
+            PairingStatus.phase.value == PairingStatus.Phase.CONNECTING) return
+        manualScanRequested = false
+        val session = ++scanGeneration
+        portStatus = PortStatus.SEARCHING
+        val local = MutableStateFlow(PairingPortObservation(failed = true))
+
+        // Notification pairing owns its existing discovery when active. If a
+        // notification search starts later, abandon the page listener synchronously.
+        if (AdbPairingService.claimManualDiscovery(this) {
+                stopIndependentMdns()
+                local.value = local.value.changed(failed = true)
+            }) {
+            local.value = local.value.changed()
+            lateinit var discovery: AdbMdns
+            try {
+                discovery = AdbMdns(this, AdbMdns.TLS_PAIRING) { port ->
+                    mainExecutor.execute {
+                        if (session == scanGeneration && independentMdns === discovery &&
+                            foreground && manualVisible && LocalNetworkAccess.granted(this)) {
+                            local.value = local.value.changed(port.takeIf { it in 1..65535 })
+                        }
+                    }
+                }
+                independentMdns = discovery
+                discovery.discoveryFailed = { mainExecutor.execute {
+                    if (session == scanGeneration && independentMdns === discovery) {
+                        local.value = local.value.changed(failed = true)
+                    }
+                } }
+                discovery.start()
+            } catch (_: RuntimeException) {
+                stopIndependentMdns()
+                local.value = local.value.changed(failed = true)
+            }
+        }
+
+        val observations = combine(AdbPairingService.notificationDiscovery, local) { notification, page ->
+            if (notification.searching) PairingPortObservation(notification.port,
+                revision = notification.revision, notification = true) else page
+        }
+        fun liveObservation(): PairingPortObservation {
+            val notification = AdbPairingService.notificationDiscovery.value
+            return if (notification.searching) PairingPortObservation(notification.port,
+                revision = notification.revision, notification = true) else local.value
+        }
+        livePortObservation = ::liveObservation
+        manualScan = lifecycleScope.launch {
+            try {
+                val result = withTimeoutOrNull(DISCOVERY_TIMEOUT_MS) {
+                    observations.first { it.port != null || it.failed }
+                } ?: return@launch
+                val found = result.port ?: return@launch
+                if (session != scanGeneration || !foreground || !manualVisible ||
+                    !result.stillCurrent(liveObservation())) return@launch
+                autoPortObservation = result
+                manualPort = manualPort.discovered(found)
+                portStatus = PortStatus.FOUND
+                // Retain a found result only while its advertisement stays live.
+                // A changed/lost service requires a fresh, user-initiated scan.
+                withTimeoutOrNull(RESULT_WATCH_TIMEOUT_MS) {
+                    observations.first { !result.stillCurrent(it) }
+                }
+            } finally {
+                if (session == scanGeneration) {
+                    stopIndependentMdns()
+                    autoPortObservation = null
+                    livePortObservation = null
+                    manualPort = manualPort.discovered(null)
+                    portStatus = PortStatus.MANUAL
+                }
+            }
+        }
     }
 
     private fun search() {
+        if (manualVisible) {
+            requestManualPortScan()
+            return
+        }
         if (!LocalNetworkAccess.granted(this) || PairingAttempt.manualActive) return
+        stopManualPortScan()
+        manualScanRequested = false
         armedGeneration = PairingStatus.generation.value
         val started = runCatching { startForegroundService(AdbPairingService.startIntent(this)) != null }.getOrDefault(false)
         startArmed = started && MonetSUSettings.getPreferences().getBoolean(PairingStatus.START_AFTER_PAIR, false)
@@ -255,15 +448,27 @@ class AdbPairingTutorialActivity : SubpageActivity() {
         val nm = getSystemService(NotificationManager::class.java)
         val channel = nm.getNotificationChannel(AdbPairingService.notificationChannel)
         ready = nm.areNotificationsEnabled() && channel?.importance != NotificationManager.IMPORTANCE_NONE
-        if (!manualVisible && ready && localNetworkGranted && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
+        if (manualVisible) maybeStartManualPortScan()
+        else if (ready && localNetworkGranted && PairingStatus.phase.value == PairingStatus.Phase.READY) search()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(SAVED_MANUAL, manualVisible)
+        outState.putBoolean(SAVED_SCAN_REQUEST, manualScanRequested)
+        // Keep explicit port edits (including an empty field) across recreation.
+        // Do not save the pairing code or a transient discovered endpoint.
+        if (manualPort.userEdited) outState.putString(SAVED_EDITED_PORT, manualPort.text)
     }
 
     override fun onPause() {
         foreground = false
+        stopManualPortScan()
         super.onPause()
     }
 
     override fun onDestroy() {
+        stopManualPortScan()
         if (isFinishing) MonetSUAccessibilityService.connection.value?.cancelPairingAssist()
         super.onDestroy()
     }

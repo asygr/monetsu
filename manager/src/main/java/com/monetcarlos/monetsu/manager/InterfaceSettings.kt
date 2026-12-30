@@ -36,6 +36,7 @@ import io.github.neoruaa.glasmio.core.GlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.ui.GlasmioListRowText
 import io.github.neoruaa.glasmio.ui.GlasmioSlider
+import com.monetcarlos.monetsu.manager.glass.KesuReferenceSlider
 import io.github.neoruaa.glasmio.ui.LocalSheetLensHost
 import io.github.neoruaa.glasmio.ui.GlasmioSliderTrackConfiguration
 import kotlinx.coroutines.delay
@@ -119,28 +120,30 @@ internal fun GlassDiffusionSetting() {
                 Label(percentLabel, 14, muted())
             }
         }
-        GlasmioSlider(
-            value = preview,
-            minimumTrackTintColor = trackColor(),
-            onValueChange = { preview = it },
-            onValueChangeFinished = {
-                // Live glass reads preview in its drawing pass. Persist only on release.
-                val percent = (preview * 100).roundToInt()
-                preview = percent / 100f
-                MonetSUSettings.getPreferences().edit().putInt(InterfaceSettings.DIFFUSION, percent).apply()
-            },
-            enabled = glass.usesBackdrop,
-            trackConfiguration = track,
-            modifier = Modifier.fillMaxWidth().swipeBackExcluded().semantics {
-                contentDescription = title
-                stateDescription = when (preview) {
-                    0f -> labels[0]
-                    .5f -> labels[1]
-                    1f -> labels[2]
-                    else -> percentLabel
-                }
-            },
-        )
+        val finish = {
+            // Live glass reads preview in its drawing pass. Persist only on release.
+            val percent = (preview * 100).roundToInt()
+            preview = percent / 100f
+            MonetSUSettings.getPreferences().edit().putInt(InterfaceSettings.DIFFUSION, percent).apply()
+        }
+        val sliderModifier = Modifier.fillMaxWidth().swipeBackExcluded().semantics {
+            contentDescription = title
+            stateDescription = when (preview) {
+                0f -> labels[0]
+                .5f -> labels[1]
+                1f -> labels[2]
+                else -> percentLabel
+            }
+        }
+        if (!KesuReferenceSlider(preview, glass.usesBackdrop, sliderModifier,
+                change = { preview = it }, finished = finish)) {
+            GlasmioSlider(
+                value = preview, minimumTrackTintColor = trackColor(),
+                onValueChange = { preview = it }, onValueChangeFinished = finish,
+                enabled = glass.usesBackdrop, trackConfiguration = track,
+                modifier = sliderModifier,
+            )
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             labels.forEach { Label(it, 12, muted()) }
         }

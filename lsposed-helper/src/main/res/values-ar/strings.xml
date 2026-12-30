@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">وحدة MonetSU LSPosed المساعدة</string>
+    <string name="module_description">تقرير حالة التحميل لعملية MonetSU فقط. لا يتضمن اعتراضات أو تشغيلًا تلقائيًا أو منح صلاحيات Root أو ADB.</string>
+</resources>

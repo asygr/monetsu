@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed 輔助 Root 啟動</string>
+    <string name="ms_lsposed_start_hint">選用功能，需要已啟用的 LSPosed 輔助模組及正常的 Root（su）授權，不會授予 Root 或繞過 Android 權限。現有降權至 Shell 設定仍生效，不會自動回退至 ADB</string>
+    <string name="ms_lsposed_setup_guide">安裝另外提供的相同版本、相同簽章 MonetSU LSPosed 輔助模組。在 LSPosed 管理員中啟用模組並僅選擇 MonetSU 為作用範圍，然後重新啟動 MonetSU。需要現代 LSPosed API 102，不支援僅有舊版 API 的框架</string>
+    <string name="ms_lsposed_unavailable">LSPosed 輔助啟動目前無法使用，仍可選擇一般啟動方式</string>
+    <string name="ms_lsposed_missing">未安裝相符的 LSPosed 輔助模組，或輔助模組已停用</string>
+    <string name="ms_lsposed_mismatch">輔助模組的簽章或版本與 MonetSU 不符，請使用相應的可信模組</string>
+    <string name="ms_lsposed_not_loaded">輔助模組尚未載入目前處理程序，請啟用僅有 MonetSU 的作用範圍後重新啟動 MonetSU</string>
+    <string name="ms_lsposed_loaded">輔助模組已載入目前 MonetSU 處理程序，但不代表已授予 Root 權限</string>
+    <string name="ms_lsposed_opt_in">啟用 LSPosed 輔助啟動</string>
+    <string name="ms_lsposed_opt_in_hint">預設關閉，僅手動選擇此方式時啟動。關閉後立即隱藏啟動入口；更改模組作用範圍或停用模組後請重新啟動 MonetSU</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_root_adb_fallback_title">Root بولمىسا سىمسىز ADB غا ئالماشتۇرۇش</string>
+    <string name="ms_root_adb_fallback_hint">سۈكۈتتىكى ھالەتتە تاقاق. مۇلازىمەت قوزغىتىشتىن بۇرۇن Root ھوقۇقىغا ئېرىشكىلى بولمايدىغانلىقى ئېنىق بولسىلا، بۇرۇن جۈپلەنگەن ۋە ھازىر ئېچىق تۇرغان سىمسىز تەڭشەش (TLS) ئىشلىتىلىدۇ. سىمسىز تەڭشەشنى ئاپتوماتىك ئاچمايدۇ ياكى قايتا جۈپلىمەيدۇ.</string>
+    <string name="ms_root_adb_fallback_active">Root ھوقۇقى يوق؛ بۇرۇن ھوقۇق بېرىلگەن سىمسىز ADB ئارقىلىق Shell ھالىتىدە قوزغىتىش سىنىلىۋاتىدۇ…</string>
+    <string name="ms_root_adb_fallback_failed">سىمسىز ADB ئارقىلىق قوزغىتىش مەغلۇپ بولدى. ئۇلىنىشنى تەكشۈرۈپ قولدا قايتا سىناڭ.</string>
+    <string name="ms_smart_reconnect_title">ئەقلىي ئاپتوماتىك قايتا ئۇلىنىش</string>
+    <string name="ms_smart_reconnect_hint">سۈكۈتتىكى ھالەتتە ئوچۇق. MonetSU ئېچىلغاندا، ئالدىنقى قېتىم ADB بىلەن مۇۋەپپەقىيەتلىك قوزغىتىلغان ۋە ھوقۇق بېرىلگەن ADB ئۇلىنىشى تەييار بولسىلا، مۇلازىمەتنى قايتا قوزغىتىش سىنىلىدۇ. قولدا توختىتىلغاندىن كېيىن ئاپتوماتىك قايتا قوزغالمايدۇ.</string>
+    <string name="ms_pair_numeric_title">جۈپلەش ئۈچۈن رەقەملىك كۇنۇپكا تاختىسى</string>
+    <string name="ms_pair_numeric_hint">قولدا جۈپلەشتە جۈپلەش كودى ۋە ئېغىزنى كىرگۈزۈش ئۈچۈن سىستېمىنىڭ رەقەملىك كۇنۇپكا تاختىسىنى ئىشلىتىڭ.</string>
+    <string name="ms_pair_prefer_manual_title">قولدا جۈپلەشنى ئالدىن تاللاش</string>
+    <string name="ms_pair_prefer_manual_hint">ئۇقتۇرۇش ئارقىلىق جۈپلەشنىڭ ئورنىغا ئەپ ئىچىدە كود ۋە ئېغىز كىرگۈزۈش بېتىنى ئېچىڭ.</string>
+    <string name="ms_pair_use_notification">ئۇقتۇرۇش ئارقىلىق جۈپلەش</string>
+    <string name="ms_wait_wifi_title">Wi-Fi نى كۈتۈش</string>
+    <string name="ms_wait_wifi_hint">سۈكۈتتىكى ھالەتتە ئوچۇق. ھوقۇق بېرىلگەن يەرلىك ئۇلىنىش تەييار بولمىسا، MonetSU ئالدى كۆرۈنۈشتە تۇرغاندا Wi-Fi نى كۈتۈپ، ئۇلانغاندىن كېيىن بىر قېتىم قايتا سىنايدۇ. تەڭشەشنى ئاچمايدۇ ياكى قولدا توختىتىشنى بىكار قىلمايدۇ.</string>
+</resources>

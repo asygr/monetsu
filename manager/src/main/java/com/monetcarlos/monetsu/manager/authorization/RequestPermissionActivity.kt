@@ -5,8 +5,9 @@ import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import androidx.activity.addCallback
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.ComposeView
@@ -22,6 +23,8 @@ import kotlinx.coroutines.launch
 
 class RequestPermissionActivity : LocalizedActivity() {
     private var sent = false
+    private var closing by mutableStateOf(false)
+    private var panelReady = false
     private fun decide(allow:Boolean, once:Boolean=true) {
         if (sent) return
         sent = true
@@ -33,10 +36,27 @@ class RequestPermissionActivity : LocalizedActivity() {
             MonetSU.dispatchPermissionConfirmationResult(intent.getIntExtra("uid",-1),
                 intent.getIntExtra("pid",-1),intent.getIntExtra("requestCode",-1),data)
         }
-        finish()
+        if (panelReady) closing = true else finish()
     }
+
+    override fun onStop() {
+        super.onStop()
+        if (sent && !isFinishing) finish()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("permission_reply_sent", sent)
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState?.getBoolean("permission_reply_sent") == true) {
+            finish()
+            return
+        }
+        window.setWindowAnimations(0)
+        window.setDimAmount(0f)
         val ai = intent.getParcelableExtra<ApplicationInfo>("applicationInfo")
         if(ai==null || ai.uid!=intent.getIntExtra("uid",-1) || intent.getIntExtra("pid",-1)<=0) { finish(); return }
         setFinishOnTouchOutside(false)
@@ -50,8 +70,7 @@ class RequestPermissionActivity : LocalizedActivity() {
             setContentView(ComposeView(this@RequestPermissionActivity).apply {
                 filterTouchesWhenObscured = true
                 setContent {
-                    val entrance = rememberDialogEntrance()
-                    GlassDialogPanel(Modifier.dialogEntrance(entrance), dialogWindow = window) {
+                    AnimatedPermissionPanel(window, closing, onClosed = ::finish) {
                         FixedDialogLayout(
                             padding = 20.dp, spacing = 12.dp,
                             header = {
@@ -59,8 +78,8 @@ class RequestPermissionActivity : LocalizedActivity() {
                                 Label(stringResource(R.string.ms_allow_request, name),21,weight=FontWeight.Bold,lines=3)
                             },
                             footer = {
-                                Action(stringResource(R.string.ms_allow_always),Modifier.fillMaxWidth(),true) { identity.run { decide(true, false) } }
-                                Action(stringResource(R.string.ms_allow_once),Modifier.fillMaxWidth()) { identity.run { decide(true) } }
+                                Action(stringResource(R.string.ms_allow_always),Modifier.fillMaxWidth(),true) { if (!sent) identity.run { decide(true, false) } }
+                                Action(stringResource(R.string.ms_allow_once),Modifier.fillMaxWidth()) { if (!sent) identity.run { decide(true) } }
                                 DismissAction(stringResource(R.string.ms_deny)) { decide(false) }
                             },
                         ) {
@@ -70,6 +89,7 @@ class RequestPermissionActivity : LocalizedActivity() {
                     }
                 }
             })
+            panelReady = true
             window.setLayout((resources.displayMetrics.widthPixels*.9f).toInt().coerceAtMost((420*resources.displayMetrics.density).toInt()),-2)
         }
     }

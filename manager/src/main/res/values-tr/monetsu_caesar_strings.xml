@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Caesar modu</string>
+    <string name="ms_caesar_hint">Wi-Fi olmadan başlatırken önceden yetkilendirilmiş yerel bağlantıyı tercih et. Yeni dinleyici açılmaz</string>
+    <string name="ms_caesar_guide">Caesar yetkilendirme rehberi</string>
+    <string name="ms_caesar_first_authorization">ADB hiç yetkilendirilmemişse ve yerel dinleyici yoksa normal bir uygulama kendiliğinden Shell hizmeti başlatamaz. Aşağıdaki sistem destekli yöntemlerden birini seçin. Caesar modu Android yetkilendirmesini atlamaz</string>
+    <string name="ms_caesar_status">Yerel başlatma durumu</string>
+    <string name="ms_caesar_tcp_candidate">Hatırlanan bir TCP bağlantı noktası kullanılabilir; bağlantı ve yetki başlatırken doğrulanır</string>
+    <string name="ms_caesar_no_route">Yetkilendirilmiş çevrimdışı başlatıcı veya bilinen TCP bağlantısı hazır değil. Aşağıdaki yöntemlerden birini kullanın</string>
+    <string name="ms_caesar_existing_start">Mevcut yetkiyle başlat</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG ana cihazı</string>
+    <string name="ms_caesar_usb_hint">USB hata ayıklamayı açın; bir bilgisayar veya ADB araçlı başka bir USB OTG ana cihazı bağlayın ve Android yetkilendirme istemini onaylayın. Komutu MonetSU içinde değil, ana cihazda çalıştırın</string>
+    <string name="ms_caesar_usb_prepare_hint">Çevrimdışı başlatma etkinse komut ayrıca bu açılış için yerel başlatıcı hazırlar. Yeniden başlatma veya sistem işlemi sonlandırırsa kullanılamaz</string>
+    <string name="ms_caesar_root_hint">Yalnızca cihazda Root erişimi zaten varsa ve Root yöneticisinde yetki verebiliyorsanız kullanın</string>
+    <string name="ms_caesar_tcp_hint">Sistem zaten yerel TCP dinleyicisi sağlıyorsa gerçek bağlantı noktasını girip Android RSA onayını kabul edin. Bu işlem yeni dinleyici açmaz; korumasız dinleyici açmayın</string>
+    <string name="ms_caesar_hotspot_title">Sistem erişim noktası / ağ ayarları</string>
+    <string name="ms_caesar_hotspot_hint">Bu telefonu başka bir telefonun erişim noktasına Wi-Fi istemcisi olarak bağlayın; yerel bağlantı için internet veya mobil veri gerekmez. Android kablosuz hata ayıklamaya izin vermeli ve eşleştirme kodunu onaylamalısınız. Bu telefonda erişim noktası açmak Wi-Fi bağlantısı kurmaz; destek üreticiye göre değişir</string>
+</resources>

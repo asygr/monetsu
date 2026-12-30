@@ -4,6 +4,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.Build
 import android.os.Parcel
 import android.os.ParcelFileDescriptor
 import android.provider.Settings
@@ -39,8 +40,9 @@ class SystemToolsActivity : SubpageActivity() {
 
     private data class Downgrade(val file: File, val pkg: String, val old: Long, val current: Long)
     private var pending by mutableStateOf<Downgrade?>(null)
+    private enum class ChargingGuide { BYPASS, LIMIT }
+    private var chargingGuide by mutableStateOf<ChargingGuide?>(null)
     private var activation by mutableStateOf<Activation?>(null)
-    private var recovery by mutableStateOf(false)
     private var busy by mutableStateOf(false)
     private var output by mutableStateOf("")
     @get:StringRes private var message by mutableIntStateOf(0)
@@ -63,11 +65,7 @@ class SystemToolsActivity : SubpageActivity() {
                     }
                     Rule()
                     Line(stringResource(R.string.ms_battery_settings)) {
-                        val destination = Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
-                        try { startActivity(destination) }
-                        catch (_: android.content.ActivityNotFoundException) {
-                            startActivity(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
-                        }
+                        openBatterySettings()
                     }
                 }
                 Label(stringResource(R.string.ms_tools_activation), 18, weight = FontWeight.SemiBold)
@@ -78,7 +76,42 @@ class SystemToolsActivity : SubpageActivity() {
                     }
                 }
                 Block {
-                    Line(stringResource(R.string.ms_reboot_recovery)) { if (!busy) recovery = true }
+                    Line(stringResource(R.string.ms_power_tools), stringResource(R.string.ms_power_tools_hint)) {
+                        if (!busy) startActivity(Intent(this@SystemToolsActivity, PowerToolsActivity::class.java))
+                    }
+                }
+                Block {
+                    Line(stringResource(R.string.ms_charge_bypass),
+                        stringResource(R.string.ms_charge_bypass_hint)) {
+                        if (!busy) chargingGuide = ChargingGuide.BYPASS
+                    }
+                    Rule()
+                    Line(stringResource(R.string.ms_charge_limit),
+                        stringResource(R.string.ms_charge_limit_hint)) {
+                        if (!busy) chargingGuide = ChargingGuide.LIMIT
+                    }
+                }
+            }
+            chargingGuide?.let { kind ->
+                val isBypass = kind == ChargingGuide.BYPASS
+                Confirmation(stringResource(if (isBypass) R.string.ms_charge_bypass else R.string.ms_charge_limit),
+                    { chargingGuide = null }) {
+                    OptionNote(stringResource(R.string.ms_charge_native_only))
+                    val vendor = ChargingGuidePolicy.vendor(Build.MANUFACTURER, Build.BRAND)
+                    Description(stringResource(if (isBypass) when (vendor) {
+                        ChargingGuidePolicy.Vendor.VIVO -> R.string.ms_charge_bypass_vivo
+                        ChargingGuidePolicy.Vendor.SAMSUNG -> R.string.ms_charge_bypass_samsung
+                        else -> R.string.ms_charge_bypass_other
+                    } else when (vendor) {
+                        ChargingGuidePolicy.Vendor.SAMSUNG -> R.string.ms_charge_limit_samsung
+                        ChargingGuidePolicy.Vendor.PIXEL -> R.string.ms_charge_limit_pixel
+                        else -> R.string.ms_charge_limit_other
+                    }))
+                    if (!isBypass) Action(stringResource(R.string.ms_battery_settings),
+                        Modifier.fillMaxWidth(), primary = true) {
+                        chargingGuide = null
+                        openBatterySettings()
+                    }
                 }
             }
             pending?.let { apk ->
@@ -113,16 +146,18 @@ class SystemToolsActivity : SubpageActivity() {
                     }
                 }
             }
-            if (recovery) Confirmation(stringResource(R.string.ms_reboot_recovery), { recovery = false }) {
-                Description(stringResource(R.string.ms_reboot_recovery_confirm))
-                Action(stringResource(R.string.ms_reboot_recovery), Modifier.fillMaxWidth(), danger = true) {
-                    identity.run {
-                        recovery = false
-                        execute { runCommand("/system/bin/svc power reboot recovery", allowRoot = true) }
-                    }
-                }
-            }
+
         }
+    }
+
+    private fun openBatterySettings() {
+        // Public settings intents only. The OS remains the sole charging
+        // controller; no hidden vendor components, writes, or fake battery state.
+        for (action in listOf(Intent.ACTION_POWER_USAGE_SUMMARY, Settings.ACTION_BATTERY_SAVER_SETTINGS,
+            Settings.ACTION_SETTINGS)) {
+            if (runCatching { startActivity(Intent(action)) }.isSuccess) return
+        }
+        message = R.string.ms_system_settings_unavailable
     }
 
     @Composable

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed Yardımcısı</string>
+    <string name="module_description">Yalnızca MonetSU yüklenme durumunu bildirir. Kanca, otomatik başlatma veya Root ve ADB yetkisi verme yoktur.</string>
+</resources>

@@ -28,3 +28,18 @@ Liquid glass UI adapted from Kesu 1.3.0 by Xavier-nai for MonetSU.
 Source: https://github.com/Xavier-nai/MonetSU (409f9a4, Apache-2.0).
 Includes modified AndroidLiquidGlass components by Kyant (Apache 2.0).
 Glass effects adapted to Glasmio for MonetSU's normal display mode.
+
+Android LumaGlass glass and UIKit (the local 0.9.0 components), supplied and
+authorized by the MonetSU maintainer for redistribution under the MIT License.
+MonetSU-specific binary changes: diffusion-controlled Clock tab blur, switch
+thumb shadow removal, and user-selected track colors. Kesu reference
+integration is attributed to its contributors; Kyant AndroidLiquidGlass and
+AndroidX/Compose code retain their applicable Apache-2.0 notices.
+This MIT grant is scoped to the two LumaGlass libraries and the library
+modifications; it does not relicense other MonetSU code or dependencies.
+See third_party/lumaglass/LICENSE-MIT.txt and the in-app LumaGlass-MIT.txt.
+
+Optional MonetSU LSPosed helper uses the official Modern Xposed API
+(io.github.libxposed:api:102.0.0, Apache License 2.0, https://github.com/libxposed/api)
+as a compile-only dependency. The separately installed LSPosed framework provides
+the runtime implementation. No LSPosed framework binary or legacy API is bundled.

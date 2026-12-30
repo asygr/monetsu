@@ -48,7 +48,21 @@ tasks.register('generateReleaseSbom') {
                 }
             }
         }
-        if (components.isEmpty()) throw new GradleException('No Maven components resolved')
+        // Locally vendored AARs are not ModuleComponentIdentifiers and would
+        // otherwise be absent from the release inventory.
+        [
+            ['glass', '0.9.0-kesu.2-clear', 'glass-0.9.0-kesu.2-clear.aar'],
+            ['uikit', '0.9.0-monetsu', 'uikit-0.9.0-monetsu.aar']
+        ].each { row ->
+            def artifact = rootProject.file("third_party/lumaglass/patched/${row[2]}")
+            def sha = java.security.MessageDigest.getInstance('SHA-256').digest(artifact.bytes).encodeHex().toString()
+            def ref = "pkg:generic/dev.lumaglass/${row[0]}@${row[1]}"
+            components.put(ref, [type: 'library', 'bom-ref': ref, group: 'dev.lumaglass', name: row[0],
+                version: row[1], purl: ref, hashes: [[alg: 'SHA-256', content: sha]],
+                licenses: [[license: [id: 'MIT']]],
+                properties: [[name: 'monetsu:runtimeConfiguration', value: ':manager:releaseRuntimeClasspath']]])
+        }
+        if (components.isEmpty()) throw new GradleException('No runtime components resolved')
         components.values().each { it.properties = it.properties.unique().sort { a, b -> a.value <=> b.value } }
         def source = providers.environmentVariable('GITHUB_SHA').orElse('local-unrecorded').get()
         def inventory = [
@@ -56,7 +70,7 @@ tasks.register('generateReleaseSbom') {
                 metadata: [component: [type: 'application', name: 'MonetSU', version: rootProject.ext.versionName,
                                        'bom-ref': 'monetsu-source-build'],
                            properties: [[name: 'monetsu:sourceCommit', value: source],
-                                        [name: 'monetsu:scope', value: 'Resolved release runtime Maven modules; not a binary-level inventory; native/vendored code and build tooling may require separate review']]],
+                                        [name: 'monetsu:scope', value: 'Resolved release runtime Maven modules and pinned LumaGlass AARs; not a complete binary-level inventory; native code and build tooling may require separate review']]],
                 components: components.values().toList()
         ]
         def output = destination.get().asFile

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Менеджер авторизации ADB / Root для Android с запуском через беспроводную отладку, ADB на компьютере и Root, авторизацией приложений, модулями ADB, заморозкой приложений, дополнительными инструментами, автоматизацией и терминалом, с UX-дизайном Liquid Glass в реальном времени в стиле iOS</strong>
+  <strong>Полностью бесплатный проект с открытым исходным кодом для Android, рекомендованный для Android 17 и новых версий: запуск через беспроводную отладку, ADB на компьютере и Root, авторизация приложений, модули ADB, заморозка приложений, чтение и запись NFC, управление зарядкой, настройка разрешений, режим Цезаря (Caesar Mode), брандмауэр приложений, автоматизация через Intent, управление разрешениями специальных возможностей, безопасный режим устройства, расширенные внешние инструменты, интеграция автоматизации, команды терминала и инструменты Termux, с UX-дизайном Liquid Glass в реальном времени в стиле iOS</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#совместимость"><img src="docs/badges/android.svg" alt="Минимальная версия Android: Android 12 (API 31)"></a>
   <a href="#совместимость"><img src="docs/badges/api-level.svg" alt="Android API 31 и выше"></a>
   <a href="#совместимость"><img src="docs/badges/shizuku-api.svg" alt="Совместимость с Shizuku API 13.6"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU — существенно переработанный менеджер
 ## Снимки интерфейса
 
 ![MonetSU 54.27.0101 · Снимки интерфейса](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 добавляет режим Caesar, умное переподключение и ожидание Wi-Fi, резервный запуск Root, старый rish, системные сведения, NFC, управление питанием, руководство API и отключение проверки обновлений. Зарядка использует штатные настройки и инструкции производителя. Две библиотеки LumaGlass и их изменения лицензированы по MIT; MonetSU остаётся Apache-2.0. Рендерер используется только в обычном режиме vivo/iQOO на Android 13+.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Расширенное руководство по запуску, авторизации и терминалу
 
@@ -190,10 +201,10 @@ MonetSU — существенно переработанный менеджер
 
 Клиентский API находится в каталоге [api/](api) и требует четыре модуля Android Library: `aidl`, `shared`, `api` и `provider`. В этом репозитории пока нет проверенных публичных Maven-координат зависимостей. Рекомендуется импортировать исходный код с конкретным тегом релиза для воспроизводимой сборки и сохранить указание авторства из [лицензии API](api/LICENSE) и [NOTICE](NOTICE).
 
-Например, для использования версии 57.27.0101 выполните в корне собственного Android-проекта:
+Например, для использования версии 58.27.0101 выполните в корне собственного Android-проекта:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Добавьте следующие строки в Groovy-файл `settings.gradle` вашего проекта, сохранив существующие настройки:
@@ -340,6 +351,15 @@ Super Monet 2.2.23 и более новые версии вместе с MonetSU
 
 Приглашаем всех [сделать форк проекта](https://github.com/monetcarlos2026/MonetSU/fork) и в своей ветке добавлять новые функции, улучшать существующие возможности, исправлять ошибки, повышать совместимость с устройствами и улучшать документацию и переводы. После внесения и проверки изменений [отправьте Pull Request (PR)](https://github.com/monetcarlos2026/MonetSU/pulls) в официальный репозиторий с описанием изменений и результатов тестирования. Давайте вместе сделаем MonetSU лучше.
 
+### Благодарности и ссылки
+
+Благодарим следующих авторов, проекты и сообщества за исходный код, компоненты, идеи функций и вдохновение для дизайна взаимодействия. Список не является исчерпывающим и приведён без определённого порядка.
+
+- **Документированные источники кода, компонентов и API**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Вдохновение для функций и дизайна, благодарность авторам**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Этот список выражает благодарность и указывает источники вдохновения, но не означает, что код всех проектов используется, их авторы участвовали в разработке MonetSU или одобрили либо разрешили MonetSU. Фактически используемый и адаптированный код, зависимости, применимые лицензии и сведения об авторах указаны в [NOTICE](NOTICE), [LICENSE](LICENSE) и соответствующих лицензиях сторонних компонентов.
+
 ## Источники и лицензирование
 
 MonetSU поддерживается MonetCarlos; исходный код опубликован в [официальном репозитории MonetSU на GitHub](https://github.com/monetcarlos2026/MonetSU). При повторном распространении исходного кода или APK сохраняйте указание авторства и источников из [NOTICE](NOTICE), относящиеся к распространяемым материалам, согласно применимым лицензиям.
@@ -356,7 +376,7 @@ MonetSU поддерживается MonetCarlos; исходный код опу
 ### Производные версии и указание первоначального автора
 
 - Форки, модифицированные, объединённые и переупакованные версии должны сохранять имя первоначального автора **MonetCarlos** и ссылку на [исходный репозиторий MonetSU](https://github.com/monetcarlos2026/MonetSU). Сохраняйте оба указания в README проекта и соответствующих сведениях об авторстве при распространении, а также относящееся к распространяемым материалам содержимое [NOTICE](NOTICE). Производные проекты могут дополнительно указать собственных разработчиков и репозитории.
-- Первый числовой сегмент номера производной версии не должен превышать ограничение, опубликованное официальным репозиторием MonetSU. Например, в `57.27.0101` основная версия — `57`. Текущий предел — **57**: `57.x.x` соответствует правилу, а `58.x.x` превышает предел. Это проверяется [при сборке](gradle/version-policy.gradle).
+- Первый числовой сегмент номера производной версии не должен превышать ограничение, опубликованное официальным репозиторием MonetSU. Например, в `58.27.0101` основная версия — `58`. Текущий предел — **58**: `58.x.x` соответствует правилу, а `59.x.x` превышает предел. Это проверяется [при сборке](gradle/version-policy.gradle).
 
 При отправке изменений в репозиторий или использовании инструментов ИИ для объединения, модификации и упаковки проекта следуйте [AGENTS.md](AGENTS.md). Условия лицензирования исходного кода приведены в [LICENSE](LICENSE) и [лицензии API](api/LICENSE).
 

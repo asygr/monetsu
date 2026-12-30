@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">Поиск локального порта беспроводного сопряжения (до 10 секунд)…</string>
+    <string name="ms_pair_port_auto_found">Текущий локальный порт сопряжения найден. Его можно изменить вручную.</string>
+    <string name="ms_pair_port_auto_manual">Введите порт сопряжения, показанный Android, вручную. Автопоиск не заменяет изменённое или очищенное вами поле.</string>
+</resources>

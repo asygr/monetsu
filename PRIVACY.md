@@ -21,6 +21,8 @@ MonetSU 是由 MonetCarlos 维护的开源 Android 授权管理器（应用包�
 
 自定义终端命令的名称、类型和内容以本机应用私有文件保存，最多 50 条，独立于设置备份，不会自动执行或上传。用户可在终端编辑或删除。外部 Termux 模式需要主动授予 Termux 执行权限，用户提交的命令会经 Android 本机 Intent 传递给已安装的 Termux；返回输出与状态仅在 MonetSU 进程内存中展示，Termux 及实际命令可能自行保存信息或联网。可选 rish UID 2000 仍须当前授权的 Shell 服务与用户操作。详见 [保存命令源码](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SavedTerminalCommands.kt)、[Termux 集成源码](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/TermuxCommandRunner.kt) 及 [操作指南](docs/terminal-guide.md)
 
+NFC 读写仅在用户打开该页面时通过 Android 的前台 NFC 读卡模式运行，无需 Root 或 ADB；标签技术、容量、普通 NDEF 文本和 HTTP(S) 网址仅在应用内存中处理，不写入应用日志或通过网络传输，不自动打开网址。原始标签标识和 NDEF 内容摘要仅用于核对重新靠近的目标，不作为设备身份保存。写入仅限用户自己的可写标准 NDEF 标签，明确确认覆盖并重新扫描同一标签后才执行；不格式化标签、不访问或认证受保护的卡片数据
+
 相关权限及用途可在 [应用 Manifest](manager/src/main/AndroidManifest.xml)、[服务授权配置](server/src/main/java/com/monetcarlos/monetsu/server/MonetSUConfig.java)、[ADB 密钥管理](manager/src/main/java/com/monetcarlos/monetsu/manager/adb/AdbKey.kt)、[身份验证](manager/src/main/java/com/monetcarlos/monetsu/manager/IdentityProtection.kt) 及 [无障碍服务](manager/src/main/java/com/monetcarlos/monetsu/manager/accessibility/MonetSUAccessibilityService.kt) 中核查。实际可用能力受 Android 版本、厂商系统、已授予权限及服务身份限制
 
 ## 二、网络连接及外部服务
@@ -82,6 +84,8 @@ MonetSU is an open-source Android authorization manager maintained by MonetCarlo
 See the [manifest](manager/src/main/AndroidManifest.xml), [service authorization configuration](server/src/main/java/com/monetcarlos/monetsu/server/MonetSUConfig.java), [ADB key handling](manager/src/main/java/com/monetcarlos/monetsu/manager/adb/AdbKey.kt), [identity verification](manager/src/main/java/com/monetcarlos/monetsu/manager/IdentityProtection.kt), and [accessibility service](manager/src/main/java/com/monetcarlos/monetsu/manager/accessibility/MonetSUAccessibilityService.kt). Actual capabilities depend on Android version, ROM, granted permissions and service identity.
 
 Saved commands (name, mode and content) remain in an app-private file on the device, up to 50, outside settings backups. They are not automatically run or uploaded; users can edit or delete them. For external Termux integration, the user grants Termux execution permission and explicitly sends the command by local Android Intent to the installed Termux app. MonetSU displays returned output/status in process memory only. Termux and the executed commands may independently retain data or use the network. Optional rish UID 2000 requires a current authorized Shell service and explicit execution. See the [saved-command store](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/SavedTerminalCommands.kt), [Termux integration](manager/src/main/java/com/monetcarlos/monetsu/manager/tools/TermuxCommandRunner.kt) and [guide](docs/terminal-guide.md).
+
+NFC read and write runs only while the user opens its page, using Android foreground reader mode, without Root or ADB. Tag technologies, capacity, ordinary NDEF text and HTTP(S) addresses are processed only in app memory; the app does not log or transfer them over the network or automatically open URLs. Raw tag identifiers and NDEF fingerprints are used only to check the reapproached target, not saved as device identities. Writing is limited to the user’s own writable standard NDEF tags after explicit overwrite confirmation and a fresh scan of the same tag; no formatting or authentication of protected card data is provided.
 
 ### 2. Network connections and external services
 

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_root_adb_fallback_title">Root를 사용할 수 없으면 무선 ADB로 전환</string>
+    <string name="ms_root_adb_fallback_hint">기본값은 꺼짐입니다. 서비스 시작 전에 Root를 사용할 수 없음이 확실할 때만 이미 페어링되고 활성화된 무선 디버깅(TLS)을 사용합니다. 무선 디버깅을 자동으로 켜거나 페어링하지 않습니다.</string>
+    <string name="ms_root_adb_fallback_active">Root를 사용할 수 없어 승인된 무선 ADB를 통해 Shell로 시작하는 중…</string>
+    <string name="ms_root_adb_fallback_failed">무선 ADB로 전환하여 시작하지 못했습니다. 연결을 확인하고 수동으로 다시 시도하세요.</string>
+    <string name="ms_smart_reconnect_title">스마트 자동 재연결</string>
+    <string name="ms_smart_reconnect_hint">기본값은 켜짐입니다. MonetSU를 열 때 이전에 성공한 시작 방식이 ADB이고 승인된 ADB 연결이 이미 준비된 경우에만 서비스 재시작을 시도합니다. 수동으로 중지한 후에는 자동으로 다시 시작하지 않습니다.</string>
+    <string name="ms_pair_numeric_title">페어링용 숫자 키보드</string>
+    <string name="ms_pair_numeric_hint">수동 페어링 시 시스템 숫자 키보드를 사용하여 페어링 코드와 포트를 입력합니다.</string>
+    <string name="ms_pair_prefer_manual_title">수동 페어링 우선</string>
+    <string name="ms_pair_prefer_manual_hint">알림을 통한 페어링 대신 앱 내에서 코드와 포트를 입력하는 화면을 엽니다.</string>
+    <string name="ms_pair_use_notification">알림으로 페어링</string>
+    <string name="ms_wait_wifi_title">Wi-Fi 대기</string>
+    <string name="ms_wait_wifi_hint">기본값은 켜짐입니다. 승인된 로컬 연결이 준비되지 않으면 MonetSU가 화면에 있는 동안 Wi-Fi를 기다렸다가 한 번 다시 시도합니다. 디버깅을 켜거나 수동 중지를 무시하지 않습니다.</string>
+</resources>

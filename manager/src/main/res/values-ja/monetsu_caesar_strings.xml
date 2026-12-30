@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Caesar モード</string>
+    <string name="ms_caesar_hint">Wi-Fi なしで起動する際、すでに認証済みの端末内接続を優先します。新しいリスナーは開きません</string>
+    <string name="ms_caesar_guide">Caesar 認証ガイド</string>
+    <string name="ms_caesar_first_authorization">ADB が一度も認証されておらず、端末内にリスナーがない場合、一般アプリは自力で Shell サービスを起動できません。システムが対応する以下の認証方法を選択してください。Caesar モードは Android の認証を回避しません</string>
+    <string name="ms_caesar_status">端末内起動の状態</string>
+    <string name="ms_caesar_tcp_candidate">記録済み TCP ポートを利用できる可能性があります。起動時に接続と認証を確認します</string>
+    <string name="ms_caesar_no_route">認証済みのオフライン起動機能または既知の TCP 接続が利用できません。以下の認証方法を使用してください</string>
+    <string name="ms_caesar_existing_start">既存の認証を使用して起動</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG ホスト</string>
+    <string name="ms_caesar_usb_hint">USB デバッグを有効にし、パソコンまたは ADB ツールがある別の USB OTG ホストを接続して Android の認証を許可してください。コマンドは MonetSU 内ではなくホストで実行してください</string>
+    <string name="ms_caesar_usb_prepare_hint">オフライン起動が有効な場合、このコマンドは現在の起動中に使うローカル起動機能も準備します。再起動やシステムによるプロセス終了後は使えません</string>
+    <string name="ms_caesar_root_hint">端末がすでに Root 権限を持ち、Root 管理アプリで許可できる場合のみ使用してください</string>
+    <string name="ms_caesar_tcp_hint">システムが端末内 TCP リスナーをすでに提供している場合、実際のポートを入力して Android の RSA 認証を許可してください。ポートは開きません。保護されていないリスナーを開かないでください</string>
+    <string name="ms_caesar_hotspot_title">システムのテザリング / ネットワーク設定</string>
+    <string name="ms_caesar_hotspot_hint">別のスマートフォンのテザリングに、この端末を Wi-Fi クライアントとして接続してください。ローカル接続にはインターネットやモバイルデータ通信は不要です。Android がワイヤレスデバッグを許可し、表示されたペアリングコードによる認証が必要です。この端末自身のテザリングを有効にしても Wi-Fi に接続したことにはならず、対応はメーカーによって異なります</string>
+</resources>

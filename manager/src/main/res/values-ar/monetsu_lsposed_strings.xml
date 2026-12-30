@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">تشغيل Root بمساعدة LSPosed</string>
+    <string name="ms_lsposed_start_hint">اختياري. يتطلب تمكين وحدة LSPosed المساعدة وتفويض Root (su) العادي. لا يمنح صلاحية Root ولا يتجاوز أذونات Android. يظل إعداد خفض الصلاحية إلى Shell ساريًا، ولا يوجد رجوع تلقائي إلى ADB.</string>
+    <string name="ms_lsposed_setup_guide">ثبّت وحدة MonetSU LSPosed المساعدة المنفصلة المطابقة في الإصدار والتوقيع. فعّلها في مدير LSPosed وحدد MonetSU فقط، ثم أعد تشغيل MonetSU. يلزم LSPosed API 102 الحديث؛ الأطر التي تدعم الواجهة القديمة فقط غير مدعومة.</string>
+    <string name="ms_lsposed_unavailable">التشغيل بمساعدة LSPosed غير متاح. يمكنك استخدام خيارات التشغيل العادية.</string>
+    <string name="ms_lsposed_missing">وحدة LSPosed المساعدة المطابقة غير مثبتة أو معطلة.</string>
+    <string name="ms_lsposed_mismatch">توقيع الوحدة أو إصدارها لا يطابق MonetSU. استخدم الوحدة المطابقة الموثوقة.</string>
+    <string name="ms_lsposed_not_loaded">لم تُحمّل الوحدة في العملية الحالية. فعّل نطاق MonetSU فقط وأعد تشغيل التطبيق.</string>
+    <string name="ms_lsposed_loaded">الوحدة المساعدة محملة في عملية MonetSU الحالية. لا يعني ذلك تفويض Root.</string>
+    <string name="ms_lsposed_opt_in">تمكين التشغيل بمساعدة LSPosed</string>
+    <string name="ms_lsposed_opt_in_hint">مغلق افتراضيًا. يستخدم هذا المسار عند اختياره يدويًا فقط. يؤدي تعطيله إلى إخفاء خيار التشغيل فورًا. أعد تشغيل MonetSU بعد تغيير نطاق الوحدة أو تعطيلها.</string>
+</resources>

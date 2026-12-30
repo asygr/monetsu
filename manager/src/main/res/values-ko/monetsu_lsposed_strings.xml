@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed를 이용한 Root 시작</string>
+    <string name="ms_lsposed_start_hint">선택 기능입니다. 활성화된 LSPosed 도우미와 일반 Root(su) 승인이 필요합니다. Root 권한을 부여하거나 Android 권한을 우회하지 않습니다. 기존 Shell 권한 하향 설정은 그대로 적용되며 ADB로 자동 전환하지 않습니다.</string>
+    <string name="ms_lsposed_setup_guide">버전과 서명이 동일한 별도 MonetSU LSPosed 도우미를 설치하세요. LSPosed 관리자에서 도우미를 활성화하고 MonetSU만 범위로 선택한 다음 MonetSU를 다시 시작하세요. 최신 방식 LSPosed API 102가 필요하며 구형 API 전용 프레임워크는 지원하지 않습니다.</string>
+    <string name="ms_lsposed_unavailable">LSPosed를 이용한 시작을 사용할 수 없습니다. 일반 시작 방식은 계속 사용할 수 있습니다.</string>
+    <string name="ms_lsposed_missing">일치하는 LSPosed 도우미가 설치되지 않았거나 비활성화되었습니다.</string>
+    <string name="ms_lsposed_mismatch">도우미의 서명 또는 버전이 MonetSU와 일치하지 않습니다. 일치하는 신뢰할 수 있는 도우미를 사용하세요.</string>
+    <string name="ms_lsposed_not_loaded">현재 프로세스에 도우미가 로드되지 않았습니다. MonetSU만 범위로 활성화하고 MonetSU를 다시 시작하세요.</string>
+    <string name="ms_lsposed_loaded">현재 MonetSU 프로세스에 도우미가 로드되었습니다. Root 권한이 승인되었다는 뜻은 아닙니다.</string>
+    <string name="ms_lsposed_opt_in">LSPosed를 이용한 시작 사용</string>
+    <string name="ms_lsposed_opt_in_hint">기본값은 꺼짐입니다. 수동으로 선택할 때만 이 방식을 사용합니다. 끄면 시작 항목이 즉시 숨겨집니다. 모듈 범위를 변경하거나 비활성화한 후 MonetSU를 다시 시작하세요.</string>
+</resources>

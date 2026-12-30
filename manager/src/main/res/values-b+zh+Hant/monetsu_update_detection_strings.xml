@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_update_detection_disabled">停用更新偵測</string>
+    <string name="ms_update_detection_disabled_hint">停止自動與手動偵測更新，關閉此開關後可再次檢查更新</string>
+</resources>

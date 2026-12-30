@@ -49,7 +49,8 @@ internal object ServiceRecovery {
     private var mode: StartMode? = null
     private var connectedAt = 0L
     private var attempts = 0
-    private var recovery: Job? = null
+    @Volatile private var recovery: Job? = null
+    @Volatile private var guardRecoveryUntil = 0L
     @Volatile private var manualStarts = 0
     private var guardArmed = false
     private var stopNotice: Job? = null
@@ -65,6 +66,10 @@ internal object ServiceRecovery {
 
     fun bootNumber() = Settings.Global.getInt(application.contentResolver, Settings.Global.BOOT_COUNT, 0)
 
+    // Foreground reconnect yields to the existing bounded recovery owner.
+    fun ownsRecoveryAttempt(): Boolean =
+        recovery?.isActive == true || (isGuardEnabled() && SystemClock.elapsedRealtime() < guardRecoveryUntil)
+
     fun isEnabled() = prefs.getBoolean(ENABLED, true)
     fun isGuardEnabled() = prefs.getBoolean(GUARD_ENABLED, com.monetcarlos.monetsu.manager.diagnostics.StartupInitializationPolicy.GUARD_DEFAULT)
 
@@ -74,6 +79,7 @@ internal object ServiceRecovery {
     }
 
     private fun clearGuard() {
+        guardRecoveryUntil = 0L
         setWatchdog(null)
         OfflineAccess.watchService(null)
         guardArmed = false
@@ -160,6 +166,7 @@ internal object ServiceRecovery {
         if (current == binder) return
         val activeMode = StartMode.connected() ?: return
         current = binder
+        guardRecoveryUntil = 0L
         clearStopNotice()
         mode = activeMode
         connectedAt = SystemClock.elapsedRealtime()
@@ -179,6 +186,7 @@ internal object ServiceRecovery {
         if (!automaticAllowed() || manualStarts != 0 || recovery?.isActive == true) return
         if (guardArmed && isGuardEnabled() && OfflineAccess.connection.value != null) {
             guardArmed = false
+            guardRecoveryUntil = SystemClock.elapsedRealtime() + GUARD_RECOVERY_WINDOW_MS
             scheduleStopNotice(GUARD_RECOVERY_WINDOW_MS)
             return
         }

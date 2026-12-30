@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Mode Caesar</string>
+    <string name="ms_caesar_hint">Utamakan koneksi lokal yang sudah diotorisasi saat memulai tanpa Wi-Fi. Tidak membuka pendengar baru</string>
+    <string name="ms_caesar_guide">Panduan otorisasi Caesar</string>
+    <string name="ms_caesar_first_authorization">Jika ADB belum pernah diotorisasi dan tidak ada pendengar lokal, aplikasi biasa tidak dapat memulai layanan Shell sendiri. Pilih metode otorisasi yang didukung sistem di bawah. Mode Caesar tidak mengabaikan otorisasi Android</string>
+    <string name="ms_caesar_status">Status mulai lokal</string>
+    <string name="ms_caesar_tcp_candidate">Port TCP yang tersimpan mungkin tersedia; koneksi dan otorisasi diverifikasi saat memulai</string>
+    <string name="ms_caesar_no_route">Tidak ada peluncur luring yang diotorisasi atau koneksi TCP dikenal yang siap. Gunakan metode otorisasi di bawah</string>
+    <string name="ms_caesar_existing_start">Mulai dengan otorisasi yang ada</string>
+    <string name="ms_caesar_usb_title">Host USB ADB / OTG</string>
+    <string name="ms_caesar_usb_hint">Aktifkan debugging USB, sambungkan komputer atau host USB OTG lain dengan alat ADB dan setujui permintaan otorisasi Android. Jalankan perintah pada host, bukan di dalam MonetSU</string>
+    <string name="ms_caesar_usb_prepare_hint">Jika mulai luring aktif, perintah juga menyiapkan peluncur lokal untuk boot ini. Tidak bertahan setelah reboot atau proses dihentikan sistem</string>
+    <string name="ms_caesar_root_hint">Gunakan hanya jika perangkat sudah memiliki akses Root dan dapat diotorisasi melalui pengelola Root</string>
+    <string name="ms_caesar_tcp_hint">Jika sistem sudah menyediakan pendengar TCP lokal, masukkan port sebenarnya dan setujui permintaan RSA Android. Tindakan ini tidak membuka port; jangan buka pendengar tanpa perlindungan</string>
+    <string name="ms_caesar_hotspot_title">Hotspot sistem / pengaturan jaringan</string>
+    <string name="ms_caesar_hotspot_hint">Hubungkan ponsel ini sebagai klien Wi-Fi ke hotspot ponsel lain; koneksi lokal tidak memerlukan internet atau data seluler. Android tetap harus mengizinkan debugging nirkabel dan kode pemasangan harus disetujui. Mengaktifkan hotspot ponsel ini sendiri tidak berarti tersambung ke Wi-Fi; dukungan berbeda menurut produsen</string>
+</resources>

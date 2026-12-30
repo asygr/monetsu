@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_update_detection_disabled">གསར་བསྒྱུར་ཞིབ་བཤེར་སྒོ་རྒྱག</string>
+    <string name="ms_update_detection_disabled_hint">རང་འགུལ་དང་ལག་ཐོག་གསར་བསྒྱུར་ཞིབ་བཤེར་མཚམས་འཇོག ཡང་བསྐྱར་ཞིབ་བཤེར་བྱེད་དགོས་ན་གདམ་ག་འདི་སྒོ་རྒྱག</string>
+</resources>

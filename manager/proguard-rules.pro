@@ -18,6 +18,12 @@
 
 -keepnames class moe.shizuku.api.BinderContainer
 
+# Optional same-app LSPosed module reports a load marker, never performs a privileged operation.
+-keep class com.monetcarlos.monetsu.manager.lsposed.LsposedStartupBridge {
+    public static void reportLoaded(java.lang.String, int, int, java.lang.String, int);
+    static int loadedVersion();
+}
+
 # Missing class android.app.IProcessObserver$Stub
 # Missing class android.app.IUidObserver$Stub
 -keepclassmembers class rikka.hidden.compat.adapter.ProcessObserverAdapter {
@@ -76,3 +82,8 @@
 -dontwarn androidx.window.extensions.core.util.function.Function
 -dontwarn androidx.window.extensions.core.util.function.Predicate
 -keep class io.github.neoruaa.glasmio.glass.LiquidMenuNativeField { *; }
+
+# Keep the API 33 renderer behind the API-safe facade; never inline its code
+# into callers that run on Android 12/12L.
+-keep class com.monetcarlos.monetsu.manager.glass.KesuReferenceRendererKt { *; }
+-keep class com.monetcarlos.monetsu.manager.glass.KesuTrackBridge { *; }

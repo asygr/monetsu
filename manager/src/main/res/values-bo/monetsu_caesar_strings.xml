@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Caesar རྣམ་པ།</string>
+    <string name="ms_caesar_hint">Wi-Fi མེད་དུས་སྔོན་ནས་ཆོག་མཆན་ཡོད་པའི་ས་གནས་འབྲེལ་མཐུད་སྔོན་ལ་སྤྱོད། ཉན་ས་གསར་པ་མི་ཕྱེ།</string>
+    <string name="ms_caesar_guide">Caesar ཆོག་མཆན་ལམ་སྟོན།</string>
+    <string name="ms_caesar_first_authorization">ADB ལ་སྔོན་ཆོག་མཆན་མེད་པ་དང་ས་གནས་ཉན་ས་མེད་ན། རྒྱུན་ལྡན་མཉེན་ཆས་ཀྱིས་ Shell ཞབས་ཞུ་རང་གིས་སྒོ་ཕྱེ་མི་ཐུབ། གཤམ་གྱི་མ་ལག་གི་ཆོག་མཆན་ཐབས་ལམ་འདེམས། Caesar རྣམ་པས་ Android ཆོག་མཆན་ལས་མི་འགོངས།</string>
+    <string name="ms_caesar_status">ས་གནས་སྒོ་ཕྱེའི་གནས་སྟངས།</string>
+    <string name="ms_caesar_tcp_candidate">ཉར་ཚགས་བྱས་པའི་ TCP སྒོ་ཡོད་སྲིད། སྒོ་ཕྱེ་དུས་འབྲེལ་མཐུད་དང་ཆོག་མཆན་ཡང་བསྐྱར་ཞིབ་བཤེར་བྱེད།</string>
+    <string name="ms_caesar_no_route">ཆོག་མཆན་ཡོད་པའི་དྲ་མེད་སྒོ་ཕྱེ་ཆས་སམ་ TCP འབྲེལ་མཐུད་གྲ་སྒྲིག་མེད། གཤམ་གྱི་ཆོག་མཆན་ཐབས་ལམ་སྤྱོད།</string>
+    <string name="ms_caesar_existing_start">ཡོད་ཟིན་པའི་ཆོག་མཆན་གྱིས་སྒོ་ཕྱེ།</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG གཙོ་འཁོར།</string>
+    <string name="ms_caesar_usb_hint">USB ཚོད་ལྟ་སྒོ་ཕྱེ་ནས་གློག་ཀླད་དམ་ ADB ལག་ཆ་ཡོད་པའི་ USB OTG གཙོ་འཁོར་དང་མཐུད། Android ཆོག་མཆན་གཏན་འཁེལ་བྱོས། གཤམ་བཀའ་བརྡ་ MonetSU ནང་མ་ཡིན་པར་གཙོ་འཁོར་ནང་འཁོར་དུ་ཆུག</string>
+    <string name="ms_caesar_usb_prepare_hint">དྲ་མེད་སྒོ་ཕྱེ་སྒོ་ཕྱེ་ཡོད་ན། བཀའ་བརྡ་འདིས་ད་ཐེངས་སྒོ་ཕྱེའི་ས་གནས་ཆས་ཀྱང་གྲ་སྒྲིག་བྱེད། བསྐྱར་སློང་ངམ་མ་ལག་གིས་བྱ་རིམ་མཚམས་བཞག་རྗེས་མི་འཁོར།</string>
+    <string name="ms_caesar_root_hint">སྒྲིག་ཆས་ལ་ Root དབང་ཆ་ཡོད་པ་དང་ Root དོ་དམ་ཆས་ནང་ཆོག་མཆན་སྤྲོད་ཐུབ་སྐབས་ཁོ་ན་སྤྱོད།</string>
+    <string name="ms_caesar_tcp_hint">མ་ལག་ནང་ས་གནས་ TCP ཉན་ས་ཡོད་ཟིན་ན། སྒོ་ཨང་ངོ་མ་བླུགས་ནས་ Android RSA ཆོག་མཆན་གཏན་འཁེལ་བྱོས། འདིས་སྒོ་གསར་པ་མི་ཕྱེ། སྲུང་སྐྱོབ་མེད་པའི་ཉན་ས་མ་ཕྱེ།</string>
+    <string name="ms_caesar_hotspot_title">མ་ལག་གི་ཚ་གནས་ / དྲ་རྒྱའི་སྒྲིག་བཀོད།</string>
+    <string name="ms_caesar_hotspot_hint">ཁ་པར་གཞན་གྱི་ཚ་གནས་ལ་ཁ་པར་འདི་ Wi-Fi མཁོ་སྤྱོད་པར་མཐུད། ས་གནས་འབྲེལ་མཐུད་ལ་དྲ་རྒྱའམ་ཁ་པར་གྱི་གཞི་གྲངས་མི་དགོས། Android ཡིས་སྐུད་མེད་ཚོད་ལྟར་ཆོག་མཆན་སྤྲོད་དགོས་པ་དང་ཟླ་སྒྲིག་ཨང་གཏན་འཁེལ་བྱ་དགོས། ཁ་པར་འདིའི་ཚ་གནས་སྒོ་ཕྱེ་བ་ནི་ Wi-Fi ལ་འབྲེལ་མཐུད་བྱས་པ་མིན། བཟོ་གྲྭ་ལྟར་རྒྱབ་སྐྱོར་མི་འདྲ།</string>
+</resources>

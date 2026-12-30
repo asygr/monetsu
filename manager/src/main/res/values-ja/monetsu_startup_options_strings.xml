@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_root_adb_fallback_title">Root が使えない場合は無線 ADB に切り替え</string>
+    <string name="ms_root_adb_fallback_hint">既定はオフ。サービスの起動前に Root が利用できないことが確定した場合に限り、既にペア設定済みで有効になっている無線デバッグ（TLS）を使用します。無線デバッグの有効化やペア設定は自動で行いません。</string>
+    <string name="ms_root_adb_fallback_active">Root が利用できないため、認証済みの無線 ADB を使用して Shell として起動を試行中…</string>
+    <string name="ms_root_adb_fallback_failed">無線 ADB への切り替えによる起動に失敗しました。接続を確認して手動で再試行してください。</string>
+    <string name="ms_smart_reconnect_title">スマート自動再接続</string>
+    <string name="ms_smart_reconnect_hint">既定はオン。MonetSU を開いたとき、前回の起動に ADB を使用して成功しており、認証済みの ADB 接続が既に利用可能な場合に限り再起動を試みます。手動で停止した後は自動で再起動しません。</string>
+    <string name="ms_pair_numeric_title">ペア設定用の数字キーボード</string>
+    <string name="ms_pair_numeric_hint">手動でペア設定する際、コードとポートの入力にシステムの数字キーボードを使用します。</string>
+    <string name="ms_pair_prefer_manual_title">手動ペア設定を優先</string>
+    <string name="ms_pair_prefer_manual_hint">通知からペア設定する代わりに、アプリ内のコードとポートの入力画面を開きます。</string>
+    <string name="ms_pair_use_notification">通知からペア設定</string>
+    <string name="ms_wait_wifi_title">Wi-Fi を待つ</string>
+    <string name="ms_wait_wifi_hint">既定で有効。認証済みのローカル接続がない場合、MonetSU が前面にある間は Wi-Fi を待ち、接続後に一度再試行します。デバッグを有効にしたり、手動停止を無視したりしません。</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">མ་ལག་གི་ཆ་འཕྲིན།</string>
+    <string name="ms_system_information_hint">Android དང་ལྟེ་བ། བདེ་འཇགས་གནས་སྟངས་ལ་ལྟ་བ།</string>
+    <string name="ms_system_information_intro">རང་གི་སྒྲིག་ཆས་ཀྱི་བརྟག་དཔྱད་ཆ་འཕྲིན་ཁོ་ན་ཀློག་པ། Seccomp ནི MonetSU བྱེད་རིམ་གྱི་གནས་སྟངས་ཡིན། མ་ལག་ཧྲིལ་པོ་མ་ཡིན། ཀློག་མི་ཐུབ་པའམ་དབང་ཆ་མེད་པ་གསལ་པོར་སྟོན། འདྲ་བཤུས་མ་བརྒྱབ་གོང་ཞིབ་བཤེར་བྱོས།</string>
+    <string name="ms_system_information_manager">དོ་དམ་ཆས་ཀྱི་པར་གཞི།</string>
+    <string name="ms_system_information_android">Android པར་གཞི།</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">ལྟེ་བའི་པར་གཞི།</string>
+    <string name="ms_system_information_manufacturer">བཟོ་སྐྲུན་ཁང་།</string>
+    <string name="ms_system_information_model">སྒྲིག་ཆས་ཀྱི་དཔེ་ཨང་།</string>
+    <string name="ms_system_information_fingerprint">བཟོ་སྐྲུན་ངོ་རྟགས།</string>
+    <string name="ms_system_information_selinux">SELinux གནས་སྟངས།</string>
+    <string name="ms_system_information_seccomp">Seccomp (བྱེད་རིམ།)</string>
+    <string name="ms_system_information_unknown">མི་ཤེས་པའམ་མི་ཐོབ་པ།</string>
+    <string name="ms_system_information_denied">ཀློག་དབང་མེད།</string>
+    <string name="ms_system_information_enforcing">བཙན་འཛིན་རྣམ་པ།</string>
+    <string name="ms_system_information_permissive">ཆོག་པའི་རྣམ་པ།</string>
+    <string name="ms_system_information_disabled">ནུས་མེད། (0)</string>
+    <string name="ms_system_information_strict">ནན་པོའི་རྣམ་པ། (1)</string>
+    <string name="ms_system_information_filter">ཚགས་འདེམས་རྣམ་པ། (2)</string>
+    <string name="ms_system_information_copy">བརྟག་དཔྱད་ཆ་འཕྲིན་འདྲ་བཤུས།</string>
+    <string name="ms_system_information_copied">བརྟག་དཔྱད་ཆ་འཕྲིན་འདྲ་བཤུས་བརྒྱབ་ཟིན།</string>
+    <string name="ms_system_information_copy_failed">བརྟག་དཔྱད་ཆ་འཕྲིན་འདྲ་བཤུས་བརྒྱབ་མ་ཐུབ།</string>
+</resources>

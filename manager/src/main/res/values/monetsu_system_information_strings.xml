@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_system_information_title" tools:ignore="MissingTranslation">System information</string>
+    <string name="ms_system_information_hint" tools:ignore="MissingTranslation">View Android, kernel and security status</string>
+    <string name="ms_system_information_intro" tools:ignore="MissingTranslation">Read-only local diagnostics. Seccomp describes the MonetSU app process, not the entire system. Unavailable or denied readings are identified; review the information before copying</string>
+    <string name="ms_system_information_manager" tools:ignore="MissingTranslation">Manager version</string>
+    <string name="ms_system_information_android" tools:ignore="MissingTranslation">Android version</string>
+    <string name="ms_system_information_android_value" tools:ignore="MissingTranslation">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel" tools:ignore="MissingTranslation">Kernel version</string>
+    <string name="ms_system_information_manufacturer" tools:ignore="MissingTranslation">Manufacturer</string>
+    <string name="ms_system_information_model" tools:ignore="MissingTranslation">Device model</string>
+    <string name="ms_system_information_fingerprint" tools:ignore="MissingTranslation">Build fingerprint</string>
+    <string name="ms_system_information_selinux" tools:ignore="MissingTranslation">SELinux</string>
+    <string name="ms_system_information_seccomp" tools:ignore="MissingTranslation">Seccomp (app process)</string>
+    <string name="ms_system_information_unknown" tools:ignore="MissingTranslation">Unknown / unavailable</string>
+    <string name="ms_system_information_denied" tools:ignore="MissingTranslation">Access denied</string>
+    <string name="ms_system_information_enforcing" tools:ignore="MissingTranslation">Enforcing</string>
+    <string name="ms_system_information_permissive" tools:ignore="MissingTranslation">Permissive</string>
+    <string name="ms_system_information_disabled" tools:ignore="MissingTranslation">Disabled (0)</string>
+    <string name="ms_system_information_strict" tools:ignore="MissingTranslation">Strict mode (1)</string>
+    <string name="ms_system_information_filter" tools:ignore="MissingTranslation">Filter mode (2)</string>
+    <string name="ms_system_information_copy" tools:ignore="MissingTranslation">Copy diagnostic information</string>
+    <string name="ms_system_information_copied" tools:ignore="MissingTranslation">Diagnostic information copied</string>
+    <string name="ms_system_information_copy_failed" tools:ignore="MissingTranslation">Unable to copy diagnostic information</string>
+</resources>

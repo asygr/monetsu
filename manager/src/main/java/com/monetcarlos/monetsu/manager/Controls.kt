@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.*
@@ -202,7 +201,9 @@ private fun groupAndActionFill(): Color {
     ) {
         GlasmioGroupedList(modifier) {
             GlasmioBackdropProvider(rememberCanvasBackdrop(surface)) {
-                Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
+                KesuReferencePanel(surface) {
+                    Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
+                }
             }
         }
     }
@@ -232,8 +233,9 @@ internal fun <T> FilterOptions(
     onSelect: (T) -> Unit,
 ) {
     // Presets always stay visible: wrap whole buttons rather than scrolling.
-    // The local clipped lens host also confines press feedback on every row.
-    LiftedControlHost(Modifier.fillMaxWidth().clipToBounds().swipeBackExcluded()) {
+    // Let each pressed pill grow past its row bounds; the actual scroll
+    // viewport and card boundaries still provide their intentional masking.
+    LiftedControlHost(Modifier.fillMaxWidth().swipeBackExcluded()) {
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 8.dp).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(ControlGap),
             verticalArrangement = Arrangement.spacedBy(ControlGap)) {
@@ -466,6 +468,9 @@ internal fun Switch(
     pendingChecked: Boolean? = null, toggle: (Boolean) -> Unit,
 ) {
     if (useGlassCompatibility) return ClassicSwitch(pendingChecked ?: value, title, optimistic, toggle)
+    // Reference switch uses the actual checked value and retains the pending
+    // authorization state. The confirmed service value never changes here.
+    if (KesuReferenceSwitch(value, title, pendingChecked, toggle)) return
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.swipeBackExcluded().semantics { contentDescription = title },
@@ -518,7 +523,9 @@ internal fun BoxScope.PageDock(
             Box(modifier, contentAlignment = Alignment.Center) {
                 ClassicPageHeaderIconButton(stringResource(selected.label), selected.icon, scroll::expand)
             }
-        } else ClassicDock(tab, tabs, choose, back.classicBackdrop(), modifier)
+        } else if (!KesuReferenceDock(tab, tabs, choose, modifier)) {
+            ClassicDock(tab, tabs, choose, back.classicBackdrop(), modifier)
+        }
         return
     }
     GlasmioNavigationBar(

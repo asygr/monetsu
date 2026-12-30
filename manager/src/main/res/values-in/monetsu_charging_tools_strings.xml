@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">Pengisian bypass</string>
+    <string name="ms_charge_bypass_hint" formatted="false">Dukungan produsen dan panduan pengaturan</string>
+    <string name="ms_charge_limit" formatted="false">Perlindungan batas pengisian</string>
+    <string name="ms_charge_limit_hint" formatted="false">Buka pengaturan pelindung baterai sistem</string>
+    <string name="ms_charge_native_only" formatted="false">Dukungan bergantung pada perangkat dan firmware. API baterai publik Android tidak dapat memastikan atau mengontrol perangkat keras pengisian. MonetSU tidak mengubah pengaturan pengisian.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">Pada perangkat vivo/iQOO yang mendukung, buka bilah samping asisten game saat bermain dan aktifkan suplai daya langsung.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">Pada Galaxy yang mendukung, aktifkan jeda pengisian USB PD saat bermain di Game Booster. Diperlukan pengisi daya PPS kompatibel minimal 25 W, game aktif, dan daya minimal 20%.</string>
+    <string name="ms_charge_bypass_other" formatted="false">Cari pengisian bypass pada pengaturan game atau baterai produsen. Jika tidak ada opsi, dukungan belum terverifikasi.</string>
+    <string name="ms_charge_limit_samsung" formatted="false">Buka perlindungan baterai di pengaturan sistem, pilih Maksimum dan batas yang tersedia.</string>
+    <string name="ms_charge_limit_pixel" formatted="false">Buka optimasi pengisian di pengaturan baterai dan pilih batas 80% jika tersedia.</string>
+    <string name="ms_charge_limit_other" formatted="false">Cari perlindungan atau batas pengisian pada pengaturan baterai sistem. Tanpa opsi tersebut, MonetSU tidak dapat menerapkan batas.</string>
+</resources>

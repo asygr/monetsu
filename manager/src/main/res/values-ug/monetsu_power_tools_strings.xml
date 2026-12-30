@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">توك مەنبەسىنى باشقۇرۇش</string>
+    <string name="ms_power_tools_hint">قايتا قوزغىتىش، ئۈسكۈنىنى ياكى ئېكراننى تاقاش</string>
+    <string name="ms_power_tools_intro">بۇ مەشغۇلاتلار ئىجرا بولۇۋاتقان ADB (Shell) ياكى Root مۇلازىمىتىنى ۋە ھەر بىر مەشغۇلاتنىڭ ئايرىم جەزملەشتۈرۈلۈشىنى تەلەپ قىلىدۇ. ئالدى بىلەن ئىشىڭىزنى ساقلاڭ. قوللاش ئۈسكۈنىگە قاراپ پەرقلىنىدۇ</string>
+    <string name="ms_power_reboot">قايتا قوزغىتىش</string>
+    <string name="ms_power_reboot_confirm">ئۈسكۈنە دەرھال قايتا قوزغىتىلىدۇ. ئالدى بىلەن ئىشىڭىزنى ساقلاڭ</string>
+    <string name="ms_power_bootloader">Bootloader / Fastboot غا قايتا قوزغىتىش</string>
+    <string name="ms_power_bootloader_confirm">ئۈسكۈنە قايتا قوزغىتىلىپ Bootloader ياكى Fastboot غا كىرىشكە تىرىشىدۇ. ھەممە ئۈسكۈنە قوللىمايدۇ، Android غا قايتىش ئۈچۈن فىزىكىلىق كۇنۇپكا ياكى كومپيۇتېر لازىم بولۇشى مۇمكىن</string>
+    <string name="ms_power_shutdown">ئۈسكۈنىنى تاقاش</string>
+    <string name="ms_power_shutdown_confirm">ئۈسكۈنە تاقىلىدۇ. ئالدى بىلەن ئىشىڭىزنى ساقلاڭ</string>
+    <string name="ms_power_sleep">ئېكراننى تاقاش</string>
+    <string name="ms_power_sleep_confirm">ئېكران تاقىلىدۇ؛ قۇلۇپلىنىش Android نىڭ قۇلۇپ ئېكرانى تەڭشىكىگە ئەمەل قىلىدۇ</string>
+    <string name="ms_power_service_required">ئالدى بىلەن ADB ياكى Root ئارقىلىق MonetSU مۇلازىمىتىنى قوزغىتىپ، ئاندىن بۇ بەتكە قايتىڭ</string>
+    <string name="ms_power_denied">نۆۋەتتىكى مۇلازىمەتتە زۆرۈر ئىجازەت يوق ياكى ئۈسكۈنە بۇ مەشغۇلاتنى قوللىمايدۇ</string>
+    <string name="ms_power_service_changed">مۇلازىمەت ئۆزگەردى ياكى ئۇلىنىش ئۈزۈلدى. مەشغۇلاتنى قايتا تاللاپ جەزملەشتۈرۈڭ</string>
+    <string name="ms_power_request_sent">توك مەشغۇلات تەلىپى ئەۋەتىلدى. ئۈسكۈنىنىڭ ئەمەلىي ھالىتىنى تەكشۈرۈڭ</string>
+    <string name="ms_power_unconfirmed">نەتىجىنى جەزملەشتۈرگىلى بولمىدى. ئۈسكۈنە ھالىتىنى تەكشۈرۈڭ؛ ئاپتوماتىك قايتا سىناش بولمايدۇ</string>
+    <string name="ms_power_reboot_hint">Android نى ئادەتتىكىدەك قايتا قوزغىتىش</string>
+    <string name="ms_power_recovery_hint">ئۈسكۈنىنىڭ Recovery ھالىتىگە كىرىشكە تىرىشىش</string>
+    <string name="ms_power_bootloader_hint">قوللايدىغان ئۈسكۈنىلەردە Bootloader ياكى Fastboot غا كىرىش</string>
+    <string name="ms_power_shutdown_hint">سىستېمىنى نورمال تاقاشنى تەلەپ قىلىش</string>
+    <string name="ms_power_sleep_hint">ئېكراننى قايتا ياندۇرماي تاقاش</string>
+    <string name="ms_power_confirm_again">ئۈسكۈنىنى قۇلۇپتىن ئېچىپ توك مەنبەسىنى باشقۇرۇش بېتىگە قايتىڭ ۋە قايتا جەزملەشتۈرۈڭ</string>
+</resources>

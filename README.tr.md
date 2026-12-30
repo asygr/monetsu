@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, yardımcı araçlar, otomasyon ve terminal araçları sunan Android ADB / Root yetkilendirme yöneticisi; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
+  <strong>Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#compatibility"><img src="docs/badges/android.svg" alt="Desteklenen en düşük Android sürümü: Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API düzeyi 31 ve sonrası"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 ile uyumlu"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 ## Arayüz Önizlemesi
 
 ![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Gelişmiş başlatma, yetkilendirme ve terminal rehberi
 
@@ -190,10 +201,10 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
-Örneğin, 57.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
+Örneğin, 58.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Mevcut yapılandırmayı koruyarak projenizin Groovy `settings.gradle` dosyasına şunları ekleyin:
@@ -342,6 +353,15 @@ Shizuku uyumluluk eklentisini sürüme dâhil etmek için derlemeden önce `MONE
 
 Herkesi [projeyi fork etmeye](https://github.com/monetcarlos2026/MonetSU/fork), kendi dalında yeni özellikler eklemeye, mevcut işlevleri geliştirmeye, hataları düzeltmeye, cihaz uyumluluğunu iyileştirmeye veya belgeler ve çevirilere katkıda bulunmaya davet ediyoruz. Değişikliklerinizi tamamlayıp test ettikten sonra resmî depoya [Pull Request (PR) gönderin](https://github.com/monetcarlos2026/MonetSU/pulls) ve değişiklikleri ve test sonuçlarını açıklayın. MonetSU’yu birlikte daha iyi hale getirelim.
 
+### Teşekkür ve referanslar
+
+Kaynak kodu, bileşenler, özellik fikirleri ve etkileşim tasarımı açısından ilham veren aşağıdaki yazarlara, projelere ve topluluklara teşekkür ederiz. Liste kapsamlı değildir ve sıralama önem taşımaz.
+
+- **Belgelenmiş kaynak kodu, bileşen ve API kaynakları**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Özellik ve tasarım ilhamı ile yazarlara teşekkür**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Bu liste yalnızca teşekkür ve referans amacı taşır; tüm projelerin kaynak kodunun kullanıldığını, yazarlarının MonetSU geliştirmesine katıldığını veya MonetSU’ya izin ya da destek verdiğini göstermez. Kullanılan ve uyarlanan kod, bağımlılıklar, geçerli lisanslar ve atıflar için [NOTICE](NOTICE), [LICENSE](LICENSE) ve ilgili üçüncü taraf lisans dosyalarına bakın.
+
 ## Kaynaklar ve Lisanslama
 
 MonetSU'nun bakımı MonetCarlos tarafından yapılır ve kaynak kodu [resmî MonetSU GitHub deposunda](https://github.com/monetcarlos2026/MonetSU) yayımlanır. Kaynak kodunu veya APK'ları yeniden dağıtırken geçerli lisanslara uygun biçimde, dağıtılan materyalle ilgili [NOTICE](NOTICE) dosyasındaki atıfları ve kaynak bilgilerini koruyun.
@@ -358,7 +378,7 @@ Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc49
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `57.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `57`'dır. Mevcut sınır **57**'dır: `57.x.x` bu kurala uygundur, `58.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
+- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `58.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `58`'dır. Mevcut sınır **58**'dır: `58.x.x` bu kurala uygundur, `59.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
 

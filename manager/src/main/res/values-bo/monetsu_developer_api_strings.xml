@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">གསར་སྤེལ་པའི་མཐུད་སྦྲེལ</string>
+    <string name="ms_developer_api_hint">MonetSU API དབང་སྤྲོད་དང་སྒྲིག་སྦྱོར། དཔེ་གཞི</string>
+    <string name="ms_developer_api_overview">དབང་ཆ་ཐོབ་པའི་སྒྲིག་ཆས་ཁོ་ནར་སྤྱོད། སྤྱོད་མཁན་གྱིས Shell ཡང་ན Root ནས MonetSU འགོ་ཚུགས་ཏེ་མཁོ་སྤྱོད་པར་དབང་ཆ་སྤྲོད། Binder ཐོབ་པ་དབང་ཆ་ཐོབ་པ་མིན། དཔེ་གཞིས་དབང་ཆ་ཐོབ་རྗེས API པར་གཞི་དང་ཞབས་ཞུ UID ཁོ་ན་ཀློག</string>
+    <string name="ms_developer_api_source_title">1. མ་ཀོད་ཚན་པ་ནང་འདྲེན</string>
+    <string name="ms_developer_api_source">ར་སྤྲོད་བྱས་པའི Maven མཉམ་གནས་ཁ་བྱང་མེད། v57.27.0101 མ་ཀོད་བྱང་བུ་གཏན་འབེབས་བྱས་ནས aidl, shared, api, provider ནང་འདྲེན་བྱ། དཔེ་གཞིས Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31) སྤྱོད། མཐུན་འགྱུར་མཐུད་སྣོན་དང google()/mavenCentral() མཛོད། LICENSE དང NOTICE ཉར་ཚགས་བྱ། ཚན་པའི་མིང་མཐུན་པ་སྒྲིག</string>
+    <string name="ms_developer_api_provider_title">2. མཁོ་སྤྱོད་པའི Provider འགྲེལ</string>
+    <string name="ms_developer_api_provider">Manifest དཔེ་གཞི་རང་གི་ཐུམ་མིང་དང Activity མིང་ལ་སྦྱར། API_V23 རྟགས་དང་སྲུང་སྐྱོབ་བྱས་པའི .monetsu authority ཉར། exported=true, multiprocess=false, INTERACT_ACROSS_USERS_FULL། འདིས་དབང་ཆ་སྤྲོད་མི་བྱེད། དཔེ་གཞི་གཅིག་ཁོ་ན་ལས་རིམ་དུ་སྤྱོད། ལས་རིམ་བར .shizuku སྤྱོད། MonetSU ཁོ་ནར Provider མ་བཟོ་གོང་ Application ཐོག་མར MonetSUProvider.disableAutomaticSuiInitialization() འབོད་ཆོག</string>
+    <string name="ms_developer_api_permission_title">3. མཐུད་སྦྲེལ་སྒུག་ནས་དབང་ཆ་ཞུ</string>
+    <string name="ms_developer_api_permission">Provider གྱིས Binder ལེན་ནས་མཉེན་ཆས་མཐུད། ཞུ་བ་མ་བྱས་གོང sticky Binder མཐུད་སྦྲེལ། ཆད་པ། དབང་ཆ་གྲུབ་འབྲས་ཉན་ཆས་ཐོ་འགོད། མཐུད་རྗེས pingBinder() དང checkSelfPermission() ཞིབ་བཤེར། སྤྱོད་མཁན་གྱི་བྱ་སྤྱོད་ཁོ་ནར requestPermission(1001) འབོད། requestCode དང་གྲུབ་འབྲས་མཐུད་སྦྲེལ་ཞིབ་བཤེར། དབང་ཆ་མ་སྤྲད་ན་བརྩི་འཇོག ངོས་འཇུག་ཚར་ན་ཉན་ཆས་སེལ། དཔེ་གཞིའི་ཐུམ་མིང་བརྗེ</string>
+    <string name="ms_developer_api_identity_title">4. ཞབས་ཞུའི་ངོ་རྟགས་དང API པར་གཞི</string>
+    <string name="ms_developer_api_identity">བྱང་བུ་འདིའི་ཞབས་ཞུ API 13 དང་ཞིག་གསོ 6 ཡིན། getVersion() དང getUid() ཞིབ་བཤེར། 2000 ནི Shell, 0 ནི Root། Root དབང་ཆ་ཉུང་དུ་བཏང་ན Shell ཡིན་སྲིད། checkRemotePermission() གྱིས་ཞབས་ཞུའི་དབང་ཆ་བརྟག་པ་མ་གཏོགས་མཁོ་སྤྱོད་པ་མིན། Android དང་སྒྲིག་ཆས་སྲིད་ཇུས་ལ་བརྩི། དབང་ཆ་ཉུང་ཤོས་སྤྱོད</string>
+    <string name="ms_developer_api_revoke_title">5. དབང་ཆ་ཕྱིར་འཐེན་དང་བརྟག་དཔྱད</string>
+    <string name="ms_developer_api_revoke">MonetSU མཉེན་ཆས་ངོས་ནས་མཁོ་སྤྱོད་པའི་དབང་ཆ་ཕྱིར་འཐེན། ཐེངས་གཅིག་དབང་ཆ་དུས་ཡོལ་སྲིད། དབང་ཆ་མ་སྤྲད་པ། ཕྱིར་འཐེན། མཐུད་ཆད་པ། བདེ་འཇགས་ནོར་འཁྲུལ་བྱུང་ན་ལས་ཀ་འཕྲལ་དུ་མཚམས་འཇོག རང་འགུལ་བསྐྱར་ཞུ་མི་བྱ། རྒྱང་འབོད་རེ་ལ་ཞབས་ཞུ་ནས་དབང་ཆ་བརྟག གསོག་ཉར་གྲུབ་འབྲས་ལ་མི་བརྟེན། སྤྲོད་པ། རྒྱབ་རྩི། ཕྱིར་འཐེན། བསྐྱར་མཐུད་ཚོད་ལྟ</string>
+    <string name="ms_developer_api_compat_title">6. Shizuku མཐུན་འགྱུར</string>
+    <string name="ms_developer_api_compat">Shizuku མཁོ་སྤྱོད་པས་མཐུན་འགྱུར་གྲོས་མཐུན་དང་ཐུམ་འཚོལ་མཐུད་སྣོན་སྤྱོད་ཆོག རང་གི་མཉེན་ཆས་ཀྱིས com.monetcarlos.monetsu.MonetSU དང MonetSUProvider སྤྱོད། MonetSU དབང་སྤྲོད་རང་ཚུགས་ཡིན། མཐུན་འགྱུར་གྱིས Root དང API རྙིང་པ་ཚང་མ་ཁག་ཐེག་མི་བྱ</string>
+    <string name="ms_developer_api_docs">མ་ཀོད་ལམ་སྟོན་ཆ་ཚང་ཁ་ཕྱེ</string>
+    <string name="ms_developer_api_copied">ཀོད་འདྲ་བཤུས་བྱས</string>
+    <string name="ms_developer_api_sample_unavailable">དཔེ་གཞིའི་ཀོད་ཀློག་ཡང་ན་འདྲ་བཤུས་བྱ་མི་ཐུབ</string>
+</resources>
