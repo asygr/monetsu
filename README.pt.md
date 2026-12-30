@@ -73,19 +73,19 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 
 Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026-12-30; não é uma lista completa, classificação de desempenho ou teste em todos os dispositivos.
 
-| Recurso | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| Recurso | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Depuração sem fio / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidade Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| API própria de autorização além da original | **✅** | ✕ | — | — | ✅ | ✅ | — |
-| Plugin separado de compatibilidade do pacote Shizuku | **✅** | — | — | — | ✅ | — | ◐ |
+| API própria de autorização além da original | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
+| Plugin separado de compatibilidade do pacote Shizuku | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / proprietário do dispositivo | **◐** | — | ✅ | — | ✅ | — | ✅ |
 | Início no boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
 | TCP local autorizado / início offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
 | Pareamento no app + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
 | Pareamento assistido opcional | **✅** | — | ✅ | — | — | — | ✅ |
 | Redução Root → Shell | **✅** | — | — | — | — | ✅ | — |
-| Modo de compatibilidade rish legado | **✅** | — | — | — | ✅ | ✕ | — |
+| Modo de compatibilidade rish legado | **✅ ★** | — | — | — | ✅ | ✕ | — |
 | Módulos ADB ZIP | **✅** | — | ✅ | ✅ | — | — | ✅ |
 | Congelar / restaurar apps | **✅** | — | — | — | ✅ | — | ✅ |
 | Gerenciamento de permissões de apps | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
@@ -93,17 +93,33 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Terminal integrado | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
 | Logs do sistema / diagnóstico | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
 | Intents de automação | **✅** | — | ✅ | — | ✅ | — | ✅ |
-| Proteção biométrica de autorização | **✅** | — | — | — | — | — | — |
-| Caesar Mode: rotas offline autorizadas | **✅** | — | ◐ | — | ◐ | ◐ | — |
-| Leitura e gravação NFC/NDEF oficial | **✅** | — | — | — | — | — | — |
-| Limite de carga / orientação bypass | **✅** | — | — | — | — | — | — |
-| Assistente de início LSPosed opcional | **✅** | — | — | — | — | — | — |
-| Ativação ADB independente Scene / Brevent | **✅** | — | — | — | — | — | — |
-| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
-| Restaurar padrões mantendo autorizações | **✅** | — | — | — | — | — | — |
+| Proteção biométrica de autorização | **✅ ★** | — | — | — | — | — | — |
+| Caesar Mode: rotas offline autorizadas | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
+| Leitura e gravação NFC/NDEF oficial | **✅ ★** | — | — | — | — | — | — |
+| Limite de carga / orientação bypass | **✅ ★** | — | — | — | — | — | — |
+| Assistente de início LSPosed opcional | **✅ ★** | — | — | — | — | — | — |
+| Ativação ADB independente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
+| Restaurar padrões mantendo autorizações | **✅ ★** | — | — | — | — | — | — |
+| Atalhos de toque longo no launcher | **✅ ★** | — | — | — | — | — | — |
+| Temas de ícone / atalho com foto personalizada | **✅ ★** | — | — | — | — | — | — |
+| Predefinições separadas de comandos Shell / ADB | **✅ ★** | — | — | — | ◐ | — | — |
+| Saída do terminal em tela cheia preservando sessão | **✅ ★** | — | — | — | — | — | — |
+| Informações locais (kernel / SELinux / Seccomp) | **✅** | — | ◐ | ◐ | ◐ | — | ◐ |
+| Energia (reinício / Recovery / Fastboot / desligar / apagar tela) | **✅ ★** | — | ✅ | — | — | — | ◐ |
+| Verificação de Wi-Fi/hotspot simultâneo e orientação | **✅ ★** | — | — | — | — | — | ◐ |
+| Gerenciamento de acessibilidade / recuperação autorizada | **✅ ★** | — | — | — | — | — | — |
+| Chave geral para desativar verificações de atualização | **✅ ★** | — | — | — | — | — | — |
+| Módulos ADB: seguro / personalizado / acesso completo | **✅ ★** | — | ◐ | ◐ | — | — | ◐ |
+| Logs ao vivo / snapshots / falhas separados | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
+| Fallback Root para ADB sem fio autorizado | **✅ ★** | — | — | — | — | — | — |
+| Porta TCP fixa / aleatória opcional após autorização | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
+| Tutorial de integração MonetSU API no app | **✅ ★** | — | — | — | ◐ | ◐ | — |
 
 ✅ Suporte documentado · ◐ Relacionado ou condicional · — Não confirmado em documentação pública (não implica ausência) · ✕ Não aplicável ou removido
+
+★ Implementação ou integração própria do MonetSU (não significa que outros projetos não ofereçam funções semelhantes nem altera licenças de código aberto)
 
 MonetSU reúne API própria, dois plugins de compatibilidade, Caesar Mode, rish legado, NFC, ajustes de carregamento, ativação ADB independente, Termux, assistente LSPosed opcional e Liquid Glass. Carregamento oferece somente orientações e ajustes nativos; Caesar e LSPosed não concedem novos privilégios. [Detalhes](docs/startup-enhancements-preview.md)
 
