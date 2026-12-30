@@ -61,7 +61,7 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 ## Pratinjau Antarmuka
 
-![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [Tes kompatibilitas 58.27.0101 dan tangkapan layar pengaturan emulator Android 12](docs/compatibility-matrix.md)
 

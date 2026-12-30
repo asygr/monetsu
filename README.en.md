@@ -61,7 +61,7 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 ## Interface Preview
 
-![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 compatibility tests and Android 12 emulator settings screenshot](docs/compatibility-matrix.md)
 

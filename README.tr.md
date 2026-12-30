@@ -61,7 +61,7 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 ## Arayüz Önizlemesi
 
-![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 uyumluluk testleri ve Android 12 emülatör ayarları ekran görüntüsü](docs/compatibility-matrix.md)
 

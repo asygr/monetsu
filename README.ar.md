@@ -61,7 +61,7 @@ MonetSU مدير تفويض لنظام Android يعمل ويُصان بشكل م
 
 ## معاينة الواجهة
 
-![MonetSU 54.27.0101 · معاينة الواجهة](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [اختبارات توافق 58.27.0101 ولقطة إعدادات محاكي Android 12](docs/compatibility-matrix.md)
 

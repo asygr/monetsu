@@ -61,7 +61,7 @@ MonetSU — самостоятельно работающий и поддерж�
 
 ## Снимки интерфейса
 
-![MonetSU 54.27.0101 · Снимки интерфейса](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [Тесты совместимости 58.27.0101 и снимок настроек эмулятора Android 12](docs/compatibility-matrix.md)
 

@@ -61,7 +61,7 @@ MonetSU مۇلازىمىتى سىمسىز سازلاش، كومپيۇتېردى�
 
 ## ئارايۈزنى ئالدىن كۆرۈش
 
-![MonetSU 54.27.0101 · ئارايۈزنى ئالدىن كۆرۈش](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 ماسلىشىش سىنىقى ۋە Android 12 تەقلىدىي ئۈسكۈنە تەڭشىكى سۈرىتى](docs/compatibility-matrix.md)
 

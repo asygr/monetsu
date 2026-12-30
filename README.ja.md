@@ -61,7 +61,7 @@ MonetSU は独立して動作・保守される Android の権限管理ツール
 
 ## 画面プレビュー
 
-![MonetSU 54.27.0101 · 画面プレビュー](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 の互換性テストと Android 12 エミュレーターの設定画面](docs/compatibility-matrix.md)
 

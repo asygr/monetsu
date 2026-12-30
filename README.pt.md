@@ -59,7 +59,7 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 ## Prévia da interface
 
-![MonetSU · Prévia](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [Testes de compatibilidade 58.27.0101 e captura das configurações do emulador Android 12](docs/compatibility-matrix.md)
 

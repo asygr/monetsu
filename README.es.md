@@ -59,7 +59,7 @@ MonetSU utiliza el paquete `com.monetcarlos.monetsu`, compatible con Android 12 
 
 ## Vista previa de la interfaz
 
-![MonetSU · Vista previa](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [Pruebas de compatibilidad 58.27.0101 y captura de ajustes del emulador Android 12](docs/compatibility-matrix.md)
 

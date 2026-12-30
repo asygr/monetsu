@@ -61,7 +61,7 @@ MonetSU ཞབས་ཞུ་སྐུད་མེད་ནོར་འཁྲུ
 
 ## ངོས་རིས་སྔོན་ལྟ།
 
-![MonetSU 54.27.0101 · ངོས་རིས་སྔོན་ལྟ།](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 མཐུན་སྒྲིག་ཚོད་ལྟ་དང་ Android 12 དཔེ་འདྲའི་སྒྲིག་འགོད་བརྙན།](docs/compatibility-matrix.md)
 

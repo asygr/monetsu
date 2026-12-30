@@ -61,7 +61,7 @@ MonetSU स्वतंत्र रूप से संचालित और �
 
 ## इंटरफ़ेस का पूर्वावलोकन
 
-![MonetSU 54.27.0101 · इंटरफ़ेस का पूर्वावलोकन](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
 
 [58.27.0101 संगतता परीक्षण और Android 12 एमुलेटर सेटिंग्स स्क्रीनशॉट](docs/compatibility-matrix.md)
 
