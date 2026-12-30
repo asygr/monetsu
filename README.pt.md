@@ -58,7 +58,7 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 MonetSU é um projeto Android de desenvolvimento, depuração e autorização mantido de forma independente, não apenas uma versão do Shizuku com outro nome ou aparência. Tem pacote, serviço, registros de autorização e [API nativa MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) próprios. Shizuku e Dhizuku são camadas de compatibilidade, não instalações obrigatórias. O repositório é mantido fora da rede de forks do GitHub, preservando as licenças e os créditos [NOTICE](NOTICE) do código aberto Shizuku.
 
-## 📱 Requisitos do sistema
+## Requisitos do sistema
 
 | Componente | Requisito |
 | --- | --- |

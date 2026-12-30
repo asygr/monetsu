@@ -62,7 +62,7 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 MonetSU is an independently maintained Android development, debugging and authorization project, not merely a renamed or reskinned Shizuku fork. It has its own package identity, service, authorization records, [native MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) and developer integration. Shizuku and Dhizuku are compatibility layers, not prerequisite installations. Its GitHub repository is maintained outside the fork network; it derives from Shizuku open-source code and retains the applicable licenses and [NOTICE](NOTICE) attribution rather than claiming a from-scratch implementation.
 
-## 📱 System requirements
+## System requirements
 
 | Component | Requirement |
 | --- | --- |

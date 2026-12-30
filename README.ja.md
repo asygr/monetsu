@@ -62,7 +62,7 @@ MonetSU は [Shizuku](https://github.com/RikkaApps/Shizuku) を大幅にカス�
 
 MonetSU は独自に保守される Android 開発・デバッグ・権限管理プロジェクトです。単なる Shizuku の改名や外観変更ではなく、独自パッケージ、サービス、権限記録、[MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) を備えます。Shizuku/Dhizuku は互換レイヤーであり、別途インストールは不要です。GitHub の Fork ネットワーク外で管理し、Shizuku 由来のコードとライセンス・[NOTICE](NOTICE) を明記します。
 
-## 📱 システム要件
+## システム要件
 
 | 項目 | 要件 |
 | --- | --- |

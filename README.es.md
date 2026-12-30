@@ -58,7 +58,7 @@ MonetSU utiliza el paquete `com.monetcarlos.monetsu`, compatible con Android 12 
 
 MonetSU es un proyecto Android independiente de desarrollo, depuración y autorización, no una simple variante de Shizuku con otro nombre o aspecto. Tiene su propio paquete, servicio, registros de autorización y [API nativa MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java). Shizuku y Dhizuku son capas de compatibilidad, no instalaciones imprescindibles. El repositorio se mantiene fuera de la red de forks de GitHub; conserva las licencias y los créditos [NOTICE](NOTICE) del código abierto de Shizuku.
 
-## 📱 Requisitos del sistema
+## Requisitos del sistema
 
 | Componente | Requisito |
 | --- | --- |

@@ -62,7 +62,7 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve yetkilendirme projesidir; yalnızca adı veya görünümü değiştirilmiş bir Shizuku sürümü değildir. Kendi paket kimliği, hizmeti, yetki kayıtları ve [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) arayüzü vardır. Shizuku/Dhizuku uyumluluk katmanlarıdır, ayrı kurulum gerekmez. GitHub fork ağı dışında yönetilir; Shizuku kaynak kodunun lisansları ve [NOTICE](NOTICE) atıfları korunur.
 
-## 📱 Sistem gereksinimleri
+## Sistem gereksinimleri
 
 | Bileşen | Gereksinim |
 | --- | --- |

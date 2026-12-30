@@ -62,7 +62,7 @@ MonetSU هو مدير تفويض لنظام Android مبني على [Shizuku](ht
 
 MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح الأخطاء والتفويض، وليس مجرد تغيير اسم أو واجهة Shizuku. له حزمة وخدمة وسجل أذونات و[واجهة MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) خاصة به. Shizuku وDhizuku طبقتا توافق لا تتطلبان تثبيتًا منفصلًا. يُدار المستودع خارج شبكة Fork مع الحفاظ على تراخيص شيفرة Shizuku وإسناد [NOTICE](NOTICE).
 
-## 📱 متطلبات النظام
+## متطلبات النظام
 
 | المكوّن | المتطلب |
 | --- | --- |
