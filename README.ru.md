@@ -351,6 +351,15 @@ Super Monet 2.2.23 и более новые версии вместе с MonetSU
 
 Приглашаем всех [сделать форк проекта](https://github.com/monetcarlos2026/MonetSU/fork) и в своей ветке добавлять новые функции, улучшать существующие возможности, исправлять ошибки, повышать совместимость с устройствами и улучшать документацию и переводы. После внесения и проверки изменений [отправьте Pull Request (PR)](https://github.com/monetcarlos2026/MonetSU/pulls) в официальный репозиторий с описанием изменений и результатов тестирования. Давайте вместе сделаем MonetSU лучше.
 
+### Благодарности и ссылки
+
+Благодарим следующих авторов, проекты и сообщества за исходный код, компоненты, идеи функций и вдохновение для дизайна взаимодействия. Список не является исчерпывающим и приведён без определённого порядка.
+
+- **Документированные источники кода, компонентов и API**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Вдохновение для функций и дизайна, благодарность авторам**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Этот список выражает благодарность и указывает источники вдохновения, но не означает, что код всех проектов используется, их авторы участвовали в разработке MonetSU или одобрили либо разрешили MonetSU. Фактически используемый и адаптированный код, зависимости, применимые лицензии и сведения об авторах указаны в [NOTICE](NOTICE), [LICENSE](LICENSE) и соответствующих лицензиях сторонних компонентов.
+
 ## Источники и лицензирование
 
 MonetSU поддерживается MonetCarlos; исходный код опубликован в [официальном репозитории MonetSU на GitHub](https://github.com/monetcarlos2026/MonetSU). При повторном распространении исходного кода или APK сохраняйте указание авторства и источников из [NOTICE](NOTICE), относящиеся к распространяемым материалам, согласно применимым лицензиям.

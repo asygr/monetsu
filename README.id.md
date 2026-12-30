@@ -353,6 +353,15 @@ Untuk menyertakan plugin kompatibilitas Shizuku dalam rilis, sediakan variabel l
 
 Semua orang dipersilakan [melakukan fork proyek ini](https://github.com/monetcarlos2026/MonetSU/fork) dan menambahkan fitur, menyempurnakan fungsi yang ada, memperbaiki bug, meningkatkan kompatibilitas perangkat, atau memperbaiki dokumentasi dan terjemahan di cabang masing-masing. Setelah menyelesaikan dan menguji perubahan, silakan [kirim Pull Request (PR)](https://github.com/monetcarlos2026/MonetSU/pulls) ke repositori resmi dengan penjelasan perubahan dan hasil pengujian. Mari kita buat MonetSU lebih baik bersama-sama.
 
+### Ucapan terima kasih dan referensi
+
+Terima kasih kepada para penulis, proyek, dan komunitas berikut atas referensi dan inspirasi kode sumber, komponen, gagasan fitur, serta desain interaksi. Daftar ini tidak lengkap dan tidak diurutkan berdasarkan prioritas.
+
+- **Sumber kode, komponen, dan API yang terdokumentasi**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Inspirasi fitur dan desain serta apresiasi kepada penulis**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Daftar ini hanya merupakan ucapan terima kasih dan referensi; bukan berarti semua kode proyek tersebut digunakan, penulisnya ikut mengembangkan MonetSU, atau mereka memberikan izin maupun dukungan terhadap MonetSU. Untuk kode dan dependensi yang benar-benar digunakan atau diadaptasi, lisensi serta atribusinya, lihat [NOTICE](NOTICE), [LICENSE](LICENSE), dan berkas lisensi pihak ketiga terkait.
+
 ## Sumber dan Lisensi
 
 MonetSU dipelihara oleh MonetCarlos, dan kode sumbernya dipublikasikan dalam [repositori GitHub resmi MonetSU](https://github.com/monetcarlos2026/MonetSU). Ketika mendistribusikan ulang kode sumber atau APK, pertahankan atribusi dan informasi sumber dalam [NOTICE](NOTICE) yang relevan dengan materi yang didistribusikan, sesuai lisensi yang berlaku.

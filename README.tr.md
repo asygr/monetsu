@@ -353,6 +353,15 @@ Shizuku uyumluluk eklentisini sürüme dâhil etmek için derlemeden önce `MONE
 
 Herkesi [projeyi fork etmeye](https://github.com/monetcarlos2026/MonetSU/fork), kendi dalında yeni özellikler eklemeye, mevcut işlevleri geliştirmeye, hataları düzeltmeye, cihaz uyumluluğunu iyileştirmeye veya belgeler ve çevirilere katkıda bulunmaya davet ediyoruz. Değişikliklerinizi tamamlayıp test ettikten sonra resmî depoya [Pull Request (PR) gönderin](https://github.com/monetcarlos2026/MonetSU/pulls) ve değişiklikleri ve test sonuçlarını açıklayın. MonetSU’yu birlikte daha iyi hale getirelim.
 
+### Teşekkür ve referanslar
+
+Kaynak kodu, bileşenler, özellik fikirleri ve etkileşim tasarımı açısından ilham veren aşağıdaki yazarlara, projelere ve topluluklara teşekkür ederiz. Liste kapsamlı değildir ve sıralama önem taşımaz.
+
+- **Belgelenmiş kaynak kodu, bileşen ve API kaynakları**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Özellik ve tasarım ilhamı ile yazarlara teşekkür**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Bu liste yalnızca teşekkür ve referans amacı taşır; tüm projelerin kaynak kodunun kullanıldığını, yazarlarının MonetSU geliştirmesine katıldığını veya MonetSU’ya izin ya da destek verdiğini göstermez. Kullanılan ve uyarlanan kod, bağımlılıklar, geçerli lisanslar ve atıflar için [NOTICE](NOTICE), [LICENSE](LICENSE) ve ilgili üçüncü taraf lisans dosyalarına bakın.
+
 ## Kaynaklar ve Lisanslama
 
 MonetSU'nun bakımı MonetCarlos tarafından yapılır ve kaynak kodu [resmî MonetSU GitHub deposunda](https://github.com/monetcarlos2026/MonetSU) yayımlanır. Kaynak kodunu veya APK'ları yeniden dağıtırken geçerli lisanslara uygun biçimde, dağıtılan materyalle ilgili [NOTICE](NOTICE) dosyasındaki atıfları ve kaynak bilgilerini koruyun.

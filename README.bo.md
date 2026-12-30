@@ -353,6 +353,15 @@ JDK 21། Android SDK 36 དང་ 37། Build Tools 36.0.0། NDK 29.0.14206865
 
 ཚང་མས་ [ལས་གཞི་འདི་ Fork བྱེད་རོགས།](https://github.com/monetcarlos2026/MonetSU/fork) རང་གི་ཡན་ལག་ནང་ནུས་པ་གསར་པ་སྣོན་པ་དང་། ནུས་པ་ལེགས་བཅོས། ནོར་འཁྲུལ་བཅོས་པ། ཡིག་ཆ་དང་སྐད་བསྒྱུར་ལེགས་བཅོས་བྱེད་ཐུབ། བཅོས་སྒྱུར་དང་ཚོད་ལྟ་ཚར་རྗེས་བཅོས་སྒྱུར་ནང་དོན་དང་ཚོད་ལྟའི་གྲུབ་འབྲས་གསལ་བཤད་ཀྱིས་ [Pull Request (PR) འབུལ་རོགས།](https://github.com/monetcarlos2026/MonetSU/pulls) མཉམ་དུ་ MonetSU ལེགས་བཅོས་བྱེད།
 
+### ཐུགས་རྗེ་ཆེ་ཞུ་བ་དང་དཔྱད་གཞི།
+
+ཁུངས་ཨང་། ཆ་ཤས། ནུས་པའི་བསམ་གཞི་དང་ཇུས་འགོད་ཀྱི་དཔྱད་གཞི་སྤྲོད་མཁན་གྱི་རྩོམ་པ་པོ། རྣམ་གྲངས་དང་སྡེ་ཚོགས་ཚང་མར་ཐུགས་རྗེ་ཆེ་ཞུ། མིང་ཐོ་འདི་རིམ་པ་དང་ཁྱབ་ཁོངས་ཀྱི་ཚད་བཀག་མེད།
+
+- **ཟིན་ཐོར་བཀོད་པའི་ཁུངས་ཨང་། ཆ་ཤས་དང་ API ཡི་ཁུངས།**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **ནུས་པ་དང་ཇུས་འགོད་ཀྱི་དཔྱད་གཞི། རྩོམ་པ་པོར་ཐུགས་རྗེ་ཆེ་ཞུ་བ།**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+
+མིང་ཐོ་འདི་ནི་ཐུགས་རྗེ་ཆེ་ཞུ་བ་དང་དཔྱད་གཞི་མཚོན་པ་ཙམ་ཡིན། རྣམ་གྲངས་ཚང་མའི་ཁུངས་ཨང་བེད་སྤྱོད་བྱས་པའམ། རྩོམ་པ་པོ་དག་གིས་ MonetSU གསར་སྤེལ་ལ་ཆ་ཤས་བླངས་པ་དང་ཆོག་མཆན་ནམ་རྒྱབ་སྐྱོར་སྤྲད་པ་མི་མཚོན། དངོས་སུ་བེད་སྤྱོད་བྱས་པའི་ཁུངས་ཨང་དང་བརྟེན་ཆ། ཆོག་མཆན་དང་མིང་འགོད་ཀྱི་ཆ་འཕྲིན་ལ་ [NOTICE](NOTICE)། [LICENSE](LICENSE) དང་འབྲེལ་ཡོད་ཆོག་མཆན་ཡིག་ཆ་ལ་གཟིགས།
+
 ## ཁུངས་དང་ཆོག་མཆན།
 
 MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱེད་པ་དང་། དེའི་ཁུངས་ཨང་ [MonetSU གཞུང་ཕྱོགས་ GitHub མཛོད་](https://github.com/monetcarlos2026/MonetSU) ནང་སྤེལ་ཡོད། ཁུངས་ཨང་ངམ་ APK ཡང་བསྐྱར་སྤེལ་སྐབས་འབྲེལ་ཡོད་ཆོག་མཆན་ལྟར་སྤེལ་བའི་རྒྱུ་ཆ་དང་འབྲེལ་བའི་ [NOTICE](NOTICE) ནང་གི་ཁུངས་འདྲེན་དང་ཁུངས་ཆ་འཕྲིན་ཉར་ཚགས་བྱོས།

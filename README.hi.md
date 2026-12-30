@@ -353,6 +353,15 @@ Shizuku संगतता प्लगइन को रिलीज़ मे�
 
 सभी का स्वागत है कि वे [इस प्रोजेक्ट को Fork करें](https://github.com/monetcarlos2026/MonetSU/fork) और अपनी ब्रांच में नए फ़ीचर जोड़ें, मौजूदा फ़ीचर सुधारें, बग ठीक करें, डिवाइस अनुकूलता बढ़ाएँ या दस्तावेज़ और अनुवाद बेहतर बनाएँ। बदलाव पूरे करने और परीक्षण के बाद, बदलावों और परीक्षण परिणामों का विवरण देकर आधिकारिक रिपॉज़िटरी में [Pull Request (PR) भेजें](https://github.com/monetcarlos2026/MonetSU/pulls)। आइए मिलकर MonetSU को बेहतर बनाएँ।
 
+### आभार और संदर्भ
+
+स्रोत कोड, घटकों, सुविधाओं के विचारों और इंटरैक्शन डिज़ाइन में प्रेरणा तथा संदर्भ देने वाले निम्नलिखित लेखकों, प्रोजेक्ट और समुदायों को धन्यवाद। सूची पूर्ण नहीं है और इसका कोई विशेष क्रम नहीं है।
+
+- **दस्तावेज़ों में दर्ज स्रोत कोड, घटक और API के स्रोत**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **सुविधाओं और डिज़ाइन की प्रेरणा व लेखकों के प्रति आभार**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+यह सूची केवल आभार और संदर्भ के लिए है; इसका अर्थ यह नहीं है कि सभी प्रोजेक्ट का स्रोत कोड इस्तेमाल किया गया है, उनके लेखकों ने MonetSU के विकास में भाग लिया है, या उन्होंने इसे अनुमति अथवा समर्थन दिया है। वास्तव में उपयोग या अनुकूलित किए गए कोड और निर्भरताओं, लागू लाइसेंस तथा श्रेय की जानकारी [NOTICE](NOTICE), [LICENSE](LICENSE) और संबंधित तृतीय-पक्ष लाइसेंस फ़ाइलों में देखें।
+
 ## स्रोत और लाइसेंस
 
 MonetSU का रखरखाव MonetCarlos करते हैं और इसका स्रोत कोड [आधिकारिक MonetSU GitHub रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) में प्रकाशित होता है। स्रोत कोड या APK पुनर्वितरित करते समय लागू लाइसेंस के अनुसार वितरित सामग्री से संबंधित [NOTICE](NOTICE) में दिए गए श्रेय और स्रोत जानकारी बनाए रखें।
