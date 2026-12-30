@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>支援無線偵錯、電腦 ADB 和 Root 啟動，提供應用程式授權、ADB 外掛、應用程式凍結、超級外部工具、自動化整合與終端機工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
+  <strong>一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
 </p>
 
 <p align="center">

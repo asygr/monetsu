@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>무선 디버깅, PC ADB 및 Root 시작, 앱 권한 부여, ADB 플러그인, 앱 동결, 확장 도구, 자동화 및 터미널 도구를 지원하는 Android ADB / Root 권한 관리자, iOS 스타일의 실시간 Liquid Glass UX 디자인 적용</strong>
+  <strong>Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
 </p>
 
 <p align="center">
