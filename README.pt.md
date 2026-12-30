@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Projeto independente de autorização Android com sua própria API nativa MonetSU; a API do Shizuku é oferecida para compatibilidade, não como requisito.<br>
+  <strong>MonetSU é um projeto Android de desenvolvimento, depuração e autorização com API nativa própria<br>
   Projeto gratuito de código aberto para desenvolvimento Android: API MonetSU, ADB/Root, início automático do serviço de autorização e reinício offline, compatibilidade Shizuku e Dhizuku, ferramentas avançadas e design Liquid Glass</strong>
 </p>
 
