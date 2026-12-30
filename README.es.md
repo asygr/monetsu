@@ -73,7 +73,7 @@ MonetSU es un proyecto Android independiente de desarrollo, depuración y autori
 
 Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-12-30; no es una lista exhaustiva, clasificación de rendimiento ni prueba en todos los dispositivos.
 
-| Función | **MonetSU** | Shi\*\*ku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| Función | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

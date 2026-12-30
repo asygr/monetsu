@@ -77,7 +77,7 @@ MonetSU は独自に保守される Android 開発・デバッグ・権限管理
 
 MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であり、全機能一覧、性能順位、実機ベンチマークではありません。
 
-| 機能 | **MonetSU** | Shi\*\*ku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| 機能 | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 無線デバッグ / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 互換 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

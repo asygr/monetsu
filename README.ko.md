@@ -77,7 +77,7 @@ MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리
 
 MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교이며 전체 기능 목록, 성능 순위 또는 실기기 벤치마크가 아닙니다.
 
-| 기능 | **MonetSU** | Shi\*\*ku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| 기능 | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 무선 디버깅 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 호환 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

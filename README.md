@@ -77,7 +77,7 @@ MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而
 
 以 MonetSU 58.27.0101 与其他项目截至 2026-12-30 的公开文档为参考，重点比较 MonetSU 的独立开发接口、授权兼容、启动恢复、安全交互和设备工具；不是全功能列表、性能排名或全机型实测
 
-| 功能 | **MonetSU** | Shi\*\*ku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| 功能 | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 无线调试 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 兼容 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
