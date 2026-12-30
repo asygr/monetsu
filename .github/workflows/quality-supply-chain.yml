@@ -54,12 +54,12 @@ jobs:
           path: build/reports/sbom/monetsu-release.cdx.json
           if-no-files-found: error
           retention-days: 14
-      - name: Generate dependency lock candidate
-        run: ./gradlew --no-daemon --console=plain -PmonetsuGenerateLockCandidate generateReleaseSbom --write-locks
-      - name: Upload dependency lock candidate
+      - name: Verify reviewed lockfiles are unchanged
+        run: git diff --exit-code -- manager/gradle.lockfile shell/gradle.lockfile shizuku-compat/gradle.lockfile dhizuku-compat/gradle.lockfile
+      - name: Upload reviewed runtime lockfiles
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: monetsu-runtime-lock-candidate-${{ github.sha }}
+          name: monetsu-runtime-locks-${{ github.sha }}
           path: |
             manager/gradle.lockfile
             shell/gradle.lockfile
