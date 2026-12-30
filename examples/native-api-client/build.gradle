@@ -1,0 +1,18 @@
+// Independent sample build; the official manager and server are not dependencies.
+plugins {
+    id 'com.android.application' apply false
+    id 'com.android.library' apply false
+}
+
+subprojects {
+    plugins.withId('com.android.base') {
+        android {
+            compileSdk 36
+            buildToolsVersion '36.0.0'
+            defaultConfig {
+                minSdk 31
+                targetSdk 36
+            }
+        }
+    }
+}

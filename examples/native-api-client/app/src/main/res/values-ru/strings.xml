@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Пример MonetSU API</string>
+    <string name="instructions">Запустите MonetSU самостоятельно и запросите доступ здесь. Пример только читает сведения о службе: не выполняет команды и не изменяет устройство.</string>
+    <string name="request_authorization">Запросить доступ</string>
+    <string name="read_service_info">Читать сведения о службе</string>
+    <string name="refresh_status">Обновить состояние</string>
+    <string name="authorization_required">Подключено. Требуется разрешение.</string>
+    <string name="authorization_pending">Ожидание вашего решения в MonetSU.</string>
+    <string name="authorization_granted">Разрешено. Можно прочитать сведения о службе.</string>
+    <string name="authorization_denied">В доступе отказано. Проверьте это приложение в MonetSU.</string>
+    <string name="service_disconnected">MonetSU отключён. Запустите службу и откройте пример снова.</string>
+    <string name="service_unavailable">Служба или разрешение недоступны. Проверьте MonetSU и обновите состояние.</string>
+    <string name="service_information">Версия API: %1$d\nUID службы: %2$d</string>
+</resources>

@@ -1,0 +1,41 @@
+// This is a sample client, not an official manager APK.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.monetsuclient'
+    defaultConfig {
+        applicationId 'com.example.monetsuclient'
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/assets/monetsuNotices')
+    }
+}
+
+dependencies {
+    implementation project(':api')
+    implementation project(':provider')
+    // Match the API modules so their public annotation types are present at compile time.
+    implementation 'androidx.annotation:annotation:1.3.0'
+}
+
+// Retain license/attribution files in the debug APK when developers redistribute
+// the sample or reuse the client API source. No signing credentials are used.
+def notices = tasks.register('syncLicenseNotices', Sync) {
+    into layout.buildDirectory.dir('generated/assets/monetsuNotices')
+    from(rootProject.file('../../LICENSE'))
+    from(rootProject.file('../../NOTICE'))
+    from(rootProject.file('../../api/LICENSE')) {
+        rename { 'API-LICENSE' }
+    }
+}
+tasks.named('preBuild') {
+    dependsOn notices
+}

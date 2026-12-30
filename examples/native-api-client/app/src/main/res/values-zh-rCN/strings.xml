@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API 示例</string>
+    <string name="instructions">请自行启动 MonetSU，然后在此申请授权。本示例仅读取服务信息，不执行命令或修改设备</string>
+    <string name="request_authorization">申请授权</string>
+    <string name="read_service_info">读取服务信息</string>
+    <string name="refresh_status">刷新状态</string>
+    <string name="authorization_required">已连接，需要授权</string>
+    <string name="authorization_pending">正在等待你在 MonetSU 中确认</string>
+    <string name="authorization_granted">已授权，可以读取服务信息</string>
+    <string name="authorization_denied">授权已拒绝，请在 MonetSU 中检查此应用</string>
+    <string name="service_disconnected">MonetSU 未连接，请启动服务后重新打开本示例</string>
+    <string name="service_unavailable">服务或授权不可用，请检查 MonetSU 后刷新</string>
+    <string name="service_information">API 版本：%1$d\n服务 UID：%2$d</string>
+</resources>

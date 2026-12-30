@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API उदाहरण</string>
+    <string name="instructions">MonetSU स्वयं शुरू करें और यहाँ अनुमति माँगें। यह उदाहरण केवल सेवा की जानकारी पढ़ता है, कोई कमांड नहीं चलाता और डिवाइस नहीं बदलता।</string>
+    <string name="request_authorization">अनुमति माँगें</string>
+    <string name="read_service_info">सेवा की जानकारी पढ़ें</string>
+    <string name="refresh_status">स्थिति रीफ़्रेश करें</string>
+    <string name="authorization_required">कनेक्ट है। अनुमति आवश्यक है।</string>
+    <string name="authorization_pending">MonetSU में आपके निर्णय की प्रतीक्षा है।</string>
+    <string name="authorization_granted">अनुमति मिल गई है। सेवा की जानकारी पढ़ सकते हैं।</string>
+    <string name="authorization_denied">अनुमति अस्वीकृत। MonetSU में इस ऐप की जाँच करें।</string>
+    <string name="service_disconnected">MonetSU डिस्कनेक्ट है। सेवा शुरू करके यह उदाहरण फिर खोलें।</string>
+    <string name="service_unavailable">सेवा या अनुमति उपलब्ध नहीं है। MonetSU की जाँच करके रीफ़्रेश करें।</string>
+    <string name="service_information">API संस्करण: %1$d\nसेवा UID: %2$d</string>
+</resources>
