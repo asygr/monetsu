@@ -80,6 +80,7 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | 功能 | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | MonetSU 原生授權 API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Liquid Glass + HDR（支援裝置） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 完整適配的介面語言數量 | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | 無線除錯 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 相容 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -106,7 +107,6 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | 選用 LSPosed 啟動助手 | **✅ ★** | — | — | — | — | — | — |
 | Scene / 黑閾獨立 ADB 啟用 | **✅ ★** | — | — | — | — | — | — |
 | Termux 整合 + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR（支援裝置） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 恢復預設並保留授權 | **✅ ★** | — | — | — | — | — | — |
 | 桌面長按 Shortcut 快速入口 | **✅ ★** | — | — | — | — | — | — |
 | 桌面圖示樣式 / 相簿自訂捷徑 | **✅ ★** | — | — | — | — | — | — |

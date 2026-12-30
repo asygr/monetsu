@@ -80,6 +80,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Liquid Glass + HDR (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Fully localized interface languages | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -106,7 +107,6 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Optional LSPosed startup helper | **✅ ★** | — | — | — | — | — | — |
 | Scene / Brevent independent ADB activation | **✅ ★** | — | — | — | — | — | — |
 | Termux integration + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Restore defaults while retaining authorizations | **✅ ★** | — | — | — | — | — | — |
 | Launcher long-press shortcuts | **✅ ★** | — | — | — | — | — | — |
 | Launcher icon themes / custom photo shortcut | **✅ ★** | — | — | — | — | — | — |

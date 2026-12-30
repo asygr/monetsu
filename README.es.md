@@ -76,6 +76,7 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Función | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Idiomas de interfaz con localización completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -102,7 +103,6 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Asistente de inicio LSPosed opcional | **✅ ★** | — | — | — | — | — | — |
 | Activación ADB independiente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Restablecimiento sin borrar autorizaciones | **✅ ★** | — | — | — | — | — | — |
 | Accesos directos al mantener pulsado en el lanzador | **✅ ★** | — | — | — | — | — | — |
 | Temas de iconos / acceso directo con foto propia | **✅ ★** | — | — | — | — | — | — |

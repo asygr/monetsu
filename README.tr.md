@@ -80,6 +80,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Tam yerelleştirilmiş arayüz dilleri | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -106,7 +107,6 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | İsteğe bağlı LSPosed yardımcısı | **✅ ★** | — | — | — | — | — | — |
 | Scene / Brevent bağımsız ADB | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Yetkileri koruyarak varsayılanlara dön | **✅ ★** | — | — | — | — | — | — |
 | Başlatıcı uzun basma kısayolları | **✅ ★** | — | — | — | — | — | — |
 | Simge temaları / özel fotoğraf kısayolu | **✅ ★** | — | — | — | — | — | — |

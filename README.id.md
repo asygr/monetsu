@@ -80,6 +80,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Jumlah bahasa antarmuka lengkap | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -106,7 +107,6 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Bantuan mulai LSPosed opsional | **✅ ★** | — | — | — | — | — | — |
 | Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Pulihkan default tanpa hapus otorisasi | **✅ ★** | — | — | — | — | — | — |
 | Pintasan tekan lama peluncur | **✅ ★** | — | — | — | — | — | — |
 | Tema ikon / pintasan foto khusus | **✅ ★** | — | — | — | — | — | — |
