@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">Интеграция разработчика</string>
+    <string name="ms_developer_api_hint">Авторизация API MonetSU, настройка и примеры кода</string>
+    <string name="ms_developer_api_overview">Используйте только на авторизованных устройствах. Пользователь запускает MonetSU через Shell или Root, затем явно разрешает доступ клиенту. Получение Binder не означает авторизацию. После разрешения пример читает лишь версию API и UID службы.</string>
+    <string name="ms_developer_api_source_title">1. Импорт модулей исходного кода</string>
+    <string name="ms_developer_api_source">Проверенных публичных координат Maven нет. Зафиксируйте тег v57.27.0101 и подключите aidl, shared, api, provider. Пример использует Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31). Сохраните подходящие версии плагинов, репозитории google()/mavenCentral(), LICENSE и NOTICE; разрешите конфликты имён модулей.</string>
+    <string name="ms_developer_api_provider_title">2. Объявление клиентского Provider</string>
+    <string name="ms_developer_api_provider">Объедините пример Manifest со своими именами пакета и Activity. Сохраните маркер API_V23 и защищённый authority .monetsu: exported=true, multiprocess=false, INTERACT_ACROSS_USERS_FULL. Это не выдача привилегий. Пример однопроцессный; межпроцессный помощник использует .shizuku. Для MonetSU без Sui вызовите MonetSUProvider.disableAutomaticSuiInitialization() в статической инициализации Application до создания Provider.</string>
+    <string name="ms_developer_api_permission_title">3. Подключение и запрос разрешения</string>
+    <string name="ms_developer_api_permission">Provider принимает Binder и подключает приложение. До запроса зарегистрируйте sticky-слушатель Binder, слушатели отключения и результата разрешения. После подключения проверьте pingBinder() и checkSelfPermission(), вызывайте requestPermission(1001) только по действию пользователя. Сопоставьте requestCode, проверьте результат и соединение, уважайте отказ, удалите слушатели при уничтожении экрана. Замените пакет примера.</string>
+    <string name="ms_developer_api_identity_title">4. Идентификатор службы и версия API</string>
+    <string name="ms_developer_api_identity">Исходники тега реализуют API сервера 13, патч 6. Проверьте getVersion() и getUid(): 2000 — Shell, 0 — Root; пониженные привилегии Root могут дать Shell. checkRemotePermission() проверяет разрешение службы, а не авторизацию клиента. Политики Android и устройства действуют. Используйте минимум привилегий.</string>
+    <string name="ms_developer_api_revoke_title">5. Отзыв и проверка</string>
+    <string name="ms_developer_api_revoke">Отзовите разрешение клиента на странице приложений MonetSU. Одноразовые разрешения могут истечь. При отказе, отзыве, разрыве или ошибке безопасности прекратите привилегированные операции; не запрашивайте автоматически. Каждый удалённый вызов проверяется сервером, не полагайтесь на кэш. Проверьте выдачу, отказ, отзыв и переподключение.</string>
+    <string name="ms_developer_api_compat_title">6. Совместимость Shizuku</string>
+    <string name="ms_developer_api_compat">Клиенты Shizuku могут использовать совместимый протокол и дополнительный плагин поиска пакета. Нативные клиенты используют com.monetcarlos.monetsu.MonetSU и MonetSUProvider. Авторизация MonetSU независима; совместимость не даёт Root и не гарантирует все старые API.</string>
+    <string name="ms_developer_api_docs">Открыть полное руководство по исходникам</string>
+    <string name="ms_developer_api_copied">Код скопирован</string>
+    <string name="ms_developer_api_sample_unavailable">Не удалось прочитать или скопировать пример кода</string>
+</resources>

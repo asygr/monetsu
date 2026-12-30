@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">التوافق مع rish القديم</string>
+    <string name="ms_legacy_rish_keepalive_hint">يبقي مدير MonetSU قابلاً للوصول أثناء تشغيل الخدمة ذات الامتيازات لمساعدة العملاء القدامى الذين تنتهي مهلة طلب Binder لديهم. يعرض إشعارًا منخفض الأولوية ولا يمنح الوصول</string>
+    <string name="ms_legacy_rish_keepalive_active">التوافق مع rish القديم نشط</string>
+    <string name="ms_legacy_rish_keepalive_notification">يبقى المدير قابلاً للوصول للعملاء القدامى. لا يزال التفويض مطلوبًا</string>
+</resources>

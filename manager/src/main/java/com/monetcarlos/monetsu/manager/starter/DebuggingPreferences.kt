@@ -151,7 +151,7 @@ internal object DebuggingPreferences {
                 wifi.add(network)
                 if (!wasOffline) return@safeObservation
                 // The first observation does not restore or change any settings.
-                if (pending && canRestoreWireless(app) && !wifiEnabled(app)) {
+                if (pending && ServiceRecovery.automaticAllowed() && canRestoreWireless(app) && !wifiEnabled(app)) {
                     val restored = runCatching {
                         Settings.Global.putInt(app.contentResolver, WIFI_DEBUGGING, 1)
                     }.getOrDefault(false)
@@ -163,7 +163,7 @@ internal object DebuggingPreferences {
 
             override fun onLost(network: Network) = safeObservation {
                 if (callback !== this || !wifi.remove(network) || wifi.isNotEmpty()) return@safeObservation
-                pending = lastEnabled && canRestoreWireless(app)
+                pending = lastEnabled && ServiceRecovery.automaticAllowed() && canRestoreWireless(app)
                 lastEnabled = false
             }
         }

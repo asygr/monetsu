@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed Helper</string>
+    <string name="module_description">Hanya melaporkan status pemuatan MonetSU. Tidak memasang hook, mulai otomatis, atau memberikan hak Root maupun ADB.</string>
+</resources>

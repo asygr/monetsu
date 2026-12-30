@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">Geliştirici entegrasyonu</string>
+    <string name="ms_developer_api_hint">MonetSU API yetkilendirmesi, kurulum ve örnek kod</string>
+    <string name="ms_developer_api_overview">Yalnızca yetkili cihazlarda kullanın. Kullanıcı MonetSU hizmetini Shell veya Root ile başlatıp istemciyi açıkça onaylar. Binder almak yetki almak değildir. Örnek, onay sonrası yalnızca API sürümünü ve hizmet UID değerini okur.</string>
+    <string name="ms_developer_api_source_title">1. Kaynak modüllerini ekleyin</string>
+    <string name="ms_developer_api_source">Doğrulanmış herkese açık Maven koordinatı yoktur. v57.27.0101 etiketini sabitleyip aidl, shared, api ve provider modüllerini ekleyin. Örnek Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31) kullanır. Uyumlu mevcut eklentileri, google()/mavenCentral() depolarını, LICENSE ve NOTICE dosyalarını koruyun; modül adı çakışmalarını çözün.</string>
+    <string name="ms_developer_api_provider_title">2. İstemci Provider tanımı</string>
+    <string name="ms_developer_api_provider">Manifest örneğini kendi paket ve Activity adınızla birleştirin. API_V23 işaretini ve korumalı .monetsu authority değerini koruyun: exported=true, multiprocess=false, INTERACT_ACROSS_USERS_FULL. Bu bir yetki vermez. Örnek tek süreç içindir; süreçler arası yardımcı .shizuku kullanır. Yalnızca MonetSU için Provider oluşturulmadan önce Application statik başlatmasında MonetSUProvider.disableAutomaticSuiInitialization() çağrılabilir.</string>
+    <string name="ms_developer_api_permission_title">3. Bağlantı ve izin isteği</string>
+    <string name="ms_developer_api_permission">Provider Binder alır ve uygulamayı bağlar. İstekten önce sticky Binder bağlantı, ayrılma ve izin sonucu dinleyicilerini kaydedin. Bağlanınca pingBinder() ve checkSelfPermission() ile kontrol edin. Yalnızca kullanıcı eyleminde requestPermission(1001) çağırın. requestCode ve sonucu eşleştirin, reddi kabul edin, ekran kapanınca dinleyicileri kaldırın. Örnek paket adını değiştirin.</string>
+    <string name="ms_developer_api_identity_title">4. Hizmet kimliği ve API sürümü</string>
+    <string name="ms_developer_api_identity">Etiketli kaynak sunucu API 13, yama 6 kullanır. getVersion() ve getUid() kontrol edin: 2000 Shell, 0 Root; düşürülmüş Root da Shell olabilir. checkRemotePermission() hizmetin belirtilen iznini kontrol eder; istemci yetkisini vermez. Android ve cihaz kuralları geçerlidir. En az yetkiyi kullanın.</string>
+    <string name="ms_developer_api_revoke_title">5. İptal ve doğrulama</string>
+    <string name="ms_developer_api_revoke">MonetSU Uygulamalar sayfasından istemci yetkisini kaldırın. Tek seferlik izin sona erebilir. Ret, iptal, bağlantı kesilmesi veya güvenlik hatasında yetkili işlemleri durdurun; otomatik tekrar istemeyin. Her uzak çağrıda hizmet yetkileri geçerlidir, önbelleğe güvenmeyin. İzin, ret, iptal, yeniden bağlantıyı test edin.</string>
+    <string name="ms_developer_api_compat_title">6. Shizuku uyumluluğu</string>
+    <string name="ms_developer_api_compat">Mevcut Shizuku istemcileri uyumlu protokolü ve isteğe bağlı paket bulma eklentisini kullanabilir. Yerel uygulamalar com.monetcarlos.monetsu.MonetSU ve MonetSUProvider kullanır. MonetSU yetkilendirmesi ayrıdır; uyumluluk Root vermez veya tüm eski API\'leri garanti etmez.</string>
+    <string name="ms_developer_api_docs">Tam kaynak kılavuzunu aç</string>
+    <string name="ms_developer_api_copied">Kod kopyalandı</string>
+    <string name="ms_developer_api_sample_unavailable">Örnek kod okunamadı veya kopyalanamadı</string>
+</resources>

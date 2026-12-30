@@ -1,0 +1,34 @@
+// Optional, separately distributed LSPosed helper; not bundled in MonetSU.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.monetcarlos.monetsu.lsposed'
+    compileSdkVersion 'android-37.0'
+    defaultConfig {
+        applicationId 'com.monetcarlos.monetsu.lsposed'
+        targetSdk 37
+        versionCode rootProject.ext.versionCode
+        versionName rootProject.ext.versionName
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    buildTypes {
+        release {
+            // Preserve the framework entry point and leave candidate APK unsigned.
+            minifyEnabled false
+            vcsInfo.include false
+        }
+    }
+    dependenciesInfo {
+        includeInApk false
+    }
+}
+
+dependencies {
+    // Official Modern Xposed API. The installed framework provides the implementation.
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}

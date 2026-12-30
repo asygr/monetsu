@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_power_tools" tools:ignore="MissingTranslation">Power controls</string>
+    <string name="ms_power_tools_hint" tools:ignore="MissingTranslation">Restart, power off or turn off the screen</string>
+    <string name="ms_power_tools_intro" tools:ignore="MissingTranslation">These actions require an already running ADB (Shell) or Root service and individual confirmation. Save your work first. Availability varies by device</string>
+    <string name="ms_power_reboot" tools:ignore="MissingTranslation">Restart</string>
+    <string name="ms_power_reboot_confirm" tools:ignore="MissingTranslation">The device will restart immediately. Save your work first</string>
+    <string name="ms_power_bootloader" tools:ignore="MissingTranslation">Restart to Bootloader / Fastboot</string>
+    <string name="ms_power_bootloader_confirm" tools:ignore="MissingTranslation">The device will restart and try to enter Bootloader or Fastboot. Not all devices support this; the device buttons or a computer may be needed to return to Android</string>
+    <string name="ms_power_shutdown" tools:ignore="MissingTranslation">Power off</string>
+    <string name="ms_power_shutdown_confirm" tools:ignore="MissingTranslation">The device will shut down. Save your work first</string>
+    <string name="ms_power_sleep" tools:ignore="MissingTranslation">Turn off the screen</string>
+    <string name="ms_power_sleep_confirm" tools:ignore="MissingTranslation">The screen will turn off; locking follows your Android lock screen settings</string>
+    <string name="ms_power_service_required" tools:ignore="MissingTranslation">Start MonetSU using ADB or Root first, then return to this page</string>
+    <string name="ms_power_denied" tools:ignore="MissingTranslation">The current service lacks the required permission or the device does not support this action</string>
+    <string name="ms_power_service_changed" tools:ignore="MissingTranslation">The service has changed or disconnected. Select the action again to confirm</string>
+    <string name="ms_power_request_sent" tools:ignore="MissingTranslation">Power request sent. Check the actual device state</string>
+    <string name="ms_power_unconfirmed" tools:ignore="MissingTranslation">Could not confirm the result. Check the device state; the request will not be retried automatically</string>
+    <string name="ms_power_reboot_hint" tools:ignore="MissingTranslation">Restart Android normally</string>
+    <string name="ms_power_recovery_hint" tools:ignore="MissingTranslation">Try to enter the device Recovery mode</string>
+    <string name="ms_power_bootloader_hint" tools:ignore="MissingTranslation">Enter Bootloader or Fastboot where supported</string>
+    <string name="ms_power_shutdown_hint" tools:ignore="MissingTranslation">Request a normal system shutdown</string>
+    <string name="ms_power_sleep_hint" tools:ignore="MissingTranslation">Turn off the display without toggling it on</string>
+    <string name="ms_power_confirm_again" tools:ignore="MissingTranslation">Return to the unlocked power control page and confirm again</string>
+</resources>

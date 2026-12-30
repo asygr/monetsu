@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">पुराने rish की संगतता</string>
+    <string name="ms_legacy_rish_keepalive_hint">विशेषाधिकार प्राप्त सेवा चलने के दौरान MonetSU प्रबंधक को पहुँच योग्य रखता है ताकि Binder अनुरोध में समय सीमा पार करने वाले पुराने क्लाइंट की सहायता हो सके। कम प्राथमिकता वाली सूचना दिखाता है; पहुँच प्रदान नहीं करता</string>
+    <string name="ms_legacy_rish_keepalive_active">पुराने rish की संगतता सक्रिय है</string>
+    <string name="ms_legacy_rish_keepalive_notification">पुराने क्लाइंट के लिए प्रबंधक पहुँच योग्य है। मौजूदा प्राधिकरण अभी भी आवश्यक है</string>
+</resources>

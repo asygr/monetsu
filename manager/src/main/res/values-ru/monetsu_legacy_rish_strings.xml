@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">Совместимость со старым rish</string>
+    <string name="ms_legacy_rish_keepalive_hint">Сохраняет доступность менеджера MonetSU во время работы привилегированной службы для старых клиентов, у которых истекает время ожидания Binder. Показывает уведомление с низким приоритетом; не предоставляет доступ</string>
+    <string name="ms_legacy_rish_keepalive_active">Совместимость со старым rish активна</string>
+    <string name="ms_legacy_rish_keepalive_notification">Менеджер доступен старым клиентам. Авторизация по-прежнему необходима</string>
+</resources>

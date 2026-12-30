@@ -76,6 +76,8 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.(selection: () -> Float, reflection: Boolean, lensBlend: () -> Float) -> Unit
 ) {
     val darkGlass = isSystemInDarkTheme()
+    val kesu = useKesuNormalGlass
+    val diffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current
     val hdr = LocalGlassHdr.current
     val safeForeground = GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics
     val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
@@ -228,8 +230,12 @@ fun LiquidBottomTabs(
                         shape = { GlassCapsule },
                         effects = {
                             vibrancy()
-                            blur(8f.dp.toPx())
-                            if (safeForeground) lens(size.minDimension * .18f,
+                            val frost = if (kesu) 16f * diffusion.floatValue else 8f
+                            if (frost > 0f) blur(frost.dp.toPx())
+                            if (kesu) kesuDockCapsule(size.minDimension * .18f,
+                                size.minDimension * lerp(.26f, .39f, dockPressProgress()),
+                                !darkGlass, diffusion.floatValue)
+                            else if (safeForeground) lens(size.minDimension * .18f,
                                 size.minDimension * lerp(.26f, .39f, dockPressProgress()))
                             else regularGlass(darkGlass, dockPressProgress())
                         },
@@ -242,7 +248,7 @@ fun LiquidBottomTabs(
                         shadow = { glassShadow },
                         onDrawBehind = { if (safeForeground) drawLensBase(darkGlass) },
                         onDrawSurface = {
-                            if (Build.VERSION.SDK_INT < 33 || safeForeground) drawCapsuleSurface(regularGlassFallback(darkGlass))
+                            if (Build.VERSION.SDK_INT < 33 || (safeForeground && (!kesu || !kesuRuntimeAvailable))) drawCapsuleSurface(regularGlassFallback(darkGlass))
                         }
                     )
                     .regularGlassRim(darkGlass)
@@ -312,7 +318,10 @@ fun LiquidBottomTabs(
                     shape = { GlassCapsule },
                     effects = {
                         val progress = dockPressProgress()
-                        lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, chromaticAberration = true)
+                        if (kesu) kesuDockCapsule(size.minDimension * .32f * progress,
+                            size.minDimension * .48f * progress, !darkGlass, diffusion.floatValue,
+                            material = false)
+                        else lens(10.dp.toPx() * progress, 14.dp.toPx() * progress, chromaticAberration = true)
                     },
                     highlight = { if (safeForeground) null else regularGlassHighlight },
                     shadow = { if (safeForeground) null else Shadow(alpha = dockPressProgress()) },

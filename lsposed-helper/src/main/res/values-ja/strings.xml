@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed 補助モジュール</string>
+    <string name="module_description">MonetSU 自身のロード状態のみを報告します。フック、自動起動、Root や ADB 権限の付与は行いません。</string>
+</resources>

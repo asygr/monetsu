@@ -118,7 +118,8 @@ public final class MonetSUAuthorizationActivity extends Activity {
             } else if (MonetSU.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
                 // Read-only verification; do not execute privileged operations just
                 // because a Binder has been received.
-                status.setText("Authorized. Service UID: " + MonetSU.getUid());
+                status.setText("Authorized. API: " + MonetSU.getVersion()
+                        + "; service UID: " + MonetSU.getUid());
             } else {
                 status.setText("Connected. Authorization required.");
             }

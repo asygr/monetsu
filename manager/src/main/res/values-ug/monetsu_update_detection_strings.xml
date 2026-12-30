@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_update_detection_disabled">يېڭىلاش تەكشۈرۈشىنى چەكلەش</string>
+    <string name="ms_update_detection_disabled_hint">ئاپتوماتىك ۋە قولدا يېڭىلاش تەكشۈرۈشىنى توختىتىدۇ. قايتا تەكشۈرۈش ئۈچۈن بۇ تاللانمىنى ئېتىڭ.</string>
+</resources>

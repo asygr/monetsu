@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed 도우미</string>
+    <string name="module_description">MonetSU 자체의 로드 상태만 보고합니다. 후킹, 자동 시작, Root 또는 ADB 권한 부여는 하지 않습니다.</string>
+</resources>

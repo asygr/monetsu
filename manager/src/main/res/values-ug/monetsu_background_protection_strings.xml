@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">ئارقا سۇپىدا ئىجرا قىلىشنى قوغداش</string>
+    <string name="ms_background_protection_hint">Android تەڭشىكىدە MonetSU ۋە Termux نىڭ باتارېيە چەكلىمىسى ۋە ئاپتوماتىك قوزغىلىشىنى باشقۇرۇڭ</string>
+    <string name="ms_background_power_note">باتارېيە ئەلالاشتۇرۇشتىن كەچۈرۈم قىلىش توك سەرپىياتىنى ئاشۇرۇشى مۇمكىن. ھەر ئۆزگەرتىشنى سىستېما تەڭشىكىدە ئۆزىڭىز جەزملەشتۈرىسىز؛ MonetSU باشقا ئەپلەرنى يوشۇرۇن ئۆزگەرتمەيدۇ.</string>
+    <string name="ms_termux_power_title">Termux باتارېيە ئەلالاشتۇرۇش</string>
+    <string name="ms_termux_power_hint">ئورنىتىلغان Termux ۋە قوشۇمچە ئەپلەرنى كۆرۈپ، ھەر بىرىنىڭ باتارېيە چەكلىمىسىنى ئايرىم باشقۇرۇڭ</string>
+    <string name="ms_termux_power_none">قوللايدىغان Termux قوشۇمچە ئەپى ئورنىتىلمىغان</string>
+    <string name="ms_phantom_title">فانتوم جەريان چەكلىمىسى</string>
+    <string name="ms_phantom_hint">بەزى Android نەشرىدە پروگراممېر تاللانمىسىدا بالا جەريان چەكلىمىسى بار. بۇ پۈتۈن سىستېمىغا تەسىر كۆرسىتىپ، بايلىق سەرپىياتىنى ئاشۇرۇشى مۇمكىن. زۆرۈر بولغاندىلا ئۆزگەرتىڭ.</string>
+    <string name="ms_adb_authorization_expiry_title">ADB ھوقۇق بېرىش مۇددىتى</string>
+    <string name="ms_adb_authorization_expiry_hint">قوللىسا Android پروگراممېر تاللانمىسىدا ھوقۇق مۇددىتىنى باشقۇرۇڭ. MonetSU سىستېما سۈكۈتتىكى قىممىتىنى ساقلايدۇ، مۇددەتنى ئاپتوماتىك بىكار قىلمايدۇ.</string>
+    <string name="ms_starter_command_title">قوزغاتقۇچ بۇيرۇقى</string>
+    <string name="ms_starter_command_hint">ئورنىتىلغان ئەپ يولىنى ئىشلىتىدىغان قوزغىتىش بۇيرۇقىنى كۆرۈڭ ۋە كۆچۈرۈڭ. ئورتاق ۋاقىتلىق مۇندەرىجىگە ئىجرا ھۆججىتى قويۇلمايدۇ.</string>
+</resources>

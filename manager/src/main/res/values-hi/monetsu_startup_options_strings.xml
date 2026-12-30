@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_root_adb_fallback_title">Root उपलब्ध न होने पर वायरलेस ADB का उपयोग करें</string>
+    <string name="ms_root_adb_fallback_hint">डिफ़ॉल्ट रूप से बंद। सेवा शुरू करने से पहले Root का उपलब्ध न होना निश्चित होने पर केवल पहले से पेयर और सक्रिय वायरलेस डीबगिंग (TLS) का उपयोग करें। वायरलेस डीबगिंग अपने आप चालू नहीं होगी और पेयरिंग भी अपने आप नहीं होगी।</string>
+    <string name="ms_root_adb_fallback_active">Root उपलब्ध नहीं है; पहले से अधिकृत वायरलेस ADB के ज़रिए Shell के रूप में शुरू करने का प्रयास…</string>
+    <string name="ms_root_adb_fallback_failed">वायरलेस ADB के ज़रिए शुरू नहीं हो सका। कनेक्शन की जाँच करें और मैन्युअल रूप से फिर कोशिश करें।</string>
+    <string name="ms_smart_reconnect_title">स्मार्ट ऑटो-रीकनेक्ट</string>
+    <string name="ms_smart_reconnect_hint">डिफ़ॉल्ट रूप से चालू। MonetSU खोलने पर सेवा को दोबारा शुरू करने का प्रयास तभी करें जब पिछला सफल स्टार्ट ADB से हुआ हो और अधिकृत ADB कनेक्शन पहले से तैयार हो। मैन्युअल रूप से रोकने के बाद अपने आप फिर शुरू न करें।</string>
+    <string name="ms_pair_numeric_title">पेयरिंग का संख्यात्मक कीबोर्ड</string>
+    <string name="ms_pair_numeric_hint">मैनुअल पेयरिंग करते समय कोड और पोर्ट दर्ज करने के लिए सिस्टम के संख्यात्मक कीबोर्ड का उपयोग करें।</string>
+    <string name="ms_pair_prefer_manual_title">मैनुअल पेयरिंग को प्राथमिकता दें</string>
+    <string name="ms_pair_prefer_manual_hint">सूचना के ज़रिए पेयर करने की बजाय ऐप में कोड और पोर्ट दर्ज करने वाला पेज खोलें।</string>
+    <string name="ms_pair_use_notification">सूचना के ज़रिए पेयर करें</string>
+    <string name="ms_wait_wifi_title">Wi-Fi की प्रतीक्षा करें</string>
+    <string name="ms_wait_wifi_hint">डिफ़ॉल्ट रूप से चालू। अधिकृत स्थानीय कनेक्शन तैयार न हो तो MonetSU खुला रहने पर Wi-Fi की प्रतीक्षा करें और एक बार फिर प्रयास करें। डीबगिंग चालू नहीं करता या मैन्युअल रोक को अनदेखा नहीं करता।</string>
+</resources>

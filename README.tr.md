@@ -54,6 +54,10 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 ![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
 
+58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## Gelişmiş başlatma, yetkilendirme ve terminal rehberi
 
 - **Açılış modu** — Daha önce seçim yapılmadıysa kablosuz otomatik başlatma ve geri yükleme varsayılan olarak açıktır. Önceki seçimler korunur. Açılış görevi atlanırsa izin, kilit açma ve ağ koşulları sağlandığında uygulama açılırken bir kez kurtarma denenebilir. Her cihazda garanti edilmez. Etkinleştirildiğinde, MonetSU çalışırken Wi-Fi yeniden bağlandığında veya kablosuz ADB elle başlatıldığında daha önce etkinleştirilmiş ve eşleştirilmiş kablosuz hata ayıklamayı geri yükler. Cihaz ayarlarını değiştirme izni gerekir; Android eşleştirme ve ağ onayı koşulları geçerliliğini korur.
@@ -190,10 +194,10 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
-Örneğin, 57.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
+Örneğin, 58.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Mevcut yapılandırmayı koruyarak projenizin Groovy `settings.gradle` dosyasına şunları ekleyin:
@@ -358,7 +362,7 @@ Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc49
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `57.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `57`'dır. Mevcut sınır **57**'dır: `57.x.x` bu kurala uygundur, `58.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
+- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `58.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `58`'dır. Mevcut sınır **58**'dır: `58.x.x` bu kurala uygundur, `59.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
 

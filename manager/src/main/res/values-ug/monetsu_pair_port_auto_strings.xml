@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">يەرلىك سىمسىز جۈپلەش ئېغىزى ئىزدەۋاتىدۇ (ئەڭ كۆپ بولغاندا 10 سېكۇنت)…</string>
+    <string name="ms_pair_port_auto_found">ھازىرقى يەرلىك جۈپلەش ئېغىزى بايقالدى. قولدا ئۆزگەرتەلەيسىز.</string>
+    <string name="ms_pair_port_auto_manual">Android كۆرسەتكەن جۈپلەش ئېغىزىنى قولدا كىرگۈزۈڭ. ئاپتوماتىك بايقاش سىز ئۆزگەرتكەن ياكى تازىلىغان مەزمۇننى ئالماشتۇرمايدۇ.</string>
+</resources>

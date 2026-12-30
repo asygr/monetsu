@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">Batal</string>
+    <string name="ms_nfc_cancelled">Penulisan dibatalkan atau kedaluwarsa</string>
+    <string name="ms_nfc_capacity">Kapasitas: %1$d byte</string>
+    <string name="ms_nfc_confirm">Konfirmasi timpa</string>
+    <string name="ms_nfc_empty">Tidak ada rekaman NDEF</string>
+    <string name="ms_nfc_failed">Tag tidak dapat dibaca; dekatkan ke ponsel dan coba lagi</string>
+    <string name="ms_nfc_home_hint">Baca informasi tag dan tulis teks standar atau alamat web</string>
+    <string name="ms_nfc_intro">Gunakan NFC secara lokal tanpa Root atau ADB. Hanya teks NDEF biasa dan URL HTTP(S) didukung; data kartu terlindungi dan jenis rekaman lain tidak diakses Gunakan tag milik Anda sendiri saja.</string>
+    <string name="ms_nfc_no_ndef">Tidak ada data NDEF standar; pemformatan tidak didukung</string>
+    <string name="ms_nfc_off">NFC nonaktif</string>
+    <string name="ms_nfc_overwrite">Ini mengganti semua rekaman NDEF pada tag yang dipindai. Jauhkan tag, konfirmasi isi baru, lalu dekatkan tag yang sama dalam 45 detik</string>
+    <string name="ms_nfc_preview">Pratinjau penulisan</string>
+    <string name="ms_nfc_processing">Memeriksa tag…</string>
+    <string name="ms_nfc_read">Tag dibaca</string>
+    <string name="ms_nfc_readonly">Tag hanya baca</string>
+    <string name="ms_nfc_rescan">Jauhkan tag, lalu dekatkan kembali tag yang sama dalam 45 detik</string>
+    <string name="ms_nfc_scan_hint">Dekatkan tag NFC ke ponsel untuk membacanya</string>
+    <string name="ms_nfc_settings">Buka setelan NFC</string>
+    <string name="ms_nfc_tag_info">Informasi tag</string>
+    <string name="ms_nfc_target_changed">Tag berubah, tidak dapat ditulis, atau kapasitas kurang; tidak ada penulisan</string>
+    <string name="ms_nfc_technology">Teknologi: %1$s</string>
+    <string name="ms_nfc_text">Teks</string>
+    <string name="ms_nfc_title">Baca dan tulis NFC</string>
+    <string name="ms_nfc_too_large">Pesan melebihi kapasitas tag</string>
+    <string name="ms_nfc_type">Jenis: %1$s</string>
+    <string name="ms_nfc_unavailable">NFC tidak tersedia pada perangkat ini</string>
+    <string name="ms_nfc_unsupported">Rekaman NDEF yang tidak didukung tidak ditampilkan; penulisan tag ini dinonaktifkan</string>
+    <string name="ms_nfc_url">Alamat web</string>
+    <string name="ms_nfc_url_hint">Masukkan alamat HTTP atau HTTPS tanpa kredensial bawaan</string>
+    <string name="ms_nfc_verify_failed">Penulisan belum terverifikasi. Pindai ulang tag sebelum mencoba lagi</string>
+    <string name="ms_nfc_writable">Tag dapat ditulis</string>
+    <string name="ms_nfc_write">Tulis NDEF</string>
+    <string name="ms_nfc_written">Ditulis dan diverifikasi</string>
+</resources>

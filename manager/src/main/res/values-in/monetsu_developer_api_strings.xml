@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">Integrasi pengembang</string>
+    <string name="ms_developer_api_hint">Otorisasi API MonetSU, penyiapan, dan contoh kode</string>
+    <string name="ms_developer_api_overview">Gunakan hanya pada perangkat yang diotorisasi. Pengguna memulai MonetSU dengan Shell atau Root, lalu secara eksplisit menyetujui klien. Menerima Binder bukan berarti diotorisasi. Contoh hanya membaca versi API dan UID layanan setelah disetujui.</string>
+    <string name="ms_developer_api_source_title">1. Impor modul sumber</string>
+    <string name="ms_developer_api_source">Koordinat Maven publik belum terverifikasi. Sematkan tag v57.27.0101 dan impor aidl, shared, api, provider. Contoh memakai Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31). Pertahankan versi plugin yang sesuai dan repositori google()/mavenCentral(), LICENSE serta NOTICE; selesaikan benturan nama modul.</string>
+    <string name="ms_developer_api_provider_title">2. Deklarasikan Provider klien</string>
+    <string name="ms_developer_api_provider">Gabungkan contoh Manifest dengan nama paket dan Activity Anda. Pertahankan penanda API_V23 dan authority .monetsu terlindung: exported=true, multiprocess=false, INTERACT_ACROSS_USERS_FULL. Ini bukan pemberian izin. Contoh satu proses; bantuan antarproses masih memakai .shizuku. Khusus MonetSU, panggil MonetSUProvider.disableAutomaticSuiInitialization() saat inisialisasi statis Application sebelum Provider dibuat.</string>
+    <string name="ms_developer_api_permission_title">3. Tunggu koneksi dan minta izin</string>
+    <string name="ms_developer_api_permission">Provider menerima Binder dan menghubungkan aplikasi. Daftarkan listener Binder sticky, putus koneksi, dan hasil izin sebelum meminta. Periksa pingBinder() dan checkSelfPermission() setelah terhubung, panggil requestPermission(1001) hanya melalui tindakan pengguna. Cocokkan requestCode, periksa hasil serta koneksi, hormati penolakan, hapus listener saat layar dihancurkan. Ganti paket contoh.</string>
+    <string name="ms_developer_api_identity_title">4. Identitas layanan dan versi API</string>
+    <string name="ms_developer_api_identity">Sumber pada tag ini memakai API server 13, patch 6. Periksa getVersion() dan getUid(): 2000 adalah Shell, 0 adalah Root; Root yang diturunkan bisa menjadi Shell. checkRemotePermission() memeriksa izin layanan tertentu, bukan otorisasi aplikasi. Kebijakan Android dan perangkat tetap berlaku. Gunakan hak minimum.</string>
+    <string name="ms_developer_api_revoke_title">5. Pencabutan dan verifikasi</string>
+    <string name="ms_developer_api_revoke">Cabut otorisasi klien di halaman Aplikasi MonetSU. Izin sekali pakai dapat berakhir. Saat ditolak, dicabut, terputus atau terjadi kesalahan keamanan, segera hentikan operasi istimewa; jangan minta otomatis. Setiap panggilan jarak jauh tetap diperiksa oleh layanan, bukan hasil cache. Uji persetujuan, penolakan, pencabutan dan koneksi ulang.</string>
+    <string name="ms_developer_api_compat_title">6. Kompatibilitas Shizuku</string>
+    <string name="ms_developer_api_compat">Klien Shizuku dapat memakai protokol yang kompatibel dan plugin pencarian paket opsional. Klien asli memakai com.monetcarlos.monetsu.MonetSU dan MonetSUProvider. Otorisasi MonetSU terpisah; kompatibilitas tidak memberi Root atau menjamin semua API lama.</string>
+    <string name="ms_developer_api_docs">Buka panduan sumber lengkap</string>
+    <string name="ms_developer_api_copied">Kode disalin</string>
+    <string name="ms_developer_api_sample_unavailable">Tidak dapat membaca atau menyalin contoh kode</string>
+</resources>

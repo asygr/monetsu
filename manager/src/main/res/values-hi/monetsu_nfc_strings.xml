@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">रद्द करें</string>
+    <string name="ms_nfc_cancelled">लिखना रद्द हुआ या समय समाप्त हुआ</string>
+    <string name="ms_nfc_capacity">क्षमता: %1$d बाइट</string>
+    <string name="ms_nfc_confirm">अधिलेखन की पुष्टि करें</string>
+    <string name="ms_nfc_empty">NDEF रिकॉर्ड नहीं हैं</string>
+    <string name="ms_nfc_failed">टैग पढ़ा नहीं जा सका; फ़ोन के पास रखकर फिर प्रयास करें</string>
+    <string name="ms_nfc_home_hint">टैग की जानकारी पढ़ें और मानक टेक्स्ट या वेब पता लिखें</string>
+    <string name="ms_nfc_intro">Root या ADB के बिना स्थानीय NFC उपयोग करें। केवल सामान्य NDEF टेक्स्ट और HTTP(S) पते समर्थित हैं; सुरक्षित कार्ड डेटा और अन्य रिकॉर्ड नहीं पढ़े जाते केवल अपने टैग इस्तेमाल करें।</string>
+    <string name="ms_nfc_no_ndef">मानक NDEF डेटा नहीं है; फ़ॉर्मैट करना समर्थित नहीं है</string>
+    <string name="ms_nfc_off">NFC बंद है</string>
+    <string name="ms_nfc_overwrite">स्कैन किए गए टैग के सभी NDEF रिकॉर्ड बदल जाएँगे। टैग हटाएँ, नई सामग्री की पुष्टि करें और 45 सेकंड के भीतर वही टैग फिर पास लाएँ</string>
+    <string name="ms_nfc_preview">लेखन पूर्वावलोकन</string>
+    <string name="ms_nfc_processing">टैग की जाँच हो रही है…</string>
+    <string name="ms_nfc_read">टैग पढ़ा गया</string>
+    <string name="ms_nfc_readonly">केवल पढ़ने योग्य टैग</string>
+    <string name="ms_nfc_rescan">टैग हटाएँ और 45 सेकंड के भीतर वही टैग फिर फ़ोन के पास लाएँ</string>
+    <string name="ms_nfc_scan_hint">पढ़ने के लिए NFC टैग को फ़ोन के पास लाएँ</string>
+    <string name="ms_nfc_settings">NFC सेटिंग खोलें</string>
+    <string name="ms_nfc_tag_info">टैग की जानकारी</string>
+    <string name="ms_nfc_target_changed">टैग बदल गया, लिखने योग्य नहीं है या क्षमता कम है; नहीं लिखा गया</string>
+    <string name="ms_nfc_technology">तकनीकें: %1$s</string>
+    <string name="ms_nfc_text">टेक्स्ट</string>
+    <string name="ms_nfc_title">NFC पढ़ना और लिखना</string>
+    <string name="ms_nfc_too_large">संदेश टैग की क्षमता से बड़ा है</string>
+    <string name="ms_nfc_type">प्रकार: %1$s</string>
+    <string name="ms_nfc_unavailable">इस डिवाइस पर NFC उपलब्ध नहीं है</string>
+    <string name="ms_nfc_unsupported">असमर्थित NDEF रिकॉर्ड नहीं दिखाए जाते; इस टैग पर लिखना बंद है</string>
+    <string name="ms_nfc_url">वेब पता</string>
+    <string name="ms_nfc_url_hint">बिना अंतर्निहित क्रेडेंशियल वाला HTTP या HTTPS पता डालें</string>
+    <string name="ms_nfc_verify_failed">लिखने की पुष्टि नहीं हुई। फिर प्रयास करने से पहले टैग स्कैन करें</string>
+    <string name="ms_nfc_writable">लिखने योग्य टैग</string>
+    <string name="ms_nfc_write">NDEF लिखें</string>
+    <string name="ms_nfc_written">लिखा गया और सत्यापित हुआ</string>
+</resources>

@@ -6,6 +6,7 @@
 
 | 版本 / Version | 环境 / Environment | 验证内容 / Coverage | 结果 / Status |
 | --- | --- | --- | --- |
+| 58.27.0101 候选 | Android 12/API 31 模拟器 | 首次冷启动、首页、设置页，Android 13+ 库未调用 | 通过，未检测到新增崩溃；真实机型仍待持续反馈 |
 | 57.27.0101 | Android Debug / Release 工程 | 75 项 JVM 单测、12 语言完整性、Lint、构建 | 通过，据[发行说明](https://github.com/monetcarlos2026/MonetSU/releases/tag/v57.27.0101)；不是全部真机功能通过 |
 | 57.27.0101 发行前测试包 | Xiaomi 18 Pro / Android 17 | 原签名覆盖安装；此前用户反馈重启后可手动离线启动，无需重新配对 | 安装和用户反馈已记录；无人干预开机恢复及完整视觉仍待实际验证 |
 | 57.27.0101 | Huawei / HONOR / 原生 HarmonyOS 与卓易通、Root/TCP、其他 OEM | 手动配对、真实 RSA 认证、开机恢复、终端执行身份、视觉兼容 | 设备专项复测待补齐；不保证原生 HarmonyOS 提供 Android ADB |

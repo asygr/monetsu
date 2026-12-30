@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">Mulai Root dengan bantuan LSPosed</string>
+    <string name="ms_lsposed_start_hint">Opsional. Memerlukan modul LSPosed yang aktif dan otorisasi Root (su) biasa. Tidak memberikan Root atau melewati izin Android. Pengaturan turunkan hak ke Shell tetap berlaku; tidak beralih ke ADB secara otomatis.</string>
+    <string name="ms_lsposed_setup_guide">Pasang MonetSU LSPosed Helper terpisah dengan versi dan tanda tangan yang sama. Di Pengelola LSPosed, aktifkan modul untuk MonetSU saja, lalu mulai ulang MonetSU. Memerlukan LSPosed API 102 modern; kerangka yang hanya mendukung API lama tidak didukung.</string>
+    <string name="ms_lsposed_unavailable">Mulai dengan bantuan LSPosed tidak tersedia. Pilihan mulai biasa tetap dapat digunakan.</string>
+    <string name="ms_lsposed_missing">Modul LSPosed yang sesuai belum dipasang atau dinonaktifkan.</string>
+    <string name="ms_lsposed_mismatch">Tanda tangan atau versi modul tidak sesuai dengan MonetSU. Gunakan modul tepercaya yang sesuai.</string>
+    <string name="ms_lsposed_not_loaded">Modul belum dimuat di proses ini. Aktifkan untuk MonetSU saja, lalu mulai ulang MonetSU.</string>
+    <string name="ms_lsposed_loaded">Modul sudah dimuat di proses MonetSU saat ini. Ini tidak berarti Root sudah diotorisasi.</string>
+    <string name="ms_lsposed_opt_in">Aktifkan mulai dengan bantuan LSPosed</string>
+    <string name="ms_lsposed_opt_in_hint">Nonaktif secara default. Gunakan jalur ini hanya saat dipilih secara manual. Menonaktifkan langsung menyembunyikan pilihan mulai. Mulai ulang MonetSU setelah mengubah cakupan atau menonaktifkan modul.</string>
+</resources>

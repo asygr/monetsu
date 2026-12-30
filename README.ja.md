@@ -54,6 +54,10 @@ MonetSU は [Shizuku](https://github.com/RikkaApps/Shizuku) を大幅にカス�
 
 ![MonetSU 54.27.0101 · 画面プレビュー](docs/screenshots/monetsu-preview.jpg)
 
+58.27.0101 では Caesar モード、スマート再接続と Wi-Fi 待機、Root フォールバック、旧 rish、システム情報、NFC、電源管理、開発者 API ガイド、更新確認の設定を追加しました。充電はメーカーの案内と端末設定に従います。LumaGlass の 2 ライブラリと変更部分は MIT、MonetSU は Apache-2.0 のままです。レンダラーは Android 13+ vivo/iQOO の通常モードでのみ動作します。
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## 起動・権限・端末の詳細ガイド
 
 - **端末起動時の開始モード** — 未設定の場合はワイヤレスデバッグの自動起動と復元が既定で有効です。既存の明示的設定は維持します。起動時の処理を逃した場合、権限・ロック解除・ネットワーク条件を満たすとアプリを開いた際に一度だけ復旧を試みます。全端末での自動起動は保証しません。 有効にすると、MonetSU の実行中に Wi-Fi が再接続されたとき、または手動でワイヤレス ADB を起動したときに、以前有効でペア設定済みのワイヤレスデバッグを復元します。端末設定の変更権限が必要です。Android のペア設定とネットワーク承認は引き続き必要です
@@ -190,10 +194,10 @@ ADB ユーティリティ、アプリ管理ツール、その他の Android ア�
 
 クライアント API は [api/](api) にあり、`aidl`、`shared`、`api`、`provider` の 4 つの Android Library モジュールが必要です。現時点でこのリポジトリでは、検証済みの公開 Maven 依存関係の座標を提供していません。ビルドの再現性を確保するため、ソースモジュールのリリースタグを固定し、[API ライセンス](api/LICENSE) と [NOTICE](NOTICE) の帰属表示を保持することを推奨します
 
-たとえば、バージョン 57.27.0101 を使用する場合、自分の Android プロジェクトのルートで次を実行します
+たとえば、バージョン 58.27.0101 を使用する場合、自分の Android プロジェクトのルートで次を実行します
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 プロジェクトの Groovy 形式の `settings.gradle` に既存の設定を保持したまま以下を追加します
@@ -358,7 +362,7 @@ MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU �
 ### 派生版と原作者の帰属表示
 
 - フォーク、改変版、マージ版、再パッケージ版では、原作者名 **MonetCarlos** と [MonetSU のオリジナルリポジトリ](https://github.com/monetcarlos2026/MonetSU) を保持する必要があります。プロジェクトの README と関連する配布クレジットに両方を記載し、関連する [NOTICE](NOTICE) の内容を保持してください。派生プロジェクト独自の保守者やリポジトリも記載できます
-- 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `57.27.0101` のメジャーバージョンは、最初のドットより前の `57` です。現在の上限は **57** で、`57.x.x` はこの規則に適合しますが、`58.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
+- 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `58.27.0101` のメジャーバージョンは、最初のドットより前の `58` です。現在の上限は **58** で、`58.x.x` はこの規則に適合しますが、`59.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
 
 本リポジトリへの貢献、AI ツールによるマージ、改変、パッケージ化の際には [AGENTS.md](AGENTS.md) に従ってください。ソースコードのライセンス条項については [LICENSE](LICENSE) と [API ライセンス](api/LICENSE) を参照してください
 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">Отмена</string>
+    <string name="ms_nfc_cancelled">Запись отменена или истекло время ожидания</string>
+    <string name="ms_nfc_capacity">Ёмкость: %1$d байт</string>
+    <string name="ms_nfc_confirm">Подтвердить перезапись</string>
+    <string name="ms_nfc_empty">Нет записей NDEF</string>
+    <string name="ms_nfc_failed">Не удалось прочитать метку; держите её рядом с телефоном и попробуйте снова</string>
+    <string name="ms_nfc_home_hint">Чтение меток и запись обычного текста или веб-адреса</string>
+    <string name="ms_nfc_intro">Локальное NFC без Root или ADB. Только обычный текст NDEF и адреса HTTP(S); защищённые данные карты и другие типы записей не читаются Используйте только собственные метки.</string>
+    <string name="ms_nfc_no_ndef">Нет стандартных данных NDEF; форматирование не поддерживается</string>
+    <string name="ms_nfc_off">NFC отключено</string>
+    <string name="ms_nfc_overwrite">Все записи NDEF на считанной метке будут заменены. Уберите метку, подтвердите содержимое и снова поднесите ту же метку в течение 45 секунд</string>
+    <string name="ms_nfc_preview">Предпросмотр записи</string>
+    <string name="ms_nfc_processing">Проверка метки…</string>
+    <string name="ms_nfc_read">Метка прочитана</string>
+    <string name="ms_nfc_readonly">Метка только для чтения</string>
+    <string name="ms_nfc_rescan">Уберите метку и снова поднесите ту же метку в течение 45 секунд</string>
+    <string name="ms_nfc_scan_hint">Поднесите метку NFC к телефону для чтения</string>
+    <string name="ms_nfc_settings">Открыть настройки NFC</string>
+    <string name="ms_nfc_tag_info">Информация о метке</string>
+    <string name="ms_nfc_target_changed">Метка изменилась, недоступна для записи или мала; запись не выполнена</string>
+    <string name="ms_nfc_technology">Технологии: %1$s</string>
+    <string name="ms_nfc_text">Текст</string>
+    <string name="ms_nfc_title">Чтение и запись NFC</string>
+    <string name="ms_nfc_too_large">Сообщение превышает ёмкость метки</string>
+    <string name="ms_nfc_type">Тип: %1$s</string>
+    <string name="ms_nfc_unavailable">На этом устройстве нет NFC</string>
+    <string name="ms_nfc_unsupported">Неподдерживаемые записи NDEF не отображаются; запись на эту метку отключена</string>
+    <string name="ms_nfc_url">Веб-адрес</string>
+    <string name="ms_nfc_url_hint">Введите адрес HTTP или HTTPS без встроенных учётных данных</string>
+    <string name="ms_nfc_verify_failed">Запись не подтверждена. Повторно считайте метку перед следующей попыткой</string>
+    <string name="ms_nfc_writable">Метка доступна для записи</string>
+    <string name="ms_nfc_write">Записать NDEF</string>
+    <string name="ms_nfc_written">Записано и проверено</string>
+</resources>

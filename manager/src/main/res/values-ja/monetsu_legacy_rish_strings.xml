@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">旧版 rish の互換性</string>
+    <string name="ms_legacy_rish_keepalive_hint">特権サービスの実行中に MonetSU マネージャーへの接続を維持し、Binder の要求時にタイムアウトする旧版クライアントを支援します。低優先度の通知を表示し、アクセス権を自動付与しません</string>
+    <string name="ms_legacy_rish_keepalive_active">旧版 rish の互換性が有効</string>
+    <string name="ms_legacy_rish_keepalive_notification">旧版クライアントがマネージャーに接続できるようにしています。既存の認可が必要です</string>
+</resources>

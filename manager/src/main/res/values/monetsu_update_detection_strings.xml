@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_update_detection_disabled" tools:ignore="MissingTranslation">Disable update detection</string>
+    <string name="ms_update_detection_disabled_hint" tools:ignore="MissingTranslation">Stops automatic and manual update checks. Turn this off to check for updates again.</string>
+</resources>

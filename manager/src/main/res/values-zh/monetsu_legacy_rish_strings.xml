@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">旧版 rish 兼容</string>
+    <string name="ms_legacy_rish_keepalive_hint">服务运行期间保持 MonetSU 管理端可连接，改善旧版客户端请求 Binder 时超时的情况；将显示低优先级通知，不会自动授权</string>
+    <string name="ms_legacy_rish_keepalive_active">旧版 rish 兼容已启用</string>
+    <string name="ms_legacy_rish_keepalive_notification">保持管理端可连接，旧版客户端仍需已有或经确认的授权</string>
+</resources>

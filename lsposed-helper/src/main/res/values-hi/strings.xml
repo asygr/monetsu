@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed सहायक मॉड्यूल</string>
+    <string name="module_description">केवल MonetSU का लोड स्टेटस बताता है। Hook, ऑटो स्टार्ट या Root और ADB अनुमति नहीं देता।</string>
+</resources>

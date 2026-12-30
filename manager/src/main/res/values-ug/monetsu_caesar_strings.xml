@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Caesar ھالىتى</string>
+    <string name="ms_caesar_hint">Wi-Fi بولمىغاندا ئىلگىرى ھوقۇق بېرىلگەن يەرلىك ئۇلىنىشنى ئالدىن ئىشلىتىش. يېڭى ئاڭلىغۇچ ئېچىلمايدۇ</string>
+    <string name="ms_caesar_guide">Caesar ھوقۇق بېرىش قوللانمىسى</string>
+    <string name="ms_caesar_first_authorization">ئەگەر ADB غا ئەزەلدىن ھوقۇق بېرىلمىگەن ۋە يەرلىك ئاڭلىغۇچ يوق بولسا، ئادەتتىكى ئەپ ئۆزلۈكىدىن Shell مۇلازىمىتىنى قوزغىتالمايدۇ. تۆۋەندىكى سىستېما قوللايدىغان ئۇسۇلنى تاللاڭ. Caesar ھالىتى Android ھوقۇق تەلىپىدىن ئاتلاپ ئۆتمەيدۇ</string>
+    <string name="ms_caesar_status">يەرلىك قوزغىتىش ھالىتى</string>
+    <string name="ms_caesar_tcp_candidate">خاتىرىلەنگەن TCP ئېغىزى بولۇشى مۇمكىن؛ قوزغىتىشتا ئۇلىنىش ۋە ھوقۇق قايتا تەكشۈرۈلىدۇ</string>
+    <string name="ms_caesar_no_route">ھوقۇق بېرىلگەن تورسىز قوزغاتقۇچ ياكى تونۇلغان TCP ئۇلىنىشى تەييار ئەمەس. تۆۋەندىكى ئۇسۇلدا ھوقۇق بېرىڭ</string>
+    <string name="ms_caesar_existing_start">بار ھوقۇق بىلەن قوزغىتىش</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG باش ئۈسكۈنە</string>
+    <string name="ms_caesar_usb_hint">USB چاتاق تەڭشەشنى ئېچىپ، كومپيۇتېر ياكى ADB قورالى بار باشقا USB OTG ئۈسكۈنىسىگە ئۇلاڭ ۋە Android ھوقۇق تەلىپىنى قوبۇل قىلىڭ. تۆۋەندىكى بۇيرۇقنى MonetSU دا ئەمەس، باش ئۈسكۈنىدە ئىجرا قىلىڭ</string>
+    <string name="ms_caesar_usb_prepare_hint">تورسىز قوزغىتىش ئېچىلغاندا بۇ بۇيرۇق بۇ قېتىملىق قوزغىلىش ئۈچۈن يەرلىك قوزغاتقۇچنىمۇ تەييارلايدۇ. قايتا قوزغىتىش ياكى سىستېما جەرياننى توختاتقاندىن كېيىن ئىشلىمەيدۇ</string>
+    <string name="ms_caesar_root_hint">پەقەت ئۈسكۈنىدە Root ھوقۇقى بار بولۇپ، Root باشقۇرغۇچتا ھوقۇق بېرەلەيدىغاندا ئىشلىتىڭ</string>
+    <string name="ms_caesar_tcp_hint">سىستېمىدا يەرلىك TCP ئاڭلىغۇچ بار بولسا، ھەقىقىي ئېغىزنى كىرگۈزۈپ Android RSA تەلىپىنى تەستىقلاڭ. بۇ ئېغىز ئاچمايدۇ؛ قوغدالمىغان ئاڭلىغۇچ ئاچماڭ</string>
+    <string name="ms_caesar_hotspot_title">سىستېما قىزىق نۇقتىسى / تور تەڭشىكى</string>
+    <string name="ms_caesar_hotspot_hint">بۇ تېلېفوننى باشقا تېلېفوننىڭ قىزىق نۇقتىسىغا Wi-Fi خېرىدارى سۈپىتىدە ئۇلاڭ؛ يەرلىك ئۇلىنىش ئۈچۈن ئىنتېرنېت ياكى كۆچمە سانلىق مەلۇمات لازىم ئەمەس. Android سىمسىز چاتاق تەڭشەشكە يول قويۇشى ۋە جۈپلەش كودىنى جەزملەشتۈرۈش لازىم. بۇ تېلېفوننىڭ ئۆز قىزىق نۇقتىسىنى ئېچىش Wi-Fi غا ئۇلانغانلىق ئەمەس؛ قوللاش ئىشلەپچىقارغۇچىغا قاراپ پەرقلىنىدۇ</string>
+</resources>

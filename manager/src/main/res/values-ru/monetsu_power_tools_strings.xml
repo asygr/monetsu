@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">Управление питанием</string>
+    <string name="ms_power_tools_hint">Перезагрузка, выключение устройства или экрана</string>
+    <string name="ms_power_tools_intro">Для действий требуется уже запущенная служба ADB (Shell) или Root и отдельное подтверждение. Сначала сохраните работу. Поддержка зависит от устройства</string>
+    <string name="ms_power_reboot">Перезагрузить</string>
+    <string name="ms_power_reboot_confirm">Устройство немедленно перезагрузится. Сначала сохраните работу</string>
+    <string name="ms_power_bootloader">Перезагрузка в Bootloader / Fastboot</string>
+    <string name="ms_power_bootloader_confirm">Устройство перезагрузится и попробует войти в Bootloader или Fastboot. Не все устройства поддерживают этот режим; для возврата в Android могут понадобиться физические кнопки или компьютер</string>
+    <string name="ms_power_shutdown">Выключить</string>
+    <string name="ms_power_shutdown_confirm">Устройство выключится. Сначала сохраните работу</string>
+    <string name="ms_power_sleep">Выключить экран</string>
+    <string name="ms_power_sleep_confirm">Экран выключится; блокировка зависит от настроек экрана блокировки Android</string>
+    <string name="ms_power_service_required">Сначала запустите службу MonetSU через ADB или Root, затем вернитесь на эту страницу</string>
+    <string name="ms_power_denied">У текущей службы нет необходимого разрешения или устройство не поддерживает действие</string>
+    <string name="ms_power_service_changed">Служба изменилась или отключилась. Выберите действие заново и подтвердите его</string>
+    <string name="ms_power_request_sent">Запрос отправлен. Проверьте фактическое состояние устройства</string>
+    <string name="ms_power_unconfirmed">Не удалось подтвердить результат. Проверьте состояние устройства; автоматического повтора не будет</string>
+    <string name="ms_power_reboot_hint">Обычная перезагрузка Android</string>
+    <string name="ms_power_recovery_hint">Попытка входа в режим Recovery устройства</string>
+    <string name="ms_power_bootloader_hint">Вход в Bootloader или Fastboot при наличии поддержки</string>
+    <string name="ms_power_shutdown_hint">Запрос обычного выключения системы</string>
+    <string name="ms_power_sleep_hint">Выключение экрана без переключения обратно</string>
+    <string name="ms_power_confirm_again">Вернитесь на страницу управления питанием на разблокированном устройстве и подтвердите действие снова</string>
+</resources>

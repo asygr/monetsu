@@ -54,6 +54,10 @@ MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대�
 
 ![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
 
+58.27.0101에는 Caesar 모드, 스마트 재연결과 Wi-Fi 대기, Root 대체 시작, 이전 rish, 시스템 정보, NFC, 전원 관리, 개발자 API 안내 및 업데이트 확인 설정이 추가됩니다. 충전 기능은 제조사 안내와 시스템 설정을 사용합니다. LumaGlass 두 라이브러리 및 수정 부분은 MIT이며 MonetSU는 Apache-2.0을 유지합니다. Android 13+ vivo/iQOO 일반 모드에서만 해당 렌더러를 사용합니다.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## 고급 시작, 권한 부여 및 터미널 안내
 
 - **부팅 시 시작 모드** — 선택한 적이 없으면 무선 디버깅 자동 시작 및 복원이 기본으로 활성화됩니다. 기존 선택은 유지됩니다. 부팅 작업이 누락된 경우 권한, 잠금 해제 및 네트워크 조건을 충족하면 앱을 열 때 한 번 복구를 시도합니다. 모든 기기의 자동 시작을 보장하지 않습니다. 활성화하면 MonetSU 실행 중 Wi-Fi가 다시 연결되거나 무선 ADB를 수동 시작할 때 이전에 활성화되어 페어링된 무선 디버깅을 복원합니다. 기기 설정 권한이 필요하며 Android 페어링 및 네트워크 승인 절차는 그대로 적용됩니다.
@@ -190,10 +194,10 @@ ADB 유틸리티, 앱 관리자 또는 기타 Android 앱을 개발할 때 Monet
 
 클라이언트 API는 [api/](api)에 있으며 `aidl`, `shared`, `api`, `provider`라는 네 개의 Android Library 모듈이 필요합니다. 현재 이 저장소에는 검증된 공개 Maven 의존성 좌표가 없습니다. 빌드 재현성을 위해 소스 모듈의 릴리스 태그를 고정하고 [API 라이선스](api/LICENSE) 및 [NOTICE](NOTICE)의 출처 표기를 유지하는 것을 권장합니다.
 
-예를 들어 57.27.0101 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
+예를 들어 58.27.0101 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 기존 구성을 유지하면서 프로젝트의 Groovy `settings.gradle`에 다음을 추가합니다.
@@ -358,7 +362,7 @@ MonetSU는 MonetCarlos가 유지보수하고 있으며 소스 코드는 [공식 
 ### 파생 버전 및 원저작자 표기
 
 - 포크, 수정 버전, 병합 버전 및 재패키징된 빌드는 원저작자 이름 **MonetCarlos**와 [원본 MonetSU 저장소](https://github.com/monetcarlos2026/MonetSU)를 유지해야 합니다. 프로젝트 README와 해당 배포 크레디트에 두 정보를 모두 남기고 관련 [NOTICE](NOTICE) 내용을 유지하세요. 다운스트림 프로젝트의 자체 유지보수 담당자와 저장소도 함께 표기할 수 있습니다.
-- 파생 버전의 첫 번째 숫자 구간은 공식 MonetSU 저장소에서 공개한 상한을 초과해서는 안 됩니다. 예를 들어 `57.27.0101`의 메이저 버전은 첫 번째 점 앞의 `57`입니다. 현재 상한은 **57**으로, `57.x.x`는 규칙을 준수하지만 `58.x.x`는 상한을 초과합니다. 이 규칙은 [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다.
+- 파생 버전의 첫 번째 숫자 구간은 공식 MonetSU 저장소에서 공개한 상한을 초과해서는 안 됩니다. 예를 들어 `58.27.0101`의 메이저 버전은 첫 번째 점 앞의 `58`입니다. 현재 상한은 **58**으로, `58.x.x`는 규칙을 준수하지만 `59.x.x`는 상한을 초과합니다. 이 규칙은 [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다.
 
 이 저장소에 기여하거나 AI 도구를 사용하여 프로젝트를 병합, 수정 또는 패키징할 때는 [AGENTS.md](AGENTS.md)를 준수하세요. 소스 코드 라이선스 조건은 [LICENSE](LICENSE) 및 [API 라이선스](api/LICENSE)를 참고하세요.
 

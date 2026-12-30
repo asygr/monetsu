@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">開発者向け連携</string>
+    <string name="ms_developer_api_hint">MonetSU API の認可、設定とサンプルコード</string>
+    <string name="ms_developer_api_overview">認可された端末でのみ使用してください。ユーザーが Shell または Root のサービスを起動し、クライアントを明示的に許可します。Binder の受信は認可ではありません。サンプルは許可後に API バージョンとサービス UID のみ読み取ります。</string>
+    <string name="ms_developer_api_source_title">1. ソースモジュールの導入</string>
+    <string name="ms_developer_api_source">検証済みの公開 Maven 座標はありません。v57.27.0101 タグを固定し、aidl、shared、api、provider を導入します。例は Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）を使用します。互換性のある既存プラグインと google()/mavenCentral()、LICENSE と NOTICE を維持し、モジュール名の競合を解消してください。</string>
+    <string name="ms_developer_api_provider_title">2. クライアント Provider の宣言</string>
+    <string name="ms_developer_api_provider">Manifest の例を独自のパッケージ名と Activity 名で統合します。API_V23 マーカーと保護された .monetsu authority（exported=true、multiprocess=false、INTERACT_ACROSS_USERS_FULL）を維持します。宣言は権限付与ではありません。例は単一プロセスで、プロセス間の補助機能は .shizuku を使用します。MonetSU のみ使用する場合は Provider 作成前の Application 静的初期化で MonetSUProvider.disableAutomaticSuiInitialization() を呼べます。</string>
+    <string name="ms_developer_api_permission_title">3. 接続を待ち認可を要求</string>
+    <string name="ms_developer_api_permission">Provider が Binder を受信してアプリを接続します。要求前に sticky 接続、切断、認可結果のリスナーを登録します。接続後に pingBinder() と checkSelfPermission() を確認し、ユーザー操作時のみ requestPermission(1001) を呼びます。requestCode、結果、接続状態を確認し、拒否を尊重して画面破棄時にリスナーを削除します。例のパッケージ名を変更してください。</string>
+    <string name="ms_developer_api_identity_title">4. サービス ID と API バージョン</string>
+    <string name="ms_developer_api_identity">このタグのサーバー API は 13、パッチ 6 です。getVersion() と getUid() を確認します。2000 は Shell、0 は Root で、Root の降格時も Shell になります。checkRemotePermission() はサービスの指定権限を確認するもので、クライアント認可ではありません。Android と端末のポリシーに従い、最小権限を使用してください。</string>
+    <string name="ms_developer_api_revoke_title">5. 取り消しと検証</string>
+    <string name="ms_developer_api_revoke">MonetSU のアプリ画面で認可を取り消せます。一時的な許可は失効することがあります。拒否、取り消し、切断、セキュリティ例外時に特権処理を停止し、自動再要求しないでください。各リモート呼び出しはサーバーの認可検査を受けるためキャッシュに依存しません。許可、拒否、取り消し、再接続をテストしてください。</string>
+    <string name="ms_developer_api_compat_title">6. Shizuku 互換性</string>
+    <string name="ms_developer_api_compat">既存クライアントは互換プロトコルと任意のパッケージ検出プラグインを利用できます。ネイティブクライアントは com.monetcarlos.monetsu.MonetSU と MonetSUProvider を使用します。MonetSU の認可は独立しており、Root や全旧版 API を保証しません。</string>
+    <string name="ms_developer_api_docs">完全なソース連携ガイドを開く</string>
+    <string name="ms_developer_api_copied">コードをコピーしました</string>
+    <string name="ms_developer_api_sample_unavailable">サンプルコードを読み取りまたはコピーできません</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">མེད་པར་བཟོ།</string>
+    <string name="ms_nfc_cancelled">འབྲི་བ་མེད་པར་བཟོས་པའམ་དུས་ཚོད་རྫོགས།</string>
+    <string name="ms_nfc_capacity">ཤོང་ཚད། %1$d བྷའི་ཊི།</string>
+    <string name="ms_nfc_confirm">ཚབ་འཇུག་ངེས་གཏན།</string>
+    <string name="ms_nfc_empty">NDEF ཟིན་ཐོ་མེད།</string>
+    <string name="ms_nfc_failed">གདོང་བྱང་ཀློག་མ་ཐུབ། ཁ་པར་དང་ཉེ་སར་བཞག་ནས་སླར་ཚོད་ལྟ་བྱོས།</string>
+    <string name="ms_nfc_home_hint">གདོང་བྱང་གི་ཆ་འཕྲིན་ཀློག་པ་དང་ཚད་ལྡན་ཡིག་གེའམ་དྲ་གནས་འབྲི།</string>
+    <string name="ms_nfc_intro">Root དང་ ADB མི་དགོས། སྤྱིར་བཏང་ NDEF ཡིག་གེ་དང་ HTTP(S) དྲ་གནས་ཁོ་ན། སྲུང་སྐྱོབ་བྱས་པའི་གཱ་དང་ཟིན་ཐོ་གཞན་མི་ཀློག རང་གི་གདོང་བྱང་ཁོ་ན་སྤྱོད།</string>
+    <string name="ms_nfc_no_ndef">ཚད་ལྡན་ NDEF གཞི་གྲངས་མེད། རྣམ་གཞག་བཟོ་མི་ཐུབ།</string>
+    <string name="ms_nfc_off">NFC ཁ་བརྒྱབ་ཡོད།</string>
+    <string name="ms_nfc_overwrite">བཤེར་འབེབས་བྱས་པའི་གདོང་བྱང་གི་ NDEF ཟིན་ཐོ་ཚང་མ་བརྗེ་བ། གདོང་བྱང་ཕར་འཁྱེར་ནས་ནང་དོན་ངེས་གཏན་བྱ། སྐར་ཆ་ 45 ནང་གཅིག་པ་སླར་ཉེ་སར་འཁྱེར།</string>
+    <string name="ms_nfc_preview">འབྲི་བ་སྔོན་ལྟ།</string>
+    <string name="ms_nfc_processing">གདོང་བྱང་ཞིབ་བཤེར་བྱེད་བཞིན…</string>
+    <string name="ms_nfc_read">གདོང་བྱང་བཀླགས་ཟིན།</string>
+    <string name="ms_nfc_readonly">ཀློག་ཙམ་གྱི་གདོང་བྱང་།</string>
+    <string name="ms_nfc_rescan">གདོང་བྱང་ཕར་འཁྱེར་ནས་སྐར་ཆ་ 45 ནང་སླར་ཉེ་སར་འཁྱེར།</string>
+    <string name="ms_nfc_scan_hint">NFC གདོང་བྱང་ཁ་པར་དང་ཉེ་སར་བཞག་ནས་ཀློག</string>
+    <string name="ms_nfc_settings">NFC སྒྲིག་འགོད་ཁ་ཕྱེ།</string>
+    <string name="ms_nfc_tag_info">གདོང་བྱང་ཆ་འཕྲིན།</string>
+    <string name="ms_nfc_target_changed">གདོང་བྱང་བརྗེས་པའམ་འབྲི་མི་ཐུབ་པའམ་ཤོང་ཚད་མི་འདང་། བྲིས་མེད།</string>
+    <string name="ms_nfc_technology">ལག་རྩལ། %1$s</string>
+    <string name="ms_nfc_text">ཡིག་གེ།</string>
+    <string name="ms_nfc_title">NFC ཀློག་འབྲི།</string>
+    <string name="ms_nfc_too_large">ནང་དོན་གདོང་བྱང་ཤོང་ཚད་ལས་བརྒལ།</string>
+    <string name="ms_nfc_type">རིགས། %1$s</string>
+    <string name="ms_nfc_unavailable">སྒྲིག་ཆས་འདིར་ NFC མེད།</string>
+    <string name="ms_nfc_unsupported">རྒྱབ་སྐྱོར་མེད་པའི་ NDEF ཟིན་ཐོ་མི་སྟོན། གདོང་བྱང་འདིར་འབྲི་མི་ཐུབ།</string>
+    <string name="ms_nfc_url">དྲ་གནས།</string>
+    <string name="ms_nfc_url_hint">ནང་འཇུག་ཆ་འཕྲིན་མེད་པའི་ HTTP ཡང་ན་ HTTPS དྲ་གནས་འཇུག</string>
+    <string name="ms_nfc_verify_failed">འབྲི་བ་ངེས་གཏན་མ་ཐུབ། སླར་ཚོད་ལྟ་སྔོན་གདོང་བྱང་བཤེར།</string>
+    <string name="ms_nfc_writable">འབྲི་ཐུབ་པའི་གདོང་བྱང་།</string>
+    <string name="ms_nfc_write">NDEF འབྲི།</string>
+    <string name="ms_nfc_written">བྲིས་ཟིན་དང་ཞིབ་བཤེར་བྱས་ཟིན།</string>
+</resources>

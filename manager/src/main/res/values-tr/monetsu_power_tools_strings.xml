@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">Güç denetimleri</string>
+    <string name="ms_power_tools_hint">Yeniden başlat, kapat veya ekranı kapat</string>
+    <string name="ms_power_tools_intro">Bu işlemler, çalışmakta olan ADB (Shell) veya Root hizmeti ve ayrı ayrı onay gerektirir. Önce çalışmalarınızı kaydedin. Destek cihaza göre değişir</string>
+    <string name="ms_power_reboot">Yeniden başlat</string>
+    <string name="ms_power_reboot_confirm">Cihaz hemen yeniden başlatılacak. Önce çalışmalarınızı kaydedin</string>
+    <string name="ms_power_bootloader">Bootloader / Fastboot modunda yeniden başlat</string>
+    <string name="ms_power_bootloader_confirm">Cihaz yeniden başlayıp Bootloader veya Fastboot moduna girmeyi deneyecek. Her cihaz desteklemez; Android\'e dönmek için fiziksel düğmeler veya bilgisayar gerekebilir</string>
+    <string name="ms_power_shutdown">Kapat</string>
+    <string name="ms_power_shutdown_confirm">Cihaz kapatılacak. Önce çalışmalarınızı kaydedin</string>
+    <string name="ms_power_sleep">Ekranı kapat</string>
+    <string name="ms_power_sleep_confirm">Ekran kapanacak; kilitleme, Android kilit ekranı ayarlarına bağlıdır</string>
+    <string name="ms_power_service_required">Önce MonetSU hizmetini ADB veya Root ile başlatın, ardından bu sayfaya dönün</string>
+    <string name="ms_power_denied">Mevcut hizmet gerekli izne sahip değil veya cihaz bu işlemi desteklemiyor</string>
+    <string name="ms_power_service_changed">Hizmet değişti veya bağlantısı kesildi. İşlemi yeniden seçip onaylayın</string>
+    <string name="ms_power_request_sent">Güç işlemi isteği gönderildi. Cihazın gerçek durumunu kontrol edin</string>
+    <string name="ms_power_unconfirmed">Sonuç doğrulanamadı. Cihazın durumunu kontrol edin; istek otomatik olarak yinelenmez</string>
+    <string name="ms_power_reboot_hint">Android\'i normal şekilde yeniden başlat</string>
+    <string name="ms_power_recovery_hint">Cihazın Recovery moduna girmeyi dene</string>
+    <string name="ms_power_bootloader_hint">Desteklenen cihazlarda Bootloader veya Fastboot moduna gir</string>
+    <string name="ms_power_shutdown_hint">Normal sistem kapatma isteği gönder</string>
+    <string name="ms_power_sleep_hint">Ekranı yeniden açmadan kapat</string>
+    <string name="ms_power_confirm_again">Kilidi açık cihazda güç denetimlerine dönün ve yeniden onaylayın</string>
+</resources>

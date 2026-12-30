@@ -39,10 +39,19 @@ final class SettingsDefaultsPolicy {
             "refresh_status_on_resume",
             "keep_screen_on_during_startup",
             "check_updates_automatically",
+            "disable_update_detection",
             "update_channel",
             "termux_default_rish_uid_2000",
             "wireless_start_with_root",
             "tcp_auto_enable_after_wireless_start",
+            "root_adb_fallback",
+            "smart_foreground_reconnect",
+            "smart_reconnect_wait_wifi",
+            "caesar_mode",
+            "lsposed_startup_enabled",
+            "legacy_rish_keepalive",
+            "pair_numeric_keyboard",
+            "pair_prefer_manual",
             // Guarded implicit defaults. Do not store an explicit WIRELESS
             // selection, which is additional consent to override last launch mode.
             // Existing legacy receiver state and USB opt-outs remain untouched.

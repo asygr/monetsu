@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Caesar मोड</string>
+    <string name="ms_caesar_hint">Wi-Fi के बिना शुरू करते समय पहले से अधिकृत स्थानीय कनेक्शन को प्राथमिकता दें। नया लिसनर नहीं खोला जाता</string>
+    <string name="ms_caesar_guide">Caesar प्राधिकरण मार्गदर्शिका</string>
+    <string name="ms_caesar_first_authorization">यदि ADB को पहले कभी अधिकृत नहीं किया गया और कोई स्थानीय लिसनर नहीं है, तो सामान्य ऐप अपने-आप Shell सेवा नहीं शुरू कर सकता। नीचे सिस्टम द्वारा समर्थित तरीका चुनें। Caesar मोड Android प्राधिकरण को दरकिनार नहीं करता</string>
+    <string name="ms_caesar_status">स्थानीय स्टार्टअप स्थिति</string>
+    <string name="ms_caesar_tcp_candidate">सहेजा गया TCP पोर्ट उपलब्ध हो सकता है; शुरुआत में कनेक्शन और प्राधिकरण की फिर जाँच होगी</string>
+    <string name="ms_caesar_no_route">कोई अधिकृत ऑफ़लाइन स्टार्टर या ज्ञात TCP कनेक्शन तैयार नहीं है। नीचे दिए गए तरीके से अधिकृत करें</string>
+    <string name="ms_caesar_existing_start">मौजूदा प्राधिकरण से शुरू करें</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG होस्ट</string>
+    <string name="ms_caesar_usb_hint">USB डिबगिंग चालू करें, कंप्यूटर या ADB टूल वाला दूसरा USB OTG होस्ट कनेक्ट करें और Android प्राधिकरण स्वीकार करें। नीचे दिया आदेश होस्ट पर चलाएँ, MonetSU में नहीं</string>
+    <string name="ms_caesar_usb_prepare_hint">यदि ऑफ़लाइन स्टार्टअप चालू है, तो यह आदेश वर्तमान बूट के लिए स्थानीय स्टार्टर भी तैयार करता है। रीबूट या सिस्टम द्वारा प्रक्रिया बंद होने के बाद यह उपलब्ध नहीं रहता</string>
+    <string name="ms_caesar_root_hint">केवल तब प्रयोग करें जब डिवाइस पर पहले से Root पहुँच हो और Root मैनेजर में अनुमति दे सकें</string>
+    <string name="ms_caesar_tcp_hint">यदि सिस्टम पहले से स्थानीय TCP लिसनर उपलब्ध कराता है, तो वास्तविक पोर्ट भरें और Android RSA अनुरोध स्वीकार करें। इससे पोर्ट नहीं खुलता; असुरक्षित लिसनर न खोलें</string>
+    <string name="ms_caesar_hotspot_title">सिस्टम हॉटस्पॉट / नेटवर्क सेटिंग</string>
+    <string name="ms_caesar_hotspot_hint">इस फ़ोन को Wi-Fi क्लाइंट के रूप में दूसरे फ़ोन के हॉटस्पॉट से कनेक्ट करें; स्थानीय कनेक्शन के लिए इंटरनेट या मोबाइल डेटा आवश्यक नहीं है। Android को वायरलेस डिबगिंग की अनुमति देनी होगी और पेयरिंग कोड की पुष्टि करनी होगी। इसी फ़ोन का हॉटस्पॉट चालू करना Wi-Fi से जुड़ने के बराबर नहीं है; सहायता निर्माता पर निर्भर करती है</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">إلغاء</string>
+    <string name="ms_nfc_cancelled">أُلغيت الكتابة أو انتهت المهلة</string>
+    <string name="ms_nfc_capacity">السعة: %1$d بايت</string>
+    <string name="ms_nfc_confirm">تأكيد الاستبدال</string>
+    <string name="ms_nfc_empty">لا توجد سجلات NDEF</string>
+    <string name="ms_nfc_failed">تعذرت قراءة العلامة؛ أبقها قريبة من الهاتف وحاول مرة أخرى</string>
+    <string name="ms_nfc_home_hint">قراءة معلومات العلامة وكتابة نص قياسي أو عنوان ويب</string>
+    <string name="ms_nfc_intro">استخدم NFC محليًا دون Root أو ADB. يدعم نص NDEF العادي وعناوين HTTP(S) فقط؛ لا يتم الوصول إلى بيانات البطاقات المحمية أو أنواع السجلات الأخرى استخدم العلامات التي تملكها فقط.</string>
+    <string name="ms_nfc_no_ndef">لا توجد بيانات NDEF قياسية؛ التهيئة غير مدعومة</string>
+    <string name="ms_nfc_off">NFC متوقف</string>
+    <string name="ms_nfc_overwrite">سيُستبدل كل سجلات NDEF في العلامة الممسوحة. أبعد العلامة وأكد المحتوى ثم قرّب العلامة نفسها خلال 45 ثانية</string>
+    <string name="ms_nfc_preview">معاينة الكتابة</string>
+    <string name="ms_nfc_processing">يتم فحص العلامة…</string>
+    <string name="ms_nfc_read">تمت القراءة</string>
+    <string name="ms_nfc_readonly">علامة للقراءة فقط</string>
+    <string name="ms_nfc_rescan">أبعد العلامة ثم قرّب العلامة نفسها خلال 45 ثانية</string>
+    <string name="ms_nfc_scan_hint">قرّب علامة NFC من الهاتف لقراءتها</string>
+    <string name="ms_nfc_settings">فتح إعدادات NFC</string>
+    <string name="ms_nfc_tag_info">معلومات العلامة</string>
+    <string name="ms_nfc_target_changed">تغيرت العلامة أو لا تقبل الكتابة أو سعتها غير كافية؛ لم تتم الكتابة</string>
+    <string name="ms_nfc_technology">التقنيات: %1$s</string>
+    <string name="ms_nfc_text">نص</string>
+    <string name="ms_nfc_title">قراءة وكتابة NFC</string>
+    <string name="ms_nfc_too_large">الرسالة أكبر من سعة العلامة</string>
+    <string name="ms_nfc_type">النوع: %1$s</string>
+    <string name="ms_nfc_unavailable">NFC غير متاح على هذا الجهاز</string>
+    <string name="ms_nfc_unsupported">لا تُعرض سجلات NDEF غير المدعومة؛ الكتابة على هذه العلامة معطلة</string>
+    <string name="ms_nfc_url">عنوان ويب</string>
+    <string name="ms_nfc_url_hint">أدخل عنوان HTTP أو HTTPS دون بيانات اعتماد مضمنة</string>
+    <string name="ms_nfc_verify_failed">لم يتم التحقق من الكتابة. امسح العلامة مجددًا قبل إعادة المحاولة</string>
+    <string name="ms_nfc_writable">علامة قابلة للكتابة</string>
+    <string name="ms_nfc_write">كتابة NDEF</string>
+    <string name="ms_nfc_written">تمت الكتابة والتحقق</string>
+</resources>

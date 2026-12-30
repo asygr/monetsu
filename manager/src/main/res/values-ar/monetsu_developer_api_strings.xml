@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">تكامل المطور</string>
+    <string name="ms_developer_api_hint">تفويض واجهة MonetSU وإعدادها وأمثلة التعليمات البرمجية</string>
+    <string name="ms_developer_api_overview">استخدم فقط أجهزة مصرحًا بها. يبدأ المستخدم خدمة MonetSU عبر Shell أو Root ثم يوافق صراحةً على التطبيق العميل. استلام Binder ليس تفويضًا. يقرأ المثال إصدار API وUID الخدمة فقط بعد الموافقة.</string>
+    <string name="ms_developer_api_source_title">1. استيراد وحدات المصدر</string>
+    <string name="ms_developer_api_source">لا توجد إحداثيات Maven عامة متحققة. ثبّت وسم المصدر v57.27.0101 واستورد aidl وshared وapi وprovider. يستخدم المثال Groovy وAGP 8.11.1 وJDK 21 وSDK 36 (minSdk 31). احتفظ بإصدارات الإضافات المتوافقة ومستودعات google()/mavenCentral() وملفي LICENSE وNOTICE، وحل تعارض أسماء الوحدات.</string>
+    <string name="ms_developer_api_provider_title">2. تعريف Provider للعميل</string>
+    <string name="ms_developer_api_provider">ادمج مثال Manifest باسم الحزمة وActivity الخاصين بك. احتفظ بعلامة API_V23 وسلطة .monetsu المحمية: exported=true وmultiprocess=false وINTERACT_ACROSS_USERS_FULL. لا يمنح ذلك امتيازًا. المثال لعملية واحدة؛ المساعد بين العمليات يستخدم .shizuku. لاستخدام MonetSU فقط، يمكن استدعاء MonetSUProvider.disableAutomaticSuiInitialization() في التهيئة الثابتة لـApplication قبل إنشاء Provider.</string>
+    <string name="ms_developer_api_permission_title">3. انتظار الاتصال وطلب الإذن</string>
+    <string name="ms_developer_api_permission">يتلقى Provider كائن Binder ويربط التطبيق. سجّل مستمعي الاتصال الثابت والانقطاع ونتيجة الإذن قبل الطلب. بعد الربط تحقق من pingBinder() وcheckSelfPermission() واستدعِ requestPermission(1001) فقط بفعل المستخدم. طابق requestCode وتحقق من النتيجة والاتصال واحترم الرفض وأزل المستمعين عند إتلاف الشاشة. استبدل حزمة المثال بحزمتك.</string>
+    <string name="ms_developer_api_identity_title">4. هوية الخدمة وإصدار API</string>
+    <string name="ms_developer_api_identity">المصدر الموسوم يستخدم API للخادم 13 والتصحيح 6. افحص getVersion() وgetUid(): ‏2000 لـShell و0 لـRoot؛ قد يعمل Root المخفّض كـShell. يفحص checkRemotePermission() إذن الخدمة المحدد وليس تفويض العميل. تظل سياسات Android والجهاز سارية. استخدم أقل الامتيازات.</string>
+    <string name="ms_developer_api_revoke_title">5. الإلغاء والتحقق</string>
+    <string name="ms_developer_api_revoke">ألغِ تفويض العميل من صفحة التطبيقات في MonetSU. قد تنتهي صلاحية الإذن لمرة واحدة. أوقف العمل ذي الامتياز فور الرفض أو الإلغاء أو الانقطاع أو خطأ أمني، ولا تعاود الطلب آليًا. كل استدعاء بعيد يخضع لتفويض الخدمة وليس نتيجة مخزنة. اختبر الموافقة والرفض والإلغاء وإعادة الاتصال.</string>
+    <string name="ms_developer_api_compat_title">6. توافق Shizuku</string>
+    <string name="ms_developer_api_compat">يمكن للعملاء الحاليين استخدام البروتوكول المتوافق وإضافة اكتشاف الحزمة الاختيارية. يستخدم العميل الأصلي com.monetcarlos.monetsu.MonetSU وMonetSUProvider. تفويض MonetSU مستقل؛ التوافق لا يمنح Root ولا يضمن كل واجهات API القديمة.</string>
+    <string name="ms_developer_api_docs">فتح دليل المصدر الكامل</string>
+    <string name="ms_developer_api_copied">تم نسخ التعليمات البرمجية</string>
+    <string name="ms_developer_api_sample_unavailable">تعذر قراءة مثال التعليمات البرمجية أو نسخه</string>
+</resources>

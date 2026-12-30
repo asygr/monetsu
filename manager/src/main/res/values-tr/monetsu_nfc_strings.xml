@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">İptal</string>
+    <string name="ms_nfc_cancelled">Yazma iptal edildi veya süresi doldu</string>
+    <string name="ms_nfc_capacity">Kapasite: %1$d bayt</string>
+    <string name="ms_nfc_confirm">Üzerine yazmayı onayla</string>
+    <string name="ms_nfc_empty">NDEF kaydı yok</string>
+    <string name="ms_nfc_failed">Etiket okunamadı; telefona yakın tutup yeniden deneyin</string>
+    <string name="ms_nfc_home_hint">Etiket bilgilerini okuyun ve standart metin veya web adresi yazın</string>
+    <string name="ms_nfc_intro">Root veya ADB olmadan yerel NFC kullanımı. Yalnızca normal NDEF metni ve HTTP(S) adresleri desteklenir; korumalı kart verileri ve diğer kayıt türlerine erişilmez Yalnızca size ait etiketleri kullanın.</string>
+    <string name="ms_nfc_no_ndef">Standart NDEF verisi yok; biçimlendirme desteklenmez</string>
+    <string name="ms_nfc_off">NFC kapalı</string>
+    <string name="ms_nfc_overwrite">Taranan etiketteki tüm NDEF kayıtları değiştirilir. Etiketi uzaklaştırın, içeriği onaylayın ve 45 saniye içinde aynı etiketi yeniden yaklaştırın</string>
+    <string name="ms_nfc_preview">Yazma önizlemesi</string>
+    <string name="ms_nfc_processing">Etiket kontrol ediliyor…</string>
+    <string name="ms_nfc_read">Etiket okundu</string>
+    <string name="ms_nfc_readonly">Salt okunur etiket</string>
+    <string name="ms_nfc_rescan">Etiketi uzaklaştırıp 45 saniye içinde aynı etiketi tekrar yaklaştırın</string>
+    <string name="ms_nfc_scan_hint">Okumak için NFC etiketini telefona yaklaştırın</string>
+    <string name="ms_nfc_settings">NFC ayarlarını aç</string>
+    <string name="ms_nfc_tag_info">Etiket bilgileri</string>
+    <string name="ms_nfc_target_changed">Etiket değişti, yazılamıyor veya kapasite yetersiz; yazma yapılmadı</string>
+    <string name="ms_nfc_technology">Teknolojiler: %1$s</string>
+    <string name="ms_nfc_text">Metin</string>
+    <string name="ms_nfc_title">NFC okuma ve yazma</string>
+    <string name="ms_nfc_too_large">İleti etiket kapasitesini aşıyor</string>
+    <string name="ms_nfc_type">Tür: %1$s</string>
+    <string name="ms_nfc_unavailable">Bu cihazda NFC yok</string>
+    <string name="ms_nfc_unsupported">Desteklenmeyen NDEF kayıtları gösterilmez; bu etikete yazılamaz</string>
+    <string name="ms_nfc_url">Web adresi</string>
+    <string name="ms_nfc_url_hint">Gömülü kimlik bilgisi içermeyen HTTP veya HTTPS adresi girin</string>
+    <string name="ms_nfc_verify_failed">Yazma doğrulanamadı. Tekrar denemeden önce etiketi tarayın</string>
+    <string name="ms_nfc_writable">Yazılabilir etiket</string>
+    <string name="ms_nfc_write">NDEF yaz</string>
+    <string name="ms_nfc_written">Yazıldı ve doğrulandı</string>
+</resources>

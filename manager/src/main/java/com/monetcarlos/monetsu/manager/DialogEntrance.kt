@@ -4,7 +4,9 @@ import androidx.compose.animation.core.Animatable
 import io.github.neoruaa.glasmio.ui.IosAlertMotion
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.CubicBezierEasing
+import android.view.Window
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.*
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -74,13 +76,35 @@ internal fun GraphicsLayerScope.applyDialogEntrance(visibility: Float) {
     alpha = visibility
 }
 
+/** A floating authorization Activity keeps its platform window (and obscured-touch
+ * protection). Only its own card and dim animate, using the same timing as in-app alerts.
+ * The caller delivers the authorization result immediately, exactly once. */
 @Composable
-internal fun rememberDialogEntrance(): State<Float> {
-    val entrance = remember { Animatable(0f) }
-    LaunchedEffect(entrance) {
-        entrance.animateTo(1f, tween(DIALOG_ENTRANCE_MS, easing = IosAlertMotion.Timing))
+internal fun AnimatedPermissionPanel(
+    window: Window,
+    closing: Boolean,
+    onClosed: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val visibility = remember { Animatable(0f) }
+    val latestClosing = rememberUpdatedState(closing)
+    val latestClosed = rememberUpdatedState(onClosed)
+    LaunchedEffect(closing) {
+        if (closing) {
+            visibility.animateTo(0f, tween(DIALOG_EXIT_MS, easing = dialogExitEasing))
+            latestClosed.value()
+        } else {
+            visibility.animateTo(1f, tween(DIALOG_ENTRANCE_MS, easing = IosAlertMotion.Timing))
+        }
     }
-    return entrance.asState()
+    val state = visibility.asState()
+    CompositionLocalProvider(LocalDialogVisibility provides state) {
+        GlassDialogPanel(
+            Modifier.blockWhileClosing { latestClosing.value }.dialogEntrance(state),
+            dialogWindow = window,
+            content = content,
+        )
+    }
 }
 
 internal fun Modifier.dialogEntrance(entrance: State<Float>): Modifier = graphicsLayer {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">Kompatibilitas rish lama</string>
+    <string name="ms_legacy_rish_keepalive_hint">Menjaga pengelola MonetSU tetap dapat dijangkau saat layanan berhak istimewa berjalan, untuk klien lama yang mengalami waktu tunggu habis saat meminta Binder. Menampilkan notifikasi prioritas rendah; tidak memberikan akses</string>
+    <string name="ms_legacy_rish_keepalive_active">Kompatibilitas rish lama aktif</string>
+    <string name="ms_legacy_rish_keepalive_notification">Pengelola tetap dapat dijangkau oleh klien lama. Otorisasi yang ada tetap diperlukan</string>
+</resources>

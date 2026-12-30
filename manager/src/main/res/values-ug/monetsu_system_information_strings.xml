@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">سىستېما ئۇچۇرى</string>
+    <string name="ms_system_information_hint">Android، يادرو ۋە بىخەتەرلىك ھالىتىنى كۆرۈش</string>
+    <string name="ms_system_information_intro">پەقەت ئۈسكۈنىدىكى دىئاگنوز ئۇچۇرىنى ئوقۇيدۇ. Seccomp پۈتكۈل سىستېمىنى ئەمەس، MonetSU ئەپ جەريانىنىڭ ھالىتىنى كۆرسىتىدۇ. ئېرىشكىلى بولمىغان ياكى زىيارەت رەت قىلىنغان ئۇچۇر بەلگىلىنىدۇ؛ كۆچۈرۈشتىن بۇرۇن تەكشۈرۈڭ</string>
+    <string name="ms_system_information_manager">باشقۇرغۇچ نەشرى</string>
+    <string name="ms_system_information_android">Android نەشرى</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">يادرو نەشرى</string>
+    <string name="ms_system_information_manufacturer">ئىشلەپچىقارغۇچى</string>
+    <string name="ms_system_information_model">ئۈسكۈنە تىپى</string>
+    <string name="ms_system_information_fingerprint">قۇرۇلۇش بارماق ئىزى</string>
+    <string name="ms_system_information_selinux">SELinux ھالىتى</string>
+    <string name="ms_system_information_seccomp">Seccomp (ئەپ جەريانى)</string>
+    <string name="ms_system_information_unknown">نامەلۇم / ئىشلەتكىلى بولمايدۇ</string>
+    <string name="ms_system_information_denied">زىيارەت رەت قىلىندى</string>
+    <string name="ms_system_information_enforcing">مەجبۇرىي ھالەت</string>
+    <string name="ms_system_information_permissive">رۇخسەتچان ھالەت</string>
+    <string name="ms_system_information_disabled">چەكلەنگەن (0)</string>
+    <string name="ms_system_information_strict">قاتتىق ھالەت (1)</string>
+    <string name="ms_system_information_filter">سۈزگۈچ ھالىتى (2)</string>
+    <string name="ms_system_information_copy">دىئاگنوز ئۇچۇرىنى كۆچۈرۈش</string>
+    <string name="ms_system_information_copied">دىئاگنوز ئۇچۇرى كۆچۈرۈلدى</string>
+    <string name="ms_system_information_copy_failed">دىئاگنوز ئۇچۇرىنى كۆچۈرگىلى بولمىدى</string>
+</resources>

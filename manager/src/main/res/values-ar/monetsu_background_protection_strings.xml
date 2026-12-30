@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">حماية التشغيل في الخلفية</string>
+    <string name="ms_background_protection_hint">إدارة قيود البطارية والتشغيل التلقائي لـ MonetSU وTermux عبر إعدادات Android</string>
+    <string name="ms_background_power_note">قد يؤدي استثناء تحسين البطارية إلى زيادة استهلاك الطاقة. تؤكد كل تغيير في إعدادات النظام؛ لا يغيّر MonetSU التطبيقات الأخرى دون علمك.</string>
+    <string name="ms_termux_power_title">تحسين بطارية Termux</string>
+    <string name="ms_termux_power_hint">عرض Termux والتطبيقات المصاحبة المثبتة وإدارة قيود البطارية لكل تطبيق على حدة</string>
+    <string name="ms_termux_power_none">لا توجد تطبيقات مصاحبة مدعومة لـ Termux مثبتة</string>
+    <string name="ms_phantom_title">حد العمليات الشبحية</string>
+    <string name="ms_phantom_hint">تتيح بعض إصدارات Android خيارًا للمطورين لتحديد العمليات الفرعية. يؤثر ذلك في النظام بأكمله وقد يزيد استخدام الموارد. غيّره فقط عند الحاجة.</string>
+    <string name="ms_adb_authorization_expiry_title">مدة تفويض ADB</string>
+    <string name="ms_adb_authorization_expiry_hint">أدر انتهاء صلاحية التفويض من خيارات مطوري Android إذا كانت مدعومة. يحافظ MonetSU على الإعداد الافتراضي للنظام ولا يعطل انتهاء الصلاحية تلقائيًا.</string>
+    <string name="ms_starter_command_title">أمر تشغيل البادئ</string>
+    <string name="ms_starter_command_hint">عرض أمر التشغيل باستخدام مسار التطبيق المثبت ونسخه. لا يُوضع ملف تنفيذي في مجلد مؤقت مشترك.</string>
+</resources>

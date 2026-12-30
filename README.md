@@ -54,6 +54,10 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 ![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
 
+58.27.0101 新增：凯撒模式、智能重连与等待 Wi-Fi、Root 回退、旧版 rish、系统信息、NFC 读写、电源管理、开发者接口指引及更新检测开关。旁路供电与充电上限使用厂商指引和原生设置，不绕过硬件限制。LumaGlass 两库及库修改部分 MIT，MonetSU 主项目仍为 Apache-2.0；仅在 Android 13+ vivo/iQOO 正常模式使用此渲染器
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## 进阶使用指南：启动、授权与终端
 
 - **开机启动模式** — 默认无线调试自启及恢复无线调试，保留已有明确选择。开机任务未完成时，首次打开应用可在满足已有授权、解锁及网络条件后补偿一次，不保证所有机型均可自启。开启后，在 MonetSU 运行期间 Wi-Fi 重新连接时，或手动启动无线 ADB 时，恢复之前已开启且已配对的无线调试。需要修改设备设置的权限，Android 的配对和网络授权要求仍然适用
@@ -190,10 +194,10 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 MonetSU 客户端 API 源码位于 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四个所需 Android Library 模块。目前本仓库未提供经验证的公开 Maven 依赖坐标，建议使用指定发行标签的源码作为依赖，方便复现构建并保留 [API 许可](api/LICENSE) 和 [NOTICE](NOTICE) 的署名信息
 
-以下以 57.27.0101 为例，在你自己的 Android 项目根目录中执行：
+以下以 58.27.0101 为例，在你自己的 Android 项目根目录中执行：
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 在项目的 Groovy `settings.gradle` 中加入以下内容（保留现有设置）：
@@ -356,7 +360,7 @@ MonetSU 由 MonetCarlos 维护，源码发布于 [MonetSU 官方 GitHub 仓库](
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库
-- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `57.27.0101` 为例，比较的是第一个点前的主版本号 `57`。当前上限为 **57**，`57.x.x` 符合本项规则，`58.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
+- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `58.27.0101` 为例，比较的是第一个点前的主版本号 `58`。当前上限为 **58**，`58.x.x` 符合本项规则，`59.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_update_detection_disabled">Güncelleme denetimini devre dışı bırak</string>
+    <string name="ms_update_detection_disabled_hint">Otomatik ve manuel güncelleme denetimini durdurur. Yeniden denetlemek için bu seçeneği kapatın.</string>
+</resources>

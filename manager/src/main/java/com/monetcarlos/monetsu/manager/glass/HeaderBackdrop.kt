@@ -23,7 +23,11 @@ import io.github.neoruaa.glasmio.glass.render.effects.blur
 import io.github.neoruaa.glasmio.glass.render.effects.effect
 import kotlin.math.ceil
 
-internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, hdrEdges: Boolean, bottom: Boolean = false): Modifier {
+internal fun Modifier.progressiveEdgeBackdrop(
+    backdrop: Backdrop, color: Color, hdrEdges: Boolean, bottom: Boolean = false,
+    kesuDiffusion: (() -> Float)? = null,
+): Modifier {
+    fun blurStrength() = kesuDiffusion?.invoke()?.let { (it * 2f).coerceIn(0f, 1f) } ?: 1f
     val tinted = drawWithCache {
         val edge = arrayOf(
             0f to color, .26f to color, .43f to color.copy(alpha = .9f * color.alpha),
@@ -35,7 +39,11 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
             else Brush.verticalGradient(*edge)
         onDrawWithContent {
             drawContent()
-            drawRect(tint)
+            val strength = blurStrength()
+            // On the scoped clear Kesu setting retain a legibility fade but
+            // avoid an opaque wash hiding the sharper page behind the dock.
+            val baseline = if (bottom) .16f else .38f
+            drawRect(tint, alpha = baseline + (1f - baseline) * strength)
         }
     }
     // HDR card gain maps must not enter the two-pass SDR shader. Use the native
@@ -44,8 +52,9 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
         // Sample only the blur at reduced resolution. The tint ramp, controls and
         // text stay at display resolution while the slider or lists are moving.
         return tinted.drawPlainBackdrop(backdrop, { RectangleShape },
-            effects = { progressiveBlur(bottom) },
-            samplingScale = { _, density -> (1.25f / density.density).coerceIn(.5f, 1f) })
+            effects = { progressiveBlur(bottom, blurStrength()) },
+            samplingScale = { _, density -> if (blurStrength() <= .001f) 1f
+                else (1.25f / density.density).coerceIn(.5f, 1f) })
     }
     val feather = when {
         !bottom -> .24f // Keep underlying text out of the toolbar's hit targets.
@@ -60,14 +69,15 @@ internal fun Modifier.progressiveEdgeBackdrop(backdrop: Backdrop, color: Color, 
             drawContent()
             drawRect(mask, blendMode = BlendMode.DstIn)
         }
-        .drawPlainBackdrop(backdrop, { RectangleShape }, effects = { blur(14.dp.toPx()) },
-            samplingScale = { _, density -> (1.5f / density.density).coerceIn(.5f, 1f) })
+        .drawPlainBackdrop(backdrop, { RectangleShape }, effects = { blur(14.dp.toPx() * blurStrength()) },
+            samplingScale = { _, density -> if (blurStrength() <= .001f) 1f
+                else (1.5f / density.density).coerceIn(.5f, 1f) })
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-private fun BackdropEffectScope.progressiveBlur(bottom: Boolean) {
-    if (size == Size.Unspecified || size.isEmpty()) return
-    val radius = 22.dp.toPx()
+private fun BackdropEffectScope.progressiveBlur(bottom: Boolean, strength: Float = 1f) {
+    if (size == Size.Unspecified || size.isEmpty() || strength <= .001f) return
+    val radius = 22.dp.toPx() * strength
     padding = ceil(radius)
     progressiveBlurPass("edgeHorizontal", radius, 1f, 0f, bottom)
     progressiveBlurPass("edgeVertical", radius, 0f, 1f, bottom)
