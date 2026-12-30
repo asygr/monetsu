@@ -63,6 +63,8 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 ![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
 
+[58.27.0101 compatibility tests and Android 12 emulator settings screenshot](docs/compatibility-matrix.md)
+
 58.27.0101 adds Caesar Mode, smart reconnect and Wi-Fi waiting, Root fallback, legacy rish, system information, NFC NDEF tools, power controls, developer API help, and an update-check switch. Bypass charging and charge limits rely on manufacturer guidance and native settings. The two LumaGlass libraries and their modifications use MIT; MonetSU remains Apache-2.0. The renderer runs only in Android 13+ vivo/iQOO normal mode.
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ The old `newProcess()` endpoint remains for legacy protocol compatibility, but t
 <a name="monetsu-api-guide"></a>
 
 ## Developer Guide: MonetSU Authorization
+
+[Buildable native API client sample (Java)](examples/native-api-client/README.md)
 
 If you are developing an ADB utility, app manager, or other Android app, you can integrate MonetSU's independent authorization API. **The user first starts the ADB or Root service in MonetSU, then explicitly approves your app's authorization request.** Your app may then use the appropriate APIs within the service's permitted privileges, without launching a separate ADB service.
 

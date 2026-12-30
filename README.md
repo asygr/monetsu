@@ -63,6 +63,8 @@ MonetSU 是独立运行、独立维护的 Android 授权管理器，核心采用
 
 ![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
 
+[58.27.0101 兼容性测试及 Android 12 模拟器设置页截图](docs/compatibility-matrix.md)
+
 58.27.0101 新增：凯撒模式、智能重连与等待 Wi-Fi、Root 回退、旧版 rish、系统信息、NFC 读写、电源管理、开发者接口指引及更新检测开关。旁路供电与充电上限使用厂商指引和原生设置，不绕过硬件限制。LumaGlass 两库及库修改部分 MIT，MonetSU 主项目仍为 Apache-2.0；仅在 Android 13+ vivo/iQOO 正常模式使用此渲染器
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ MonetSU 的特色组合包括原生 API + 双兼容插件、凯撒模式、可�
 <a name="monetsu-api-guide"></a>
 
 ## 开发者接入 MonetSU 授权
+
+[可直接构建的原生 API 客户端示例（Java）](examples/native-api-client/README.md)
 
 如果你正在开发 ADB 工具、应用管理器等 Android 应用，可以通过 MonetSU 的独立 API 接入授权。**用户先在 MonetSU 中启动 ADB 或 Root 服务，再主动允许你的应用授权请求**，应用即可在服务允许的权限范围内使用相应 API，无需自行启动另一个 ADB 服务
 

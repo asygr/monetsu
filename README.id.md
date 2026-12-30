@@ -63,6 +63,8 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
 
+[Tes kompatibilitas 58.27.0101 dan tangkapan layar pengaturan emulator Android 12](docs/compatibility-matrix.md)
+
 58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ Endpoint lama `newProcess()` tetap tersedia untuk kompatibilitas protokol lama, 
 <a name="monetsu-api-guide"></a>
 
 ## Panduan Pengembang: Otorisasi MonetSU
+
+[Contoh klien API native yang dapat dibangun (Java)](examples/native-api-client/README.md)
 
 Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android lainnya, Anda dapat mengintegrasikan API otorisasi independen MonetSU. **Pengguna terlebih dahulu memulai layanan ADB atau Root di MonetSU, lalu secara eksplisit menyetujui permintaan otorisasi aplikasi Anda.** Setelah itu, aplikasi Anda dapat menggunakan API yang sesuai dalam batas hak istimewa layanan tanpa memulai layanan ADB terpisah.
 

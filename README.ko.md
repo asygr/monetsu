@@ -63,6 +63,8 @@ MonetSU는 독립적으로 실행되고 유지보수되는 Android 권한 관리
 
 ![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
 
+[58.27.0101 호환성 테스트 및 Android 12 에뮬레이터 설정 화면](docs/compatibility-matrix.md)
+
 58.27.0101에는 Caesar 모드, 스마트 재연결과 Wi-Fi 대기, Root 대체 시작, 이전 rish, 시스템 정보, NFC, 전원 관리, 개발자 API 안내 및 업데이트 확인 설정이 추가됩니다. 충전 기능은 제조사 안내와 시스템 설정을 사용합니다. LumaGlass 두 라이브러리 및 수정 부분은 MIT이며 MonetSU는 Apache-2.0을 유지합니다. Android 13+ vivo/iQOO 일반 모드에서만 해당 렌더러를 사용합니다.
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ CI 비교는 2026-12-31(서울 시간 (KST, UTC+9)) 기준 각 프로젝트 기�
 <a name="monetsu-api-guide"></a>
 
 ## 개발자 가이드: MonetSU 권한 부여 연동
+
+[빌드 가능한 네이티브 API 클라이언트 예제(Java)](examples/native-api-client/README.md)
 
 ADB 유틸리티, 앱 관리자 또는 기타 Android 앱을 개발할 때 MonetSU의 독립된 권한 부여 API를 연동할 수 있습니다. **사용자는 먼저 MonetSU에서 ADB 또는 Root 서비스를 시작한 다음 개발자의 앱이 요청하는 권한을 명시적으로 승인합니다.** 그러면 앱은 별도의 ADB 서비스를 시작하지 않고도 서비스에 허용된 권한 범위 안에서 적절한 API를 사용할 수 있습니다.
 

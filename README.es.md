@@ -61,6 +61,8 @@ MonetSU utiliza el paquete `com.monetcarlos.monetsu`, compatible con Android 12 
 
 ![MonetSU · Vista previa](docs/screenshots/monetsu-preview.jpg)
 
+[Pruebas de compatibilidad 58.27.0101 y captura de ajustes del emulador Android 12](docs/compatibility-matrix.md)
+
 58.27.0101 incluye Caesar Mode, reconexión inteligente, espera de Wi-Fi, retorno de Root a ADB, rish legado, información del sistema, NFC, controles de energía, guía API y opción de desactivar la búsqueda de actualizaciones. El renderizador LumaGlass (MIT para las dos bibliotecas y sus modificaciones) se usa únicamente en modo normal vivo/iQOO con Android 13+; el proyecto principal mantiene Apache-2.0
 
 [Versión 58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carga](docs/charging-tools.md)
@@ -204,6 +206,8 @@ El modo offline prepara un ayudante local autorizado para la sesión de arranque
 <a name="monetsu-api-guide"></a>
 
 ## Guía para desarrolladores: autorización MonetSU
+
+[Ejemplo compilable de cliente API nativa (Java)](examples/native-api-client/README.md)
 
 La API cliente se mantiene en [api/](api), bajo MIT. Se requieren cuatro módulos: `aidl`, `shared`, `api` y `provider`. No hay coordenadas Maven públicas verificadas; fija una etiqueta de versión y conserva las licencias. Consulta la [guía completa con configuración Gradle, Manifest y código Java](README.en.md#developer-guide-monetsu-authorization) y el [ejemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
 

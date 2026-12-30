@@ -63,6 +63,8 @@ MonetSU ཞབས་ཞུ་སྐུད་མེད་ནོར་འཁྲུ
 
 ![MonetSU 54.27.0101 · ངོས་རིས་སྔོན་ལྟ།](docs/screenshots/monetsu-preview.jpg)
 
+[58.27.0101 མཐུན་སྒྲིག་ཚོད་ལྟ་དང་ Android 12 དཔེ་འདྲའི་སྒྲིག་འགོད་བརྙན།](docs/compatibility-matrix.md)
+
 58.27.0101 ལ་ Caesar རྣམ་པ། རང་འགུལ་འབྲེལ་མཐུད་དང་ Wi-Fi སྒུག་པ། Root བསྐྱར་ལོག rish རྙིང་པ། མ་ལག་གནས་ཚུལ། NFC། གློག་ཚོད་འཛིན། API ལམ་སྟོན་བཅས་བསྣན་ཡོད། LumaGlass གཉིས་དང་བཟོ་བཅོས་ལ་ MIT དང་ MonetSU ལ Apache-2.0 ཡིན། Android 13+ vivo/iQOO རྒྱུན་ལྡན་རྣམ་པ་ཁོ་ནར་བཀོལ།
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ Scene (`com.omarea.vtools`) དང་ Brevent (`me.piebridge.brevent`) ཡི་
 <a name="monetsu-api-guide"></a>
 
 ## གསར་སྤེལ་མཁན་གྱི་ལམ་སྟོན། MonetSU ཆོག་མཆན།
+
+[བཟོ་སྒྲིག་ཐུབ་པའི་ API མཉེན་ཆས་དཔེ་མཚོན། (Java)](examples/native-api-client/README.md)
 
 གལ་ཏེ་ཁྱེད་ཀྱིས་ ADB ལག་ཆའམ། མཉེན་ཆས་དོ་དམ་ཆས། Android མཉེན་ཆས་གཞན་དག་གསར་སྤེལ་བྱེད་ན། MonetSU ཡི་རང་ཚུགས་ཆོག་མཆན་ API མཐུད་སྦྱོར་བྱེད་ཐུབ། **སྤྱོད་མཁན་གྱིས་ཐོག་མར་ MonetSU ནང་ ADB ཡང་ན་ Root ཞབས་ཞུ་འགོ་འཛུགས་དགོས་ཤིང་། དེ་རྗེས་ཁྱེད་ཀྱི་མཉེན་ཆས་ཀྱི་ཆོག་མཆན་ཞུ་བར་གསལ་པོར་ཆོག་མཆན་སྤྲོད་དགོས།** དེ་རྗེས་ཁྱེད་ཀྱི་མཉེན་ཆས་ཀྱིས་ཞབས་ཞུའི་ཆོག་མཆན་ཁོངས་ཀྱི་འོས་འཚམ་ API སྤྱོད་ཐུབ་ཅིང་། ADB ཞབས་ཞུ་ལོགས་སུ་འགོ་འཛུགས་མི་དགོས།
 

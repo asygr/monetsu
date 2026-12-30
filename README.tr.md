@@ -63,6 +63,8 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 ![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
 
+[58.27.0101 uyumluluk testleri ve Android 12 emülatör ayarları ekran görüntüsü](docs/compatibility-matrix.md)
+
 58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ Eski `newProcess()` uç noktası eski protokollerle uyumluluk için korunmaktad�
 <a name="monetsu-api-guide"></a>
 
 ## Geliştirici Rehberi: MonetSU Yetkilendirmesi
+
+[Derlenebilir yerel API istemci örneği (Java)](examples/native-api-client/README.md)
 
 Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması geliştiriyorsanız MonetSU'nun bağımsız yetkilendirme API'sini entegre edebilirsiniz. **Kullanıcı önce MonetSU'da ADB veya Root hizmetini başlatır, ardından uygulamanızın yetkilendirme isteğini açıkça onaylar.** Uygulamanız ayrı bir ADB hizmeti başlatmadan, hizmetin izin verilen ayrıcalıkları kapsamında ilgili API'leri kullanabilir.
 

@@ -63,6 +63,8 @@ MonetSU مدير تفويض لنظام Android يعمل ويُصان بشكل م
 
 ![MonetSU 54.27.0101 · معاينة الواجهة](docs/screenshots/monetsu-preview.jpg)
 
+[اختبارات توافق 58.27.0101 ولقطة إعدادات محاكي Android 12](docs/compatibility-matrix.md)
+
 يضيف 58.27.0101 وضع Caesar وإعادة الاتصال الذكي وانتظار Wi-Fi والرجوع عند فشل Root وrish القديم ومعلومات النظام وNFC وأدوات الطاقة ودليل API وخيار التحديث. تعتمد الشحن على إعدادات الشركة والنظام. مكتبتا LumaGlass وتعديلاتهما تحت MIT، وMonetSU تحت Apache-2.0. يعمل المصيّر فقط في الوضع العادي لأجهزة vivo/iQOO على Android 13+.
 
 [58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
@@ -294,6 +296,8 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 <a name="monetsu-api-guide"></a>
 
 ## دليل المطور: تفويض MonetSU
+
+[مثال عميل API أصلية قابل للبناء (Java)](examples/native-api-client/README.md)
 
 إذا كنت تطوّر أداة ADB أو مدير تطبيقات أو أي تطبيق Android آخر، يمكنك دمج واجهة API المستقلة للتفويض في MonetSU. **يبدأ المستخدم أولًا خدمة ADB أو Root في MonetSU، ثم يوافق صراحةً على طلب التفويض الذي أرسله تطبيقك.** بعدها يمكن لتطبيقك استخدام واجهات API المناسبة ضمن الصلاحيات المسموح بها للخدمة، دون بدء خدمة ADB مستقلة.
 
