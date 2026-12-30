@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 권한 서비스 자동 시작 및 오프라인 재시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
+  <strong>자체 네이티브 MonetSU API를 갖춘 독립 Android 권한 관리 프로젝트로, Shizuku API는 호환성을 위한 인터페이스이며 실행에 필수적이지 않습니다.<br>
+  Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 권한 서비스 자동 시작 및 오프라인 재시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
 </p>
 
 <p align="center">
@@ -54,7 +55,7 @@
 
 이 프로젝트는 **2027년**을 목표로 개발되었으며 지속적으로 개발 및 유지보수되고 있습니다. 첫 공식 릴리스인 [MonetSU 27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0)은 **2026년 12월 21일**에 공개되었습니다. [최신 버전](https://github.com/monetcarlos2026/MonetSU/releases/latest) 사용을 권장합니다.
 
-MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대폭 수정한 Android 권한 관리자이며, 독립된 GitHub 저장소에서 전체 소스 코드를 관리합니다. 자체 권한 부여 인터페이스, Shizuku API 13.6 호환 기능, 개발자용 특권 API를 제공합니다. Android 패키지 이름은 `com.monetcarlos.monetsu`입니다.
+MonetSU는 독립적으로 실행되고 유지보수되는 Android 권한 관리자로, [MonetSU 네이티브 권한 API](#monetsu-api-guide)를 중심으로 자체 서비스, 패키지 이름(`com.monetcarlos.monetsu`), 권한 관리 체계를 갖추고 있습니다. Shizuku API 13.6은 기존 클라이언트를 위한 호환 인터페이스이며, MonetSU의 네이티브 연동 및 실행에 원본 Shizuku 설치가 필요하지 않습니다. Dhizuku도 부분적으로 호환하며 전체 소스 코드는 독립 GitHub 저장소에서 관리합니다.
 
 무선 디버깅, PC ADB 또는 기존 Root 환경을 통해 MonetSU 서비스를 시작하면, 사용자가 승인한 서드파티 앱은 자체적으로 Root 권한을 얻을 필요 없이 서비스의 실행 신원에 허용된 시스템 API를 사용할 수 있습니다. MonetSU는 Android 12(API 31) 이상을 지원하며 Android 17 이상에서 사용하는 것을 권장합니다.
 
@@ -147,7 +148,7 @@ Liquid Glass 스타일은 시각적 참고이며 Apple 공식 인증, iOS 호환
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | 오픈 소스 라이선스(주 프로젝트 / 독립 구성요소) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-CI 비교는 2026-12-30(베이징 시간) 기준 각 프로젝트 기본 브랜치의 최근 완료된 공개 GitHub Actions 실행 및 설정을 사용하며 커밋과 환경은 다릅니다. ✅ 관련 검사 통과, ◐ 부분 지원·설정되었으나 동등한 통과 미확인·단계 생략, ⚠ 최근 관련 공개 실행 실패, ✕ 동등한 공개 워크플로 미확인으로 품질 또는 안전성 평가가 아닙니다. 전체 품질/공급망 검사는 Android Lint, 해결된 SBOM 및 비밀정보 유출 검사입니다. 공식 APK 검증은 게시된 APK를 다시 내려받아 서명, 패키지, SHA-256을 검증하는 것이며 빌드·서명·출시 전 테스트에 한정되지 않습니다.
+CI 비교는 2026-12-31(서울 시간 (KST, UTC+9)) 기준 각 프로젝트 기본 브랜치의 최근 완료된 공개 GitHub Actions 실행 및 설정을 사용하며 커밋과 환경은 다릅니다. ✅ 관련 검사 통과, ◐ 부분 지원·설정되었으나 동등한 통과 미확인·단계 생략, ⚠ 최근 관련 공개 실행 실패, ✕ 동등한 공개 워크플로 미확인으로 품질 또는 안전성 평가가 아닙니다. 전체 품질/공급망 검사는 Android Lint, 해결된 SBOM 및 비밀정보 유출 검사입니다. 공식 APK 검증은 게시된 APK를 다시 내려받아 서명, 패키지, SHA-256을 검증하는 것이며 빌드·서명·출시 전 테스트에 한정되지 않습니다.
 
 
 공존: MonetSU와 원본 Shizuku는 승인 기록이 독립적이며 Super Monet 2.2.23+는 둘 다 연결할 수 있습니다. 동일 패키지 호환 플러그인과 원본은 함께 설치할 수 없습니다. ◐는 동시 설치, 독립 패키지 또는 해결 방법은 확인되지만 두 서비스의 독립적 안정 사용은 미확인입니다. 기기와 클라이언트 제약이 적용됩니다.

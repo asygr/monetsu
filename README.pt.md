@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>Projeto gratuito de código aberto para desenvolvimento Android: API MonetSU, ADB/Root, início automático do serviço de autorização e reinício offline, compatibilidade Shizuku e Dhizuku, ferramentas avançadas e design Liquid Glass</strong>
+  <strong>Projeto independente de autorização Android com sua própria API nativa MonetSU; a API do Shizuku é oferecida para compatibilidade, não como requisito.<br>
+  Projeto gratuito de código aberto para desenvolvimento Android: API MonetSU, ADB/Root, início automático do serviço de autorização e reinício offline, compatibilidade Shizuku e Dhizuku, ferramentas avançadas e design Liquid Glass</strong>
 </p>
 
 <p align="center">
@@ -51,6 +52,8 @@
 ## Visão geral
 
 Projeto gratuito de código aberto para 2027, mantido por MonetCarlos. A primeira versão oficial [27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0) foi publicada em 21 de dezembro de 2026. Recomendamos a [versão mais recente](https://github.com/monetcarlos2026/MonetSU/releases/latest)
+
+MonetSU é um gerenciador de autorização Android de manutenção e funcionamento independentes, centrado em sua [API nativa MonetSU](#monetsu-api-guide), com serviço e sistema de autorização próprios. A Shizuku API 13.6 é uma interface de compatibilidade para clientes existentes; não é necessário instalar o Shizuku para integrar ou executar o MonetSU de forma nativa. Também oferece compatibilidade parcial com Dhizuku.
 
 O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou posterior. Após iniciar o serviço com ADB ou Root autorizado, aplicativos aprovados pelo usuário podem acessar APIs permitidas pela identidade do serviço. Isso não concede Root automaticamente a outros apps
 
@@ -143,7 +146,7 @@ Os estilos Liquid Glass são referências visuais, não certificação da Apple,
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Licenças de código aberto (projeto principal / componentes independentes) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-A comparação de CI usa as últimas execuções públicas relevantes concluídas do GitHub Actions no branch padrão e a configuração de cada projeto, em 2026-12-30 (horário de Pequim); commits e ambientes diferem. ✅ verificação aprovada; ◐ cobertura parcial, configuração sem aprovação equivalente confirmada ou etapas ignoradas; ⚠ última execução pública relevante falhou; ✕ fluxo público equivalente não encontrado, sem julgar qualidade ou segurança. A cobertura completa de qualidade e cadeia inclui Android Lint, SBOM resolvido e análise de segredos. Verificação do APK oficial significa baixar novamente o APK publicado e conferir assinatura, pacote e SHA-256, não apenas compilar, assinar ou testar pré-lançamentos.
+A comparação de CI usa as últimas execuções públicas relevantes concluídas do GitHub Actions no branch padrão e a configuração de cada projeto, em 2026-12-30 (horário de Brasília, BRT, UTC−3); commits e ambientes diferem. ✅ verificação aprovada; ◐ cobertura parcial, configuração sem aprovação equivalente confirmada ou etapas ignoradas; ⚠ última execução pública relevante falhou; ✕ fluxo público equivalente não encontrado, sem julgar qualidade ou segurança. A cobertura completa de qualidade e cadeia inclui Android Lint, SBOM resolvido e análise de segredos. Verificação do APK oficial significa baixar novamente o APK publicado e conferir assinatura, pacote e SHA-256, não apenas compilar, assinar ou testar pré-lançamentos.
 
 
 Coexistência: MonetSU e Shizuku original têm registros de autorização separados; Super Monet 2.2.23+ se conecta aos dois. Não instale o original ao lado de um stub com mesmo pacote. ◐ indica coinstalação documentada, pacotes isolados ou correção de conflitos, sem verificar uso estável dos dois serviços. Depende do dispositivo e cliente.
