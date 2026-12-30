@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_legacy_rish_keepalive" tools:ignore="MissingTranslation">Legacy rish compatibility</string>
+    <string name="ms_legacy_rish_keepalive_hint" tools:ignore="MissingTranslation">Keep the MonetSU manager reachable while the privileged service is running, for legacy clients that time out when requesting its Binder. Displays a low-priority notification; does not grant access</string>
+    <string name="ms_legacy_rish_keepalive_active" tools:ignore="MissingTranslation">Legacy rish compatibility active</string>
+    <string name="ms_legacy_rish_keepalive_notification" tools:ignore="MissingTranslation">Manager is kept reachable for legacy clients. Existing authorization is still required</string>
+</resources>

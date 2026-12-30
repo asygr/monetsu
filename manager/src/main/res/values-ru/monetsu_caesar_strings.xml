@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">Режим Caesar</string>
+    <string name="ms_caesar_hint">При запуске без Wi-Fi предпочитать уже авторизованное локальное соединение. Новые порты не открываются</string>
+    <string name="ms_caesar_guide">Руководство по авторизации Caesar</string>
+    <string name="ms_caesar_first_authorization">Если ADB ни разу не авторизован и нет локального прослушивающего порта, обычное приложение не может самостоятельно запустить службу Shell. Выберите поддерживаемый системой метод ниже. Режим Caesar не обходит авторизацию Android</string>
+    <string name="ms_caesar_status">Состояние локального запуска</string>
+    <string name="ms_caesar_tcp_candidate">Сохранённый TCP-порт может быть доступен; подключение и авторизация будут проверены при запуске</string>
+    <string name="ms_caesar_no_route">Авторизованный автономный запуск или известное TCP-подключение не готовы. Используйте способ авторизации ниже</string>
+    <string name="ms_caesar_existing_start">Запустить с имеющейся авторизацией</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG-хост</string>
+    <string name="ms_caesar_usb_hint">Включите отладку USB, подключите компьютер или другой USB OTG-хост с ADB и подтвердите запрос Android. Выполните команду на хосте, а не в MonetSU</string>
+    <string name="ms_caesar_usb_prepare_hint">Если автономный запуск включён, команда также подготовит локальный загрузчик на текущую загрузку. После перезагрузки или завершения процесса системой он недоступен</string>
+    <string name="ms_caesar_root_hint">Используйте только если на устройстве уже есть Root-доступ и его можно подтвердить в менеджере Root</string>
+    <string name="ms_caesar_tcp_hint">Если система уже предоставляет локальный TCP-порт, введите настоящий порт и подтвердите запрос RSA Android. Это не открывает порт; не открывайте незащищённый порт</string>
+    <string name="ms_caesar_hotspot_title">Точка доступа / настройки сети</string>
+    <string name="ms_caesar_hotspot_hint">Подключите этот телефон как клиент Wi-Fi к точке доступа другого телефона; локальное соединение не требует интернета или мобильных данных. Android всё равно должен разрешать беспроводную отладку, и необходимо подтвердить код сопряжения. Включение собственной точки доступа не означает подключение к Wi-Fi; поддержка зависит от производителя</string>
+</resources>

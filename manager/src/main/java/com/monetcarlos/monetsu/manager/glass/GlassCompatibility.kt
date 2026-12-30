@@ -39,6 +39,8 @@ internal object GlassCompatibility {
     val vendorCompositorRisk: Boolean = profile.vendorCompositorRisk
     val stableVendorFamily: Boolean = profile.stableVendorFamily
     val legacyDock: Boolean get() = profile.useLegacyDock(enabled)
+    val kesuNormal: Boolean get() = profile.useKesuNormal(enabled)
+    val lumaRendererAllowed: Boolean get() = profile.useLumaRenderer(enabled)
 
     private fun lastProbeFailed() = preferences.getBoolean(LAST_RESULT, false)
 
@@ -88,6 +90,7 @@ internal object GlassCompatibility {
 }
 
 internal val useGlassCompatibility: Boolean get() = GlassCompatibility.enabled
+internal val useKesuNormalGlass: Boolean get() = GlassCompatibility.kesuNormal
 
 internal val useStableOptics: Boolean
     get() = GlassCompatibility.needsStableOptics || useGlassCompatibility

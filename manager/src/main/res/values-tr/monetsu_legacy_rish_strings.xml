@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">Eski rish uyumluluğu</string>
+    <string name="ms_legacy_rish_keepalive_hint">Ayrıcalıklı hizmet çalışırken MonetSU yöneticisini ulaşılabilir tutarak Binder isteği zaman aşımına uğrayan eski istemcilere yardımcı olur. Düşük öncelikli bir bildirim gösterir; erişim izni vermez</string>
+    <string name="ms_legacy_rish_keepalive_active">Eski rish uyumluluğu etkin</string>
+    <string name="ms_legacy_rish_keepalive_notification">Yönetici eski istemciler için ulaşılabilir tutuluyor. Mevcut yetkilendirme hâlâ gerekli</string>
+</resources>

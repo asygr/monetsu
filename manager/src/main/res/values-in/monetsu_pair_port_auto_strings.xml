@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">Mencari port pemasangan nirkabel lokal (maksimal 10 detik)…</string>
+    <string name="ms_pair_port_auto_found">Port pemasangan lokal saat ini terdeteksi. Anda dapat mengubahnya secara manual.</string>
+    <string name="ms_pair_port_auto_manual">Masukkan port pemasangan yang ditampilkan Android secara manual. Deteksi otomatis tidak menimpa isian yang Anda ubah atau kosongkan.</string>
+</resources>

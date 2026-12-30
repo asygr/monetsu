@@ -4,6 +4,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- LumaGlass is called only on API 33+ vivo/iQOO normal mode. The
+         facade never loads its implementation on Android 12/12L. -->
+    <uses-sdk tools:overrideLibrary="dev.lumaglass,dev.lumaglass.uikit" />
+
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Optional, user-granted permission for the explicit Termux RUN_COMMAND API. -->
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
@@ -12,6 +16,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- App authorization, freeze and permission management must enumerate installed
          packages, including packages without launcher activities, even before service
@@ -57,6 +63,7 @@
         <package android:name="com.termux" />
         <package android:name="com.rosan.dhizuku" />
         <package android:name="com.monetcarlos.supermonet" />
+        <package android:name="com.monetcarlos.monetsu.lsposed" />
         <package android:name="com.omarea.vtools" />
         <package android:name="me.piebridge.brevent" />
         <package android:name="com.topjohnwu.magisk" />
@@ -155,7 +162,7 @@
             android:exported="true" />
         <activity android:name=".dhizuku.DhizukuGrantActivity"
             android:excludeFromRecents="true"
-            android:theme="@style/GrantPermissions"
+            android:theme="@style/MonetSUAnimatedGrantPermissions"
             android:exported="true">
             <intent-filter>
                 <action android:name="${applicationId}.action.REQUEST_DHIZUKU_PERMISSION" />
@@ -190,6 +197,16 @@
         <activity
             android:name=".tools.OemStartupGuideActivity"
             android:theme="@style/MonetSUSecondaryPage"
+            android:exported="false" />
+        <activity
+            android:name=".tools.NfcToolsActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:directBootAware="false"
+            android:exported="false" />
+        <activity
+            android:name=".tools.PowerToolsActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:directBootAware="false"
             android:exported="false" />
         <activity
             android:name=".tools.SystemToolsActivity"
@@ -267,16 +284,23 @@
                 android:resource="@xml/monetsu_crash_paths" />
         </provider>
         <activity
+            android:name=".lsposed.LsposedStartupActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:label="@string/ms_lsposed_start_title"
+            android:directBootAware="false"
+            android:exported="false" />
+        <activity
             android:name=".starter.StarterActivity"
             android:theme="@style/MonetSUSecondaryPage"
-            android:label="@string/starter" />
+            android:label="@string/starter"
+            android:exported="false" />
         <activity
             android:name=".authorization.RequestPermissionActivity"
             android:directBootAware="true"
             android:excludeFromRecents="true"
             android:exported="true"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
-            android:theme="@style/GrantPermissions">
+            android:theme="@style/MonetSUAnimatedGrantPermissions">
             <intent-filter>
                 <action android:name="${applicationId}.intent.action.REQUEST_PERMISSION" />
 
@@ -295,6 +319,32 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".tools.DeveloperApiGuideActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:directBootAware="false"
+            android:exported="false" />
+        <activity
+            android:name=".tools.SystemInformationActivity"
+            android:theme="@style/MonetSUSecondaryPage"
+            android:directBootAware="false"
+            android:exported="false" />
+        <activity
+            android:name=".tools.BackgroundProtectionActivity"
+            android:directBootAware="false"
+            android:exported="false"
+            android:theme="@style/MonetSUSecondaryPage" />
+
+        <service
+            android:name=".shell.LegacyRishKeepAliveService"
+            android:directBootAware="false"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-enabled local manager reachability for legacy rish clients while an authorized service runs" />
+        </service>
+
         <service
             android:name=".adb.AdbPairingService"
             android:enabled="true"

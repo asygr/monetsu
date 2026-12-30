@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId 'com.rosan.dhizuku'
-        versionCode 20261223
-        versionName '2026.12.23'
+        versionCode 20270101
+        versionName '2027.01.01'
     }
 
     if (storePath && storePasswordValue) {

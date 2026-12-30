@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">開發者接入</string>
+    <string name="ms_developer_api_hint">MonetSU 權限 API、接入教學與範例程式碼</string>
+    <string name="ms_developer_api_overview">僅在合法授權的裝置使用。使用者先透過 Shell 或 Root 啟動 MonetSU，再明確授權用戶端。收到 Binder 不等於授權；範例只在授權後讀取 API 版本及服務 UID</string>
+    <string name="ms_developer_api_source_title">1. 匯入 API 原始碼模組</string>
+    <string name="ms_developer_api_source">目前沒有經驗證的公開 Maven 依賴座標。固定使用 v57.27.0101 原始碼標籤，匯入 aidl、shared、api、provider 四個模組。範例使用 Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）。保留專案既有的相容外掛版本與 google()/mavenCentral()，處理同名模組，保留 LICENSE 與 NOTICE</string>
+    <string name="ms_developer_api_provider_title">2. 宣告用戶端 Provider</string>
+    <string name="ms_developer_api_provider">合併 Manifest 範例並替換為自己的套件名稱和 Activity。保留 API_V23 標記及受保護的 .monetsu authority：exported=true、multiprocess=false、INTERACT_ACROSS_USERS_FULL。宣告不代表取得權限。本例限單一程序；內建跨程序輔助仍用 .shizuku。僅接入 MonetSU 時，可在 Application 靜態初始化、Provider 建立前呼叫 MonetSUProvider.disableAutomaticSuiInitialization()</string>
+    <string name="ms_developer_api_permission_title">3. 等待連線與申請授權</string>
+    <string name="ms_developer_api_permission">Provider 接收 Binder 並附加應用程式。請求前註冊 Sticky Binder 連線、斷線和授權結果監聽器。附加後檢查 pingBinder() 與 checkSelfPermission()，僅於使用者主動操作時呼叫 requestPermission(1001)。比對 requestCode、檢查結果與服務連線，尊重拒絕；畫面銷毀時移除監聽器，將範例套件名稱換成自己的</string>
+    <string name="ms_developer_api_identity_title">4. 服務身分與 API 版本</string>
+    <string name="ms_developer_api_identity">此標籤原始碼的服務端 API 為 13、修補版本 6。檢查 getVersion() 與 getUid()：2000 為 Shell，0 為 Root；Root 降權後也可能為 Shell。checkRemotePermission() 檢查服務的指定系統權限，不代表用戶端已獲授權。Android 與裝置策略仍適用，使用最小權限</string>
+    <string name="ms_developer_api_revoke_title">5. 撤銷與驗證</string>
+    <string name="ms_developer_api_revoke">於 MonetSU 的應用頁撤銷用戶端授權。單次授權可能失效。拒絕、撤銷、斷線或安全性例外時立即停止特權操作，不自動重複申請。每次遠端呼叫仍受服務授權檢查，不依賴快取結果。測試允許、拒絕、撤銷和重新連線</string>
+    <string name="ms_developer_api_compat_title">6. Shizuku 相容</string>
+    <string name="ms_developer_api_compat">既有 Shizuku 用戶端可使用相容協定及選用的套件名稱辨識外掛。原生用戶端使用 com.monetcarlos.monetsu.MonetSU 和 MonetSUProvider。MonetSU 獨立管理授權；相容不代表取得 Root，也不保證所有舊版介面</string>
+    <string name="ms_developer_api_docs">開啟完整原始碼接入指南</string>
+    <string name="ms_developer_api_copied">已複製程式碼</string>
+    <string name="ms_developer_api_sample_unavailable">無法讀取或複製範例程式碼</string>
+</resources>

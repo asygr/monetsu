@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">بىكار قىلىش</string>
+    <string name="ms_nfc_cancelled">يېزىش بىكار قىلىندى ياكى ۋاقتى توشتى</string>
+    <string name="ms_nfc_capacity">سىغىمى: %1$d بايت</string>
+    <string name="ms_nfc_confirm">قايتا يېزىشنى جەزملەشتۈرۈش</string>
+    <string name="ms_nfc_empty">NDEF خاتىرىسى يوق</string>
+    <string name="ms_nfc_failed">بەلگىنى ئوقۇغىلى بولمىدى؛ تېلېفونغا يېقىن تۇتۇپ قايتا سىناڭ</string>
+    <string name="ms_nfc_home_hint">بەلگە ئۇچۇرىنى ئوقۇش ۋە ئۆلچەملىك تېكىست ياكى تور ئادرېسى يېزىش</string>
+    <string name="ms_nfc_intro">Root ياكى ADB لازىم ئەمەس. پەقەت ئادەتتىكى NDEF تېكىستى ۋە HTTP(S) ئادرېسى؛ قوغدالغان كارتا سانلىق مەلۇماتى ۋە باشقا خاتىرىلەر زىيارەت قىلىنمايدۇ پەقەت ئۆزىڭىزگە تەۋە بەلگىنى ئىشلىتىڭ.</string>
+    <string name="ms_nfc_no_ndef">ئۆلچەملىك NDEF سانلىق مەلۇماتى يوق؛ فورماتلاش قوللىمايدۇ</string>
+    <string name="ms_nfc_off">NFC تاقالغان</string>
+    <string name="ms_nfc_overwrite">سىكانىرلانغان بەلگىدىكى بارلىق NDEF خاتىرىلىرى ئالماشتۇرۇلىدۇ. بەلگىنى ئېلىۋېتىپ، مەزمۇننى جەزملەشتۈرۈپ، 45 سېكۇنت ئىچىدە ئوخشاش بەلگىنى قايتا يېقىنلاشتۇرۇڭ</string>
+    <string name="ms_nfc_preview">يېزىشنى ئالدىن كۆرۈش</string>
+    <string name="ms_nfc_processing">بەلگە تەكشۈرۈلۈۋاتىدۇ…</string>
+    <string name="ms_nfc_read">بەلگە ئوقۇلدى</string>
+    <string name="ms_nfc_readonly">پەقەت ئوقۇشقا بولىدىغان بەلگە</string>
+    <string name="ms_nfc_rescan">بەلگىنى ئېلىۋېتىپ 45 سېكۇنت ئىچىدە ئوخشاش بەلگىنى قايتا يېقىنلاشتۇرۇڭ</string>
+    <string name="ms_nfc_scan_hint">NFC بەلگىسىنى ئوقۇش ئۈچۈن تېلېفونغا يېقىنلاشتۇرۇڭ</string>
+    <string name="ms_nfc_settings">NFC تەڭشەكلىرىنى ئېچىش</string>
+    <string name="ms_nfc_tag_info">بەلگە ئۇچۇرى</string>
+    <string name="ms_nfc_target_changed">بەلگە ئۆزگەردى، يېزىشقا بولمايدۇ ياكى سىغىمى يېتەرلىك ئەمەس؛ يېزىلمىدى</string>
+    <string name="ms_nfc_technology">تېخنىكىلار: %1$s</string>
+    <string name="ms_nfc_text">تېكىست</string>
+    <string name="ms_nfc_title">NFC ئوقۇش ۋە يېزىش</string>
+    <string name="ms_nfc_too_large">ئۇچۇر بەلگە سىغىمىدىن ئېشىپ كەتتى</string>
+    <string name="ms_nfc_type">تۈرى: %1$s</string>
+    <string name="ms_nfc_unavailable">بۇ ئۈسكۈنىدە NFC يوق</string>
+    <string name="ms_nfc_unsupported">قوللىمايدىغان NDEF خاتىرىلىرى كۆرسىتىلمەيدۇ؛ بۇ بەلگىگە يېزىش چەكلىنىدۇ</string>
+    <string name="ms_nfc_url">تور ئادرېسى</string>
+    <string name="ms_nfc_url_hint">كىرىش ئۇچۇرى قوشۇلمىغان HTTP ياكى HTTPS ئادرېسىنى كىرگۈزۈڭ</string>
+    <string name="ms_nfc_verify_failed">يېزىش تەكشۈرۈلمىدى؛ قايتا سىناشتىن بۇرۇن بەلگىنى سىكانىرلاڭ</string>
+    <string name="ms_nfc_writable">يېزىشقا بولىدىغان بەلگە</string>
+    <string name="ms_nfc_write">NDEF يېزىش</string>
+    <string name="ms_nfc_written">يېزىلدى ۋە تەكشۈرۈلدى</string>
+</resources>

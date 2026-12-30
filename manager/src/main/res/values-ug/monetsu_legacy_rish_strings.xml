@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">كونا rish ماسلىشىشچانلىقى</string>
+    <string name="ms_legacy_rish_keepalive_hint">ئىمتىيازلىق مۇلازىمەت ئىشلەۋاتقاندا MonetSU باشقۇرغۇچىسىنى ئۇلىنىشچان ساقلاپ، Binder تەلىپىنىڭ ۋاقتى ئۆتۈپ كەتكەن كونا كىلىيېنتلارغا ياردەم بېرىدۇ. تۆۋەن دەرىجىلىك ئۇقتۇرۇش كۆرسىتىدۇ، زىيارەت ھوقۇقى بەرمەيدۇ</string>
+    <string name="ms_legacy_rish_keepalive_active">كونا rish ماسلىشىشچانلىقى ئاكتىپ</string>
+    <string name="ms_legacy_rish_keepalive_notification">كونا كىلىيېنتلار ئۈچۈن باشقۇرغۇچى ئۇلىنىشچان ساقلىنىدۇ. ھازىرقى ھوقۇق يەنىلا لازىم</string>
+</resources>

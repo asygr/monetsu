@@ -28,6 +28,11 @@ public class MonetSUShellLoader {
     private static String[] args;
     private static String callingPackage;
     private static Handler handler;
+    private static final Runnable binderRequestTimeout = () -> abort(
+            String.format(
+                    "Request timeout. The connection between the current app (%1$s) and MonetSU app may be blocked by your system. "
+                            + "Please disable all battery optimization features for both current app (%1$s) and MonetSU app.",
+                    callingPackage));
 
     private static final Binder receiverBinder = new Binder() {
 
@@ -38,7 +43,13 @@ public class MonetSUShellLoader {
 
                 String sourceDir = data.readString();
                 if (binder != null) {
-                    handler.post(() -> onBinderReceived(binder, sourceDir));
+                    handler.post(() -> {
+                        // A connected Binder is not yet an authorization decision.
+                        // Cancel only the connection timeout, not permission checks;
+                        // a legitimate permission prompt may take more than 5 seconds.
+                        handler.removeCallbacks(binderRequestTimeout);
+                        onBinderReceived(binder, sourceDir);
+                    });
                 } else {
                     System.err.println("Server is not running");
                     System.err.flush();
@@ -153,12 +164,7 @@ public class MonetSUShellLoader {
             System.exit(1);
         }
 
-        handler.postDelayed(() -> abort(
-                String.format(
-                        "Request timeout. The connection between the current app (%1$s) and MonetSU app may be blocked by your system. " +
-                                "Please disable all battery optimization features for both current app (%1$s) and MonetSU app.",
-                        packageName)
-        ), 5000);
+        handler.postDelayed(binderRequestTimeout, 5000);
 
         Looper.loop();
         System.exit(0);

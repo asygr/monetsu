@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">الشحن الالتفافي</string>
+    <string name="ms_charge_bypass_hint" formatted="false">دليل دعم الشركة المصنعة والإعداد</string>
+    <string name="ms_charge_limit" formatted="false">حماية حد الشحن</string>
+    <string name="ms_charge_limit_hint" formatted="false">فتح إعدادات حماية البطارية في النظام</string>
+    <string name="ms_charge_native_only" formatted="false">يعتمد الدعم على الجهاز والبرنامج الثابت. لا تستطيع واجهة بطارية Android العامة تأكيد عتاد الشحن أو التحكم به. لا يغير MonetSU إعدادات الشحن بنفسه.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">على أجهزة vivo/iQOO المدعومة، افتح شريط مساعد الألعاب أثناء اللعب وفعّل التغذية المباشرة.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">على Galaxy المدعوم، فعّل إيقاف شحن USB PD مؤقتًا أثناء اللعب من Game Booster. يلزم شاحن PPS متوافق بقدرة 25 واط على الأقل ولعبة نشطة وشحن لا يقل عن 20%.</string>
+    <string name="ms_charge_bypass_other" formatted="false">ابحث عن الشحن الالتفافي في إعدادات الألعاب أو البطارية الخاصة بالشركة. عدم وجود الخيار يعني أن الدعم غير مؤكد.</string>
+    <string name="ms_charge_limit_samsung" formatted="false">افتح حماية البطارية في إعدادات النظام واختر الحد الأقصى والحد المتاح.</string>
+    <string name="ms_charge_limit_pixel" formatted="false">افتح تحسين الشحن في إعدادات البطارية واختر التقييد إلى 80% عند توفره.</string>
+    <string name="ms_charge_limit_other" formatted="false">ابحث عن حماية الشحن أو حده في إعدادات البطارية. لا يستطيع MonetSU فرض الحد عند غياب الخيار.</string>
+</resources>

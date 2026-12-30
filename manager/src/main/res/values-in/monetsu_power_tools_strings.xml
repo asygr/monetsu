@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">Kontrol daya</string>
+    <string name="ms_power_tools_hint">Mulai ulang, matikan perangkat atau layar</string>
+    <string name="ms_power_tools_intro">Tindakan ini memerlukan layanan ADB (Shell) atau Root yang sudah berjalan dan konfirmasi terpisah. Simpan pekerjaan terlebih dahulu. Dukungan berbeda menurut perangkat</string>
+    <string name="ms_power_reboot">Mulai ulang</string>
+    <string name="ms_power_reboot_confirm">Perangkat akan segera dimulai ulang. Simpan pekerjaan terlebih dahulu</string>
+    <string name="ms_power_bootloader">Mulai ulang ke Bootloader / Fastboot</string>
+    <string name="ms_power_bootloader_confirm">Perangkat akan dimulai ulang dan mencoba masuk ke Bootloader atau Fastboot. Tidak semua perangkat mendukungnya; tombol fisik atau komputer mungkin diperlukan untuk kembali ke Android</string>
+    <string name="ms_power_shutdown">Matikan perangkat</string>
+    <string name="ms_power_shutdown_confirm">Perangkat akan dimatikan. Simpan pekerjaan terlebih dahulu</string>
+    <string name="ms_power_sleep">Matikan layar</string>
+    <string name="ms_power_sleep_confirm">Layar akan dimatikan; penguncian mengikuti pengaturan layar kunci Android</string>
+    <string name="ms_power_service_required">Mulai layanan MonetSU dengan ADB atau Root terlebih dahulu, lalu kembali ke halaman ini</string>
+    <string name="ms_power_denied">Layanan saat ini tidak memiliki izin yang diperlukan atau perangkat tidak mendukung tindakan ini</string>
+    <string name="ms_power_service_changed">Layanan berubah atau terputus. Pilih kembali tindakan dan konfirmasikan</string>
+    <string name="ms_power_request_sent">Permintaan tindakan daya dikirim. Periksa kondisi perangkat yang sebenarnya</string>
+    <string name="ms_power_unconfirmed">Hasil tidak dapat dikonfirmasi. Periksa kondisi perangkat; permintaan tidak akan diulangi secara otomatis</string>
+    <string name="ms_power_reboot_hint">Mulai ulang Android secara normal</string>
+    <string name="ms_power_recovery_hint">Coba masuk ke mode Recovery perangkat</string>
+    <string name="ms_power_bootloader_hint">Masuk ke Bootloader atau Fastboot jika didukung</string>
+    <string name="ms_power_shutdown_hint">Minta penonaktifan sistem secara normal</string>
+    <string name="ms_power_sleep_hint">Matikan layar tanpa menyalakannya kembali</string>
+    <string name="ms_power_confirm_again">Kembali ke halaman kontrol daya dengan perangkat tidak terkunci, lalu konfirmasikan lagi</string>
+</resources>

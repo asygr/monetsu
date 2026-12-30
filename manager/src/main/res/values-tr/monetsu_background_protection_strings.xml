@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">Arka plan koruması</string>
+    <string name="ms_background_protection_hint">Android ayarlarından MonetSU ve Termux için pil kısıtlamalarını ve başlangıcı yönetin</string>
+    <string name="ms_background_power_note">Pil optimizasyonu muafiyeti enerji tüketimini artırabilir. Her değişikliği sistem ayarlarında siz onaylarsınız; MonetSU diğer uygulamaları sessizce değiştirmez.</string>
+    <string name="ms_termux_power_title">Termux pil optimizasyonu</string>
+    <string name="ms_termux_power_hint">Yüklü Termux ve yardımcı uygulamalarını görüntüleyin, pil kısıtlamalarını ayrı ayrı yönetin</string>
+    <string name="ms_termux_power_none">Desteklenen Termux yardımcı uygulaması yüklü değil</string>
+    <string name="ms_phantom_title">Hayalet işlem sınırı</string>
+    <string name="ms_phantom_hint">Bazı Android sürümlerinde geliştirici seçeneklerinde alt işlem sınırı bulunur. Tüm sistemi etkiler ve kaynak kullanımını artırabilir; yalnızca gerektiğinde değiştirin.</string>
+    <string name="ms_adb_authorization_expiry_title">ADB yetkilendirme süresi</string>
+    <string name="ms_adb_authorization_expiry_hint">Destekleniyorsa Android geliştirici seçeneklerinden yetkilendirme süresini yönetin. MonetSU sistem varsayılanını korur ve süre sınırını otomatik kaldırmaz.</string>
+    <string name="ms_starter_command_title">Başlatıcı komutu</string>
+    <string name="ms_starter_command_hint">Yüklü uygulamanın yolunu kullanan başlatma komutunu görüntüleyin ve kopyalayın. Paylaşılan geçici dizine çalıştırılabilir dosya konmaz.</string>
+</resources>

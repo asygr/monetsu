@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">وضع Caesar</string>
+    <string name="ms_caesar_hint">تفضيل اتصال محلي مصرح به مسبقًا عند البدء دون Wi-Fi. لا يتم فتح مستمع جديد</string>
+    <string name="ms_caesar_guide">دليل تفويض Caesar</string>
+    <string name="ms_caesar_first_authorization">في حال عدم تفويض ADB سابقًا وعدم وجود مستمع محلي، لا يمكن لتطبيق عادي بدء خدمة Shell بنفسه. اختر أدناه طريقة تفويض يدعمها النظام. لا يتجاوز وضع Caesar تفويض Android</string>
+    <string name="ms_caesar_status">حالة البدء المحلي</string>
+    <string name="ms_caesar_tcp_candidate">قد يتوفر منفذ TCP محفوظ؛ سيتم التحقق من الاتصال والتفويض عند البدء</string>
+    <string name="ms_caesar_no_route">لا يوجد مشغّل دون اتصال مصرح به أو اتصال TCP معروف جاهز. استخدم طريقة تفويض أدناه</string>
+    <string name="ms_caesar_existing_start">البدء باستخدام تفويض موجود</string>
+    <string name="ms_caesar_usb_title">مضيف USB ADB / OTG</string>
+    <string name="ms_caesar_usb_hint">فعّل تصحيح USB، وصل حاسوبًا أو مضيف USB OTG آخر مزودًا بأداة ADB واقبل مطالبة التفويض في Android. شغّل الأمر على المضيف وليس داخل MonetSU</string>
+    <string name="ms_caesar_usb_prepare_hint">إذا كان البدء دون اتصال مفعّلًا، يجهّز الأمر أيضًا المشغّل المحلي للإقلاع الحالي. لا يستمر بعد إعادة التشغيل أو إنهاء النظام للعملية</string>
+    <string name="ms_caesar_root_hint">استخدمه فقط إذا كان الجهاز يملك صلاحيات Root مسبقًا ويمكن تفويضها من مدير Root</string>
+    <string name="ms_caesar_tcp_hint">إذا كان النظام يوفر مستمع TCP محليًا بالفعل، أدخل المنفذ الفعلي ووافق على مطالبة RSA في Android. لا يفتح ذلك منفذًا؛ لا تفتح مستمعًا غير محمي</string>
+    <string name="ms_caesar_hotspot_title">إعدادات نقطة الاتصال / الشبكة</string>
+    <string name="ms_caesar_hotspot_hint">صل هذا الهاتف كعميل Wi-Fi بنقطة اتصال يوفرها هاتف آخر؛ لا يحتاج الاتصال المحلي إلى الإنترنت أو بيانات الهاتف. يجب أن يتيح Android التصحيح اللاسلكي وأن تؤكد رمز الاقتران. تشغيل نقطة الاتصال في الهاتف نفسه لا يعني اتصاله بشبكة Wi-Fi، ويختلف الدعم حسب الشركة المصنعة</string>
+</resources>

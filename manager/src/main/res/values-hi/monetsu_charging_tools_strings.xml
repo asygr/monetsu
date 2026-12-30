@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">बायपास चार्जिंग</string>
+    <string name="ms_charge_bypass_hint" formatted="false">निर्माता के समर्थन और सेटअप का मार्गदर्शन</string>
+    <string name="ms_charge_limit" formatted="false">चार्जिंग सीमा सुरक्षा</string>
+    <string name="ms_charge_limit_hint" formatted="false">सिस्टम बैटरी सुरक्षा सेटिंग खोलें</string>
+    <string name="ms_charge_native_only" formatted="false">समर्थन डिवाइस और फ़र्मवेयर पर निर्भर है। सार्वजनिक Android बैटरी API चार्जिंग हार्डवेयर की पुष्टि या नियंत्रण नहीं कर सकता। MonetSU स्वयं चार्जिंग सेटिंग नहीं बदलता।</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">समर्थित vivo/iQOO डिवाइस में गेम के दौरान गेम सहायक साइडबार से सीधे पावर सप्लाई चालू करें।</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">समर्थित Galaxy में Game Booster में गेमिंग के दौरान USB PD चार्जिंग रोकें। कम से कम 25 W का संगत PPS चार्जर, चालू गेम और 20% बैटरी चाहिए।</string>
+    <string name="ms_charge_bypass_other" formatted="false">निर्माता के गेम या बैटरी सेटिंग में बायपास चार्जिंग खोजें। विकल्प न होने पर समर्थन की पुष्टि नहीं है।</string>
+    <string name="ms_charge_limit_samsung" formatted="false">सिस्टम बैटरी सुरक्षा सेटिंग में अधिकतम और उपलब्ध सीमा चुनें।</string>
+    <string name="ms_charge_limit_pixel" formatted="false">सिस्टम बैटरी सेटिंग में चार्जिंग ऑप्टिमाइज़ेशन खोलें और उपलब्ध होने पर 80% सीमा चुनें।</string>
+    <string name="ms_charge_limit_other" formatted="false">सिस्टम बैटरी सेटिंग में चार्जिंग सुरक्षा या सीमा खोजें। विकल्प नहीं होने पर MonetSU सीमा लागू नहीं कर सकता।</string>
+</resources>

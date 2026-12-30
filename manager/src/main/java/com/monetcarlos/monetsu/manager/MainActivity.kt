@@ -1,5 +1,7 @@
 package com.monetcarlos.monetsu.manager
 
+import com.monetcarlos.monetsu.manager.lsposed.LsposedStartupActivity
+import com.monetcarlos.monetsu.manager.lsposed.LsposedStartupGate
 import android.app.ActivityManager
 import android.content.*
 import android.content.pm.ApplicationInfo
@@ -79,6 +81,12 @@ import com.monetcarlos.monetsu.manager.tools.SHELL_UID
 import com.monetcarlos.monetsu.manager.tools.ToolsPanels
 import com.monetcarlos.monetsu.manager.tools.TermuxCommandPolicy
 import com.monetcarlos.monetsu.manager.starter.WirelessRootPolicy
+import com.monetcarlos.monetsu.manager.starter.RootAdbFallbackPolicy
+import com.monetcarlos.monetsu.manager.starter.SmartReconnect
+import com.monetcarlos.monetsu.manager.tools.BackgroundProtectionActivity
+import com.monetcarlos.monetsu.manager.tools.SystemInformationActivity
+import com.monetcarlos.monetsu.manager.tools.DeveloperApiGuideActivity
+import com.monetcarlos.monetsu.manager.shell.LegacyRishKeepAliveService
 import com.monetcarlos.monetsu.manager.tools.SystemToolsActivity
 import com.monetcarlos.monetsu.manager.tools.WifiShareActivity
 import com.monetcarlos.monetsu.manager.authorization.AuthorizationManager
@@ -103,6 +111,7 @@ import com.monetcarlos.monetsu.manager.diagnostics.CrashLogActivity
 import com.monetcarlos.monetsu.manager.diagnostics.Diagnostics
 import com.monetcarlos.monetsu.manager.diagnostics.RuntimeLogsActivity
 import com.monetcarlos.monetsu.manager.freeze.FreezeAppsActivity
+import com.monetcarlos.monetsu.manager.tools.NfcToolsActivity
 import com.monetcarlos.monetsu.manager.glass.*
 import com.monetcarlos.monetsu.manager.ktx.*
 import com.monetcarlos.monetsu.manager.receiver.BootStartupJob
@@ -195,6 +204,8 @@ private enum class Sheet(@StringRes val title: Int) {
     DEBUG_STATUS(R.string.ms_debug_status),
     HUAWEI_COMPAT(R.string.ms_huawei_compat_title),
     LEGACY_TCP(R.string.ms_tcp_legacy_title),
+    CAESAR_MODE(R.string.ms_caesar_title),
+    CAESAR_USB(R.string.ms_caesar_usb_title),
     ABOUT(R.string.ms_about),
     LICENSES(R.string.ms_licenses),
     APP_STATUS_FILTER(R.string.ms_app_status_filter),
@@ -307,7 +318,10 @@ class MainActivity : LocalizedActivity() {
     }
     private val requestStopNotifications =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) ServiceStatusNotification.syncFromForeground(this)
+            if (granted) {
+                ServiceStatusNotification.syncFromForeground(this)
+                LegacyRishKeepAliveService.syncFromForeground(this)
+            }
         }
     private val backupSettings = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) recreate()
@@ -322,6 +336,8 @@ class MainActivity : LocalizedActivity() {
     private var configuredWirelessPort by mutableStateOf<Int?>(null)
     private var updateChannel by mutableStateOf(UpdateChannel.GITHUB)
     private var autoUpdates by mutableStateOf(true)
+    private var updateDetectionDisabled by mutableStateOf(false)
+    private var updateGeneration = 0L
     private var checkingUpdate by mutableStateOf(false)
     private var availableUpdate by mutableStateOf<UpdateFeed.Release?>(null)
     private var updateJob: Job? = null
@@ -375,9 +391,10 @@ class MainActivity : LocalizedActivity() {
     private var diagnosticRedirect = false
     private var recoveredStartupCrash = false
     private var suppressInitialBootRecovery = false
+    private var foregroundReconnectJob: Job? = null
     private val markStartupHealthy = Runnable {
         StartupCrashRecovery.healthyOrStopped(this)
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) lifecycleScope.launch {
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && foregroundReconnectJob?.isActive != true) foregroundReconnectJob = lifecycleScope.launch {
             optionalStatus("wireless-restore") { DebuggingPreferences.sync(this@MainActivity) }
             if (suppressInitialBootRecovery) {
                 // Restoring preferences must not itself trigger a new service start.
@@ -385,7 +402,17 @@ class MainActivity : LocalizedActivity() {
                 return@launch
             }
             try {
-                BootStartupJob.recoverWirelessOnForeground(this@MainActivity)
+                // Let a permitted local-only foreground attempt take priority
+                // over a Wi-Fi boot job. When SmartReconnect is disabled, Root
+                // was last used, the user stopped the service, or other gates
+                // reject it, the original boot recovery remains unchanged.
+                val stillForeground = { lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) }
+                if (!SmartReconnect.reconnectOnForeground(this@MainActivity, localOnly = true,
+                        stillForeground = stillForeground) &&
+                    !BootStartupJob.recoverWirelessOnForeground(this@MainActivity)) {
+                    SmartReconnect.reconnectOnForeground(this@MainActivity,
+                        stillForeground = stillForeground)
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -393,13 +420,19 @@ class MainActivity : LocalizedActivity() {
             }
         }
     }
+    private var lsposedStartupReady by mutableStateOf(false)
+    private var lsposedStatusJob: Job? = null
     private var firstUseHelpSeen by mutableStateOf(false)
     private var debugSettingsAllowed by mutableStateOf(false)
     private var batteryExempt by mutableStateOf<Boolean?>(null)
     private var tcpReadyPort by mutableStateOf<Int?>(null)
+    private var caesarModeEnabled by mutableStateOf(false)
     private var discoveringTcp by mutableStateOf(false)
     private val connected = MonetSU.OnBinderReceivedListener {
         RuntimeLog.add("Service connected")
+        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            LegacyRishKeepAliveService.syncFromForeground(this)
+        }
         reload()
     }
     private val disconnected = MonetSU.OnBinderDeadListener {
@@ -536,6 +569,7 @@ class MainActivity : LocalizedActivity() {
         bootMode = BootStartupJob.currentMode(this)
         wirelessRootEnabled = preferences.getBoolean(WirelessRootPolicy.ENABLED, WirelessRootPolicy.DEFAULT)
         autoTcpEnabled = TcpDebugging.autoEnableAfterWirelessStart()
+        caesarModeEnabled = CaesarMode.enabled()
         appearance = Appearance.entries.first { it.nightMode == MonetSUSettings.getNightMode() }
         val savedGender = preferences.getString(SERVICE_SUBJECT_GENDER_KEY, null)
         serviceSubjectGender = ServiceSubjectGender.fromStored(savedGender)
@@ -546,6 +580,7 @@ class MainActivity : LocalizedActivity() {
         configuredWirelessPort = MonetSUSettings.getWirelessPort()
         updateChannel = UpdateFeed.channel()
         autoUpdates = MonetSUSettings.getPreferences().getBoolean(UpdateFeed.AUTO, true)
+        updateDetectionDisabled = UpdateFeed.isDisabled()
         MonetSUSettings.getPreferences().registerOnSharedPreferenceChangeListener(iconPreferenceListener)
         onBackPressedDispatcher.addCallback(this, tabBack)
         setContentView(ComposeView(this).apply { setContent {
@@ -604,10 +639,20 @@ class MainActivity : LocalizedActivity() {
         // settings refresh them. Existing service authorization is unchanged.
         if (tab == DockTab.SETTINGS.page) refreshOptionalStatus()
         ServiceStatusNotification.syncFromForeground(this)
+        LegacyRishKeepAliveService.syncFromForeground(this)
         if (initialResume || MonetSUSettings.getPreferences().getBoolean(DebuggingPreferences.REFRESH_ON_RESUME, true)) {
             reload()
         }
         initialResume = false
+        lsposedStatusJob?.cancel()
+        lsposedStartupReady = false
+        // Avoid an optional package lookup on the first frame unless the user
+        // explicitly enabled the independent module's startup entry.
+        if (LsposedStartupGate.optedIn()) lsposedStatusJob = lifecycleScope.launch {
+            lsposedStartupReady = withContext(Dispatchers.IO) {
+                LsposedStartupGate.allowed(this@MainActivity, requestedExplicitly = true)
+            }
+        }
         checkForUpdate(manual = false)
         window.decorView.removeCallbacks(markStartupHealthy)
         window.decorView.postDelayed(markStartupHealthy, StartupCrashPolicy.SETTLE_MS)
@@ -671,6 +716,11 @@ class MainActivity : LocalizedActivity() {
                 optionalStatus("local-network-rationale") { shouldShowRequestPermissionRationale(LocalNetworkAccess.PERMISSION) } != true)) {
             openAppSettings()
         } else if (!promptLocalNetwork()) openAppSettings()
+    }
+
+    override fun onPause() {
+        SmartReconnect.cancelWifiWait()
+        super.onPause()
     }
 
     override fun onStop() {
@@ -899,7 +949,12 @@ class MainActivity : LocalizedActivity() {
                     )
                     val action = if (running) R.string.ms_stop_service else R.string.ms_start_service
                     Switch(running, stringResource(action), optimistic = false) { enable ->
-                        if (enable && optionalStatus("tcp-status") { TcpDebugging.selectedPort() } != null && StartMode.last() == StartMode.WIRELESS) {
+                        if (enable && caesarModeEnabled) {
+                            if (StartMode.last() == StartMode.WIRELESS &&
+                                optionalStatus("caesar-route") { CaesarMode.localRoute(this@MainActivity) } != null) {
+                                launchOfflineStarter()
+                            } else openSheet(Sheet.CAESAR_MODE)
+                        } else if (enable && optionalStatus("tcp-status") { TcpDebugging.selectedPort() } != null && StartMode.last() == StartMode.WIRELESS) {
                             launchWirelessStarter(replaceRunning = false)
                         } else if (enable && offlineStarter != null && OfflineAccess.canStart() &&
                             StartMode.last() == StartMode.WIRELESS) {
@@ -932,6 +987,12 @@ class MainActivity : LocalizedActivity() {
                 Rule()
                 Line(stringResource(R.string.ms_debug_status), stringResource(R.string.ms_debug_status_hint)) {
                     openSheet(Sheet.DEBUG_STATUS)
+                }
+                if (caesarModeEnabled) {
+                    Rule()
+                    Line(stringResource(R.string.ms_caesar_title), stringResource(R.string.ms_caesar_hint)) {
+                        openSheet(Sheet.CAESAR_MODE)
+                    }
                 }
             }
             // A dismissible card, not a second onboarding dialog. The existing
@@ -980,6 +1041,14 @@ class MainActivity : LocalizedActivity() {
                     Line(stringResource(R.string.ms_freeze_apps), stringResource(R.string.ms_freeze_home_detail)) {
                         startActivity(Intent(this@MainActivity, FreezeAppsActivity::class.java))
                     }
+                }
+                Rule()
+                Line(stringResource(R.string.ms_nfc_title), stringResource(R.string.ms_nfc_home_hint)) {
+                    startActivity(Intent(this@MainActivity, NfcToolsActivity::class.java))
+                }
+                Rule()
+                Line(stringResource(R.string.ms_system_information_title), stringResource(R.string.ms_system_information_hint)) {
+                    startActivity(Intent(this@MainActivity, SystemInformationActivity::class.java))
                 }
                 if (loggingEnabled) {
                     Rule()
@@ -1196,6 +1265,17 @@ class MainActivity : LocalizedActivity() {
         Line(stringResource(R.string.ms_root_start), stringResource(R.string.ms_root_subtitle)) {
             openSheet(Sheet.ROOT)
         }
+        // The startup choice appears only in the verified, actually loaded,
+        // explicitly enabled host process. A missing module never blocks Root.
+        if (lsposedStartupReady) {
+            Rule()
+            Line(stringResource(R.string.ms_lsposed_start_title), stringResource(R.string.ms_lsposed_start_hint), click = ::openLsposedStartup)
+        }
+    }
+
+    private fun openLsposedStartup() {
+        dismissSheet()
+        startActivity(Intent(this, LsposedStartupActivity::class.java))
     }
 
     private fun openAccessibilityMode() {
@@ -1751,8 +1831,20 @@ class MainActivity : LocalizedActivity() {
         }?.let { task -> runCatching { task.setExcludeFromRecents(exclude) } }
     }
 
+    private fun applyUpdateDetectionPreference(disabled: Boolean) {
+        MonetSUSettings.getPreferences().edit().putBoolean(UpdateFeed.DISABLED, disabled).apply()
+        updateDetectionDisabled = disabled
+        if (disabled) {
+            updateGeneration++
+            updateJob?.cancel()
+            updateJob = null
+            checkingUpdate = false
+            availableUpdate = null
+        }
+    }
+
     private fun checkForUpdate(manual: Boolean) {
-        if (checkingUpdate || (!manual && !autoUpdates)) return
+        if (!UpdateCheckPolicy.allowed(updateDetectionDisabled || UpdateFeed.isDisabled(), autoUpdates, checkingUpdate, manual)) return
         val prefs = MonetSUSettings.getPreferences()
         val channel = updateChannel
         val checkedKey = "update_last_checked_${channel.name}"
@@ -1762,10 +1854,12 @@ class MainActivity : LocalizedActivity() {
                 now - prefs.getLong(failedKey, 0L) in 0 until 30 * 60_000L)
         ) return
         checkingUpdate = true
+        val generation = ++updateGeneration
         updateJob = lifecycleScope.launch {
             try {
                 val release = withContext(Dispatchers.IO) { UpdateFeed.check(channel, BuildConfig.VERSION_NAME) }
-                if (channel != updateChannel || (!manual && !autoUpdates)) return@launch
+                if (generation != updateGeneration || channel != updateChannel ||
+                    updateDetectionDisabled || UpdateFeed.isDisabled() || (!manual && !autoUpdates)) return@launch
                 prefs.edit().putLong(checkedKey, System.currentTimeMillis()).remove(failedKey).apply()
                 availableUpdate = release?.takeIf { it.newer }
                 if (availableUpdate != null) {
@@ -1774,7 +1868,8 @@ class MainActivity : LocalizedActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (error: Exception) {
-                if (channel != updateChannel) return@launch
+                if (generation != updateGeneration || channel != updateChannel ||
+                    updateDetectionDisabled || UpdateFeed.isDisabled()) return@launch
                 prefs.edit().putLong(failedKey, System.currentTimeMillis()).apply()
                 availableUpdate = null
                 if (manual) {
@@ -1784,7 +1879,7 @@ class MainActivity : LocalizedActivity() {
                     toast(message)
                 }
             } finally {
-                if (channel == updateChannel) checkingUpdate = false
+                if (generation == updateGeneration && channel == updateChannel) checkingUpdate = false
             }
         }
     }
@@ -1834,6 +1929,11 @@ class MainActivity : LocalizedActivity() {
                 R.string.ms_help_independent, R.string.ms_help_compat, R.string.ms_help_modules) {
                 Line(stringResource(R.string.ms_first_use_help), stringResource(R.string.ms_first_use_help_hint),
                     click = ::openFirstUseHelp)
+            }
+            setting(R.string.ms_developer_api_title, R.string.ms_developer_api_hint) {
+                Line(stringResource(R.string.ms_developer_api_title), stringResource(R.string.ms_developer_api_hint)) {
+                    startActivity(Intent(this@MainActivity, DeveloperApiGuideActivity::class.java))
+                }
             }
         }
         group {
@@ -1925,7 +2025,10 @@ class MainActivity : LocalizedActivity() {
                     startActivity(Intent(this@MainActivity, AppControlsActivity::class.java))
                 }
             }
-            setting(R.string.ms_system_tools, R.string.ms_system_tools_hint) {
+            setting(R.string.ms_system_tools, R.string.ms_system_tools_hint, R.string.ms_power_tools,
+                R.string.ms_power_reboot, R.string.ms_reboot_recovery, R.string.ms_power_bootloader,
+                R.string.ms_power_shutdown, R.string.ms_power_sleep,
+                R.string.ms_charge_bypass, R.string.ms_charge_limit) {
                 Line(stringResource(R.string.ms_system_tools), stringResource(R.string.ms_system_tools_hint)) {
                     startActivity(Intent(this@MainActivity, SystemToolsActivity::class.java))
                 }
@@ -1973,9 +2076,25 @@ class MainActivity : LocalizedActivity() {
                     startActivity(Intent(this@MainActivity, AdbPairingTutorialActivity::class.java))
                 }
             }
+            setting(R.string.ms_pair_numeric_title, R.string.ms_pair_numeric_hint) {
+                PreferenceFlag(AdbPairingTutorialActivity.NUMERIC_KEYBOARD, true,
+                    R.string.ms_pair_numeric_title, R.string.ms_pair_numeric_hint)
+            }
+            setting(R.string.ms_pair_prefer_manual_title, R.string.ms_pair_prefer_manual_hint) {
+                PreferenceFlag(AdbPairingTutorialActivity.PREFER_MANUAL_PAIRING, false,
+                    R.string.ms_pair_prefer_manual_title, R.string.ms_pair_prefer_manual_hint)
+            }
             setting(R.string.ms_start_after_pair, R.string.ms_start_after_pair_hint) {
                 PreferenceFlag(PairingStatus.START_AFTER_PAIR, false,
                     R.string.ms_start_after_pair, R.string.ms_start_after_pair_hint)
+            }
+            setting(R.string.ms_caesar_title, R.string.ms_caesar_hint, R.string.ms_caesar_guide) {
+                PreferenceSwitch(R.string.ms_caesar_title, R.string.ms_caesar_hint, caesarModeEnabled) {
+                    setCaesarMode(it)
+                }
+                Line(stringResource(R.string.ms_caesar_guide), stringResource(R.string.ms_caesar_first_authorization)) {
+                    openSheet(Sheet.CAESAR_MODE)
+                }
             }
             setting(R.string.ms_no_wifi_start, R.string.ms_no_wifi_running, R.string.ms_no_wifi_ready, R.string.ms_no_wifi_tcp_ready, R.string.ms_tcp_discovering, R.string.ms_tcp_discover_hint) {
                 OfflineStartupRow()
@@ -1995,6 +2114,11 @@ class MainActivity : LocalizedActivity() {
                     openSheet(Sheet.ROOT)
                 }
             }
+            // Always expose the setup guide in Settings; the actual startup
+            // action stays hidden until the optional module is loaded/verified.
+            setting(R.string.ms_lsposed_start_title, R.string.ms_lsposed_start_hint, R.string.ms_lsposed_setup_guide) {
+                Line(stringResource(R.string.ms_lsposed_start_title), stringResource(R.string.ms_lsposed_start_hint), click = ::openLsposedStartup)
+            }
         }
         group {
             setting(R.string.ms_boot_modes, R.string.ms_settings_boot_hint, extra = { getString(bootMode.label) }) {
@@ -2009,6 +2133,14 @@ class MainActivity : LocalizedActivity() {
                     ServiceRecovery.setEnabled(enabled)
                     recovery = enabled
                 }
+            }
+            setting(R.string.ms_smart_reconnect_title, R.string.ms_smart_reconnect_hint) {
+                PreferenceFlag(SmartReconnect.ENABLED, SmartReconnect.DEFAULT,
+                    R.string.ms_smart_reconnect_title, R.string.ms_smart_reconnect_hint)
+            }
+            setting(R.string.ms_wait_wifi_title, R.string.ms_wait_wifi_hint) {
+                PreferenceFlag(SmartReconnect.WAIT_WIFI, SmartReconnect.DEFAULT_WAIT_WIFI,
+                    R.string.ms_wait_wifi_title, R.string.ms_wait_wifi_hint)
             }
             setting(R.string.ms_offline_start, R.string.ms_offline_hint) {
                 var offline by remember { mutableStateOf(OfflineAccess.isEnabled()) }
@@ -2037,6 +2169,16 @@ class MainActivity : LocalizedActivity() {
                     } else ServiceStatusNotification.syncFromForeground(this@MainActivity)
                 }
             }
+            setting(R.string.ms_legacy_rish_keepalive, R.string.ms_legacy_rish_keepalive_hint) {
+                PreferenceFlag(LegacyRishKeepAliveService.KEY, false,
+                    R.string.ms_legacy_rish_keepalive, R.string.ms_legacy_rish_keepalive_hint) {
+                    if (MonetSUSettings.getPreferences().getBoolean(LegacyRishKeepAliveService.KEY, false) &&
+                        Build.VERSION.SDK_INT >= 33 &&
+                        checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                        requestStopNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    } else LegacyRishKeepAliveService.syncFromForeground(this@MainActivity)
+                }
+            }
             setting(R.string.ms_refresh_on_resume, R.string.ms_refresh_on_resume_hint) {
                 PreferenceFlag(DebuggingPreferences.REFRESH_ON_RESUME, true, R.string.ms_refresh_on_resume,
                     R.string.ms_refresh_on_resume_hint) {
@@ -2054,6 +2196,12 @@ class MainActivity : LocalizedActivity() {
                 Line(stringResource(R.string.ms_battery_exemption),
                     stringResource(when (batteryExempt) { true -> R.string.ms_battery_exempted; false -> R.string.ms_battery_not_exempt; null -> R.string.ms_debug_unknown })) {
                     requestBatteryExemption()
+                }
+            }
+            setting(R.string.ms_background_protection_title, R.string.ms_background_protection_hint,
+                R.string.ms_termux_power_title, R.string.ms_phantom_title) {
+                Line(stringResource(R.string.ms_background_protection_title), stringResource(R.string.ms_background_protection_hint)) {
+                    startActivity(Intent(this@MainActivity, BackgroundProtectionActivity::class.java))
                 }
             }
             setting(R.string.ms_oem_autostart, R.string.ms_oem_autostart_hint) {
@@ -2140,6 +2288,22 @@ class MainActivity : LocalizedActivity() {
                     }
                 }
             }
+            setting(R.string.ms_root_adb_fallback_title, R.string.ms_root_adb_fallback_hint) {
+                PreferenceFlag(RootAdbFallbackPolicy.ENABLED, RootAdbFallbackPolicy.DEFAULT,
+                    R.string.ms_root_adb_fallback_title, R.string.ms_root_adb_fallback_hint)
+            }
+            setting(R.string.ms_adb_authorization_expiry_title, R.string.ms_adb_authorization_expiry_hint) {
+                Line(stringResource(R.string.ms_adb_authorization_expiry_title),
+                    stringResource(R.string.ms_adb_authorization_expiry_hint)) {
+                    if (!openSystemSettings(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)))
+                        toast(getString(R.string.ms_system_settings_unavailable))
+                }
+            }
+            setting(R.string.ms_starter_command_title, R.string.ms_starter_command_hint) {
+                Line(stringResource(R.string.ms_starter_command_title), stringResource(R.string.ms_starter_command_hint)) {
+                    openSheet(Sheet.COMPUTER)
+                }
+            }
             setting(R.string.ms_root_drop, R.string.ms_root_drop_hint) {
                 PreferenceFlag(MonetSUSettings.ROOT_DROP_TO_SHELL, false, R.string.ms_root_drop, R.string.ms_root_drop_hint)
             }
@@ -2210,6 +2374,10 @@ class MainActivity : LocalizedActivity() {
                 Line(stringResource(R.string.ms_update_title), stringResource(R.string.ms_settings_updates_hint),
                     value = updateChannel.label) { openSheet(Sheet.UPDATES) }
             }
+            setting(R.string.ms_update_detection_disabled, R.string.ms_update_detection_disabled_hint) {
+                PreferenceSwitch(R.string.ms_update_detection_disabled, R.string.ms_update_detection_disabled_hint,
+                    updateDetectionDisabled, ::applyUpdateDetectionPreference)
+            }
             setting(R.string.ms_about, R.string.ms_settings_about_hint, extra = { BuildConfig.VERSION_NAME }) {
                 Line(stringResource(R.string.ms_about), stringResource(R.string.ms_settings_about_hint),
                     value = BuildConfig.VERSION_NAME) { openSheet(Sheet.ABOUT) }
@@ -2255,6 +2423,7 @@ class MainActivity : LocalizedActivity() {
                     toast(getString(R.string.ms_restore_defaults_failed))
                     return@launch
                 }
+                LegacyRishKeepAliveService.syncFromForeground(this@MainActivity)
                 toast(getString(R.string.ms_restore_defaults_success))
                 suppressInitialBootRecovery = true
                 dismissSheet()
@@ -2277,7 +2446,7 @@ class MainActivity : LocalizedActivity() {
     }
 
     private fun clearCache() {
-        if (cacheClearing) return
+        if (cacheClearing || cacheUsage?.let { it.bytes == 0L && it.complete } == true) return
         cacheClearing = true
         lifecycleScope.launch {
             try {
@@ -2485,7 +2654,8 @@ class MainActivity : LocalizedActivity() {
                 } else if (!busy && current != null) {
                     if (legacyOnly && selected != null && service == null) {
                         Action(stringResource(R.string.ms_start_service), Modifier.fillMaxWidth(), primary = true) {
-                            launchWirelessStarter(replaceRunning = false)
+                            if (caesarModeEnabled) launchOfflineStarter()
+                            else launchWirelessStarter(replaceRunning = false)
                         }
                     }
                     Action(stringResource(R.string.ms_refresh), Modifier.fillMaxWidth()) { perform(4) }
@@ -2558,12 +2728,89 @@ class MainActivity : LocalizedActivity() {
         Line(stringResource(R.string.ms_no_wifi_start), stringResource(hint)) {
             if (service != null) toast(getString(R.string.ms_no_wifi_running))
             else if (ready) launchOfflineStarter()
-            else if (tcp != null) launchWirelessStarter(replaceRunning = false)
+            else if (tcp != null || optionalStatus("caesar-route") {
+                    CaesarMode.localRoute(this@MainActivity)
+                } != null) launchOfflineStarter()
+            else if (caesarModeEnabled) openSheet(Sheet.CAESAR_MODE)
             else discoverTcpAndStart()
         }
     }
 
-    private fun discoverTcpAndStart() = identity.run {
+    private fun setCaesarMode(enabled: Boolean) {
+        MonetSUSettings.getPreferences().edit().putBoolean(CaesarMode.ENABLED, enabled).apply()
+        caesarModeEnabled = enabled
+    }
+
+    @Composable
+    private fun CaesarStartup() {
+        val context = this@MainActivity
+        val helper by OfflineAccess.connection.collectAsState()
+        val route by produceState<CaesarRoutePolicy.Route?>(null, helper, tcpReadyPort, lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (isActive) {
+                    value = withContext(Dispatchers.IO) { CaesarMode.localRoute(context) }
+                    delay(2500)
+                }
+            }
+        }
+        OptionNote(stringResource(R.string.ms_caesar_first_authorization))
+        Block {
+            PreferenceSwitch(R.string.ms_caesar_title, R.string.ms_caesar_hint, caesarModeEnabled) {
+                setCaesarMode(it)
+            }
+            Rule()
+            Line(stringResource(R.string.ms_caesar_status), stringResource(when {
+                service != null -> R.string.ms_no_wifi_running
+                route == CaesarRoutePolicy.Route.HELPER -> R.string.ms_no_wifi_ready
+                route == CaesarRoutePolicy.Route.TCP -> R.string.ms_caesar_tcp_candidate
+                else -> R.string.ms_caesar_no_route
+            }))
+            if (service == null) {
+                Rule()
+                if (route != null) {
+                    Line(stringResource(R.string.ms_caesar_existing_start), click = ::launchOfflineStarter)
+                } else if (discoveringTcp) {
+                    Description(stringResource(R.string.ms_tcp_discovering), modifier = Modifier.padding(16.dp))
+                } else {
+                    Line(stringResource(R.string.ms_tcp_discover_start),
+                        stringResource(R.string.ms_tcp_discover_hint)) { discoverTcpAndStart(existingOnly = true) }
+                }
+            }
+        }
+        Block {
+            Line(stringResource(R.string.ms_caesar_usb_title), stringResource(R.string.ms_caesar_usb_hint)) {
+                openSheet(Sheet.CAESAR_USB)
+            }
+            Rule()
+            Line(stringResource(R.string.ms_root_start), stringResource(R.string.ms_caesar_root_hint)) {
+                openSheet(Sheet.ROOT)
+            }
+            Rule()
+            Line(stringResource(R.string.ms_tcp_legacy_title), stringResource(R.string.ms_caesar_tcp_hint)) {
+                openSheet(Sheet.LEGACY_TCP)
+            }
+            Rule()
+            Line(stringResource(R.string.ms_caesar_hotspot_title), stringResource(R.string.ms_caesar_hotspot_hint)) {
+                if (!openSystemSettings(Intent(Settings.ACTION_WIFI_SETTINGS)) &&
+                    !openSystemSettings(Intent(Settings.ACTION_WIRELESS_SETTINGS))) {
+                    toast(getString(R.string.ms_system_settings_unavailable))
+                }
+            }
+            Rule()
+            Line(stringResource(R.string.ms_developer_options), stringResource(R.string.ms_developer_hint)) {
+                developerOptions()
+            }
+            Rule()
+            Line(stringResource(R.string.ms_pair_title), stringResource(R.string.ms_pair_safe_hint)) {
+                dismissSheet()
+                startActivity(Intent(this@MainActivity, AdbPairingTutorialActivity::class.java))
+            }
+        }
+    }
+
+    private fun discoverTcpAndStart() = discoverTcpAndStart(existingOnly = false)
+
+    private fun discoverTcpAndStart(existingOnly: Boolean) = identity.run {
         if (discoveringTcp || service != null) return@run
         discoveringTcp = true
         lifecycleScope.launch {
@@ -2575,16 +2822,18 @@ class MainActivity : LocalizedActivity() {
                     dismissSheet()
                     startActivity(Intent(this@MainActivity, StarterActivity::class.java)
                         .putExtra(StarterActivity.EXTRA_IS_ROOT, false)
+                        .putExtra(StarterActivity.EXTRA_OFFLINE, existingOnly)
                         .putExtra(StarterActivity.EXTRA_REPLACE_RUNNING, false))
                 } else {
                     toast(getString(R.string.ms_tcp_discover_none))
-                    openSheet(Sheet.STARTUP_OPTIONS)
+                    openSheet(if (existingOnly) Sheet.CAESAR_MODE else Sheet.STARTUP_OPTIONS)
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: TcpFailure) {
                 toast(getString(error.label))
-                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) openSheet(Sheet.STARTUP_OPTIONS)
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+                    openSheet(if (existingOnly) Sheet.CAESAR_MODE else Sheet.STARTUP_OPTIONS)
             } catch (_: Exception) {
                 toast(getString(R.string.ms_tcp_discover_none))
             } finally {
@@ -2721,9 +2970,18 @@ class MainActivity : LocalizedActivity() {
                                     danger = true, click = ::restoreDefaults)
                             }
                             Sheet.CLEAR_CACHE -> {
-                                if (!cacheClearing && cacheUsage?.let { it.bytes > 0 || !it.complete } == true) {
-                                    Action(stringResource(R.string.ms_clear_cache), Modifier.fillMaxWidth(), danger = true,
-                                        click = ::clearCache)
+                                // Keep the gap inside the collapsing group so the close button
+                                // and panel don't snap another 15dp on the final frame.
+                                Column(Modifier.fillMaxWidth()) {
+                                    UnclippedActionVisibility(
+                                        visible = !cacheClearing && cacheUsage?.let { it.bytes > 0 || !it.complete } == true,
+                                    ) {
+                                        Box(Modifier.padding(bottom = 15.dp)) {
+                                            Action(stringResource(R.string.ms_clear_cache), Modifier.fillMaxWidth(), danger = true,
+                                                click = ::clearCache)
+                                        }
+                                    }
+                                    DismissAction(click = close)
                                 }
                             }
                             Sheet.STOP_ACCESSIBILITY -> {
@@ -2749,6 +3007,13 @@ class MainActivity : LocalizedActivity() {
                                     toast(getString(R.string.ms_command_copied)); dismissSheet()
                                 }
                             }
+                            Sheet.CAESAR_USB -> {
+                                Action(stringResource(R.string.ms_copy_command), Modifier.fillMaxWidth(), primary = true) {
+                                    getSystemService(ClipboardManager::class.java).setPrimaryClip(
+                                        ClipData.newPlainText("MonetSU", Starter.caesarUsbCommand()))
+                                    toast(getString(R.string.ms_command_copied))
+                                }
+                            }
                             Sheet.ROOT -> {
                                 Action(stringResource(R.string.ms_continue_start),Modifier.fillMaxWidth(),true) {
                                     identity.run {
@@ -2761,7 +3026,7 @@ class MainActivity : LocalizedActivity() {
                             }
                             else -> Unit
                         }
-                        if (current != Sheet.UPDATES || availableUpdate == null) DismissAction(
+                        if (current != Sheet.CLEAR_CACHE && (current != Sheet.UPDATES || availableUpdate == null)) DismissAction(
                             stringResource(when {
                                 current == Sheet.INITIAL_SETUP -> R.string.ms_setup_done
                                 current == Sheet.ADB_STOP -> R.string.ms_adb_service_keep
@@ -2777,6 +3042,7 @@ class MainActivity : LocalizedActivity() {
                             Label(stringResource(R.string.ms_update_channel), 15, muted())
                             SegmentedOptions(UpdateChannel.entries, updateChannel, { it.label }) { channel ->
                                 if (channel != updateChannel) {
+                                    updateGeneration++
                                     updateJob?.cancel()
                                     checkingUpdate = false
                                     availableUpdate = null
@@ -2784,7 +3050,9 @@ class MainActivity : LocalizedActivity() {
                                     MonetSUSettings.getPreferences().edit().putString(UpdateFeed.CHANNEL, channel.name).apply()
                                 }
                             }
-                            Block {
+                            if (updateDetectionDisabled) {
+                                Description(stringResource(R.string.ms_update_detection_disabled_hint))
+                            } else Block {
                                 Row(Modifier.fillMaxWidth().padding(horizontal = ListRowInset, vertical = 12.dp),
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                     verticalAlignment = Alignment.CenterVertically) {
@@ -2796,7 +3064,7 @@ class MainActivity : LocalizedActivity() {
                                     }
                                 }
                             }
-                            Action(stringResource(if (checkingUpdate) R.string.ms_update_checking else R.string.ms_update_check),
+                            if (!updateDetectionDisabled) Action(stringResource(if (checkingUpdate) R.string.ms_update_checking else R.string.ms_update_check),
                                 Modifier.fillMaxWidth(), primary = true) { checkForUpdate(manual = true) }
                             availableUpdate?.let { release ->
                                 Label(stringResource(R.string.ms_update_available, release.version), weight = FontWeight.Bold)
@@ -3047,7 +3315,13 @@ class MainActivity : LocalizedActivity() {
                             Description(stringResource(R.string.ms_restore_defaults_confirm))
                         }
                         Sheet.CLEAR_CACHE -> {
-                            Label(cacheSizeLabel(), 22, weight = FontWeight.SemiBold)
+                            AnimatedContent(
+                                targetState = cacheSizeLabel(),
+                                transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(150)) },
+                                label = "cache-size",
+                            ) { size ->
+                                Label(size, 22, weight = FontWeight.SemiBold)
+                            }
                             Description(stringResource(R.string.ms_cache_clear_hint))
                         }
                         Sheet.STOP_ACCESSIBILITY -> {
@@ -3063,6 +3337,13 @@ class MainActivity : LocalizedActivity() {
                         Sheet.ROOT -> {
                             Description(stringResource(R.string.ms_root_details))
                         }
+                        Sheet.CAESAR_USB -> {
+                            Description(stringResource(R.string.ms_caesar_usb_hint))
+                            Description(stringResource(R.string.ms_caesar_usb_prepare_hint))
+                            Label(Starter.caesarUsbCommand(), 14, accent())
+                            Action(stringResource(R.string.ms_developer_options), Modifier.fillMaxWidth(), click = ::developerOptions)
+                        }
+                        Sheet.CAESAR_MODE -> CaesarStartup()
                         Sheet.DEBUG_STATUS -> DebugStatus(lifecycle)
                         Sheet.FIRST_USE_HELP -> {
                             val sections = listOf(
@@ -3083,11 +3364,21 @@ class MainActivity : LocalizedActivity() {
                                     }
                                 }
                             }
+                            Block {
+                                Line(stringResource(R.string.ms_developer_api_title), stringResource(R.string.ms_developer_api_hint)) {
+                                    close()
+                                    startActivity(Intent(this@MainActivity, DeveloperApiGuideActivity::class.java))
+                                }
+                            }
                         }
                         Sheet.STARTUP_OPTIONS -> {
                             WirelessStartup(serviceRunning = service != null)
                             Rule()
                             Block {
+                                Line(stringResource(R.string.ms_caesar_title), stringResource(R.string.ms_caesar_hint)) {
+                                    openSheet(Sheet.CAESAR_MODE)
+                                }
+                                Rule()
                                 ComputerAndRoot()
                                 Rule()
                                 Line("TCP · 5555", stringResource(R.string.ms_tcp_legacy_help)) {
@@ -3190,7 +3481,7 @@ class MainActivity : LocalizedActivity() {
                                 Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
                                 Block {
                                     RepositoryLink(UpdateChannel.GITHUB, inLicenses = true)
-                                    listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass").forEach { id ->
+                                    listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass", "LumaGlass-MIT").forEach { id ->
                                         Rule()
                                         Line(id, leading = { Glyph("file", accent()) }) { openSheet(Sheet.LICENSES, id) }
                                     }

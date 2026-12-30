@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">བརྒྱུད་མེད་གློག་གསོ</string>
+    <string name="ms_charge_bypass_hint" formatted="false">བཟོ་ཚོང་གི་རྒྱབ་སྐྱོར་དང་སྒྲིག་སྟངས</string>
+    <string name="ms_charge_limit" formatted="false">གློག་གསོའི་ཚད་སྲུང</string>
+    <string name="ms_charge_limit_hint" formatted="false">མ་ལག་གི་གློག་རྫས་སྲུང་སྒྲིག་ཁ་ཕྱེ</string>
+    <string name="ms_charge_native_only" formatted="false">རྒྱབ་སྐྱོར་ནི་ཡོ་ཆས་དང་མ་ལག་ལ་རག་ལས། Android API ཡིས་གློག་གསོའི་མཁྲེགས་ཆས་ཚོད་འཛིན་མི་ཐུབ། MonetSU ཡིས་སྒྲིག་སྟངས་མི་བསྒྱུར།</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">རྒྱབ་སྐྱོར་ཡོད་པའི vivo/iQOO ཡོ་ཆས་སུ་རྩེད་མོའི་རོགས་རམ་ནས་ཐད་ཀར་གློག་སྤྲོད་ཁ་ཕྱེ།</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">རྒྱབ་སྐྱོར་ཡོད་པའི Galaxy ཡི་ Game Booster ནས་རྩེད་མོའི་སྐབས་ USB PD གློག་གསོ་མཚམས་འཇོག 25 W ཡན་གྱི PPS དང་རྩེད་མོ། གློག་ཚད་ 20% དགོས།</string>
+    <string name="ms_charge_bypass_other" formatted="false">བཟོ་ཚོང་གི་རྩེད་མོ་ཡང་ན་གློག་རྫས་སྒྲིག་སྟངས་ནས་འཚོལ། གདམ་ག་མེད་ན་རྒྱབ་སྐྱོར་ཁ་གསལ་མེད།</string>
+    <string name="ms_charge_limit_samsung" formatted="false">མ་ལག་གི་གློག་རྫས་སྲུང་སྒྲིག་ནས་མཐོ་ཤོས་དང་ཚད་གདམ།</string>
+    <string name="ms_charge_limit_pixel" formatted="false">མ་ལག་གི་གློག་གསོ་ལེགས་བཅོས་ནས་ཡོད་ན་ 80% གདམ།</string>
+    <string name="ms_charge_limit_other" formatted="false">མ་ལག་གི་གློག་རྫས་སྒྲིག་སྟངས་ནས་གློག་གསོ་སྲུང་བ་འཚོལ། མེད་ན་ MonetSU ཡིས་ཚད་འཛིན་མི་ཐུབ།</string>
+</resources>

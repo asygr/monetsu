@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed destekli Root başlatma</string>
+    <string name="ms_lsposed_start_hint">İsteğe bağlı. Etkin LSPosed yardımcısı ve normal Root (su) yetkisi gerektirir. Root izni vermez veya Android izinlerini atlamaz. Shell yetkisine düşürme ayarı geçerlidir; otomatik ADB geçişi yapılmaz.</string>
+    <string name="ms_lsposed_setup_guide">Aynı sürüm ve imzaya sahip ayrı MonetSU LSPosed yardımcısını yükleyin. LSPosed Yöneticisinde etkinleştirip yalnızca MonetSU uygulamasını seçin, ardından MonetSU uygulamasını yeniden başlatın. Modern LSPosed API 102 gerekir; yalnızca eski API sunan çerçeveler desteklenmez.</string>
+    <string name="ms_lsposed_unavailable">LSPosed destekli başlatma kullanılamıyor. Normal başlatma seçeneklerini kullanabilirsiniz.</string>
+    <string name="ms_lsposed_missing">Uyumlu LSPosed yardımcısı kurulu değil veya devre dışı.</string>
+    <string name="ms_lsposed_mismatch">Yardımcının imzası veya sürümü MonetSU ile eşleşmiyor. Uyumlu, güvenilir yardımcıyı kullanın.</string>
+    <string name="ms_lsposed_not_loaded">Yardımcı bu işleme yüklenmedi. Kapsam olarak yalnızca MonetSU uygulamasını seçip uygulamayı yeniden başlatın.</string>
+    <string name="ms_lsposed_loaded">Yardımcı mevcut MonetSU işlemine yüklendi. Bu, Root yetkisi verildiği anlamına gelmez.</string>
+    <string name="ms_lsposed_opt_in">LSPosed destekli başlatmayı etkinleştir</string>
+    <string name="ms_lsposed_opt_in_hint">Varsayılan kapalı. Yalnızca elle seçildiğinde bu yolu kullanır. Kapatıldığında başlatma seçeneği hemen gizlenir. Modül kapsamını değiştirdikten veya modülü kapattıktan sonra MonetSU uygulamasını yeniden başlatın.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">凯撒模式</string>
+    <string name="ms_caesar_hint">无 Wi-Fi 启动时优先使用已授权的本机连接，不会新建监听端口</string>
+    <string name="ms_caesar_guide">凯撒模式授权指引</string>
+    <string name="ms_caesar_first_authorization">如果从未进行 ADB 授权且系统没有可用的本机监听，普通应用无法自行启动 Shell 服务，请选择下方系统支持的授权方式。凯撒模式不会绕过 Android 授权</string>
+    <string name="ms_caesar_status">本机启动状态</string>
+    <string name="ms_caesar_tcp_candidate">存在已记录的 TCP 候选端口，启动时将重新验证连接和授权</string>
+    <string name="ms_caesar_no_route">当前没有就绪的授权离线启动器或已知 TCP 连接，请使用下方授权方式</string>
+    <string name="ms_caesar_existing_start">使用已有授权启动</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG 主机</string>
+    <string name="ms_caesar_usb_hint">开启 USB 调试，连接电脑或另一台具有 ADB 工具的 USB OTG 主机，并在 Android 系统中确认授权，在该主机上运行下方命令，而非在 MonetSU 内执行</string>
+    <string name="ms_caesar_usb_prepare_hint">若已启用离线启动，命令还会为本次开机准备本地启动器，设备重启或系统终止该进程后无法继续使用</string>
+    <string name="ms_caesar_root_hint">仅在设备本身已有 Root 权限且能在 Root 管理器中授权时使用</string>
+    <string name="ms_caesar_tcp_hint">如果系统已经提供本机 TCP 监听，请输入实际端口并确认 Android RSA 授权弹窗，此操作不创建监听，请勿打开未经保护的监听端口</string>
+    <string name="ms_caesar_hotspot_title">系统热点 / 网络设置</string>
+    <string name="ms_caesar_hotspot_hint">可连接另一台手机提供的 Wi-Fi 热点，目标手机作为 Wi-Fi 客户端接入，该本地连接无需互联网或移动数据流量；仍需系统允许无线调试并输入系统显示的配对码。目标手机自己开启热点不等于已连接 Wi-Fi，各厂商支持情况不同</string>
+</resources>

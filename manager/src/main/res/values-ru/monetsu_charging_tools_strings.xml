@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">Обходная зарядка</string>
+    <string name="ms_charge_bypass_hint" formatted="false">Поддержка и настройка производителя</string>
+    <string name="ms_charge_limit" formatted="false">Ограничение заряда</string>
+    <string name="ms_charge_limit_hint" formatted="false">Открыть системную защиту аккумулятора</string>
+    <string name="ms_charge_native_only" formatted="false">Поддержка зависит от устройства и прошивки. Публичный API Android не подтверждает и не управляет аппаратной зарядкой. MonetSU сам не меняет настройки.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">На поддерживаемых vivo/iQOO включите прямое питание в боковой панели игрового помощника во время игры.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">На поддерживаемых Galaxy включите приостановку USB PD в Game Booster. Нужны совместимое зарядное устройство PPS от 25 Вт, запущенная игра и заряд не менее 20%.</string>
+    <string name="ms_charge_bypass_other" formatted="false">Найдите обходную зарядку в игровых настройках или настройках батареи производителя. Если её нет, поддержка не подтверждена.</string>
+    <string name="ms_charge_limit_samsung" formatted="false">В системных настройках батареи откройте защиту, выберите максимальную и доступный предел.</string>
+    <string name="ms_charge_limit_pixel" formatted="false">В системных настройках батареи откройте оптимизацию зарядки и выберите предел 80%, если доступен.</string>
+    <string name="ms_charge_limit_other" formatted="false">Найдите защиту зарядки или предел в системных настройках батареи. Без такой функции MonetSU не может принудительно ограничить заряд.</string>
+</resources>

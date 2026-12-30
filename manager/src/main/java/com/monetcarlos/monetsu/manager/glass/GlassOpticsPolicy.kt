@@ -27,6 +27,15 @@ internal data class GlassDeviceProfile(
 
     fun useLegacyDock(compatibilityLayout: Boolean): Boolean = compatibilityLayout || stableVendorFamily
 
+    // The Kesu source optics are a normal-layout-only choice for the vivo family.
+    fun useKesuNormal(compatibilityLayout: Boolean): Boolean =
+        sdk >= 31 && vivoFamily && !compatibilityLayout
+
+    // The binary renderer uses Android 13 platform shader APIs. The ordinary
+    // source-based layout stays available independently of this route.
+    fun useLumaRenderer(compatibilityLayout: Boolean): Boolean =
+        sdk >= 33 && vivoFamily && !compatibilityLayout
+
     // Preserve the already validated default layout on the original device.
     val originalAffectedDisplay: Boolean
         get() = sdk == 37 && manufacturer.equals("vivo", true) &&

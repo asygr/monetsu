@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">rish རྙིང་པའི་མཐུན་འགྱུར</string>
+    <string name="ms_legacy_rish_keepalive_hint">ཞབས་ཞུ་ལས་འགུལ་སྐབས MonetSU དོ་དམ་ངོས་སྦེལ་ཐུབ་པར་བྱས་ནས rish རྙིང་པའི་ Binder རེ་ཞུའི་དུས་ཚོད་ཡོལ་བ་ཇེ་ཉུང་དུ་གཏོང་། གནད་དོན་ཆུང་བའི་བརྡ་ཐོ་སྟོན་པ་ལས་རང་འགུལ་དབང་སྤྲོད་མི་བྱེད</string>
+    <string name="ms_legacy_rish_keepalive_active">rish རྙིང་པའི་མཐུན་འགྱུར་སྤྱོད་བཞིན</string>
+    <string name="ms_legacy_rish_keepalive_notification">rish རྙིང་པར་དོ་དམ་ངོས་སྦེལ་ཐུབ་པར་བྱེད། ད་དུང་དབང་ཆ་དགོས</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">システム情報</string>
+    <string name="ms_system_information_hint">Android、カーネル、安全性の状態を確認</string>
+    <string name="ms_system_information_intro">端末内の診断情報を読み取るだけです。Seccomp はシステム全体ではなく MonetSU アプリプロセスの状態を示します。取得不可やアクセス拒否は明示されます。コピー前に内容を確認してください</string>
+    <string name="ms_system_information_manager">マネージャーのバージョン</string>
+    <string name="ms_system_information_android">Android バージョン</string>
+    <string name="ms_system_information_android_value">%1$s（SDK %2$d）</string>
+    <string name="ms_system_information_kernel">カーネルバージョン</string>
+    <string name="ms_system_information_manufacturer">メーカー</string>
+    <string name="ms_system_information_model">デバイスモデル</string>
+    <string name="ms_system_information_fingerprint">ビルドフィンガープリント</string>
+    <string name="ms_system_information_selinux">SELinux の状態</string>
+    <string name="ms_system_information_seccomp">Seccomp（アプリプロセス）</string>
+    <string name="ms_system_information_unknown">不明 / 取得不可</string>
+    <string name="ms_system_information_denied">アクセス拒否</string>
+    <string name="ms_system_information_enforcing">強制モード</string>
+    <string name="ms_system_information_permissive">許容モード</string>
+    <string name="ms_system_information_disabled">無効（0）</string>
+    <string name="ms_system_information_strict">厳格モード（1）</string>
+    <string name="ms_system_information_filter">フィルターモード（2）</string>
+    <string name="ms_system_information_copy">診断情報をコピー</string>
+    <string name="ms_system_information_copied">診断情報をコピーしました</string>
+    <string name="ms_system_information_copy_failed">診断情報をコピーできませんでした</string>
+</resources>

@@ -83,10 +83,11 @@ internal enum class StartMode(val preference: Int, val uid: Int) {
     }
 }
 
-internal enum class StartSource { MANUAL, BOOT, RECOVERY }
+internal enum class StartSource { MANUAL, BOOT, RECOVERY, FOREGROUND_RECONNECT }
 
 internal enum class StartFailure(val retryable: Boolean, @param:StringRes val message: Int) {
     ROOT_DENIED(false, R.string.start_with_root_failed),
+    ROOT_ADB_FALLBACK_FAILED(false, R.string.ms_root_adb_fallback_failed),
     ROOT_DROP_FAILED(false, R.string.ms_root_drop_failed),
     ROOT_BINDER_BLOCKED(false, R.string.ms_root_binder_blocked),
     PAIR_REQUIRED(false, R.string.ms_pair_required),
@@ -130,9 +131,11 @@ internal object ServiceStartup {
         replaceRunning: Boolean = false,
         temporaryWireless: Boolean = false,
         requireTcp: Boolean = false,
+        allowRootAdbFallback: Boolean = source == StartSource.BOOT,
         output: (String) -> Unit = {},
     ): Boolean {
         val atRequest = liveBinder()
+        var rootFallbackAttempted = false
         val origin = "${source.name} / ${when {
             offline -> "OFFLINE"
             prepareOnly -> "WARMUP"
@@ -160,8 +163,31 @@ internal object ServiceStartup {
                     }
                     val route = withContext(Dispatchers.IO) {
                         if (mode == StartMode.ROOT) {
-                            startRoot(recordOutput, allowed, replace)
-                            null
+                            try {
+                                startRoot(recordOutput, allowed, replace)
+                                null
+                            } catch (denied: StartException) {
+                                ensureAllowed(allowed)
+                                if (!RootAdbFallbackPolicy.eligible(source, denied.reason,
+                                        requested = allowRootAdbFallback,
+                                        ready = rootAdbFallbackReady(),
+                                        replacing = replaceRunning || before != null || liveBinder() != null,
+                                        specialRoute = offline || prepareOnly || requireTcp || temporaryWireless)) {
+                                    throw denied
+                                }
+                                // ROOT_DENIED is emitted only before sending the native
+                                // starter. A later exit or timeout is never a retry signal.
+                                // Keep the same launch mutex and force a previously paired,
+                                // already enabled TLS route. Never probe su in this branch.
+                                rootFallbackAttempted = true
+                                StartupJournal.record(Event.RETRY, "$origin / ROOT_DENIED / WIRELESS")
+                                output(application.getString(R.string.ms_root_adb_fallback_active))
+                                val ready = { allowed() && rootAdbFallbackReady() }
+                                startWirelessCommand(network, recordOutput, ready, source,
+                                    prepareOnly = false, replace = false, rootRequested = false,
+                                    onWirelessEnabled = {}, allowTransportRestore = false,
+                                    requireShellIdentity = true)
+                            }
                         } else {
                             startAdbCommand(network, recordOutput, allowed, source, offline, prepareOnly,
                                 replace, requireTcp) { enabledByMonetSU = true }
@@ -176,13 +202,15 @@ internal object ServiceStartup {
                     }
                     StartupJournal.record(Event.WAIT_BINDER, origin)
                     output(application.getString(R.string.ms_waiting_service))
-                    val expectedMode = route?.launchMode ?: mode
+                    val expectedMode = if (rootFallbackAttempted) StartMode.WIRELESS else route?.launchMode ?: mode
                     var staleRecovery = false
-                    if (!awaitNewBinder(before, expectedMode, acceptAnyMode = !replace && expectedMode == mode)) {
+                    if (!awaitNewBinder(before, expectedMode,
+                            acceptAnyMode = !rootFallbackAttempted && !replace && expectedMode == mode)) {
                         val candidate = recoveryOutput.candidate()
                         // One manual retry only after the native starter proved it
                         // skipped this particular process, not after an uncertain send.
                         ensureAllowed(allowed)
+                        if (rootFallbackAttempted) throw StartException(StartFailure.SERVICE_TIMEOUT)
                         if (liveBinder() == null) {
                             if (!StarterRecoveryOutput.canRetry(source == StartSource.MANUAL,
                                     before != null, offline, replace, liveBinder() != null,
@@ -217,10 +245,11 @@ internal object ServiceStartup {
                         }
                         if (!awaitNewBinder(before, mode, acceptAnyMode = true)) throw StartException(StartFailure.SERVICE_TIMEOUT)
                     }
-                    StartupJournal.record(Event.CONNECTED, origin)
+                    StartupJournal.record(Event.CONNECTED,
+                        if (rootFallbackAttempted) "${source.name} / WIRELESS" else origin)
                     // A successful service binder can arrive before the authorized
                     // offline helper. Let it publish before displaying startup success.
-                    if (mode == StartMode.WIRELESS && StartMode.connected() == StartMode.WIRELESS &&
+                    if ((mode == StartMode.WIRELESS || rootFallbackAttempted) && StartMode.connected() == StartMode.WIRELESS &&
                         OfflineAccess.isEnabled() && !OfflineAccess.canStart()) {
                         val ready = withTimeoutOrNull(5_000L) { OfflineAccess.connection.filterNotNull().first() }
                         if (ready != null && OfflineAccess.canStart()) {
@@ -230,12 +259,14 @@ internal object ServiceStartup {
                             output(application.getString(R.string.ms_offline_unavailable))
                         }
                     }
-                    disableUsbDebuggingIfRequested()
-                    if (source == StartSource.MANUAL) DebuggingPreferences.enableUsbAfterManualStart(application)
+                    if (source != StartSource.FOREGROUND_RECONNECT && !rootFallbackAttempted && !offline) {
+                        disableUsbDebuggingIfRequested()
+                        if (source == StartSource.MANUAL) DebuggingPreferences.enableUsbAfterManualStart(application)
+                    }
                     // Only a genuinely successful explicit TLS start can invoke
                     // the independently opted-in, existing authenticated TCP path.
                     if (source == StartSource.MANUAL && !offline && !prepareOnly && !temporaryWireless &&
-                        !staleRecovery && route != null && !route.legacy) {
+                        !staleRecovery && !rootFallbackAttempted && route != null && !route.legacy) {
                         TcpDebugging.maybeActivateAfterWirelessStartLocked(route.port, allowed, output)
                     }
                     true
@@ -269,10 +300,31 @@ internal object ServiceStartup {
                 else -> StartException(StartFailure.UNKNOWN, error)
             }
             val technical = failure.cause?.javaClass?.simpleName?.let { " / $it" }.orEmpty()
-            StartupJournal.record(Event.FAILED, "$origin / ${failure.reason.name}$technical")
-            throw failure
+            StartupJournal.record(Event.FAILED,
+                "$origin${if (rootFallbackAttempted) " / WIRELESS" else ""} / ${failure.reason.name}$technical")
+            // Never schedule another Root/ADB pair from a failed fallback. The
+            // fallback starter might already have been delivered over ADB.
+            throw if (rootFallbackAttempted) StartException(StartFailure.ROOT_ADB_FALLBACK_FAILED, failure)
+                else failure
         }
     }
+
+    private fun rootAdbFallbackReady(): Boolean = runCatching {
+        val user = application.getSystemService(UserManager::class.java)
+        RootAdbFallbackPolicy.ready(
+            optedIn = MonetSUSettings.getPreferences().getBoolean(RootAdbFallbackPolicy.ENABLED,
+                RootAdbFallbackPolicy.DEFAULT),
+            primaryUser = UserHandleCompat.myUserId() == 0,
+            unlocked = user.isUserUnlocked,
+            automaticAllowed = ServiceRecovery.automaticAllowed(),
+            developerOptionsEnabled = Settings.Global.getInt(application.contentResolver,
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1,
+            wirelessEnabled = Settings.Global.getInt(application.contentResolver, WIFI_DEBUGGING, 0) == 1,
+            debuggingPaused = DebugPauseService.isPausingUsb(application),
+            debuggingRestricted = user.hasUserRestriction(UserManager.DISALLOW_DEBUGGING_FEATURES),
+            paired = PairingStatus.isPaired(),
+        )
+    }.getOrDefault(false)
 
     private fun disableUsbDebuggingIfRequested() {
         if (!MonetSUSettings.getPreferences().getBoolean(DISABLE_USB_AFTER_START, false)) return
@@ -298,6 +350,8 @@ internal object ServiceStartup {
         // Retrying must ask the root manager again rather than reuse a denial.
         val shell = try {
             Shell.Builder.create().build()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             output(application.getString(R.string.ms_root_diag_unavailable, error.javaClass.simpleName))
             throw StartException(StartFailure.ROOT_DENIED, error)
@@ -351,31 +405,39 @@ internal object ServiceStartup {
     ): AdbRoute? {
         val manualFallback = source == StartSource.MANUAL && !prepareOnly && !replace && !requireTcp
         val rootRequested = wirelessRootRequested(source, offline, prepareOnly)
-        suspend fun startOffline(): Boolean {
+        suspend fun startOfflineIfReady(): Boolean {
             ensureAllowed(allowed)
-            if (!OfflineAccess.canStart()) return false
+            if (!CaesarMode.mayUseHelper(application)) return false
             output(application.getString(R.string.ms_offline_start))
-            return try {
+            // Once the helper has received the start request, its failure or
+            // timeout might mean the starter was already sent. Do not retry a
+            // different transport on that ambiguous result.
+            val started = try {
                 OfflineAccess.start()
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: Exception) { false }
+            } catch (error: Exception) {
+                throw StartException(StartFailure.OFFLINE_UNAVAILABLE, error)
+            }
+            if (!started) throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
+            return true
         }
-        if (offline && startOffline()) return null
-        if (offline && !manualFallback) throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
-        if (offline) StartupJournal.record(Event.RETRY, "MANUAL / OFFLINE_UNAVAILABLE")
+        if ((offline || (!prepareOnly && !replace && !requireTcp && manualFallback &&
+                !CaesarMode.hasWifi(application))) && startOfflineIfReady()) return null
 
-        // A previously selected listener can survive a reboot; verify it
-        // again using its existing RSA key before selecting it this boot.
-        if (!prepareOnly && !offline && TcpDebugging.selectedPort() == null &&
+        // An offline request may also use a previously authenticated TCP
+        // listener even after its selection expired at reboot. Never create a
+        // listener or enroll a new key here.
+        if (!prepareOnly && TcpDebugging.selectedPort() == null &&
             TcpDebugging.rememberedPort() != null && TcpDebugging.hasAuthorization() &&
-            (source == StartSource.MANUAL || requireTcp || PairingStatus.isLegacyAuthorized())) {
+            (offline || source == StartSource.MANUAL || requireTcp || PairingStatus.isLegacyAuthorized())) {
             try {
                 TcpDebugging.reconnectRememberedLocked { allowed() && liveBinder() == null }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                if (requireTcp || !PairingStatus.isPaired()) throw StartException(StartFailure.TCP_UNAVAILABLE)
+                if (offline || requireTcp || !PairingStatus.isPaired())
+                    throw StartException(StartFailure.TCP_UNAVAILABLE)
             }
         }
         val port = if (prepareOnly) null else TcpDebugging.selectedPort()
@@ -403,11 +465,12 @@ internal object ServiceStartup {
                 }
             }
         }
+        if (offline) throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
         if (requireTcp || (!prepareOnly && PairingStatus.isLegacyAuthorized() && !PairingStatus.isPaired()))
             throw StartException(StartFailure.TCP_UNAVAILABLE)
-        if (manualFallback && !offline &&
+        if (manualFallback &&
             Settings.Global.getInt(application.contentResolver, WIFI_DEBUGGING, 0) != 1 &&
-            startOffline()) return null
+            startOfflineIfReady()) return null
 
         // No new pairing or debugging authorization is granted automatically.
         // Existing preferences still govern restoration of wireless debugging.
@@ -424,6 +487,8 @@ internal object ServiceStartup {
         replace: Boolean,
         rootRequested: Boolean,
         onWirelessEnabled: () -> Unit,
+        allowTransportRestore: Boolean = true,
+        requireShellIdentity: Boolean = false,
     ): AdbRoute? {
         val key by lazy(LazyThreadSafetyMode.NONE) {
             try {
@@ -440,7 +505,7 @@ internal object ServiceStartup {
             output(application.getString(R.string.ms_wireless_discovery))
             val endpoint = findWirelessPort(source, network, allowed, onWirelessEnabled,
                 allowManualRestore = source == StartSource.MANUAL, preferSystemPort = attempt <= 1,
-                useConfiguredPort = attempt == 0)
+                useConfiguredPort = attempt == 0, allowTransportRestore = allowTransportRestore)
             if (endpoint !in 1..65535) throw StartException(StartFailure.DISCOVERY_FAILED)
             output(application.getString(R.string.ms_connecting_port, endpoint))
             AdbClient("127.0.0.1", endpoint, key).use { client ->
@@ -451,7 +516,14 @@ internal object ServiceStartup {
                     StartupJournal.record(Event.RETRY, "${source.name} / CONNECTION / ${attempt + 2}/$CONNECT_ATTEMPTS")
                     return@use
                 }
-                if (!PairingStatus.confirm()) throw StartException(StartFailure.KEY_STORE)
+                ensureAllowed(allowed)
+                if (requireShellIdentity) {
+                    // This is only a continuation of existing authorization,
+                    // not a new pair or a way to run an already-rooted adbd.
+                    if (!PairingStatus.isPaired()) throw StartException(StartFailure.PAIR_REQUIRED)
+                    if (boundedRead(client, "/system/bin/id -u") != "2000")
+                        throw StartException(StartFailure.ROOT_ADB_FALLBACK_FAILED)
+                } else if (!PairingStatus.confirm()) throw StartException(StartFailure.KEY_STORE)
                 ensureAllowed(allowed)
                 if (!replace && !prepareOnly && liveBinder() != null) return null
                 val actual = sendAdbStarter(client, output, allowed, prepareOnly, replace, rootRequested,
@@ -591,6 +663,7 @@ internal object ServiceStartup {
         allowManualRestore: Boolean = false,
         preferSystemPort: Boolean = false,
         useConfiguredPort: Boolean = true,
+        allowTransportRestore: Boolean = true,
     ): Int = withContext(Dispatchers.Main.immediate) {
             if (!application.getSystemService(UserManager::class.java).isUserUnlocked) throw StartException(StartFailure.KEY_STORE)
             if (!PairingStatus.isPaired()) throw StartException(StartFailure.PAIR_REQUIRED)
@@ -599,6 +672,8 @@ internal object ServiceStartup {
             }
             val resolver = application.contentResolver
             if (Settings.Global.getInt(resolver, WIFI_DEBUGGING, 0) != 1) {
+                if (!CaesarMode.hasWifi(application)) throw StartException(StartFailure.OFFLINE_UNAVAILABLE)
+                if (!allowTransportRestore) throw StartException(StartFailure.DEBUGGING_OFF)
                 // A configured boot start may restore a previously authorized
                 // wireless transport on all supported Android versions. Manual
                 // startup still requires the separate restore preference.

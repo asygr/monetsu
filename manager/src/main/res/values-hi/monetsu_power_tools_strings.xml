@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">पावर नियंत्रण</string>
+    <string name="ms_power_tools_hint">रीस्टार्ट करें, डिवाइस या स्क्रीन बंद करें</string>
+    <string name="ms_power_tools_intro">इन कार्रवाइयों के लिए पहले से चल रही ADB (Shell) या Root सेवा और अलग से पुष्टि आवश्यक है। पहले अपना काम सहेजें। सहायता डिवाइस पर निर्भर करती है</string>
+    <string name="ms_power_reboot">रीस्टार्ट करें</string>
+    <string name="ms_power_reboot_confirm">डिवाइस तुरंत रीस्टार्ट होगा। पहले अपना काम सहेजें</string>
+    <string name="ms_power_bootloader">Bootloader / Fastboot में रीस्टार्ट करें</string>
+    <string name="ms_power_bootloader_confirm">डिवाइस रीस्टार्ट होकर Bootloader या Fastboot में जाने की कोशिश करेगा। सभी डिवाइस इसका समर्थन नहीं करते; Android पर लौटने के लिए बटन या कंप्यूटर की आवश्यकता हो सकती है</string>
+    <string name="ms_power_shutdown">पावर बंद करें</string>
+    <string name="ms_power_shutdown_confirm">डिवाइस बंद हो जाएगा। पहले अपना काम सहेजें</string>
+    <string name="ms_power_sleep">स्क्रीन बंद करें</string>
+    <string name="ms_power_sleep_confirm">स्क्रीन बंद हो जाएगी; लॉक होने का व्यवहार Android की लॉक स्क्रीन सेटिंग के अनुसार होगा</string>
+    <string name="ms_power_service_required">पहले ADB या Root के माध्यम से MonetSU सेवा शुरू करें, फिर इस पेज पर लौटें</string>
+    <string name="ms_power_denied">वर्तमान सेवा के पास ज़रूरी अनुमति नहीं है या डिवाइस इस कार्रवाई का समर्थन नहीं करता</string>
+    <string name="ms_power_service_changed">सेवा बदल गई है या कनेक्शन टूट गया है। कार्रवाई फिर चुनें और पुष्टि करें</string>
+    <string name="ms_power_request_sent">पावर कार्रवाई का अनुरोध भेज दिया गया है। डिवाइस की वास्तविक स्थिति जाँचें</string>
+    <string name="ms_power_unconfirmed">नतीजे की पुष्टि नहीं हो सकी। डिवाइस की स्थिति जाँचें; अनुरोध अपने-आप फिर नहीं किया जाएगा</string>
+    <string name="ms_power_reboot_hint">Android को सामान्य रूप से रीस्टार्ट करें</string>
+    <string name="ms_power_recovery_hint">डिवाइस के Recovery मोड में जाने का प्रयास करें</string>
+    <string name="ms_power_bootloader_hint">समर्थित डिवाइस पर Bootloader या Fastboot में जाएँ</string>
+    <string name="ms_power_shutdown_hint">सिस्टम को सामान्य तरीके से बंद करने का अनुरोध करें</string>
+    <string name="ms_power_sleep_hint">स्क्रीन को वापस चालू किए बिना बंद करें</string>
+    <string name="ms_power_confirm_again">डिवाइस अनलॉक करके पावर नियंत्रण पेज पर लौटें और फिर पुष्टि करें</string>
+</resources>

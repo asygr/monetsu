@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">पृष्ठभूमि सुरक्षा</string>
+    <string name="ms_background_protection_hint">Android सेटिंग में MonetSU और Termux के बैटरी प्रतिबंध व ऑटो स्टार्ट प्रबंधित करें</string>
+    <string name="ms_background_power_note">बैटरी अनुकूलन से छूट बिजली की खपत बढ़ा सकती है। आप सिस्टम सेटिंग में हर बदलाव की पुष्टि करते हैं; MonetSU अन्य ऐप को चुपचाप नहीं बदलता।</string>
+    <string name="ms_termux_power_title">Termux बैटरी अनुकूलन</string>
+    <string name="ms_termux_power_hint">इंस्टॉल किए गए Termux और साथी ऐप देखें तथा अलग-अलग बैटरी प्रतिबंध प्रबंधित करें</string>
+    <string name="ms_termux_power_none">कोई समर्थित Termux साथी ऐप इंस्टॉल नहीं है</string>
+    <string name="ms_phantom_title">फैंटम प्रक्रिया सीमा</string>
+    <string name="ms_phantom_hint">कुछ Android संस्करणों के डेवलपर विकल्प में चाइल्ड प्रोसेस की सीमा होती है। इससे पूरे सिस्टम और संसाधन उपयोग पर असर पड़ सकता है। केवल जरूरत पड़ने पर बदलें।</string>
+    <string name="ms_adb_authorization_expiry_title">ADB प्राधिकरण अवधि</string>
+    <string name="ms_adb_authorization_expiry_hint">समर्थित होने पर Android डेवलपर विकल्पों में प्राधिकरण की समाप्ति अवधि प्रबंधित करें। MonetSU सिस्टम डिफ़ॉल्ट बनाए रखता है और समाप्ति को स्वतः बंद नहीं करता।</string>
+    <string name="ms_starter_command_title">स्टार्टर कमांड</string>
+    <string name="ms_starter_command_hint">इंस्टॉल ऐप का पथ उपयोग करने वाली स्टार्ट कमांड देखें और कॉपी करें। साझा अस्थायी निर्देशिका में निष्पादन योग्य फ़ाइल नहीं रखी जाती।</string>
+</resources>

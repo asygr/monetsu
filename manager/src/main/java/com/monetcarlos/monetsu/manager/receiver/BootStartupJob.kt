@@ -199,12 +199,12 @@ class BootStartupJob : JobService() {
         // OEMs may deliver the boot broadcast late or suppress its job. Once the
         // user foregrounds the app, allow one additional attempt for an explicitly
         // configured wireless boot start (not a general-purpose reconnect loop).
-        internal suspend fun recoverWirelessOnForeground(context: Context) {
+        internal suspend fun recoverWirelessOnForeground(context: Context): Boolean {
             val bootMode = currentMode(context)
             val mode = bootMode.transport()
             if (mode != StartMode.WIRELESS ||
                 (bootMode != BootMode.WIRELESS && bootMode != BootMode.BROADCAST) ||
-                isTcpBoot(bootMode, mode)) return
+                isTcpBoot(bootMode, mode)) return false
             val prefs = MonetSUSettings.getPreferences()
             val boot = ServiceRecovery.bootNumber()
             fun allowed() = currentMode(context) == bootMode &&
@@ -213,18 +213,18 @@ class BootStartupJob : JobService() {
             if (!ForegroundBootRecoveryPolicy.allowed(
                     boot, prefs.getInt(LAST_CONNECTED_BOOT, -1), prefs.getInt(LAST_BOOT, -1),
                     prefs.getInt(FOREGROUND_BOOT, -1), allowed()
-                )) return
-            if (!DebuggingPreferences.canRestoreWirelessAtBoot(context)) return
-            if (MonetSUSettings.getWirelessPort() == null && !LocalNetworkAccess.granted(context)) return
+                )) return false
+            if (!DebuggingPreferences.canRestoreWirelessAtBoot(context)) return false
+            if (MonetSUSettings.getWirelessPort() == null && !LocalNetworkAccess.granted(context)) return false
             val manager = context.getSystemService(ConnectivityManager::class.java)
             val wifi = manager.allNetworks.firstOrNull {
                 manager.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
-            } ?: return
-            if (!allowed()) return
+            } ?: return false
+            if (!allowed()) return false
             // A durable marker prevents a force-close or repeated resumes from
             // consuming repeated automatic attempts. The existing startup mutex
             // also serializes this against an already queued boot job.
-            if (!prefs.edit().putInt(FOREGROUND_BOOT, boot).commit()) return
+            if (!prefs.edit().putInt(FOREGROUND_BOOT, boot).commit()) return false
             StartupJournal.record(Event.RETRY, "BOOT / FOREGROUND_WIRELESS")
             try {
                 ServiceStartup.start(mode, StartSource.BOOT, network = wifi,
@@ -235,7 +235,14 @@ class BootStartupJob : JobService() {
                 // ServiceStartup already records the actual failure. No new pairing
                 // or permission requests are initiated by this fallback.
             }
+            return true
         }
+
+        // A queued boot job already owns this opportunity. If Android cannot
+        // report its state, fail closed rather than race another startup.
+        internal fun hasPendingStart(context: Context): Boolean = runCatching {
+            context.getSystemService(JobScheduler::class.java).getPendingJob(ID) != null
+        }.getOrDefault(true)
 
         private fun isTcpBoot(bootMode: BootMode, mode: StartMode) =
             bootMode == BootMode.TCP || (bootMode == BootMode.BROADCAST && mode == StartMode.WIRELESS &&

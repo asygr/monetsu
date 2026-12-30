@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">सिस्टम की जानकारी</string>
+    <string name="ms_system_information_hint">Android, कर्नेल और सुरक्षा की स्थिति देखें</string>
+    <string name="ms_system_information_intro">केवल डिवाइस की निदान जानकारी पढ़ी जाती है। Seccomp पूरे सिस्टम के बजाय MonetSU ऐप प्रक्रिया की स्थिति बताता है। अनुपलब्ध या अस्वीकृत पहुँच की जानकारी दिखाई जाती है; कॉपी करने से पहले जाँच लें</string>
+    <string name="ms_system_information_manager">मैनेजर संस्करण</string>
+    <string name="ms_system_information_android">Android संस्करण</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">कर्नेल संस्करण</string>
+    <string name="ms_system_information_manufacturer">निर्माता</string>
+    <string name="ms_system_information_model">डिवाइस मॉडल</string>
+    <string name="ms_system_information_fingerprint">बिल्ड फ़िंगरप्रिंट</string>
+    <string name="ms_system_information_selinux">SELinux की स्थिति</string>
+    <string name="ms_system_information_seccomp">Seccomp (ऐप प्रक्रिया)</string>
+    <string name="ms_system_information_unknown">अज्ञात / अनुपलब्ध</string>
+    <string name="ms_system_information_denied">पहुँच अस्वीकृत</string>
+    <string name="ms_system_information_enforcing">प्रवर्तन मोड</string>
+    <string name="ms_system_information_permissive">अनुमति देने वाला मोड</string>
+    <string name="ms_system_information_disabled">बंद (0)</string>
+    <string name="ms_system_information_strict">सख्त मोड (1)</string>
+    <string name="ms_system_information_filter">फ़िल्टर मोड (2)</string>
+    <string name="ms_system_information_copy">निदान जानकारी कॉपी करें</string>
+    <string name="ms_system_information_copied">निदान जानकारी कॉपी हो गई</string>
+    <string name="ms_system_information_copy_failed">निदान जानकारी कॉपी नहीं हो सकी</string>
+</resources>

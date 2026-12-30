@@ -54,6 +54,10 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
 
+58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## Panduan lanjutan pemulaian, otorisasi, dan terminal
 
 - **Mode mulai saat boot** — Jika belum ada pilihan, mulai otomatis melalui debugging nirkabel dan pemulihannya aktif secara bawaan. Pilihan sebelumnya tetap disimpan. Jika tugas boot terlewat, pembukaan aplikasi dapat mencoba pemulihan sekali setelah izin, buka kunci, dan jaringan terpenuhi. Mulai otomatis tidak dijamin di semua perangkat. Saat diaktifkan, pulihkan debugging nirkabel yang sebelumnya aktif dan telah dipasangkan ketika Wi-Fi terhubung kembali saat MonetSU berjalan, atau saat Anda memulai ADB nirkabel secara manual. Memerlukan izin untuk mengubah setelan perangkat; persyaratan pemasangan dan persetujuan jaringan Android tetap berlaku.
@@ -190,10 +194,10 @@ Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android 
 
 API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Repositori ini belum menyediakan koordinat dependensi Maven publik yang telah diverifikasi. Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
 
-Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 57.27.0101:
+Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 58.27.0101:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Tambahkan konfigurasi berikut ke `settings.gradle` Groovy proyek Anda tanpa menghapus konfigurasi yang sudah ada:
@@ -358,7 +362,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 ### Versi Turunan dan Atribusi Penulis Asli
 
 - Fork, versi yang dimodifikasi, versi gabungan, dan build yang dikemas ulang harus mempertahankan nama penulis asli **MonetCarlos** dan [repositori asli MonetSU](https://github.com/monetcarlos2026/MonetSU). Pertahankan keduanya dalam README proyek dan kredit distribusi yang berlaku, beserta isi [NOTICE](NOTICE) yang relevan. Proyek turunan juga dapat mencantumkan pengelola dan repositorinya sendiri.
-- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `57.27.0101`, versi mayor adalah `57`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **57**: `57.x.x` mematuhi aturan ini, sedangkan `58.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
+- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `58.27.0101`, versi mayor adalah `58`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **58**: `58.x.x` mematuhi aturan ini, sedangkan `59.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
 

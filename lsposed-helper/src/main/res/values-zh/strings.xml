@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed 辅助模块</string>
+    <string name="module_description">仅报告 MonetSU 本应用进程加载状态；不安装 Hook、不自动启动、不授予 Root 或 ADB 权限</string>
+</resources>

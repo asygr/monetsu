@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed རོགས་བྱས་ Root འགོ་འཛུགས</string>
+    <string name="ms_lsposed_start_hint">འདེམས་ག་ཅན། LSPosed རོགས་ཆས་ཁ་ཕྱེ་བ་དང་ Root (su) ཆོག་མཆན་དགོས། Root དབང་ཆ་མི་སྤྲོད་ལ་ Android ཆོག་མཆན་ལ་འགལ་མི་བྱེད། Shell ལ་དབང་ཆ་ཉུང་དུ་གཏོང་བའི་སྒྲིག་སྟངས་སྔོན་མ་ནུས་པ་ཡོད། ADB ལ་རང་འགུལ་གྱིས་མི་བསྒྱུར།</string>
+    <string name="ms_lsposed_setup_guide">ཐོན་རིམ་དང་མཚན་རྟགས་གཅིག་པའི་ MonetSU LSPosed རོགས་ཆས་ལོགས་སུ་སྒྲིག་འཇུག་བྱོས། LSPosed དོ་དམ་ནང་རོགས་ཆས་ཁ་ཕྱེ་ནས་ MonetSU ཁོ་ན་འདེམས་ཏེ་ MonetSU བསྐྱར་འགོ་འཛུགས། LSPosed API 102 གསར་པ་དགོས། API རྙིང་པ་ཁོ་ན་ཡོད་པ་མི་རྒྱབ་སྐྱོར།</string>
+    <string name="ms_lsposed_unavailable">LSPosed རོགས་ཆས་ཀྱིས་འགོ་འཛུགས་མི་ཐུབ། རྒྱུན་ལྡན་འགོ་འཛུགས་འདེམས་ག་སྤྱོད་ཆོག།</string>
+    <string name="ms_lsposed_missing">མཐུན་པའི་ LSPosed རོགས་ཆས་སྒྲིག་འཇུག་མ་བྱས་པའམ་ཁ་བརྒྱབ་ཡོད།</string>
+    <string name="ms_lsposed_mismatch">རོགས་ཆས་ཀྱི་མཚན་རྟགས་སམ་ཐོན་རིམ་ MonetSU དང་མི་མཐུན། མཐུན་པའི་ཡིད་ཆེས་རོགས་ཆས་སྤྱོད་རོགས།</string>
+    <string name="ms_lsposed_not_loaded">ད་ལྟའི་བརྒྱུད་རིམ་ནང་རོགས་ཆས་མ་བླུགས། MonetSU ཁོ་ནར་ཁ་ཕྱེ་ནས་ MonetSU བསྐྱར་འགོ་འཛུགས།</string>
+    <string name="ms_lsposed_loaded">ད་ལྟའི་ MonetSU བརྒྱུད་རིམ་ནང་རོགས་ཆས་བླུགས་ཟིན། འདིས་ Root ཆོག་མཆན་ཐོབ་པ་མི་མཚོན།</string>
+    <string name="ms_lsposed_opt_in">LSPosed རོགས་བྱས་འགོ་འཛུགས་ཁ་ཕྱེ</string>
+    <string name="ms_lsposed_opt_in_hint">སྔོན་སྒྲིག་ཏུ་ཁ་བརྒྱབ་ཡོད། ལག་ཐོག་འདེམས་སྐབས་ཁོ་ན་འགོ་འཛུགས། ཁ་བརྒྱབ་ན་འགོ་འཛུགས་སྒོ་སྦས། རོགས་ཆས་ཀྱི་ཁྱབ་ཁོངས་བསྒྱུར་བའམ་ཁ་བརྒྱབ་རྗེས་ MonetSU བསྐྱར་འགོ་འཛུགས།</string>
+</resources>

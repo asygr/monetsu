@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">स्थानीय वायरलेस पेयरिंग पोर्ट खोजा जा रहा है (अधिकतम 10 सेकंड)…</string>
+    <string name="ms_pair_port_auto_found">वर्तमान स्थानीय पेयरिंग पोर्ट मिल गया है। आप इसे मैन्युअल रूप से बदल सकते हैं।</string>
+    <string name="ms_pair_port_auto_manual">Android पर दिखाया गया पेयरिंग पोर्ट मैन्युअल रूप से दर्ज करें। ऑटोमैटिक खोज आपके बदले या खाली किए गए फ़ील्ड को नहीं बदलेगी।</string>
+</resources>

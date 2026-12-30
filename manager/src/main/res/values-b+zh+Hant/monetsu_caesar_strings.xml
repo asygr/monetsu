@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_caesar_title">凱撒模式</string>
+    <string name="ms_caesar_hint">沒有 Wi-Fi 時優先使用已授權的本機連線，不會新建監聽連接埠</string>
+    <string name="ms_caesar_guide">凱撒模式授權指引</string>
+    <string name="ms_caesar_first_authorization">如果從未進行 ADB 授權且系統沒有可用的本機監聽，普通應用程式無法自行啟動 Shell 服務，請選擇下方系統支援的授權方式。凱撒模式不會繞過 Android 授權</string>
+    <string name="ms_caesar_status">本機啟動狀態</string>
+    <string name="ms_caesar_tcp_candidate">存在已記錄的 TCP 候選連接埠，啟動時將重新驗證連線與授權</string>
+    <string name="ms_caesar_no_route">目前沒有就緒的授權離線啟動器或已知 TCP 連線，請使用下方授權方式</string>
+    <string name="ms_caesar_existing_start">使用既有授權啟動</string>
+    <string name="ms_caesar_usb_title">USB ADB / OTG 主機</string>
+    <string name="ms_caesar_usb_hint">開啟 USB 偵錯，連接電腦或另一台具有 ADB 工具的 USB OTG 主機，並在 Android 系統中確認授權，在該主機上執行下方指令，而非在 MonetSU 內執行</string>
+    <string name="ms_caesar_usb_prepare_hint">若已啟用離線啟動，指令也會為本次開機準備本機啟動器，裝置重新啟動或系統終止該程序後便無法繼續使用</string>
+    <string name="ms_caesar_root_hint">僅在裝置本身已有 Root 權限且能在 Root 管理員中授權時使用</string>
+    <string name="ms_caesar_tcp_hint">如果系統已提供本機 TCP 監聽，請輸入實際連接埠並確認 Android RSA 授權視窗，此操作不建立監聽，請勿開啟未受保護的監聽連接埠</string>
+    <string name="ms_caesar_hotspot_title">系統熱點 / 網路設定</string>
+    <string name="ms_caesar_hotspot_hint">可連接另一台手機提供的 Wi-Fi 熱點，目標手機作為 Wi-Fi 用戶端接入，該本機連線無需網際網路或行動數據流量；仍需系統允許無線偵錯並輸入系統顯示的配對碼。目標手機自己開啟熱點不等於已連接 Wi-Fi，各廠商支援情況不同</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed を利用した Root 起動</string>
+    <string name="ms_lsposed_start_hint">オプション機能です。有効な LSPosed 補助モジュールと通常の Root（su）認可が必要です。Root 権限の付与や Android 権限の回避は行いません。既存の Shell への権限降格設定は有効で、ADB への自動切り替えは行いません。</string>
+    <string name="ms_lsposed_setup_guide">別途提供される、バージョンと署名が一致する MonetSU LSPosed 補助モジュールをインストールしてください。LSPosed マネージャーで有効化し、MonetSU のみを対象にしてから MonetSU を再起動してください。最新方式の LSPosed API 102 が必要です。旧 API のみの環境はサポート対象外です。</string>
+    <string name="ms_lsposed_unavailable">LSPosed を利用した起動は現在使用できません。通常の起動方法は引き続き利用できます。</string>
+    <string name="ms_lsposed_missing">対応する LSPosed 補助モジュールがインストールされていないか、無効になっています。</string>
+    <string name="ms_lsposed_mismatch">補助モジュールの署名またはバージョンが MonetSU と一致しません。対応する信頼できるモジュールを使用してください。</string>
+    <string name="ms_lsposed_not_loaded">現在のプロセスに補助モジュールがロードされていません。MonetSU のみを対象に有効化し、再起動してください。</string>
+    <string name="ms_lsposed_loaded">現在の MonetSU プロセスに補助モジュールがロードされています。Root 権限が付与されたことを意味するものではありません。</string>
+    <string name="ms_lsposed_opt_in">LSPosed を利用した起動を有効にする</string>
+    <string name="ms_lsposed_opt_in_hint">既定はオフ。手動で選んだときだけこの起動方法を使用します。無効にすると起動項目が直ちに表示されなくなります。対象範囲を変更したりモジュールを無効にしたりした後は MonetSU を再起動してください。</string>
+</resources>

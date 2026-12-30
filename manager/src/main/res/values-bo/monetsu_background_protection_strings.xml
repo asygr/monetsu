@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">རྒྱབ་ལྗོངས་སྲུང་སྐྱོབ།</string>
+    <string name="ms_background_protection_hint">Android སྒྲིག་སྟངས་ནང་ MonetSU དང་ Termux གི་གློག་རྫས་ཚད་བཀག་དང་རང་འགུལ་འགོ་སློང་དོ་དམ་བྱེད།</string>
+    <string name="ms_background_power_note">གློག་རྫས་ལེགས་བཅོས་ལས་ཕུད་པས་གློག་སྤྱོད་མང་དུ་འགྲོ་སྲིད། མ་ལག་སྒྲིག་སྟངས་ནང་རང་གིས་བསྒྱུར་བ་རེ་རེ་ངེས་གཏན་བྱེད། MonetSU ཡིས་མཉེན་ཆས་གཞན་གསང་བའི་ཐོག་ནས་མི་བསྒྱུར།</string>
+    <string name="ms_termux_power_title">Termux གློག་རྫས་ལེགས་བཅོས།</string>
+    <string name="ms_termux_power_hint">སྒྲིག་ཟིན་པའི་ Termux དང་རོགས་མཉེན་ཆས་ལ་བལྟས་ནས་གློག་རྫས་ཚད་བཀག་སོ་སོར་དོ་དམ་བྱེད།</string>
+    <string name="ms_termux_power_none">རྒྱབ་སྐྱོར་རུང་བའི་ Termux རོགས་མཉེན་ཆས་སྒྲིག་མེད།</string>
+    <string name="ms_phantom_title">གྲིབ་གཟུགས་བྱ་རིམ་ཚད་བཀག</string>
+    <string name="ms_phantom_hint">Android ཁ་ཤས་ཀྱི་གསར་སྤེལ་མཁན་གདམ་ག་ནང་ཕལ་བྱ་རིམ་ཚད་བཀག་ཡོད། མ་ལག་ཡོངས་ལ་ཤུགས་རྐྱེན་དང་ཐོན་ཁུངས་སྤྱོད་མང་དུ་འགྲོ་སྲིད་པས་དགོས་དུས་ཁོ་ནར་བསྒྱུར།</string>
+    <string name="ms_adb_authorization_expiry_title">ADB དབང་སྤྲོད་དུས་ཡུན།</string>
+    <string name="ms_adb_authorization_expiry_hint">རྒྱབ་སྐྱོར་ཡོད་ན་ Android གསར་སྤེལ་མཁན་གདམ་ག་ནང་དུས་ཡུན་དོ་དམ་བྱེད། MonetSU ཡིས་མ་ལག་གི་སོར་བཞག་ཉར་ནས་དུས་ཡུན་རང་འགུལ་གྱིས་མི་གཏོར།</string>
+    <string name="ms_starter_command_title">འགོ་སློང་བཀའ་བརྡ།</string>
+    <string name="ms_starter_command_hint">སྒྲིག་ཟིན་པའི་མཉེན་ཆས་འགྲོ་ལམ་སྤྱོད་པའི་འགོ་སློང་བཀའ་བརྡ་ལྟ་ཞིབ་དང་འདྲ་བཤུས་བྱེད། མཉམ་སྤྱོད་གནས་སྐབས་སྣོད་ནང་ལག་བསྟར་ཡིག་ཆ་མི་འཇོག།</string>
+</resources>

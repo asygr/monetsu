@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_pair_port_auto_searching" tools:ignore="MissingTranslation">Searching for a local wireless pairing port (up to 10 seconds)…</string>
+    <string name="ms_pair_port_auto_found" tools:ignore="MissingTranslation">Current local pairing port detected. You can edit it.</string>
+    <string name="ms_pair_port_auto_manual" tools:ignore="MissingTranslation">Enter the pairing port shown by Android manually. Automatic discovery does not replace your edits.</string>
+</resources>

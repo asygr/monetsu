@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">ས་གནས་སྐུད་མེད་སྦྲེལ་མཐུད་འདྲེན་སྒོ་འཚོལ་བཞིན་ (སྐར་ཆ་ 10 བར) …</string>
+    <string name="ms_pair_port_auto_found">ད་ལྟའི་ས་གནས་སྦྲེལ་མཐུད་འདྲེན་སྒོ་རྙེད་སོང་། ལག་ཐོག་ནས་བསྒྱུར་ཆོག།</string>
+    <string name="ms_pair_port_auto_manual">Android ནས་སྟོན་པའི་སྦྲེལ་མཐུད་འདྲེན་སྒོ་ལག་ཐོག་ནས་འཇུག རང་འགུལ་འཚོལ་ཞིབ་ཀྱིས་ཁྱེད་ཀྱིས་བསྒྱུར་བའམ་བསུབ་པ་ཚབ་མི་བྱེད།</string>
+</resources>

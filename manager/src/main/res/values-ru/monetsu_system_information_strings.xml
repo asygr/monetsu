@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">Информация о системе</string>
+    <string name="ms_system_information_hint">Просмотр данных Android, ядра и состояния безопасности</string>
+    <string name="ms_system_information_intro">Только чтение локальных диагностических данных. Seccomp описывает процесс приложения MonetSU, а не всю систему. Недоступные данные и отказ в доступе обозначены; проверьте информацию перед копированием</string>
+    <string name="ms_system_information_manager">Версия менеджера</string>
+    <string name="ms_system_information_android">Версия Android</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">Версия ядра</string>
+    <string name="ms_system_information_manufacturer">Производитель</string>
+    <string name="ms_system_information_model">Модель устройства</string>
+    <string name="ms_system_information_fingerprint">Отпечаток сборки</string>
+    <string name="ms_system_information_selinux">Состояние SELinux</string>
+    <string name="ms_system_information_seccomp">Seccomp (процесс приложения)</string>
+    <string name="ms_system_information_unknown">Неизвестно / недоступно</string>
+    <string name="ms_system_information_denied">Доступ запрещён</string>
+    <string name="ms_system_information_enforcing">Принудительный режим</string>
+    <string name="ms_system_information_permissive">Разрешающий режим</string>
+    <string name="ms_system_information_disabled">Отключено (0)</string>
+    <string name="ms_system_information_strict">Строгий режим (1)</string>
+    <string name="ms_system_information_filter">Режим фильтрации (2)</string>
+    <string name="ms_system_information_copy">Копировать диагностические данные</string>
+    <string name="ms_system_information_copied">Диагностические данные скопированы</string>
+    <string name="ms_system_information_copy_failed">Не удалось скопировать диагностические данные</string>
+</resources>

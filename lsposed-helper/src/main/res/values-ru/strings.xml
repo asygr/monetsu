@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Помощник MonetSU LSPosed</string>
+    <string name="module_description">Сообщает о загрузке только MonetSU. Без перехватов, автоматического запуска и предоставления прав Root или ADB.</string>
+</resources>

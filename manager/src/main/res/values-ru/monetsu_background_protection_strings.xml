@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">Защита фоновой работы</string>
+    <string name="ms_background_protection_hint">Управление ограничениями батареи и автозапуском MonetSU и Termux в настройках Android</string>
+    <string name="ms_background_power_note">Исключения оптимизации батареи могут увеличить расход энергии. Каждое изменение подтверждается в системных настройках; MonetSU не меняет другие приложения скрытно.</string>
+    <string name="ms_termux_power_title">Оптимизация батареи Termux</string>
+    <string name="ms_termux_power_hint">Просмотр установленных приложений Termux и управление их ограничениями по отдельности</string>
+    <string name="ms_termux_power_none">Поддерживаемые приложения Termux не установлены</string>
+    <string name="ms_phantom_title">Ограничение фантомных процессов</string>
+    <string name="ms_phantom_hint">В некоторых версиях Android в параметрах разработчика есть ограничение дочерних процессов. Оно влияет на всю систему и может увеличить расход ресурсов. Меняйте только при необходимости.</string>
+    <string name="ms_adb_authorization_expiry_title">Срок авторизации ADB</string>
+    <string name="ms_adb_authorization_expiry_hint">Управляйте сроком авторизации в параметрах разработчика Android, если функция доступна. MonetSU сохраняет системное значение и не отключает срок автоматически.</string>
+    <string name="ms_starter_command_title">Команда запуска</string>
+    <string name="ms_starter_command_hint">Просмотр и копирование команды запуска по пути установленного приложения. Исполняемый файл не помещается в общий временный каталог.</string>
+</resources>
