@@ -87,7 +87,9 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 
 | Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Orijinal Shizuku ile birlikte kurulum ve bağımsız kullanım (nota bakın) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [Yerel MonetSU yetkilendirme API’si](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet harici araçları (resmi entegrasyon girişi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Tam yerelleştirilmiş arayüz dilleri | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -132,6 +134,8 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Birlikte kullanım: MonetSU ve orijinal Shizuku ayrı yetki kayıtlarına sahiptir; Super Monet 2.2.23+ her ikisine bağlanır. Aynı paketli uyumluluk eklentisi ile orijinali birlikte kurmayın. ◐ birlikte kurulumu, bağımsız paketi veya geçici çözümü gösterir; iki hizmetin kararlı bağımsız kullanımı doğrulanmamıştır. İstemci ve cihaz kısıtları geçerlidir.
 
 Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (varsayılan dil dahil, basitleştirilmiş ve geleneksel Çince ayrı, bölgesel varyantlar tek, marka ve dahili değerler hariç). Kısmi çeviriler ve README dilleri sayılmaz; kaliteyi veya cihaz testlerini garanti etmez.
 
@@ -270,6 +274,8 @@ Eski `newProcess()` uç noktası eski protokollerle uyumluluk için korunmaktad�
 - **İstemci hizmetin çalışmadığını söylüyor:** MonetSU ana ekranındaki hizmet durumunu kontrol edin, istemciyi yeniden açıp yetki isteyin; uygun uyumluluk eklentisini yalnızca gerekiyorsa yükleyin. Başka bir yöneticinin aynı istemciye bağlanmaya çalışıp çalışmadığını ve istemcinin farklı bir API kullanıp kullanmadığını kontrol edin
 - **Kablosuz veya Root ile başlatma başarısız:** Android'in kablosuz hata ayıklama ayarını, eşleştirmeyi, yerel ağ erişimini (Android 17+) veya Root yöneticisindeki onayı denetleyin. Çevrimdışı başlatma kullanılamıyorsa yetkilendirilmiş kablosuz hata ayıklamayla bir kez daha başlatın; bilgisayar kullanıyorsanız güncel başlatma komutunu MonetSU'dan tekrar kopyalayın
 - **Yetkilendirme iletişim kutusu görünmüyor veya işlem başarısız:** Uygulamanın yetki durumunu, yalnızca elle onay modunu ve hizmet kimliğini denetleyin. Zorla yetki vermek için sistem güvenliğini devre dışı bırakmayın. Tekrarlanan sorunlarda Sistem günlükleri → Başlatma ve kurtarma tanılaması bölümünü kullanın; sorun bildirirken MonetSU sürümünü, Android sürümünü, cihaz markasını, başlatma modunu ve ilgili hataları belirtin
+
+<a name="monetsu-api-guide"></a>
 
 ## Geliştirici Rehberi: MonetSU Yetkilendirmesi
 

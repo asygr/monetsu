@@ -87,7 +87,9 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 
 | Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Co-installation and independent use with stock Shizuku (see note) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [Native MonetSU authorization API](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet external tools (official integration entry) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Real-time Liquid Glass manager UI | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR highlights and option backgrounds (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Fully localized interface languages | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -132,6 +134,8 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Optional fixed / random TCP port after authorization | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | In-app MonetSU API integration tutorial | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Coexistence: native MonetSU and stock Shizuku maintain separate authorization records; Super Monet 2.2.23+ can connect to both. Do not install the stock app and a same-package compatibility stub together. ◐ indicates documented co-installation, isolated packages or a workaround, but independent stable dual-service use is not verified. All projects remain subject to client and device constraints.
 
 Counts reflect 100% coverage of translatable default Android resources in the main manager module (including the default language; separate Chinese scripts; regional variants counted once; excluding brand names, non-translatable items and internal configuration values). Partial translations and README languages are excluded; resource coverage does not certify translation quality or on-device UI testing.
 
@@ -270,6 +274,8 @@ The old `newProcess()` endpoint remains for legacy protocol compatibility, but t
 - **Client says service not running:** Check MonetSU's home status, reopen the client and request authorization; install the appropriate compatibility plugin only if needed. Check whether another manager is competing for the same client and whether the client uses a different API
 - **Wireless/Root startup fails:** Check Android wireless debugging, pairing, local network access (Android 17+), or the Root manager's approval. If offline startup is unavailable, start once again through authorized wireless debugging; if using a computer, copy the current startup command from MonetSU
 - **Authorization dialog absent or operation fails:** Check the app's authorization status, manual-authorization-only mode and service identity. Do not disable system security to force a grant. For recurring failures, use System Logs → startup and recovery diagnostics, and include MonetSU version, Android version, device brand, startup mode and relevant errors when reporting an issue
+
+<a name="monetsu-api-guide"></a>
 
 ## Developer Guide: MonetSU Authorization
 

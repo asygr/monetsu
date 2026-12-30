@@ -83,7 +83,9 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 
 | Función | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Instalación conjunta y uso independiente con Shizuku original (ver nota) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [API nativa de autorización MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Herramientas externas Super Monet (entrada de integración oficial) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Interfaz Liquid Glass en tiempo real del gestor | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | Brillos HDR y fondos de opciones (dispositivos compatibles) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Idiomas de interfaz con localización completa | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -128,6 +130,8 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | Tutorial de integración MonetSU API dentro de la app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Coexistencia: MonetSU y Shizuku original tienen registros de autorización separados; Super Monet 2.2.23+ conecta ambos. No instales el original junto a un stub del mismo paquete. ◐ indica instalación conjunta documentada, paquetes independientes o solución de conflictos, sin verificar uso estable de ambos servicios. Depende del dispositivo y cliente.
 
 Se cuentan los idiomas con cobertura del 100% de recursos traducibles del módulo principal del gestor (idioma predeterminado incluido, chino simplificado/tradicional separados, variantes regionales sin duplicar, marcas y valores internos excluidos). Se excluyen traducciones parciales e idiomas README; no certifica calidad ni pruebas en todos los dispositivos.
 
@@ -178,6 +182,8 @@ Root tradicional funciona con UID 0; la reducción de Root inicia con una conces
 La compatibilidad Binder de Shizuku requiere una Provider protegida y autorización explícita en MonetSU. Dhizuku (desde 44.26.1224) es parcial: requiere que MonetSU ya sea propietario del dispositivo/perfil y administrador activo; solo los clientes autorizados pueden ocultar, suspender o restaurar aplicaciones elegibles. El complemento no concede propiedad por sí mismo
 
 El modo offline prepara un ayudante local autorizado para la sesión de arranque actual; reiniciar o actualizar puede invalidarlo. Reintentos de recuperación limitados a tres, y detención manual pausa la recuperación. Comprueba conexión Binder, permisos, UID, Wi-Fi, depuración y aprobación Root; si falla, incluye diagnósticos anonimizados
+
+<a name="monetsu-api-guide"></a>
 
 ## Guía para desarrolladores: autorización MonetSU
 

@@ -87,7 +87,9 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 
 | Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Pemasangan bersama dan penggunaan mandiri dengan Shizuku asli (lihat catatan) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [API otorisasi asli MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Alat eksternal Super Monet (entri integrasi resmi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | UI pengelola Liquid Glass waktu nyata | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | Sorotan HDR dan latar opsi (perangkat didukung) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Jumlah bahasa antarmuka lengkap | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -132,6 +134,8 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Port TCP tetap / acak opsional setelah izin | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Koeksistensi: catatan otorisasi MonetSU dan Shizuku asli terpisah; Super Monet 2.2.23+ dapat terhubung keduanya. Jangan pasang stub paket sama bersama aplikasi asli. ◐ berarti ko-instalasi, paket terisolasi atau solusi konflik terdokumentasi, tetapi penggunaan stabil kedua layanan tidak terverifikasi. Tergantung klien dan perangkat.
 
 Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (bahasa default termasuk, Tionghoa sederhana dan tradisional terpisah, varian regional tidak dihitung ganda, merek/nilai internal dikecualikan). Terjemahan parsial dan bahasa README tidak dihitung; bukan sertifikasi mutu atau pengujian semua perangkat.
 
@@ -270,6 +274,8 @@ Endpoint lama `newProcess()` tetap tersedia untuk kompatibilitas protokol lama, 
 - **Klien melaporkan layanan tidak berjalan:** Periksa status di halaman utama MonetSU, buka ulang klien, lalu minta otorisasi; pasang plugin kompatibilitas terkait hanya bila diperlukan. Periksa apakah pengelola lain bersaing melayani klien yang sama dan apakah klien menggunakan API yang berbeda
 - **Gagal mulai secara nirkabel atau dengan Root:** Periksa debugging nirkabel Android, penyandingan, akses jaringan lokal (Android 17 ke atas), atau persetujuan di pengelola Root. Jika mulai luring tidak tersedia, mulai sekali lagi melalui debugging nirkabel yang terotorisasi; apabila menggunakan komputer, salin perintah mulai terbaru dari MonetSU
 - **Dialog otorisasi tidak muncul atau operasi gagal:** Periksa status otorisasi aplikasi, mode “Hanya persetujuan manual”, serta identitas layanan. Jangan menonaktifkan keamanan sistem untuk memaksakan pemberian izin. Jika kegagalan terus berulang, gunakan Log sistem → Diagnostik mulai dan pemulihan, lalu sertakan versi MonetSU, versi Android, merek perangkat, cara memulai layanan, dan kesalahan yang relevan saat melaporkan masalah
+
+<a name="monetsu-api-guide"></a>
 
 ## Panduan Pengembang: Otorisasi MonetSU
 
