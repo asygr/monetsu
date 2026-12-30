@@ -12,6 +12,9 @@ This record distinguishes planned checks, automated scans, manual reviews, remed
 | 2026-12-29 | [c922b88](https://github.com/monetcarlos2026/MonetSU/commit/c922b88821349620581984a519947b3104ccb98f) | [CodeQL Java/Kotlin + C/C++](https://github.com/monetcarlos2026/MonetSU/actions/runs/52472643492) | 两项扫描执行成功，告警需人工评估 / Both analyses completed successfully; findings require review |
 | 2026-12-29 | [6aaa29c](https://github.com/monetcarlos2026/MonetSU/commit/6aaa29c32ce2a1745670e855ea5eaa444f37115a) | [供应链验证与 SBOM](https://github.com/monetcarlos2026/MonetSU/actions/runs/52474369541) | 203 个 Maven 组件已解析；依赖告警待私下评估。密钥扫描 1 个文档误报已复核 / 203 resolved components; dependency alerts pending private triage; one documentation false positive reviewed |
 | 2026-12-29 | 54.27.0101 正式发行版 / stable release | [APK 双仓自动验证](https://github.com/monetcarlos2026/MonetSU/actions/runs/52474369527) | 包名、版本、原签名、校验和兼容存根均通过 / Identity, signer, checksums and stubs verified |
+| 2026-12-30 | [58.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v58.27.0101)（[6064259](https://github.com/monetcarlos2026/MonetSU/tree/606425934ce84ff8781bacc9fd5a43f4a560acee)） | [CodeQL Java/Kotlin + C/C++](https://github.com/monetcarlos2026/MonetSU/actions/runs/52724632797) · [供应链检查](https://github.com/monetcarlos2026/MonetSU/actions/runs/52724632714) | 自动化检查执行通过；扫描告警仍需人工核实 / Automated jobs passed; findings still require manual review |
+| 2026-12-30 | 58.27.0101 正式主 APK / stable main APK | [GitHub/Gitee 双仓发行验证](https://github.com/monetcarlos2026/MonetSU/actions/runs/52724634207) | 主 APK 重新下载、包名、版本、官方签名、校验和、内置兼容存根通过；非所有发行附件或真机验证 / Main APK verified within workflow scope, not every asset or device behavior |
+
 
 ### 自动化结果 / Automated checks
 
