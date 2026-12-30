@@ -89,62 +89,72 @@ Tabel ini membantu memilih alat sesuai kebutuhan, bukan peringkat proyek, kemamp
 
 Restart offline berarti memulai ulang layanan otorisasi tanpa Wi-Fi dalam sesi boot yang sama selama otorisasi dan proses pembantu masih berlaku; bukan melewati otorisasi setelah perangkat direboot. Pemulihan otomatis bergantung pada pengaturan, sistem dan perangkat serta menghormati penghentian manual.
 
-| Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Pemasangan bersama dan penggunaan mandiri dengan Shizuku asli (lihat catatan) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| [API otorisasi asli MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Plugin eksternal Super Monet (integrasi alat resmi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| UI pengelola Liquid Glass waktu nyata | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
-| Sorotan HDR dan latar opsi (perangkat didukung) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Jumlah bahasa antarmuka lengkap | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
-| Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| API otorisasi khusus proyek | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✅ | ✕ | ✅ | ✕ |
-| Plugin kompatibilitas paket Shizuku terpisah | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ |
-| Dhizuku API / pemilik perangkat | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
-| Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
-| TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Restart offline layanan otorisasi (sesi boot yang sama, otorisasi sebelumnya) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
-| Pairing dalam aplikasi + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
-| Pairing aksesibilitas opsional | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
-| Root → Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
-| Kompatibilitas rish lama | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ |
-| Modul ZIP ADB | **✅** | ✕ | ✅ | ✅ | ◐ | ✕ | ✅ | ✕ | ✅ |
-| Bekukan / pulihkan aplikasi | **✅** | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ | ✕ | ◐ |
-| Pengelolaan izin aplikasi | **✅** | ✕ | ✅ | ◐ | ✅ | ◐ | ✅ | ✕ | ✅ |
-| Firewall per aplikasi | **✅** | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ |
-| Terminal bawaan | **✅** | ✕ | ✅ | ✅ | ✅ | ✅ | ✅ | ✕ | ✅ |
-| Log sistem / diagnostik | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Intent otomatisasi | **✅** | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ | ✅ | ✅ |
-| Perlindungan biometrik | **✅ ★** | ✕ | ✅ | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ |
-| Caesar Mode: jalur offline terotorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| Baca/tulis NFC/NDEF resmi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ |
-| Batas pengisian / panduan bypass | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ✕ | ✅ | ✕ | ✕ |
-| Mode mulai bantuan LSPosed (LSP) (Root terotorisasi diperlukan) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Termux + rish UID 2000 | **✅ ★** | ◐ | ✕ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ |
-| Pulihkan default tanpa hapus otorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ |
-| Pintasan tekan lama peluncur | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ◐ | ◐ | ✕ | ◐ |
-| Tema ikon / pintasan foto khusus | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ |
-| Preset perintah Shell / ADB terpisah | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ |
-| Output terminal layar penuh dengan sesi tetap | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
-| Informasi sistem lokal (kernel / SELinux / Seccomp) | **✅** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| Daya (mulai ulang / Recovery / Fastboot / mati / layar mati) | **✅ ★** | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ | ✕ | ✕ |
-| Pemeriksaan Wi-Fi/hotspot bersamaan dan panduan | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
-| Manajemen aksesibilitas / pemulihan terotorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ✅ |
-| Sakelar utama pemeriksaan pembaruan | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ |
-| Modul ADB aman / khusus / akses penuh | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
-| Log langsung / snapshot lokal / log crash terpisah | **✅ ★** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
-| Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
-| Port TCP tetap / acak opsional setelah izin | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
-| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+Gaya Liquid Glass merupakan referensi visual, bukan sertifikasi Apple, kompatibilitas iOS atau peringkat kinerja. Tidak ditemukan gaya tertentu yang setara bukan berarti tidak ada efek kaca. Lisensi repositori utama dicantumkan terlebih dahulu, diikuti lisensi API/komponen terpisah yang terverifikasi; bukan daftar lengkap dependensi. Lihat lisensi dan NOTICE tiap proyek.
+
+| Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry | Shi\*\*kuX |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Gaya Liquid Glass (referensi visual) | **iOS 27.4** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | **iOS 26** |
+| Pemasangan bersama dan penggunaan mandiri dengan Shizuku asli (lihat catatan) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [API otorisasi asli MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Plugin eksternal Super Monet (integrasi alat resmi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| UI pengelola Liquid Glass waktu nyata | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ | ✅ |
+| Sorotan HDR dan latar opsi (perangkat didukung) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Jumlah bahasa antarmuka lengkap | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** | **1** |
+| Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API otorisasi khusus proyek | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✅ | ✕ | ✅ | ✕ | ✅ |
+| Plugin kompatibilitas paket Shizuku terpisah | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ | ✅ |
+| Dhizuku API / pemilik perangkat | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ | ✅ |
+| Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ | ✅ |
+| TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Restart offline layanan otorisasi (sesi boot yang sama, otorisasi sebelumnya) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ |
+| Pairing dalam aplikasi + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ✅ |
+| Pairing aksesibilitas opsional | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ | ✅ |
+| Root → Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ | ◐ |
+| Kompatibilitas rish lama | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ◐ |
+| Modul ZIP ADB | **✅** | ✕ | ✅ | ✅ | ◐ | ✕ | ✅ | ✕ | ✅ | ✅ |
+| Bekukan / pulihkan aplikasi | **✅** | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ | ✕ | ◐ | ✅ |
+| Pengelolaan izin aplikasi | **✅** | ✕ | ✅ | ◐ | ✅ | ◐ | ✅ | ✕ | ✅ | ✅ |
+| Firewall per aplikasi | **✅** | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ | ✅ |
+| Terminal bawaan | **✅** | ✕ | ✅ | ✅ | ✅ | ✅ | ✅ | ✕ | ✅ | ✅ |
+| Log sistem / diagnostik | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Intent otomatisasi | **✅** | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ | ✅ | ✅ | ✅ |
+| Perlindungan biometrik | **✅ ★** | ✕ | ✅ | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ◐ |
+| Caesar Mode: jalur offline terotorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Baca/tulis NFC/NDEF resmi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Batas pengisian / panduan bypass | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Mode mulai bantuan LSPosed (LSP) (Root terotorisasi diperlukan) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✅ |
+| Termux + rish UID 2000 | **✅ ★** | ◐ | ✕ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Pulihkan default tanpa hapus otorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
+| Pintasan tekan lama peluncur | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ◐ | ◐ | ✕ | ◐ | ✕ |
+| Tema ikon / pintasan foto khusus | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ | ✕ |
+| Preset perintah Shell / ADB terpisah | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ |
+| Output terminal layar penuh dengan sesi tetap | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ◐ |
+| Informasi sistem lokal (kernel / SELinux / Seccomp) | **✅** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Daya (mulai ulang / Recovery / Fastboot / mati / layar mati) | **✅ ★** | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ | ✕ | ✕ | ◐ |
+| Pemeriksaan Wi-Fi/hotspot bersamaan dan panduan | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ | ✕ |
+| Manajemen aksesibilitas / pemulihan terotorisasi | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ✅ | ◐ |
+| Sakelar utama pemeriksaan pembaruan | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ |
+| Modul ADB aman / khusus / akses penuh | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
+| Log langsung / snapshot lokal / log crash terpisah | **✅ ★** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
+| Port TCP tetap / acak opsional setelah izin | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
+| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Lisensi sumber terbuka (proyek utama / komponen terpisah) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+Perbandingan CI menggunakan proses publik GitHub Actions yang relevan dan terakhir selesai pada cabang default serta konfigurasi proyek per 2026-12-30 (waktu Beijing); commit dan lingkungan berbeda. ✅ pemeriksaan lulus; ◐ cakupan sebagian, dikonfigurasi tanpa kelulusan setara yang terkonfirmasi atau langkah dilewati; ⚠ proses publik relevan terakhir gagal; ✕ alur publik setara tidak ditemukan, bukan penilaian kualitas atau keamanan. Cakupan penuh kualitas/rantai pasok meliputi Android Lint, SBOM terurai dan pemeriksaan kebocoran rahasia. Verifikasi APK resmi berarti mengunduh ulang APK terbitan dan memeriksa tanda tangan, paket dan SHA-256, bukan sekadar membangun, menandatangani, atau uji prarilis.
 
 
 Koeksistensi: catatan otorisasi MonetSU dan Shizuku asli terpisah; Super Monet 2.2.23+ dapat terhubung keduanya. Jangan pasang stub paket sama bersama aplikasi asli. ◐ berarti ko-instalasi, paket terisolasi atau solusi konflik terdokumentasi, tetapi penggunaan stabil kedua layanan tidak terverifikasi. Tergantung klien dan perangkat.
 
 Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (bahasa default termasuk, Tionghoa sederhana dan tradisional terpisah, varian regional tidak dihitung ganda, merek/nilai internal dikecualikan). Terjemahan parsial dan bahasa README tidak dihitung; bukan sertifikasi mutu atau pengujian semua perangkat.
 
-`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · `10b2a46` · `b828865` · 2026-12-30
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · `10b2a46` · `b828865` · `b17f8c1` · 2026-12-30
 
 ✅ Dukungan terverifikasi · ◐ Implementasi terkait/sebagian · ✕ Fitur bawaan tidak ditemukan pada sumber dan dokumen publik yang diperiksa, atau tidak berlaku/dihapus (bukan klaim tentang versi mendatang).
 
