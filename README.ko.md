@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>자체 네이티브 MonetSU API를 갖춘 독립 Android 권한 관리 프로젝트로, Shizuku API는 호환성을 위한 인터페이스이며 실행에 필수적이지 않습니다.<br>
+  <strong>MonetSU는 독자적인 네이티브 API를 갖춘 Android 개발·디버깅 및 권한 관리 프로젝트입니다<br>
   Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 권한 서비스 자동 시작 및 오프라인 재시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
 </p>
 

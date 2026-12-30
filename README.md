@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>MonetSU 是拥有独立原生授权 API 的 Android 开发调试与授权管理项目，Shizuku API 为兼容接口，无需安装原版 Shizuku<br>
+  <strong>MonetSU 是拥有独立原生授权 API 的 Android 开发调试与授权管理项目<br>
   一款安卓17以上推荐使用的完全免费开源工具项目，支持无线调试、电脑 ADB 和 Root 启动、授权服务自动启动与离线重启，提供应用授权、ADB 插件、应用冻结、NFC读写、充电控制、权限自定义、凯撒模式、应用防火墙、自动化Intent、无障碍授权管理、设备安全模式、超级外置工具、自动化接入和终端命令Termux工具，采用 iOS 实时液态玻璃（Liquid Glass）UX 设计</strong>
 </p>
 

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Kendi yerel MonetSU API’sine sahip bağımsız bir Android yetkilendirme projesi; Shizuku API uyumluluk içindir, çalışması için gerekli değildir.<br>
+  <strong>MonetSU, kendi yerel API’sine sahip bir Android geliştirme, hata ayıklama ve yetkilendirme projesidir<br>
   Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, yetkilendirme hizmetini otomatik başlatma ve çevrimdışı yeniden başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
 </p>
 

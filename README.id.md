@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Proyek otorisasi Android independen dengan API native MonetSU sendiri; Shizuku API disediakan untuk kompatibilitas, bukan syarat pengoperasian.<br>
+  <strong>MonetSU adalah proyek pengembangan, debugging, dan otorisasi Android dengan API native sendiri<br>
   Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, mulai otomatis layanan otorisasi dan restart offline, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
 </p>
 
