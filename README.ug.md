@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <strong>ئۇيغۇرچە</strong> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <strong>ئۇيغۇرچە</strong> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU بولسا [Shizuku](https://github.com/RikkaApps/Shizuku) ئاساسىدا كەڭ دائىرىدە ئۆزگەرتىلگەن Android ھوقۇق بېرىش باشقۇرغۇچىسى بولۇپ، تولۇق مەنبە كودى مۇستەقىل GitHub كود ئامبىرىدا ساقلىنىدۇ ۋە ئاسرىلىدۇ. ئۇ ئۆزىگە خاس ھوقۇق بېرىش ئارايۈزى، Shizuku API 13.6 بىلەن ماسلىشىش ئىقتىدارى ۋە ئاچقۇچىلار ئۈچۈن يۇقىرى ھوقۇقلۇق API لارنى تەمىنلەيدۇ. Android بوغچا نامى `com.monetcarlos.monetsu`.
 
 MonetSU مۇلازىمىتى سىمسىز سازلاش، كومپيۇتېردىكى ADB ياكى مەۋجۇت Root مۇھىتى ئارقىلىق قوزغىتىلغاندىن كېيىن، ھوقۇق بېرىلگەن ئۈچىنچى تەرەپ ئەپلىرى ئۆزى Root ھوقۇقى ئالماي تۇرۇپ، مۇلازىمەتنىڭ ئىجرا كىملىكى ئىشلىتەلەيدىغان سىستېما API لىرىنى ئىشلىتەلەيدۇ. MonetSU Android 12 (API 31) ۋە ئۇنىڭدىن يۇقىرى نەشرلەرنى قوللايدۇ. Android 17 ياكى ئۇنىڭدىن يۇقىرى نەشرنى ئىشلىتىش تەۋسىيە قىلىنىدۇ.
+
+## تۈرنىڭ خاسلىقى
+
+MonetSU مۇستەقىل ئاسرىلىدىغان Android ئېچىش، تەڭشەش ۋە ھوقۇق بېرىش تۈرى بولۇپ، پەقەت Shizuku نىڭ نامى ياكى كۆرۈنۈشى ئۆزگەرتىلگەن نۇسخىسى ئەمەس. ئۆزىگە خاس بوغچا، مۇلازىمەت، ھوقۇق خاتىرىسى ۋە [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) بار. Shizuku/Dhizuku ماسلاشتۇرۇش قەۋىتى، ئايرىم قاچىلاش لازىم ئەمەس. GitHub Fork تورىدىن ئايرىم باشقۇرۇلىدۇ، Shizuku مەنبە كودىنىڭ ئىجازەتنامىسى ۋە [NOTICE](NOTICE) ساقلىنىدۇ.
+
+## 📱 سىستېما تەلىپى
+
+| تۈر | تەلەپ |
+| --- | --- |
+| **Android** | Android 12 (API 31) ياكى يۇقىرى؛ Android 17 (API 37) ياكى يېڭى نەشرى تەۋسىيە قىلىنىدۇ |
+| **CPU قۇرۇلمىسى** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **مۇلازىمەت قوزغىتىش** | ھوقۇق بېرىلگەن سىمسىز تەڭشەش، كومپيۇتېر USB ADB ياكى مەۋجۇت Root؛ ئايرىم Shizuku لازىم ئەمەس |
+| **ھوقۇق** | ئالاھىدە قوراللارغا MonetSU مۇلازىمىتى ۋە ئىشلەتكۈچىنىڭ ئىجازىتى لازىم؛ ئادەتتىكى NFC غا ADB/Root لازىم ئەمەس |
+| **ساقلاش** | رەسمىي APK تەخمىنەن 9.7 MB (58.27.0101)، قاچىلانغان چوڭلۇقى ئۆزگىرىدۇ |
+| **ئىختىيارىي** | ياردەمچى جۈپلەش ئىجازەت تەلەپ قىلىدۇ؛ HDR، NFC ۋە توك قاچىلاش ئۈسكۈنىگە باغلىق |
+
+## 📊 ھوقۇق باشقۇرغۇچ ۋە ئىلغار قوراللارنى سېلىشتۇرۇش
+
+MonetSU 58.27.0101 ۋە 2026-12-30 غىچە بولغان ئاممىۋى ھۆججەتلەر ئاساسىدىكى تاللانغان سېلىشتۇرۇش؛ تولۇق تىزىملىك، سۈرئەت رەت تەرتىپى ياكى بارلىق ئۈسكۈنىدە سىناق ئەمەس.
+
+| ئىقتىدار | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| سىمسىز تەڭشەش / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API ماسلىشىش | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| تۈرگە خاس ھوقۇق API | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| ئايرىم Shizuku ماسلاشتۇرۇش قىستۇرمىسى | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / ئۈسكۈنە ئىگىسى | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| قوزغالغاندا باشلاش / نازارەت | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| ھوقۇق بېرىلگەن يەرلىك TCP / تورسىز باشلاش | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| ئەپ ئىچىدە جۈپلەش + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| ئىختىيارىي ياردەمچى جۈپلەش | **✅** | — | ✅ | — | — | — | ✅ |
+| Root نى Shell غا چۈشۈرۈش | **✅** | — | — | — | — | ✅ | — |
+| كونا rish ماسلىشىش | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP مودۇل | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| ئەپنى توڭلىتىش / ئەسلىگە كەلتۈرۈش | **✅** | — | — | — | ✅ | — | ✅ |
+| ئەپ ھوقۇقىنى باشقۇرۇش | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| ئەپ مۇداپىئە تېمى | **✅** | — | ✅ | — | — | — | ✅ |
+| ئىچىگە ئورۇنلاشتۇرۇلغان تېرمىنال | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| سىستېما خاتىرىسى / دىئاگنوز | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| ئاپتوماتىك Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| بىئومېتىرىيەلىك قوغداش | **✅** | — | — | — | — | — | — |
+| Caesar Mode: ھوقۇقلۇق تورسىز يول | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| NFC/NDEF ئوقۇش ۋە يېزىش | **✅** | — | — | — | — | — | — |
+| توك چېكى / بىۋاسىتە توك كۆرسەتمىسى | **✅** | — | — | — | — | — | — |
+| ئىختىيارىي LSPosed ياردەمچىسى | **✅** | — | — | — | — | — | — |
+| Scene / Brevent ئايرىم ADB قوزغىتىش | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| ھوقۇقنى ساقلاپ سۈكۈتتىكى تەڭشەكنى ئەسلىگە كەلتۈرۈش | **✅** | — | — | — | — | — | — |
+
+✅ ھۆججەتتە بار · ◐ مۇناسىۋەتلىك ياكى شەرتلىك · — ئاممىۋى ھۆججەتتە جەزملەشتۈرۈلمىدى · ✕ ماس كەلمەيدۇ ياكى ئۆچۈرۈلگەن
+
+خاس API، قوش ماسلاشتۇرغۇچ، Caesar Mode، كونا rish، NFC، توك تەڭشىكى، ADB قوزغىتىش، Termux، LSPosed ياردەمچىسى ۋە Liquid Glass بىرلەشتۈرۈلگەن. توك ئىقتىدارى پەقەت كۆرسەتمە ۋە سىستېما تەڭشىكى، Caesar/LSPosed يېڭى ھوقۇق بەرمەيدۇ. [تەپسىلات](docs/startup-enhancements-preview.md)
 
 ## ئارايۈزنى ئالدىن كۆرۈش
 
@@ -389,3 +443,13 @@ MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي Mo
 ## ئېچىش ۋە جامائەت ھۆججەتلىرى
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star تارىخى
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

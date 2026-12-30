@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <strong>繁體中文</strong> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU 是基於 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度客製化的 Android 授權管理器，完整原始碼由獨立的 GitHub 儲存庫維護。專案提供 MonetSU 授權介面、Shizuku API 13.6 相容能力及供開發者使用的特權 API。應用程式套件名稱為 `com.monetcarlos.monetsu`
 
 透過無線偵錯、電腦 ADB 或現有的 Root 環境啟動 MonetSU 服務後，獲得使用者授權的第三方應用程式，可透過服務呼叫其執行身分允許的系統 API，無須應用程式本身取得 Root 權限。MonetSU 支援 Android 12（API 31）及以上版本，建議在 Android 17 或更新版本上使用
+
+## 專案定位
+
+MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是改名或改介面的 Shizuku 分支。具備獨立套件名稱、服務、授權紀錄、[MonetSU 原生 API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) 與開發者整合體系；Shizuku API、Dhizuku 為相容層，不需預先安裝原版。GitHub 儲存庫獨立於 Fork 網路維護，源自 Shizuku 開源程式碼並保留適用授權與 [NOTICE](NOTICE) 署名，並非從零實作
+
+## 📱 系統需求
+
+| 項目 | 需求 |
+| --- | --- |
+| **Android 版本** | 最低 Android 12（API 31），建議 Android 17（API 37）以上，較新系統以實際相容性為準 |
+| **CPU 架構** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **服務啟動** | 已授權的無線除錯、電腦 USB ADB 或現有 Root，無需安裝 Shizuku |
+| **權限需求** | 特權功能需啟動 MonetSU 並取得使用者授權；一般 NFC 無需 ADB/Root |
+| **儲存空間** | 正式 APK 約 9.7 MB（58.27.0101）；安裝後因裝置、快取和外掛而異 |
+| **選用條件** | 無障礙輔助配對需主動授權；HDR、NFC、旁路供電受系統與硬體限制 |
+
+## 📊 授權管理器與進階工具功能比較
+
+參考 MonetSU 58.27.0101 與其他專案截至 2026-12-30 的公開文件，聚焦獨立 API、相容性、啟動恢復與裝置工具，非完整功能、效能排名或全機型實測
+
+| 功能 | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 無線除錯 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API 相容 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 獨立品牌授權 API（非原版介面） | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| 獨立 Shizuku 套件相容外掛 | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / 裝置擁有者 | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| 開機啟動 / 守護 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| 已授權本機 TCP / 離線啟動 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| 應用程式內手動配對 + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| 選用無障礙輔助配對 | **✅** | — | ✅ | — | — | — | ✅ |
+| Root 降權至 Shell | **✅** | — | — | — | — | ✅ | — |
+| 舊版 rish 相容模式 | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP 模組 | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| 應用程式凍結 / 恢復 | **✅** | — | — | — | ✅ | — | ✅ |
+| Android 應用程式權限管理 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| 應用程式防火牆 | **✅** | — | ✅ | — | — | — | ✅ |
+| 內建終端 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| 系統日誌 / 診斷 | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| 自動化 Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| 生物辨識授權保護 | **✅** | — | — | — | — | — | — |
+| 凱撒模式：已授權離線途徑 | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| 官方 NFC/NDEF 讀寫 | **✅** | — | — | — | — | — | — |
+| 充電上限設定 / 旁路供電指引 | **✅** | — | — | — | — | — | — |
+| 選用 LSPosed 啟動助手 | **✅** | — | — | — | — | — | — |
+| Scene / 黑閾獨立 ADB 啟用 | **✅** | — | — | — | — | — | — |
+| Termux 整合 + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR（支援裝置） | **✅** | — | — | — | — | — | — |
+| 恢復預設並保留授權 | **✅** | — | — | — | — | — | — |
+
+✅ 公開支援　◐ 相關或有條件支援　— 未由公開文件確認（並非不支援）　✕ 明確不適用或已移除
+
+特色組合：原生 API 與雙相容外掛、凱撒模式、舊版 rish、NFC、充電系統入口、獨立 ADB 啟用、Termux、選用 LSPosed 助手及液態玻璃。充電僅提供廠商指引與系統入口；凱撒模式及 LSPosed 不繞過 Android 授權。見 [功能與限制](docs/startup-enhancements-preview.md)、[充電工具](docs/charging-tools.md)、[LSPosed](docs/lsposed-helper.md)
 
 ## 介面預覽
 
@@ -387,3 +441,13 @@ MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲�
 ## 開發與社群文件
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star 歷史
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

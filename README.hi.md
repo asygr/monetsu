@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <strong>हिन्दी</strong>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <strong>हिन्दी</strong><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU एक Android प्राधिकरण प्रबंधक है, जिसे [Shizuku](https://github.com/RikkaApps/Shizuku) के आधार पर व्यापक रूप से अनुकूलित किया गया है। इसका संपूर्ण स्रोत कोड एक स्वतंत्र GitHub रिपॉज़िटरी में रखा और अद्यतन किया जाता है। यह अपना स्वतंत्र प्राधिकरण इंटरफ़ेस, Shizuku API 13.6 संगतता और डेवलपर के लिए विशेषाधिकार प्राप्त API प्रदान करता है। इसका Android पैकेज नाम `com.monetcarlos.monetsu` है।
 
 वायरलेस डिबगिंग, कंप्यूटर ADB या पहले से उपलब्ध Root वातावरण के माध्यम से MonetSU सेवा शुरू होने के बाद प्राधिकृत तृतीय-पक्ष ऐप स्वयं Root प्राप्त किए बिना सेवा की निष्पादन पहचान के लिए उपलब्ध सिस्टम API का उपयोग कर सकते हैं। MonetSU Android 12 (API 31) और इसके बाद के संस्करणों को सपोर्ट करता है। Android 17 या बाद का संस्करण अनुशंसित है।
+
+## परियोजना की पहचान
+
+MonetSU Android विकास, डीबगिंग और प्राधिकरण की स्वतंत्र रूप से संचालित परियोजना है, केवल नाम या रूप बदला हुआ Shizuku नहीं। इसका अपना पैकेज, सेवा, अनुमति रिकॉर्ड और [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) है। Shizuku/Dhizuku संगतता परतें हैं, अलग स्थापना आवश्यक नहीं। GitHub Fork नेटवर्क से स्वतंत्र रिपॉज़िटरी में Shizuku स्रोत के लाइसेंस और [NOTICE](NOTICE) श्रेय सुरक्षित हैं।
+
+## 📱 सिस्टम आवश्यकताएँ
+
+| घटक | आवश्यकता |
+| --- | --- |
+| **Android** | कम से कम Android 12 (API 31); वास्तविक संगतता के अनुसार Android 17 (API 37) या नया अनुशंसित |
+| **CPU संरचना** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **सेवा शुरू करना** | अधिकृत वायरलेस डीबगिंग, PC USB ADB या मौजूदा Root; अलग Shizuku नहीं चाहिए |
+| **अनुमतियाँ** | विशेषाधिकार प्राप्त उपकरणों को MonetSU सेवा व उपयोगकर्ता अनुमति चाहिए; साधारण NFC को ADB/Root नहीं चाहिए |
+| **स्टोरेज** | आधिकारिक APK लगभग 9.7 MB (58.27.0101); स्थापित आकार बदलता है |
+| **वैकल्पिक** | सहायक पेयरिंग के लिए स्पष्ट अनुमति; HDR, NFC और चार्जिंग डिवाइस पर निर्भर |
+
+## 📊 प्राधिकरण प्रबंधक और उन्नत उपकरणों की तुलना
+
+MonetSU 58.27.0101 और 2026-12-30 तक के सार्वजनिक दस्तावेज़ों पर आधारित चुनिंदा तुलना; पूर्ण सूची, प्रदर्शन रैंकिंग या सभी उपकरणों का परीक्षण नहीं।
+
+| सुविधा | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| वायरलेस डीबगिंग / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API संगतता | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| परियोजना का स्वतंत्र प्राधिकरण API | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| अलग Shizuku पैकेज संगतता प्लगइन | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / डिवाइस स्वामी | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| बूट पर शुरुआत / निगरानी | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| अधिकृत स्थानीय TCP / ऑफलाइन शुरुआत | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| ऐप में पेयरिंग + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| वैकल्पिक सहायक पेयरिंग | **✅** | — | ✅ | — | — | — | ✅ |
+| Root से Shell | **✅** | — | — | — | — | ✅ | — |
+| पुराना rish संगतता मोड | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP मॉड्यूल | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| ऐप फ्रीज़ / बहाली | **✅** | — | — | — | ✅ | — | ✅ |
+| ऐप अनुमति प्रबंधन | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| प्रति-ऐप फ़ायरवॉल | **✅** | — | ✅ | — | — | — | ✅ |
+| अंतर्निहित टर्मिनल | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| सिस्टम लॉग / निदान | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| ऑटोमेशन Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| बायोमेट्रिक प्राधिकरण सुरक्षा | **✅** | — | — | — | — | — | — |
+| Caesar Mode: अधिकृत ऑफलाइन रास्ते | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| आधिकारिक NFC/NDEF पढ़ना/लिखना | **✅** | — | — | — | — | — | — |
+| चार्जिंग सीमा / बायपास मार्गदर्शन | **✅** | — | — | — | — | — | — |
+| वैकल्पिक LSPosed सहायक | **✅** | — | — | — | — | — | — |
+| Scene / Brevent अलग ADB सक्रियण | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| प्राधिकरण बचाकर डिफ़ॉल्ट रीसेट | **✅** | — | — | — | — | — | — |
+
+✅ दस्तावेज़ में समर्थन · ◐ संबंधित/सशर्त · — सार्वजनिक दस्तावेज़ में अपुष्ट · ✕ लागू नहीं/हटाया गया
+
+MonetSU स्वयं का API, दो संगतता प्लगइन, Caesar Mode, पुराना rish, NFC, चार्जिंग सेटिंग, ADB सक्रियण, Termux, LSPosed सहायक और Liquid Glass जोड़ता है। चार्जिंग केवल मार्गदर्शन/सिस्टम सेटिंग है; Caesar/LSPosed नया अधिकार नहीं देते। [विवरण](docs/startup-enhancements-preview.md)
 
 ## इंटरफ़ेस का पूर्वावलोकन
 
@@ -389,3 +443,13 @@ MonetSU का रखरखाव MonetCarlos करते हैं और इ�
 ## विकास और समुदाय दस्तावेज़
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star इतिहास
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

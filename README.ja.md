@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <strong>日本語</strong> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <strong>日本語</strong> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU は [Shizuku](https://github.com/RikkaApps/Shizuku) を大幅にカスタマイズした Android の権限管理ツールです。完全なソースコードを独立した GitHub リポジトリで管理しています。MonetSU 独自の権限付与インターフェース、Shizuku API 13.6 との互換性、開発者向けの特権 API を提供します。Android のパッケージ名は `com.monetcarlos.monetsu` です
 
 ワイヤレスデバッグ、PC の ADB、または既存の Root 環境を使用して MonetSU サービスを起動すると、許可されたサードパーティアプリは、自身で Root 権限を取得することなく、サービスの実行ユーザーが利用できるシステム API を使用できます。MonetSU は Android 12（API 31）以降に対応しています。Android 17 以降での利用を推奨します
+
+## プロジェクトの独自性
+
+MonetSU は独自に保守される Android 開発・デバッグ・権限管理プロジェクトです。単なる Shizuku の改名や外観変更ではなく、独自パッケージ、サービス、権限記録、[MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) を備えます。Shizuku/Dhizuku は互換レイヤーであり、別途インストールは不要です。GitHub の Fork ネットワーク外で管理し、Shizuku 由来のコードとライセンス・[NOTICE](NOTICE) を明記します。
+
+## 📱 システム要件
+
+| 項目 | 要件 |
+| --- | --- |
+| **Android** | Android 12 (API 31) 以上、Android 17 (API 37) 以上を推奨（実際の互換性による） |
+| **CPU アーキテクチャ** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **サービス起動** | 許可済み無線デバッグ、PC USB ADB、既存 Root（Shizuku の別途導入不要） |
+| **権限** | 特権機能は MonetSU の起動とユーザー許可が必要、通常の NFC は ADB/Root 不要 |
+| **容量** | 正式 APK 約 9.7 MB (58.27.0101)、インストール後は端末・キャッシュ・プラグインによる |
+| **任意** | 補助ペアリングは明示的許可が必要、HDR/NFC/給電は端末依存 |
+
+## 📊 権限管理と高度な機能の比較
+
+MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であり、全機能一覧、性能順位、実機ベンチマークではありません。
+
+| 機能 | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 無線デバッグ / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API 互換 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 独自ブランドの権限 API | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| Shizuku パッケージ互換プラグイン | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / デバイス所有者 | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| 起動時開始 / 監視 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| 許可済みローカル TCP / オフライン起動 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| アプリ内ペアリング + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| 任意の補助ペアリング | **✅** | — | ✅ | — | — | — | ✅ |
+| Root → Shell 降権 | **✅** | — | — | — | — | ✅ | — |
+| 旧 rish 互換モード | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP モジュール | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| アプリ凍結 / 復元 | **✅** | — | — | — | ✅ | — | ✅ |
+| アプリ権限管理 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| アプリ別ファイアウォール | **✅** | — | ✅ | — | — | — | ✅ |
+| 内蔵端末 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| システムログ / 診断 | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| 自動化 Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| 生体認証による保護 | **✅** | — | — | — | — | — | — |
+| Caesar Mode：許可済みオフライン経路 | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| 公式 NFC/NDEF 読み書き | **✅** | — | — | — | — | — | — |
+| 充電上限設定 / 給電案内 | **✅** | — | — | — | — | — | — |
+| 任意の LSPosed 起動補助 | **✅** | — | — | — | — | — | — |
+| Scene / Brevent 独立 ADB 起動 | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| 権限を保持して設定を初期化 | **✅** | — | — | — | — | — | — |
+
+✅ 公開資料で確認　◐ 関連・条件付き　— 未確認（非対応とは限らない）　✕ 非該当・削除済み
+
+独自 API、2 種の互換プラグイン、Caesar Mode、旧 rish、NFC、充電設定、ADB 起動、Termux、LSPosed 補助、Liquid Glass を統合。充電は案内とシステム設定のみ。Caesar/LSPosed は権限を追加しません。[詳細](docs/startup-enhancements-preview.md)
 
 ## 画面プレビュー
 
@@ -389,3 +443,13 @@ MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU �
 ## 開発・コミュニティ文書
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star 履歴
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>
