@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <strong>Bahasa Indonesia</strong> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <strong>Bahasa Indonesia</strong> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@ Proyek ini dikembangkan untuk **tahun 2027** dan terus dikembangkan serta dipeli
 MonetSU adalah pengelola otorisasi Android yang dimodifikasi secara luas berdasarkan [Shizuku](https://github.com/RikkaApps/Shizuku), dengan kode sumber lengkap yang dipelihara dalam repositori GitHub tersendiri. MonetSU menyediakan antarmuka otorisasinya sendiri, kompatibilitas Shizuku API 13.6, dan API berhak istimewa untuk pengembang. Nama paket Android-nya adalah `com.monetcarlos.monetsu`.
 
 Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau lingkungan Root yang sudah ada, aplikasi pihak ketiga yang telah diberi otorisasi dapat menggunakan API sistem yang tersedia bagi identitas eksekusi layanan tanpa harus memperoleh Root sendiri. MonetSU mendukung Android 12 (API 31) dan versi yang lebih baru. Android 17 atau versi yang lebih baru disarankan.
+
+## Identitas proyek
+
+MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelihara secara independen, bukan sekadar Shizuku yang diganti nama atau tampilannya. MonetSU memiliki paket, layanan, catatan otorisasi, serta [API MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) sendiri. Shizuku/Dhizuku merupakan lapisan kompatibilitas, bukan instalasi prasyarat. Repositori GitHub dikelola di luar jaringan fork dengan tetap mencantumkan sumber Shizuku, lisensi, dan [NOTICE](NOTICE).
+
+## 📱 Persyaratan sistem
+
+| Komponen | Persyaratan |
+| --- | --- |
+| **Android** | Minimal Android 12 (API 31), disarankan Android 17 (API 37) atau lebih baru sesuai kompatibilitas |
+| **Arsitektur CPU** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **Memulai layanan** | Debugging nirkabel yang telah diizinkan, USB ADB lewat PC atau Root yang tersedia; tidak perlu Shizuku terpisah |
+| **Izin** | Fungsi istimewa memerlukan layanan MonetSU dan otorisasi pengguna; NFC biasa tidak memerlukan ADB/Root |
+| **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
+| **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
+
+## 📊 Perbandingan pengelola otorisasi dan alat lanjutan
+
+Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
+
+| Fitur | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API otorisasi khusus proyek | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| Plugin kompatibilitas paket Shizuku terpisah | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / pemilik perangkat | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| Pairing dalam aplikasi + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| Pairing aksesibilitas opsional | **✅** | — | ✅ | — | — | — | ✅ |
+| Root → Shell | **✅** | — | — | — | — | ✅ | — |
+| Kompatibilitas rish lama | **✅** | — | — | — | ✅ | ✕ | — |
+| Modul ZIP ADB | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| Bekukan / pulihkan aplikasi | **✅** | — | — | — | ✅ | — | ✅ |
+| Pengelolaan izin aplikasi | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| Firewall per aplikasi | **✅** | — | ✅ | — | — | — | ✅ |
+| Terminal bawaan | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| Log sistem / diagnostik | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| Intent otomatisasi | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| Perlindungan biometrik | **✅** | — | — | — | — | — | — |
+| Caesar Mode: jalur offline terotorisasi | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| Baca/tulis NFC/NDEF resmi | **✅** | — | — | — | — | — | — |
+| Batas pengisian / panduan bypass | **✅** | — | — | — | — | — | — |
+| Bantuan mulai LSPosed opsional | **✅** | — | — | — | — | — | — |
+| Aktivasi ADB mandiri Scene / Brevent | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| Pulihkan default tanpa hapus otorisasi | **✅** | — | — | — | — | — | — |
+
+✅ Terdokumentasi · ◐ Terkait/bersyarat · — Belum terkonfirmasi dalam dokumen publik · ✕ Tidak berlaku/dihapus
+
+MonetSU memadukan API sendiri, dua plugin kompatibilitas, Caesar Mode, rish lama, NFC, pengisian daya, aktivasi ADB, Termux, bantuan LSPosed dan Liquid Glass. Pengisian daya hanya panduan/pengaturan sistem; Caesar/LSPosed tidak memberikan hak baru. [Rincian](docs/startup-enhancements-preview.md)
 
 ## Pratinjau Antarmuka
 
@@ -389,3 +443,13 @@ Saat mengutip MonetSU dalam makalah, laporan kuliah, skripsi, atau penelitian, g
 ## Dokumentasi pengembangan dan komunitas
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Riwayat bintang
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

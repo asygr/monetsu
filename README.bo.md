@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <strong>བོད་སྐད།</strong> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU ནི་ [Shizuku](https://github.com/RikkaApps/Shizuku) ལ་གཞི་བཅོལ་ནས་རྒྱ་ཆེར་བསྒྱུར་བའི་ Android དབང་ཆ་དོ་དམ་ཆས་ཤིག་ཡིན། ཁུངས་ཨང་ཆ་ཚང་རང་ཚུགས་ཀྱི་ GitHub མཛོད་དུ་བདག་སྐྱོང་བྱེད། རང་གི་ཆོག་མཆན་སྦྲེལ་མཐུད། Shizuku API 13.6 དང་མཐུན་སྒྲིག དེ་བཞིན་གསར་སྤེལ་མཁན་གྱི་དབང་ཆ་མཐོ་པོའི་ API བཅས་མཁོ་འདོན་བྱེད། Android ཐུམ་མིང་ནི་ `com.monetcarlos.monetsu` ཡིན།
 
 MonetSU ཞབས་ཞུ་སྐུད་མེད་ནོར་འཁྲུལ་སེལ་ཐབས་སམ། གློག་ཀླད་ ADB ཡང་ན་སྔར་ཡོད་ Root ཁོར་ཡུག་བརྒྱུད་ནས་འགོ་བཙུགས་རྗེས། ཆོག་མཆན་ཐོབ་པའི་ཕྱོགས་གསུམ་པའི་མཉེན་ཆས་ཀྱིས་རང་ཉིད་ལ་ Root དབང་ཆ་མ་ལོན་པར་ཞབས་ཞུའི་ལས་སྒྲུབ་ཐོབ་ཐང་ལ་ཡོད་པའི་མ་ལག་ API སྤྱོད་ཐུབ། MonetSU ཡིས་ Android 12 (API 31) དང་དེ་ལས་གསར་པའི་པར་གཞི་རྒྱབ་སྐྱོར་བྱེད། Android 17 ཡང་ན་དེ་ལས་གསར་པ་སྤྱོད་པར་གྲོས་འདོན་བྱེད།
+
+## ལས་གཞིའི་རང་ཚུགས།
+
+MonetSU ནི་ Android གསར་སྤེལ་དང་ནོར་བཅོས། དབང་ཆ་དོ་དམ་གྱི་རང་ཚུགས་ལས་གཞི་ཡིན། Shizuku མིང་དང་ངོས་རིས་བརྗེ་བ་ཙམ་མིན། རང་གི་ཐུམ་མིང་། ཞབས་ཞུ། དབང་ཆའི་ཐོ་དང་ [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) ཡོད། Shizuku/Dhizuku མཐུན་སྒྲིག་རིམ་པ་ཡིན་པས་ལོགས་སུ་སྒྲིག་མི་དགོས། GitHub Fork དྲ་བ་ལས་ལོགས་སུ་དོ་དམ་བྱེད་ཅིང་ Shizuku ཁུངས་ཨང་གི་ཆོག་མཆན་དང་ [NOTICE](NOTICE) སྲུང་བ་ཡིན།
+
+## 📱 མ་ལག་གི་དགོས་མཁོ།
+
+| ཆ་ཤས། | དགོས་མཁོ། |
+| --- | --- |
+| **Android** | Android 12 (API 31) ཡན། Android 17 (API 37) ཡན་གྲོས་འདེབས་བྱེད། |
+| **CPU བཀོད་པ།** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **ཞབས་ཞུ་འགོ་འཛུགས།** | ཆོག་མཆན་ཐོབ་པའི་སྐུད་མེད་ནོར་བཅོས། USB ADB ཡང་ན Root; Shizuku ལོགས་སུ་མི་དགོས། |
+| **དབང་ཆ།** | MonetSU ཞབས་ཞུ་དང་སྤྱོད་མཁན་གྱི་ཆོག་མཆན་དགོས། NFC ལ་ ADB/Root མི་དགོས། |
+| **ཉར་ཚགས།** | APK རྒྱ་ཚད་ 9.7 MB (58.27.0101) ཙམ། སྒྲིག་བཅུག་རྗེས་འགྱུར་སྲིད། |
+| **གདམ་ག** | རོགས་སྐྱོར་སྦྲེལ་མཐུད་ལ་ཆོག་མཆན་དགོས། HDR/NFC/གློག་གསོག་ཡོ་ཆས་ལ་བརྟེན། |
+
+## 📊 དབང་ཆ་དོ་དམ་དང་མཐོ་རིམ་ཡོ་བྱད་བསྡུར་བ།
+
+MonetSU 58.27.0101 དང་ 2026-12-30 བར་གྱི་སྤྱི་ཡོངས་ཡིག་ཆར་གཞི་བཅོལ། ནུས་པ་ཆ་ཚང་དང་མྱུར་ཚད་རིམ་པའམ་ཡོ་ཆས་ཚང་མའི་ཚོད་ལྟ་མིན།
+
+| ནུས་པ། | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| སྐུད་མེད་ནོར་བཅོས / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API མཐུན་སྒྲིག | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| རང་གི་དབང་ཆ API | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| Shizuku མཐུན་སྒྲིག་སྦྱར་ཆས | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / ཡོ་ཆས་བདག་པོ | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| རང་འགོ་འཛུགས / ལྟ་ཞིབ | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| ཆོག་མཆན TCP / དྲ་མེད་འགོ་འཛུགས | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| མཉེན་ཆས་ནང་སྦྲེལ་མཐུད + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| གདམ་གའི་རོགས་སྐྱོར་སྦྲེལ་མཐུད | **✅** | — | ✅ | — | — | — | ✅ |
+| Root → Shell | **✅** | — | — | — | — | ✅ | — |
+| rish རྙིང་པ་མཐུན་སྒྲིག | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP ཆ་ཤས | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| མཉེན་ཆས་འཁྱགས་འཇོག / སླར་གསོ | **✅** | — | — | — | ✅ | — | ✅ |
+| མཉེན་ཆས་དབང་ཆ་དོ་དམ | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| མཉེན་ཆས firewall | **✅** | — | ✅ | — | — | — | ✅ |
+| ནང་བཅུག་མཐའ་སྣེ | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| མ་ལག་ཟིན་ཐོ / བརྟག་དཔྱད | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| རང་འགུལ Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| སྐྱེ་དངོས་ངོས་འཛིན་སྲུང་སྐྱོབ | **✅** | — | — | — | — | — | — |
+| Caesar Mode: ཆོག་མཆན་དྲ་མེད་ལམ | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| NFC/NDEF ཀློག་འབྲི | **✅** | — | — | — | — | — | — |
+| གློག་གསོག་ཚད / bypass ལམ་སྟོན | **✅** | — | — | — | — | — | — |
+| LSPosed གདམ་གའི་རོགས་པ | **✅** | — | — | — | — | — | — |
+| Scene / Brevent ལོགས་སུ ADB | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| དབང་ཆ་སྲུང་ཞིང་སྒྲིག་འགོད་སླར་གསོ | **✅** | — | — | — | — | — | — |
+
+✅ ཡིག་ཆར་གསལ། · ◐ ཆ་རྐྱེན་དང་ལྡན། · — སྤྱི་ཡོངས་ཡིག་ཆར་ངེས་གཏན་མེད། · ✕ མི་འཚམ་པའམ་བསུབས།
+
+རང་གི API དང་མཐུན་སྒྲིག་སྦྱར་ཆས་གཉིས། Caesar Mode, rish, NFC, Termux, LSPosed, Liquid Glass བཅས་ཡོད། གློག་གསོག་ནི་ལམ་སྟོན་དང་མ་ལག་སྒྲིག་འགོད་ཙམ། Caesar/LSPosed དབང་ཆ་གསར་པ་མི་སྟེར། [ཞིབ་ཕྲ།](docs/startup-enhancements-preview.md)
 
 ## ངོས་རིས་སྔོན་ལྟ།
 
@@ -389,3 +443,13 @@ MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱ�
 ## གསར་སྤེལ་དང་སྤྱི་ཚོགས་ཡིག་ཆ།
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star ལོ་རྒྱུས།
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

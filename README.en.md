@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <strong>English</strong> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@ This project was developed for **2027**, with ongoing development and maintenanc
 MonetSU is an extensively customized Android authorization manager based on [Shizuku](https://github.com/RikkaApps/Shizuku), with its full source code maintained in an independent GitHub repository. It provides its own authorization interfaces, Shizuku API 13.6 compatibility, and privileged APIs for developers. Its Android package name is `com.monetcarlos.monetsu`.
 
 Once the MonetSU service is started through wireless debugging, computer ADB, or an existing Root environment, authorized third-party apps can use system APIs available to the service's execution identity without obtaining Root themselves. MonetSU supports Android 12 (API 31) and later. Android 17 or later is recommended.
+
+## Project identity
+
+MonetSU is an independently maintained Android development, debugging and authorization project, not merely a renamed or reskinned Shizuku fork. It has its own package identity, service, authorization records, [native MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) and developer integration. Shizuku and Dhizuku are compatibility layers, not prerequisite installations. Its GitHub repository is maintained outside the fork network; it derives from Shizuku open-source code and retains the applicable licenses and [NOTICE](NOTICE) attribution rather than claiming a from-scratch implementation.
+
+## 📱 System requirements
+
+| Component | Requirement |
+| --- | --- |
+| **Android** | Android 12 (API 31) minimum; Android 17 (API 37) or later recommended, subject to actual compatibility |
+| **CPU architectures** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **Service startup** | User-authorized wireless debugging, PC USB ADB or existing Root; no separate Shizuku installation required |
+| **Permissions** | Privileged tools need a running MonetSU service and appropriate user authorization; ordinary NFC needs neither ADB nor Root |
+| **Storage** | Official APK about 9.7 MB (58.27.0101); installed size varies by device, cache and plugins |
+| **Optional** | Accessibility-assisted pairing requires opt-in permission; HDR, NFC and charging depend on hardware and OS |
+
+## 📊 Authorization managers and advanced tools
+
+Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
+
+| Feature | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Project-specific authorization API beyond stock | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| Separate Shizuku package compatibility plugin | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / device owner | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| Boot startup / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| Authorized local TCP / offline startup | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| In-app manual pairing + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| Opt-in accessibility pairing | **✅** | — | ✅ | — | — | — | ✅ |
+| Root-to-Shell downgrade | **✅** | — | — | — | — | ✅ | — |
+| Legacy rish compatibility mode | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP modules | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| App freeze / restore | **✅** | — | — | — | ✅ | — | ✅ |
+| Android app permission management | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| Per-app firewall | **✅** | — | ✅ | — | — | — | ✅ |
+| Built-in terminal | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| System logs / diagnostics | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| Automation intents | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| Biometric authorization protection | **✅** | — | — | — | — | — | — |
+| Caesar Mode: authorized offline routes | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| Official NFC/NDEF read and write | **✅** | — | — | — | — | — | — |
+| Charging-limit settings / bypass guidance | **✅** | — | — | — | — | — | — |
+| Optional LSPosed startup helper | **✅** | — | — | — | — | — | — |
+| Scene / Brevent independent ADB activation | **✅** | — | — | — | — | — | — |
+| Termux integration + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR (supported devices) | **✅** | — | — | — | — | — | — |
+| Restore defaults while retaining authorizations | **✅** | — | — | — | — | — | — |
+
+✅ Publicly documented support · ◐ Related or conditional support · — Not confirmed in public documentation (not necessarily absent) · ✕ Explicitly absent or not applicable
+
+MonetSU combines a native API, dual compatibility plugins, Caesar Mode, optional legacy rish, NFC, charging settings, independent ADB activation, Termux, an optional LSPosed helper and Liquid Glass GPU fallbacks. Charging is guidance/native settings only; Caesar Mode and LSPosed confer no new privileges or bypass Android authorization. See [feature boundaries](docs/startup-enhancements-preview.md), [charging tools](docs/charging-tools.md) and [LSPosed](docs/lsposed-helper.md).
 
 ## Interface Preview
 
@@ -387,3 +441,13 @@ When referencing MonetSU in a paper, course report, thesis or other research, us
 ## Development and community documentation
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

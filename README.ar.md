@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <strong>العربية</strong><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <a href="README.ko.md">한국어</a> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU هو مدير تفويض لنظام Android مبني على [Shizuku](https://github.com/RikkaApps/Shizuku) بعد تعديلات واسعة، وتُصان شفرته المصدرية الكاملة في مستودع مستقل على GitHub. يوفر واجهات التفويض الخاصة به، والتوافق مع Shizuku API 13.6، وواجهات API ذات صلاحيات مرتفعة للمطورين. اسم حزمة التطبيق على Android هو `com.monetcarlos.monetsu`.
 
 بعد بدء خدمة MonetSU عبر التصحيح اللاسلكي أو ADB من الحاسوب أو بيئة Root موجودة، يمكن لتطبيقات الطرف الثالث المفوّضة استخدام واجهات API للنظام التي تتيحها هوية تشغيل الخدمة دون الحصول على Root بنفسها. يدعم MonetSU نظام Android 12 (API 31) فأحدث. يُنصح باستخدام Android 17 فأحدث.
+
+## هوية المشروع
+
+MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح الأخطاء والتفويض، وليس مجرد تغيير اسم أو واجهة Shizuku. له حزمة وخدمة وسجل أذونات و[واجهة MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) خاصة به. Shizuku وDhizuku طبقتا توافق لا تتطلبان تثبيتًا منفصلًا. يُدار المستودع خارج شبكة Fork مع الحفاظ على تراخيص شيفرة Shizuku وإسناد [NOTICE](NOTICE).
+
+## 📱 متطلبات النظام
+
+| المكوّن | المتطلب |
+| --- | --- |
+| **Android** | Android 12 (API 31) على الأقل؛ يوصى بـ Android 17 (API 37) أو أحدث بحسب التوافق |
+| **معمارية المعالج** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **تشغيل الخدمة** | تصحيح لاسلكي مصرح به أو USB ADB عبر الحاسوب أو Root موجود؛ لا يلزم Shizuku منفصل |
+| **الأذونات** | تتطلب الأدوات ذات الامتياز خدمة MonetSU وموافقة المستخدم، ولا يحتاج NFC العادي إلى ADB/Root |
+| **التخزين** | حجم APK الرسمي نحو 9.7 MB (58.27.0101)، ويتغير حجم التثبيت |
+| **اختياري** | يتطلب الاقتران المساعد إذنًا صريحًا؛ تعتمد HDR وNFC والشحن على الجهاز |
+
+## 📊 مقارنة مديرات التفويض والأدوات المتقدمة
+
+مقارنة ميزات مختارة من MonetSU 58.27.0101 والوثائق العامة حتى 2026-12-30؛ ليست قائمة شاملة أو ترتيب أداء أو اختبارًا على كل الأجهزة.
+
+| الميزة | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| تصحيح لاسلكي / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| توافق Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| واجهة تفويض خاصة بالمشروع | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| ملحق توافق حزمة Shizuku منفصل | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / مالك الجهاز | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| التشغيل عند الإقلاع / المراقبة | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| TCP محلي مصرح به / بدء دون اتصال | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| اقتران داخل التطبيق + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| اقتران مساعد اختياري | **✅** | — | ✅ | — | — | — | ✅ |
+| خفض Root إلى Shell | **✅** | — | — | — | — | ✅ | — |
+| توافق rish القديم | **✅** | — | — | — | ✅ | ✕ | — |
+| وحدات ADB ZIP | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| تجميد التطبيقات واستعادتها | **✅** | — | — | — | ✅ | — | ✅ |
+| إدارة أذونات التطبيقات | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| جدار حماية لكل تطبيق | **✅** | — | ✅ | — | — | — | ✅ |
+| طرفية مدمجة | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| سجلات النظام والتشخيص | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| أتمتة Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| حماية التفويض بالبصمة | **✅** | — | — | — | — | — | — |
+| Caesar Mode: مسارات دون اتصال مصرح بها | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| قراءة وكتابة NFC/NDEF الرسمية | **✅** | — | — | — | — | — | — |
+| حد الشحن وإرشادات التجاوز | **✅** | — | — | — | — | — | — |
+| مساعد تشغيل LSPosed اختياري | **✅** | — | — | — | — | — | — |
+| تنشيط ADB مستقل لـ Scene / Brevent | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| استعادة الإعدادات مع حفظ التفويض | **✅** | — | — | — | — | — | — |
+
+✅ دعم موثق · ◐ دعم قريب أو مشروط · — غير مؤكد في الوثائق العامة · ✕ غير منطبق أو أزيل
+
+يجمع MonetSU واجهة مستقلة وملحقي توافق وCaesar Mode وrish القديم وNFC وإعدادات الشحن وتنشيط ADB وTermux ومساعد LSPosed وLiquid Glass. الشحن إرشادات وإعدادات نظام فقط؛ Caesar وLSPosed لا يمنحان امتيازات جديدة. [التفاصيل](docs/startup-enhancements-preview.md)
 
 ## معاينة الواجهة
 
@@ -389,3 +443,13 @@ if (MonetSU.pingBinder()) {
 ## وثائق التطوير والمجتمع
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ تاريخ النجوم
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>

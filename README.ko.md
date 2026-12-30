@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <a href="README.en.md">English</a> | <a href="README.bo.md">བོད་སྐད།</a> | <a href="README.tr.md">Türkçe</a> | <a href="README.ar.md">العربية</a><br>
-  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <strong>한국어</strong> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a>
+  <a href="README.id.md">Bahasa Indonesia</a> | <a href="README.ru.md">Русский</a> | <a href="README.ja.md">日本語</a> | <strong>한국어</strong> | <a href="README.ug.md">ئۇيغۇرچە</a> | <a href="README.hi.md">हिन्दी</a><br>
+  <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,59 @@
 MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대폭 수정한 Android 권한 관리자이며, 독립된 GitHub 저장소에서 전체 소스 코드를 관리합니다. 자체 권한 부여 인터페이스, Shizuku API 13.6 호환 기능, 개발자용 특권 API를 제공합니다. Android 패키지 이름은 `com.monetcarlos.monetsu`입니다.
 
 무선 디버깅, PC ADB 또는 기존 Root 환경을 통해 MonetSU 서비스를 시작하면, 사용자가 승인한 서드파티 앱은 자체적으로 Root 권한을 얻을 필요 없이 서비스의 실행 신원에 허용된 시스템 API를 사용할 수 있습니다. MonetSU는 Android 12(API 31) 이상을 지원하며 Android 17 이상에서 사용하는 것을 권장합니다.
+
+## 프로젝트 정체성
+
+MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리 프로젝트입니다. 단순한 Shizuku 이름 변경이 아니라 자체 패키지, 서비스, 권한 기록, [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java)를 제공합니다. Shizuku/Dhizuku는 호환 계층이며 별도 설치가 필요하지 않습니다. GitHub Fork 네트워크 외부에서 관리하며 Shizuku 기반 코드의 라이선스와 [NOTICE](NOTICE)를 유지합니다.
+
+## 📱 시스템 요구 사항
+
+| 구성 요소 | 요구 사항 |
+| --- | --- |
+| **Android** | Android 12(API 31) 이상, Android 17(API 37) 이상 권장(실제 호환성에 따라) |
+| **CPU 아키텍처** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
+| **서비스 시작** | 승인된 무선 디버깅, PC USB ADB 또는 기존 Root; 별도 Shizuku 불필요 |
+| **권한** | 특권 도구는 MonetSU 서비스와 사용자 승인이 필요하며 일반 NFC는 ADB/Root 불필요 |
+| **저장 공간** | 공식 APK 약 9.7 MB(58.27.0101), 설치 용량은 기기·캐시·플러그인에 따라 다름 |
+| **선택 사항** | 접근성 페어링은 명시적 승인 필요; HDR, NFC, 충전은 기기 의존 |
+
+## 📊 권한 관리자 및 고급 도구 비교
+
+MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교이며 전체 기능 목록, 성능 순위 또는 실기기 벤치마크가 아닙니다.
+
+| 기능 | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 무선 디버깅 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API 호환 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 독자 브랜드 권한 API | **✅** | ✕ | — | — | ✅ | ✅ | — |
+| 별도 Shizuku 패키지 호환 플러그인 | **✅** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / 기기 소유자 | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| 부팅 시작 / 감시 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| 승인된 로컬 TCP / 오프라인 시작 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| 앱 내 페어링 + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| 선택적 접근성 페어링 | **✅** | — | ✅ | — | — | — | ✅ |
+| Root → Shell 권한 낮춤 | **✅** | — | — | — | — | ✅ | — |
+| 구형 rish 호환 모드 | **✅** | — | — | — | ✅ | ✕ | — |
+| ADB ZIP 모듈 | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| 앱 동결 / 복원 | **✅** | — | — | — | ✅ | — | ✅ |
+| 앱 권한 관리 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| 앱 방화벽 | **✅** | — | ✅ | — | — | — | ✅ |
+| 내장 터미널 | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| 시스템 로그 / 진단 | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| 자동화 Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| 생체 인증 보호 | **✅** | — | — | — | — | — | — |
+| Caesar Mode: 승인된 오프라인 경로 | **✅** | — | ◐ | — | ◐ | ◐ | — |
+| 공식 NFC/NDEF 읽기 및 쓰기 | **✅** | — | — | — | — | — | — |
+| 충전 제한 설정 / 바이패스 안내 | **✅** | — | — | — | — | — | — |
+| 선택적 LSPosed 시작 도우미 | **✅** | — | — | — | — | — | — |
+| Scene / Brevent 독립 ADB 활성화 | **✅** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅** | — | — | — | — | — | — |
+| 권한 유지 설정 초기화 | **✅** | — | — | — | — | — | — |
+
+✅ 공개 지원 · ◐ 관련/조건부 · — 공개 자료 미확인(미지원 단정 아님) · ✕ 해당 없음/제거
+
+자체 API, 이중 호환 플러그인, Caesar Mode, 구형 rish, NFC, 충전 설정, ADB 활성화, Termux, LSPosed 도우미와 Liquid Glass를 통합합니다. 충전은 안내와 시스템 설정만 제공하며 Caesar/LSPosed는 권한을 추가하지 않습니다. [세부 사항](docs/startup-enhancements-preview.md)
 
 ## 인터페이스 미리보기
 
@@ -389,3 +443,13 @@ MonetSU는 MonetCarlos가 유지보수하고 있으며 소스 코드는 [공식 
 ## 개발 및 커뮤니티 문서
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## ⭐ Star 기록
+
+<a href="https://www.star-history.com/#monetcarlos2026/MonetSU&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+    <img alt="MonetSU GitHub Star History" src="https://api.star-history.com/svg?repos=monetcarlos2026/MonetSU&amp;type=Date">
+  </picture>
+</a>
