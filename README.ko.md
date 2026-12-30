@@ -58,6 +58,14 @@ MonetSU는 [Shizuku](https://github.com/RikkaApps/Shizuku)를 기반으로 대�
 
 무선 디버깅, PC ADB 또는 기존 Root 환경을 통해 MonetSU 서비스를 시작하면, 사용자가 승인한 서드파티 앱은 자체적으로 Root 권한을 얻을 필요 없이 서비스의 실행 신원에 허용된 시스템 API를 사용할 수 있습니다. MonetSU는 Android 12(API 31) 이상을 지원하며 Android 17 이상에서 사용하는 것을 권장합니다.
 
+## 인터페이스 미리보기
+
+![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101에는 Caesar 모드, 스마트 재연결과 Wi-Fi 대기, Root 대체 시작, 이전 rish, 시스템 정보, NFC, 전원 관리, 개발자 API 안내 및 업데이트 확인 설정이 추가됩니다. 충전 기능은 제조사 안내와 시스템 설정을 사용합니다. LumaGlass 두 라이브러리 및 수정 부분은 MIT이며 MonetSU는 Apache-2.0을 유지합니다. Android 13+ vivo/iQOO 일반 모드에서만 해당 렌더러를 사용합니다.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## 프로젝트 정체성
 
 MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리 프로젝트입니다. 단순한 Shizuku 이름 변경이 아니라 자체 패키지, 서비스, 권한 기록, [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java)를 제공합니다. Shizuku/Dhizuku는 호환 계층이며 별도 설치가 필요하지 않습니다. GitHub Fork 네트워크 외부에서 관리하며 Shizuku 기반 코드의 라이선스와 [NOTICE](NOTICE)를 유지합니다.
@@ -134,14 +142,6 @@ MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교�
 ★ MonetSU 고유 구현 또는 통합(다른 프로젝트에 유사 기능이 없다는 뜻이 아니며 오픈소스 라이선스는 변경되지 않음)
 
 자체 API, 이중 호환 플러그인, Caesar Mode, 구형 rish, NFC, 충전 설정, ADB 활성화, Termux, LSPosed 도우미와 Liquid Glass를 통합합니다. 충전은 안내와 시스템 설정만 제공하며 Caesar/LSPosed는 권한을 추가하지 않습니다. [세부 사항](docs/startup-enhancements-preview.md)
-
-## 인터페이스 미리보기
-
-![MonetSU 54.27.0101 · 인터페이스 미리보기](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101에는 Caesar 모드, 스마트 재연결과 Wi-Fi 대기, Root 대체 시작, 이전 rish, 시스템 정보, NFC, 전원 관리, 개발자 API 안내 및 업데이트 확인 설정이 추가됩니다. 충전 기능은 제조사 안내와 시스템 설정을 사용합니다. LumaGlass 두 라이브러리 및 수정 부분은 MIT이며 MonetSU는 Apache-2.0을 유지합니다. Android 13+ vivo/iQOO 일반 모드에서만 해당 렌더러를 사용합니다.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## 고급 시작, 권한 부여 및 터미널 안내
 

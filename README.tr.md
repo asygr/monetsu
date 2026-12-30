@@ -58,6 +58,14 @@ MonetSU, [Shizuku](https://github.com/RikkaApps/Shizuku) temel alınarak kapsaml
 
 MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut bir Root ortamı ile başlatıldıktan sonra, yetkilendirilmiş üçüncü taraf uygulamalar kendileri Root erişimi edinmeden hizmetin çalıştığı kimliğe açık sistem API'lerini kullanabilir. MonetSU, Android 12 (API 31) ve sonraki sürümleri destekler. Android 17 veya üzeri önerilir.
 
+## Arayüz Önizlemesi
+
+![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## Proje kimliği
 
 MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve yetkilendirme projesidir; yalnızca adı veya görünümü değiştirilmiş bir Shizuku sürümü değildir. Kendi paket kimliği, hizmeti, yetki kayıtları ve [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) arayüzü vardır. Shizuku/Dhizuku uyumluluk katmanlarıdır, ayrı kurulum gerekmez. GitHub fork ağı dışında yönetilir; Shizuku kaynak kodunun lisansları ve [NOTICE](NOTICE) atıfları korunur.
@@ -134,14 +142,6 @@ Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (
 ★ MonetSU'ya özgü uygulama veya entegrasyon (diğer projelerde benzer özelliklerin olmadığı anlamına gelmez; açık kaynak lisansları değişmez)
 
 Özgün API, iki uyumluluk eklentisi, Caesar Mode, eski rish, NFC, şarj ayarları, bağımsız ADB etkinleştirmesi, Termux, LSPosed yardımcısı ve Liquid Glass birlikte sunulur. Şarj yalnızca yönerge ve sistem ayarıdır; Caesar ve LSPosed yeni yetki vermez. [Ayrıntılar](docs/startup-enhancements-preview.md)
-
-## Arayüz Önizlemesi
-
-![MonetSU 54.27.0101 · Arayüz Önizlemesi](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Gelişmiş başlatma, yetkilendirme ve terminal rehberi
 

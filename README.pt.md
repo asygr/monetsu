@@ -54,6 +54,14 @@ Projeto gratuito de código aberto para 2027, mantido por MonetCarlos. A primeir
 
 O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou posterior. Após iniciar o serviço com ADB ou Root autorizado, aplicativos aprovados pelo usuário podem acessar APIs permitidas pela identidade do serviço. Isso não concede Root automaticamente a outros apps
 
+## Prévia da interface
+
+![MonetSU · Prévia](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 inclui Caesar Mode, reconexão inteligente, espera por Wi-Fi, fallback Root/ADB, rish legado, informações do sistema, NFC, controles de energia, guia API e opção de desativar verificação de atualizações. LumaGlass (MIT para as duas bibliotecas e suas alterações) só é usado no modo normal vivo/iQOO com Android 13+; o projeto principal permanece Apache-2.0
+
+[Versão 58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carregamento](docs/charging-tools.md)
+
 ## Identidade do projeto
 
 MonetSU é um projeto Android de desenvolvimento, depuração e autorização mantido de forma independente, não apenas uma versão do Shizuku com outro nome ou aparência. Tem pacote, serviço, registros de autorização e [API nativa MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) próprios. Shizuku e Dhizuku são camadas de compatibilidade, não instalações obrigatórias. O repositório é mantido fora da rede de forks do GitHub, preservando as licenças e os créditos [NOTICE](NOTICE) do código aberto Shizuku.
@@ -130,14 +138,6 @@ Contagem de idiomas com 100% de cobertura dos recursos traduzíveis do módulo p
 ★ Implementação ou integração própria do MonetSU (não significa que outros projetos não ofereçam funções semelhantes nem altera licenças de código aberto)
 
 MonetSU reúne API própria, dois plugins de compatibilidade, Caesar Mode, rish legado, NFC, ajustes de carregamento, ativação ADB independente, Termux, assistente LSPosed opcional e Liquid Glass. Carregamento oferece somente orientações e ajustes nativos; Caesar e LSPosed não concedem novos privilégios. [Detalhes](docs/startup-enhancements-preview.md)
-
-## Prévia da interface
-
-![MonetSU · Prévia](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 inclui Caesar Mode, reconexão inteligente, espera por Wi-Fi, fallback Root/ADB, rish legado, informações do sistema, NFC, controles de energia, guia API e opção de desativar verificação de atualizações. LumaGlass (MIT para as duas bibliotecas e suas alterações) só é usado no modo normal vivo/iQOO com Android 13+; o projeto principal permanece Apache-2.0
-
-[Versão 58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carregamento](docs/charging-tools.md)
 
 ## Guia avançado de inicialização, autorização e terminal
 

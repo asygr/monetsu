@@ -58,6 +58,14 @@ MonetSU is an extensively customized Android authorization manager based on [Shi
 
 Once the MonetSU service is started through wireless debugging, computer ADB, or an existing Root environment, authorized third-party apps can use system APIs available to the service's execution identity without obtaining Root themselves. MonetSU supports Android 12 (API 31) and later. Android 17 or later is recommended.
 
+## Interface Preview
+
+![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 adds Caesar Mode, smart reconnect and Wi-Fi waiting, Root fallback, legacy rish, system information, NFC NDEF tools, power controls, developer API help, and an update-check switch. Bypass charging and charge limits rely on manufacturer guidance and native settings. The two LumaGlass libraries and their modifications use MIT; MonetSU remains Apache-2.0. The renderer runs only in Android 13+ vivo/iQOO normal mode.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## Project identity
 
 MonetSU is an independently maintained Android development, debugging and authorization project, not merely a renamed or reskinned Shizuku fork. It has its own package identity, service, authorization records, [native MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) and developer integration. Shizuku and Dhizuku are compatibility layers, not prerequisite installations. Its GitHub repository is maintained outside the fork network; it derives from Shizuku open-source code and retains the applicable licenses and [NOTICE](NOTICE) attribution rather than claiming a from-scratch implementation.
@@ -134,14 +142,6 @@ Source snapshots (table column order): `v58.27.0101` · `b844bc4` · `32e79c1` �
 ★ MonetSU-specific implementation or integration (not a claim that no other project has similar functionality; existing open-source licenses remain unchanged)
 
 MonetSU combines a native API, dual compatibility plugins, Caesar Mode, optional legacy rish, NFC, charging settings, independent ADB activation, Termux, an optional LSPosed helper and Liquid Glass GPU fallbacks. Charging is guidance/native settings only; Caesar Mode and LSPosed confer no new privileges or bypass Android authorization. See [feature boundaries](docs/startup-enhancements-preview.md), [charging tools](docs/charging-tools.md) and [LSPosed](docs/lsposed-helper.md).
-
-## Interface Preview
-
-![MonetSU 54.27.0101 · Interface Preview](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 adds Caesar Mode, smart reconnect and Wi-Fi waiting, Root fallback, legacy rish, system information, NFC NDEF tools, power controls, developer API help, and an update-check switch. Bypass charging and charge limits rely on manufacturer guidance and native settings. The two LumaGlass libraries and their modifications use MIT; MonetSU remains Apache-2.0. The renderer runs only in Android 13+ vivo/iQOO normal mode.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Advanced startup, authorization and terminal guide
 

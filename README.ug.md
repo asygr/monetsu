@@ -58,6 +58,14 @@ MonetSU بولسا [Shizuku](https://github.com/RikkaApps/Shizuku) ئاساسى�
 
 MonetSU مۇلازىمىتى سىمسىز سازلاش، كومپيۇتېردىكى ADB ياكى مەۋجۇت Root مۇھىتى ئارقىلىق قوزغىتىلغاندىن كېيىن، ھوقۇق بېرىلگەن ئۈچىنچى تەرەپ ئەپلىرى ئۆزى Root ھوقۇقى ئالماي تۇرۇپ، مۇلازىمەتنىڭ ئىجرا كىملىكى ئىشلىتەلەيدىغان سىستېما API لىرىنى ئىشلىتەلەيدۇ. MonetSU Android 12 (API 31) ۋە ئۇنىڭدىن يۇقىرى نەشرلەرنى قوللايدۇ. Android 17 ياكى ئۇنىڭدىن يۇقىرى نەشرنى ئىشلىتىش تەۋسىيە قىلىنىدۇ.
 
+## ئارايۈزنى ئالدىن كۆرۈش
+
+![MonetSU 54.27.0101 · ئارايۈزنى ئالدىن كۆرۈش](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 دا Caesar ھالىتى، ئەقلىي قايتا ئۇلاش، Wi-Fi كۈتۈش، Root زاپاس يولى، كونا rish، سىستېما ئۇچۇرى، NFC، توك باشقۇرۇش، API كۆرسەتمىسى ۋە يېڭىلاش تەڭشىكى قوشۇلدى. توك قاچىلاش سىستېما تەڭشىكىگە باغلىق. LumaGlass ئىككى كۈتۈپخانىسى ۋە ئۆزگەرتىشلىرى MIT؛ MonetSU Apache-2.0. رەسىم سىزغۇچ پەقەت Android 13+ vivo/iQOO ئادەتتىكى ھالىتىدە ئىشلەيدۇ.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## تۈرنىڭ خاسلىقى
 
 MonetSU مۇستەقىل ئاسرىلىدىغان Android ئېچىش، تەڭشەش ۋە ھوقۇق بېرىش تۈرى بولۇپ، پەقەت Shizuku نىڭ نامى ياكى كۆرۈنۈشى ئۆزگەرتىلگەن نۇسخىسى ئەمەس. ئۆزىگە خاس بوغچا، مۇلازىمەت، ھوقۇق خاتىرىسى ۋە [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) بار. Shizuku/Dhizuku ماسلاشتۇرۇش قەۋىتى، ئايرىم قاچىلاش لازىم ئەمەس. GitHub Fork تورىدىن ئايرىم باشقۇرۇلىدۇ، Shizuku مەنبە كودىنىڭ ئىجازەتنامىسى ۋە [NOTICE](NOTICE) ساقلىنىدۇ.
@@ -134,14 +142,6 @@ MonetSU 58.27.0101 ۋە 2026-12-30 غىچە بولغان ئاممىۋى ھۆجج
 ★ MonetSU غا خاس ئىجرا ياكى بىرلەشتۈرۈش (باشقا تۈرلەردە ئوخشاش ئىقتىدار يوق دېگەنلىك ئەمەس؛ ئوچۇق كود ئىجازەتنامىسى ئۆزگەرمەيدۇ)
 
 خاس API، قوش ماسلاشتۇرغۇچ، Caesar Mode، كونا rish، NFC، توك تەڭشىكى، ADB قوزغىتىش، Termux، LSPosed ياردەمچىسى ۋە Liquid Glass بىرلەشتۈرۈلگەن. توك ئىقتىدارى پەقەت كۆرسەتمە ۋە سىستېما تەڭشىكى، Caesar/LSPosed يېڭى ھوقۇق بەرمەيدۇ. [تەپسىلات](docs/startup-enhancements-preview.md)
-
-## ئارايۈزنى ئالدىن كۆرۈش
-
-![MonetSU 54.27.0101 · ئارايۈزنى ئالدىن كۆرۈش](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 دا Caesar ھالىتى، ئەقلىي قايتا ئۇلاش، Wi-Fi كۈتۈش، Root زاپاس يولى، كونا rish، سىستېما ئۇچۇرى، NFC، توك باشقۇرۇش، API كۆرسەتمىسى ۋە يېڭىلاش تەڭشىكى قوشۇلدى. توك قاچىلاش سىستېما تەڭشىكىگە باغلىق. LumaGlass ئىككى كۈتۈپخانىسى ۋە ئۆزگەرتىشلىرى MIT؛ MonetSU Apache-2.0. رەسىم سىزغۇچ پەقەت Android 13+ vivo/iQOO ئادەتتىكى ھالىتىدە ئىشلەيدۇ.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## ئىلغار قوزغىتىش، ھوقۇق بېرىش ۋە تېرمىنال قوللانمىسى
 

@@ -58,6 +58,14 @@ MonetSU adalah pengelola otorisasi Android yang dimodifikasi secara luas berdasa
 
 Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau lingkungan Root yang sudah ada, aplikasi pihak ketiga yang telah diberi otorisasi dapat menggunakan API sistem yang tersedia bagi identitas eksekusi layanan tanpa harus memperoleh Root sendiri. MonetSU mendukung Android 12 (API 31) dan versi yang lebih baru. Android 17 atau versi yang lebih baru disarankan.
 
+## Pratinjau Antarmuka
+
+![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## Identitas proyek
 
 MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelihara secara independen, bukan sekadar Shizuku yang diganti nama atau tampilannya. MonetSU memiliki paket, layanan, catatan otorisasi, serta [API MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) sendiri. Shizuku/Dhizuku merupakan lapisan kompatibilitas, bukan instalasi prasyarat. Repositori GitHub dikelola di luar jaringan fork dengan tetap mencantumkan sumber Shizuku, lisensi, dan [NOTICE](NOTICE).
@@ -134,14 +142,6 @@ Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (b
 ★ Implementasi atau integrasi khas MonetSU (tidak menyatakan proyek lain tidak memiliki fitur serupa; lisensi sumber terbuka tidak berubah)
 
 MonetSU memadukan API sendiri, dua plugin kompatibilitas, Caesar Mode, rish lama, NFC, pengisian daya, aktivasi ADB, Termux, bantuan LSPosed dan Liquid Glass. Pengisian daya hanya panduan/pengaturan sistem; Caesar/LSPosed tidak memberikan hak baru. [Rincian](docs/startup-enhancements-preview.md)
-
-## Pratinjau Antarmuka
-
-![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Panduan lanjutan pemulaian, otorisasi, dan terminal
 
