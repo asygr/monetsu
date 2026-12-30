@@ -69,7 +69,7 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 | **Armazenamento** | APK oficial de cerca de 9.7 MB (58.27.0101); tamanho instalado varia por dispositivo, cache e plugins |
 | **Opcional** | Pareamento assistido exige autorização explícita; HDR, NFC e carregamento dependem do dispositivo |
 
-## 📊 Comparação de gerenciadores de autorização e ferramentas avançadas
+## Comparação de gerenciadores de autorização e ferramentas avançadas
 
 Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026-12-30; não é uma lista completa, classificação de desempenho ou teste em todos os dispositivos.
 

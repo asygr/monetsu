@@ -73,7 +73,7 @@ MonetSU is an independently maintained Android development, debugging and author
 | **Storage** | Official APK about 9.7 MB (58.27.0101); installed size varies by device, cache and plugins |
 | **Optional** | Accessibility-assisted pairing requires opt-in permission; HDR, NFC and charging depend on hardware and OS |
 
-## 📊 Authorization managers and advanced tools
+## Authorization managers and advanced tools
 
 Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
 

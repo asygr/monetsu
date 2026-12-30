@@ -73,7 +73,7 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 | **Depolama** | Resmi APK yaklaşık 9.7 MB (58.27.0101); kurulu boyut değişir |
 | **İsteğe bağlı** | Erişilebilirlik eşleştirmesi onay gerektirir; HDR, NFC ve şarj donanıma bağlıdır |
 
-## 📊 Yetkilendirme yöneticileri ve gelişmiş araçlar
+## Yetkilendirme yöneticileri ve gelişmiş araçlar
 
 MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özellikler karşılaştırılır; kapsamlı liste, performans sıralaması veya cihaz testi değildir.
 

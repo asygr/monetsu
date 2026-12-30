@@ -73,7 +73,7 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 | **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
 | **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
 
-## 📊 Perbandingan pengelola otorisasi dan alat lanjutan
+## Perbandingan pengelola otorisasi dan alat lanjutan
 
 Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
 
