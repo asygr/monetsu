@@ -80,6 +80,8 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Real-time Liquid Glass manager UI | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| HDR highlights and option backgrounds (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Fully localized interface languages | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -103,10 +105,9 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Caesar Mode: authorized offline routes | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Official NFC/NDEF read and write | **✅ ★** | — | — | — | — | — | — |
 | Charging-limit settings / bypass guidance | **✅ ★** | — | — | — | — | — | — |
-| Optional LSPosed startup helper | **✅ ★** | — | — | — | — | — | — |
+| LSPosed (LSP) assisted startup mode (existing Root authorization required) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Scene / Brevent independent ADB activation | **✅ ★** | — | — | — | — | — | — |
 | Termux integration + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR (supported devices) | **✅ ★** | — | — | — | — | — | — |
 | Restore defaults while retaining authorizations | **✅ ★** | — | — | — | — | — | — |
 | Launcher long-press shortcuts | **✅ ★** | — | — | — | — | — | — |
 | Launcher icon themes / custom photo shortcut | **✅ ★** | — | — | — | — | — | — |
@@ -121,7 +122,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Live logs / local snapshots / separate crash logs | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Root startup fallback to authorized wireless ADB | **✅ ★** | — | — | — | — | — | — |
 | Optional fixed / random TCP port after authorization | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| In-app MonetSU API integration tutorial | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| In-app MonetSU API integration tutorial | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Counts reflect 100% coverage of translatable default Android resources in the main manager module (including the default language; separate Chinese scripts; regional variants counted once; excluding brand names, non-translatable items and internal configuration values). Partial translations and README languages are excluded; resource coverage does not certify translation quality or on-device UI testing.

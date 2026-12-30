@@ -76,6 +76,8 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Recurso | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | API nativa de autorização MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Interface Liquid Glass em tempo real do gerenciador | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| Destaques HDR e fundos de opções (dispositivos compatíveis) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Idiomas de interface com localização completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Depuração sem fio / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidade Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -99,10 +101,9 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Caesar Mode: rotas offline autorizadas | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Leitura e gravação NFC/NDEF oficial | **✅ ★** | — | — | — | — | — | — |
 | Limite de carga / orientação bypass | **✅ ★** | — | — | — | — | — | — |
-| Assistente de início LSPosed opcional | **✅ ★** | — | — | — | — | — | — |
+| Modo de início assistido LSPosed (LSP) (Root previamente autorizado) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Ativação ADB independente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
 | Restaurar padrões mantendo autorizações | **✅ ★** | — | — | — | — | — | — |
 | Atalhos de toque longo no launcher | **✅ ★** | — | — | — | — | — | — |
 | Temas de ícone / atalho com foto personalizada | **✅ ★** | — | — | — | — | — | — |
@@ -117,7 +118,7 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Logs ao vivo / snapshots / falhas separados | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Fallback Root para ADB sem fio autorizado | **✅ ★** | — | — | — | — | — | — |
 | Porta TCP fixa / aleatória opcional após autorização | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Tutorial de integração MonetSU API no app | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| Tutorial de integração MonetSU API no app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Contagem de idiomas com 100% de cobertura dos recursos traduzíveis do módulo principal do gerenciador (idioma padrão incluso, chinês simplificado/tradicional separados, variantes regionais sem duplicar, marcas e valores internos excluídos). Traduções parciais e idiomas do README ficam de fora; não certifica qualidade nem testes em todos os dispositivos.

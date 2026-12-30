@@ -80,6 +80,8 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Tam yerelleştirilmiş arayüz dilleri | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -103,10 +105,9 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Caesar Mode: yetkili çevrimdışı yollar | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Resmi NFC/NDEF okuma-yazma | **✅ ★** | — | — | — | — | — | — |
 | Şarj sınırı / bypass rehberi | **✅ ★** | — | — | — | — | — | — |
-| İsteğe bağlı LSPosed yardımcısı | **✅ ★** | — | — | — | — | — | — |
+| LSPosed (LSP) yardımlı başlatma (mevcut Root yetkisi gerekir) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Scene / Brevent bağımsız ADB | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
 | Yetkileri koruyarak varsayılanlara dön | **✅ ★** | — | — | — | — | — | — |
 | Başlatıcı uzun basma kısayolları | **✅ ★** | — | — | — | — | — | — |
 | Simge temaları / özel fotoğraf kısayolu | **✅ ★** | — | — | — | — | — | — |
@@ -121,7 +122,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Canlı günlük / yerel anlık görüntü / çökme günlüğü | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | — | — | — | — | — | — |
 | Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (varsayılan dil dahil, basitleştirilmiş ve geleneksel Çince ayrı, bölgesel varyantlar tek, marka ve dahili değerler hariç). Kısmi çeviriler ve README dilleri sayılmaz; kaliteyi veya cihaz testlerini garanti etmez.
