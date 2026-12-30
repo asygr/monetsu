@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/release-verification.yml'
       - 'scripts/verify-release-apk.py'
+      - 'scripts/test_verification.py'
   release:
     types: [published]
   workflow_dispatch:
@@ -42,16 +43,27 @@ jobs:
           if [[ -z "$TAG" ]]; then TAG="$(gh release view --repo monetcarlos2026/MonetSU --json tagName --jq .tagName)"; fi
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid official tag"; exit 1; }
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
-          version="${TAG#v}"
-          apk="MonetSU-${version}.apk"
+          # Resolve the actual tag commit, not the moving main branch or release API's target field.
+          git fetch --no-tags --depth=1 origin "refs/tags/$TAG"
+          source_commit="$(git rev-parse 'FETCH_HEAD^{commit}')"
+          echo "RELEASE_COMMIT=$source_commit" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/gh-release" "$RUNNER_TEMP/gitee-release"
-          gh release download "$TAG" --repo monetcarlos2026/MonetSU --pattern "$apk" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/gh-release"
-          # Allow a short mirror publication delay, but never pass mismatched bytes.
+          gh release view "$TAG" --repo monetcarlos2026/MonetSU \
+            --json tagName,isDraft,isPrerelease,assets > "$RUNNER_TEMP/gh-release.json"
           curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 15 \
-            "https://gitee.com/monetcarlos/monetsu/releases/download/$TAG/$apk" -o "$RUNNER_TEMP/gitee-release/$apk"
-          curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 15 \
-            "https://gitee.com/monetcarlos/monetsu/releases/download/$TAG/SHA256SUMS.txt" -o "$RUNNER_TEMP/gitee-release/SHA256SUMS.txt"
-          cmp "$RUNNER_TEMP/gh-release/SHA256SUMS.txt" "$RUNNER_TEMP/gitee-release/SHA256SUMS.txt"
+            --max-time 60 "https://api.gitee.com/api/v5/repos/monetcarlos/monetsu/releases/tags/$TAG" \
+            -o "$RUNNER_TEMP/gitee-release.json"
+          # Compare the inventories first: exact known names, no zip/archive or release-note inference.
+          assets="$(python3 scripts/verify-release-apk.py --tag "$TAG" --list-assets \
+            --github-release-json "$RUNNER_TEMP/gh-release.json" \
+            --gitee-release-json "$RUNNER_TEMP/gitee-release.json")"
+          while IFS= read -r asset; do
+            gh release download "$TAG" --repo monetcarlos2026/MonetSU --pattern "$asset" \
+              --dir "$RUNNER_TEMP/gh-release"
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 15 \
+              --max-time 90 "https://gitee.com/monetcarlos/monetsu/releases/download/$TAG/$asset" \
+              -o "$RUNNER_TEMP/gitee-release/$asset"
+          done <<< "$assets"
       - name: Install APK verification tools
         shell: bash
         run: |
@@ -62,13 +74,14 @@ jobs:
           yes | "$sdkmanager_path" --sdk_root="$ANDROID_HOME" --licenses > /dev/null
           set -o pipefail
           "$sdkmanager_path" --sdk_root="$ANDROID_HOME" "build-tools;36.0.0"
-      - name: Verify package, signature, bundled stubs and SHA-256
+      - name: Verify APK signatures, published assets, SHA-256 and SBOM
         shell: bash
         run: |
           set -euo pipefail
-          apk="MonetSU-${RELEASE_TAG#v}.apk"
           python3 scripts/verify-release-apk.py --tag "$RELEASE_TAG" \
-            --apk "$RUNNER_TEMP/gh-release/$apk" \
-            --checksums "$RUNNER_TEMP/gh-release/SHA256SUMS.txt" \
-            --mirror-apk "$RUNNER_TEMP/gitee-release/$apk" \
+            --source-commit "$RELEASE_COMMIT" \
+            --github-release-json "$RUNNER_TEMP/gh-release.json" \
+            --gitee-release-json "$RUNNER_TEMP/gitee-release.json" \
+            --github-dir "$RUNNER_TEMP/gh-release" \
+            --gitee-dir "$RUNNER_TEMP/gitee-release" \
             --build-tools "$ANDROID_HOME/build-tools/36.0.0"

@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API örneği</string>
+    <string name="instructions">MonetSU uygulamasını kendiniz başlatın, ardından buradan yetki isteyin. Bu örnek yalnızca hizmet bilgilerini okur; komut çalıştırmaz veya cihazı değiştirmez.</string>
+    <string name="request_authorization">Yetki iste</string>
+    <string name="read_service_info">Hizmet bilgilerini oku</string>
+    <string name="refresh_status">Durumu yenile</string>
+    <string name="authorization_required">Bağlandı. Yetki gerekiyor.</string>
+    <string name="authorization_pending">MonetSU üzerinden kararınız bekleniyor.</string>
+    <string name="authorization_granted">Yetki verildi. Hizmet bilgilerini okuyabilirsiniz.</string>
+    <string name="authorization_denied">Yetki reddedildi. MonetSU üzerinden bu uygulamayı kontrol edin.</string>
+    <string name="service_disconnected">MonetSU bağlantısı yok. Hizmeti başlatıp bu örneği yeniden açın.</string>
+    <string name="service_unavailable">Hizmet veya yetki kullanılamıyor. MonetSU uygulamasını kontrol edip durumu yenileyin.</string>
+    <string name="service_information">API sürümü: %1$d\nHizmet UID: %2$d</string>
+</resources>

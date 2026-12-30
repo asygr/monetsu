@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API sample</string>
+    <string name="instructions">Start MonetSU yourself, then request authorization here. This sample only reads service metadata; it never runs commands or modifies your device.</string>
+    <string name="request_authorization">Request authorization</string>
+    <string name="read_service_info">Read service metadata</string>
+    <string name="refresh_status">Refresh status</string>
+    <string name="authorization_required">Connected. Authorization required.</string>
+    <string name="authorization_pending">Waiting for your decision in MonetSU.</string>
+    <string name="authorization_granted">Authorized. You may read service metadata.</string>
+    <string name="authorization_denied">Authorization denied. Review this app in MonetSU.</string>
+    <string name="service_disconnected">MonetSU is disconnected. Start its service and reopen this sample.</string>
+    <string name="service_unavailable">Service or authorization unavailable. Check MonetSU, then refresh.</string>
+    <string name="service_information">API version: %1$d\nService UID: %2$d</string>
+</resources>

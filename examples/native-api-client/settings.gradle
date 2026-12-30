@@ -1,0 +1,30 @@
+// Standalone developer sample; run with the repository's Gradle Wrapper.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id('com.android.application') version '8.11.1'
+        id('com.android.library') version '8.11.1'
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'MonetSUApiClientSample'
+include ':app'
+
+// Use the checked-out API source, not unverified published Maven coordinates.
+def apiRoot = new File(settingsDir, '../../api')
+['aidl', 'shared', 'api', 'provider'].each { module ->
+    include ":$module"
+    project(":$module").projectDir = new File(apiRoot, module)
+}

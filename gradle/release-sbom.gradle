@@ -1,19 +1,23 @@
-// Read-only dependency inventory; never modifies the dependency graph or signs APKs.
+// Reviewed runtime dependency locks and read-only SBOM generation; never signs APKs.
 import groovy.json.JsonOutput
+import org.gradle.api.artifacts.dsl.LockMode
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 
 def lockScope = [':manager', ':shell', ':shizuku-compat', ':dhizuku-compat']
-// Generate candidates only with explicit request. Review and verify lock state before enforcing it.
-if (providers.gradleProperty('monetsuGenerateLockCandidate').isPresent()) {
-    if (!gradle.startParameter.isWriteDependencyLocks()) {
-        throw new GradleException('Use --write-locks only when explicitly generating lock candidates')
-    }
-    subprojects {
-        if (path in lockScope) {
-            configurations.configureEach {
-                if (name == 'releaseRuntimeClasspath') resolutionStrategy.activateDependencyLocking()
-            }
+// Strictly enforce reviewed Maven selections for the four release runtime
+// configurations. Explicit lock maintenance is separate from routine CI/builds.
+def updateLocks = providers.gradleProperty('monetsuGenerateLockCandidate').isPresent()
+if (updateLocks != gradle.startParameter.isWriteDependencyLocks()) {
+    throw new GradleException('Update runtime lockfiles explicitly with -PmonetsuGenerateLockCandidate generateReleaseSbom --write-locks')
+}
+subprojects {
+    if (path in lockScope) {
+        dependencyLocking {
+            lockMode = LockMode.STRICT
+        }
+        configurations.configureEach {
+            if (name == 'releaseRuntimeClasspath') resolutionStrategy.activateDependencyLocking()
         }
     }
 }

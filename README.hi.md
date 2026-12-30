@@ -67,7 +67,9 @@ MonetSU स्वतंत्र रूप से संचालित और �
 
 ## इंटरफ़ेस का पूर्वावलोकन
 
-![MonetSU 54.27.0101 · इंटरफ़ेस का पूर्वावलोकन](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
+
+[58.27.0101 संगतता परीक्षण और Android 12 एमुलेटर सेटिंग्स स्क्रीनशॉट](docs/compatibility-matrix.md)
 
 58.27.0101 में Caesar मोड, स्मार्ट पुनः कनेक्शन और Wi-Fi प्रतीक्षा, Root फ़ॉलबैक, पुराना rish, सिस्टम जानकारी, NFC, पावर नियंत्रण, API मार्गदर्शिका और अपडेट जाँच सेटिंग जोड़ी गई हैं। चार्जिंग निर्माता की सेटिंग पर निर्भर है। दोनों LumaGlass लाइब्रेरी और उनके बदलाव MIT हैं; MonetSU Apache-2.0 बना रहता है। रेंडरर केवल Android 13+ vivo/iQOO सामान्य मोड में चलता है।
 
@@ -306,6 +308,8 @@ MonetSU स्वयं का API, दो संगतता प्लगइन
 <a name="monetsu-api-guide"></a>
 
 ## डेवलपर गाइड: MonetSU प्राधिकरण
+
+[बिल्ड करने योग्य मूल API क्लाइंट उदाहरण (Java)](examples/native-api-client/README.md)
 
 यदि आप कोई ADB यूटिलिटी, ऐप प्रबंधक या अन्य Android ऐप विकसित कर रहे हैं, तो आप MonetSU के स्वतंत्र प्राधिकरण API को एकीकृत कर सकते हैं। **यूज़र पहले MonetSU में ADB या Root सेवा शुरू करता है, फिर आपके ऐप के प्राधिकरण अनुरोध को स्पष्ट रूप से मंज़ूरी देता है।** इसके बाद आपका ऐप अलग ADB सेवा शुरू किए बिना सेवा के अनुमत विशेषाधिकारों के भीतर उपयुक्त API का उपयोग कर सकता है।
 

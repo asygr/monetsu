@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">مثال MonetSU API</string>
+    <string name="instructions">شغّل MonetSU بنفسك ثم اطلب الإذن هنا. يقرأ هذا المثال معلومات الخدمة فقط ولا ينفذ أوامر أو يغيّر جهازك.</string>
+    <string name="request_authorization">طلب الإذن</string>
+    <string name="read_service_info">قراءة معلومات الخدمة</string>
+    <string name="refresh_status">تحديث الحالة</string>
+    <string name="authorization_required">متصل. يلزم الإذن.</string>
+    <string name="authorization_pending">في انتظار قرارك في MonetSU.</string>
+    <string name="authorization_granted">تم منح الإذن. يمكنك قراءة معلومات الخدمة.</string>
+    <string name="authorization_denied">تم رفض الإذن. راجع هذا التطبيق في MonetSU.</string>
+    <string name="service_disconnected">MonetSU غير متصل. شغّل الخدمة ثم أعد فتح هذا المثال.</string>
+    <string name="service_unavailable">الخدمة أو الإذن غير متاح. تحقق من MonetSU ثم حدّث الحالة.</string>
+    <string name="service_information">إصدار API: %1$d\nمعرّف UID للخدمة: %2$d</string>
+</resources>

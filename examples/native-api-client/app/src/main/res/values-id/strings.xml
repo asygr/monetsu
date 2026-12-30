@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Contoh MonetSU API</string>
+    <string name="instructions">Mulai MonetSU sendiri, lalu minta otorisasi di sini. Contoh ini hanya membaca informasi layanan, tidak menjalankan perintah atau mengubah perangkat.</string>
+    <string name="request_authorization">Minta otorisasi</string>
+    <string name="read_service_info">Baca informasi layanan</string>
+    <string name="refresh_status">Segarkan status</string>
+    <string name="authorization_required">Terhubung. Otorisasi diperlukan.</string>
+    <string name="authorization_pending">Menunggu keputusan Anda di MonetSU.</string>
+    <string name="authorization_granted">Diotorisasi. Anda dapat membaca informasi layanan.</string>
+    <string name="authorization_denied">Otorisasi ditolak. Periksa aplikasi ini di MonetSU.</string>
+    <string name="service_disconnected">MonetSU terputus. Mulai layanan lalu buka kembali contoh ini.</string>
+    <string name="service_unavailable">Layanan atau otorisasi tidak tersedia. Periksa MonetSU lalu segarkan.</string>
+    <string name="service_information">Versi API: %1$d\nUID layanan: %2$d</string>
+</resources>

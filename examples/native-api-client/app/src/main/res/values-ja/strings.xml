@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API サンプル</string>
+    <string name="instructions">MonetSU を自分で起動し、ここから権限を要求してください。このサンプルはサービス情報の読み取りのみを行い、コマンドの実行や端末の変更は行いません。</string>
+    <string name="request_authorization">権限を要求</string>
+    <string name="read_service_info">サービス情報を読む</string>
+    <string name="refresh_status">状態を更新</string>
+    <string name="authorization_required">接続済み。権限が必要です。</string>
+    <string name="authorization_pending">MonetSU での確認を待っています。</string>
+    <string name="authorization_granted">許可済み。サービス情報を読み取れます。</string>
+    <string name="authorization_denied">権限が拒否されました。MonetSU でこのアプリを確認してください。</string>
+    <string name="service_disconnected">MonetSU に未接続です。サービスを起動してこのサンプルを開き直してください。</string>
+    <string name="service_unavailable">サービスまたは権限が利用できません。MonetSU を確認して更新してください。</string>
+    <string name="service_information">API バージョン：%1$d\nサービス UID：%2$d</string>
+</resources>

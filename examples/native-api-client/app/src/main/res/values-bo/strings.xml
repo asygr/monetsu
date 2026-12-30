@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API དཔེ་མཚོན།</string>
+    <string name="instructions">MonetSU རང་གིས་སྒོ་ཕྱེ་ནས་འདིར་ཆོག་མཆན་ཞུ། དཔེ་མཚོན་འདིས་ཞབས་ཞུའི་ཆ་འཕྲིན་ཁོ་ན་ཀློག་པ་ལས། བཀའ་བརྡ་བཏང་བའམ་སྒྲིག་ཆས་བསྒྱུར་བ་མི་བྱེད།</string>
+    <string name="request_authorization">ཆོག་མཆན་ཞུ།</string>
+    <string name="read_service_info">ཞབས་ཞུའི་ཆ་འཕྲིན་ཀློག</string>
+    <string name="refresh_status">གནས་སྟངས་གསར་སྒྱུར།</string>
+    <string name="authorization_required">འབྲེལ་མཐུད་བྱས་ཟིན། ཆོག་མཆན་དགོས།</string>
+    <string name="authorization_pending">MonetSU ནང་ཁྱེད་ཀྱི་ཐག་གཅོད་ལ་སྒུག་བཞིན་ཡོད།</string>
+    <string name="authorization_granted">ཆོག་མཆན་ཐོབ་ཟིན། ཞབས་ཞུའི་ཆ་འཕྲིན་ཀློག་ཆོག</string>
+    <string name="authorization_denied">ཆོག་མཆན་མ་ཐོབ། MonetSU ནང་མཉེན་ཆས་འདི་ཞིབ་བཤེར་བྱོས།</string>
+    <string name="service_disconnected">MonetSU འབྲེལ་མཐུད་མེད། ཞབས་ཞུ་སྒོ་ཕྱེ་ནས་དཔེ་མཚོན་འདི་བསྐྱར་དུ་སྒོ་ཕྱེ།</string>
+    <string name="service_unavailable">ཞབས་ཞུའམ་ཆོག་མཆན་མེད། MonetSU ཞིབ་བཤེར་བྱས་ནས་གསར་སྒྱུར་བྱོས།</string>
+    <string name="service_information">API པར་གཞི: %1$d\nཞབས་ཞུའི UID: %2$d</string>
+</resources>

@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MonetSU API ئۈلگىسى</string>
+    <string name="instructions">MonetSU نى ئۆزىڭىز قوزغىتىپ، بۇ يەردىن ھوقۇق تەلەپ قىلىڭ. بۇ ئۈلگە مۇلازىمەت ئۇچۇرىنىلا ئوقۇيدۇ، بۇيرۇق ئىجرا قىلمايدۇ ياكى ئۈسكۈنىنى ئۆزگەرتمەيدۇ.</string>
+    <string name="request_authorization">ھوقۇق تەلەپ قىلىش</string>
+    <string name="read_service_info">مۇلازىمەت ئۇچۇرىنى ئوقۇش</string>
+    <string name="refresh_status">ھالەتنى يېڭىلاش</string>
+    <string name="authorization_required">ئۇلانغان. ھوقۇق كېرەك.</string>
+    <string name="authorization_pending">MonetSU دىكى قارارىڭىزنى كۈتۈۋاتىدۇ.</string>
+    <string name="authorization_granted">ھوقۇق بېرىلدى. مۇلازىمەت ئۇچۇرىنى ئوقۇيالايسىز.</string>
+    <string name="authorization_denied">ھوقۇق رەت قىلىندى. MonetSU دا بۇ ئەپنى تەكشۈرۈڭ.</string>
+    <string name="service_disconnected">MonetSU ئۇلانمىغان. مۇلازىمەتنى قوزغىتىپ، بۇ ئۈلگىنى قايتا ئېچىڭ.</string>
+    <string name="service_unavailable">مۇلازىمەت ياكى ھوقۇق يوق. MonetSU نى تەكشۈرۈپ يېڭىلاڭ.</string>
+    <string name="service_information">API نەشرى: %1$d\nمۇلازىمەت UID: %2$d</string>
+</resources>

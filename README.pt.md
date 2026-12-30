@@ -65,7 +65,9 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 ## Prévia da interface
 
-![MonetSU · Prévia](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
+
+[Testes de compatibilidade 58.27.0101 e captura das configurações do emulador Android 12](docs/compatibility-matrix.md)
 
 58.27.0101 inclui Caesar Mode, reconexão inteligente, espera por Wi-Fi, fallback Root/ADB, rish legado, informações do sistema, NFC, controles de energia, guia API e opção de desativar verificação de atualizações. LumaGlass (MIT para as duas bibliotecas e suas alterações) só é usado no modo normal vivo/iQOO com Android 13+; o projeto principal permanece Apache-2.0
 
@@ -216,6 +218,8 @@ Modo offline prepara um auxiliar local autorizado para a sessão de boot atual; 
 <a name="monetsu-api-guide"></a>
 
 ## Guia para desenvolvedores: autorização MonetSU
+
+[Exemplo compilável de cliente da API nativa (Java)](examples/native-api-client/README.md)
 
 API cliente em [api/](api), sob MIT. São quatro módulos necessários: `aidl`, `shared`, `api` e `provider`. Não existem coordenadas Maven públicas verificadas; fixe uma tag de versão e mantenha licenças. Consulte o [guia completo com Gradle, Manifest e Java](README.en.md#developer-guide-monetsu-authorization) e o [exemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
 
