@@ -106,7 +106,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Bantuan mulai LSPosed opsional | **✅ ★** | — | — | — | — | — | — |
 | Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Pulihkan default tanpa hapus otorisasi | **✅ ★** | — | — | — | — | — | — |
 | Pintasan tekan lama peluncur | **✅ ★** | — | — | — | — | — | — |
 | Tema ikon / pintasan foto khusus | **✅ ★** | — | — | — | — | — | — |
@@ -121,7 +121,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Log langsung / snapshot lokal / log crash terpisah | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | — | — | — | — | — | — |
 | Port TCP tetap / acak opsional setelah izin | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (bahasa default termasuk, Tionghoa sederhana dan tradisional terpisah, varian regional tidak dihitung ganda, merek/nilai internal dikecualikan). Terjemahan parsial dan bahasa README tidak dihitung; bukan sertifikasi mutu atau pengujian semua perangkat.

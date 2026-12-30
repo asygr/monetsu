@@ -106,7 +106,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | İsteğe bağlı LSPosed yardımcısı | **✅ ★** | — | — | — | — | — | — |
 | Scene / Brevent bağımsız ADB | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Yetkileri koruyarak varsayılanlara dön | **✅ ★** | — | — | — | — | — | — |
 | Başlatıcı uzun basma kısayolları | **✅ ★** | — | — | — | — | — | — |
 | Simge temaları / özel fotoğraf kısayolu | **✅ ★** | — | — | — | — | — | — |
@@ -121,7 +121,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Canlı günlük / yerel anlık görüntü / çökme günlüğü | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | — | — | — | — | — | — |
 | Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (varsayılan dil dahil, basitleştirilmiş ve geleneksel Çince ayrı, bölgesel varyantlar tek, marka ve dahili değerler hariç). Kısmi çeviriler ve README dilleri sayılmaz; kaliteyi veya cihaz testlerini garanti etmez.

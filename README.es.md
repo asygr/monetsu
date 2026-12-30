@@ -102,7 +102,7 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Asistente de inicio LSPosed opcional | **✅ ★** | — | — | — | — | — | — |
 | Activación ADB independiente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Restablecimiento sin borrar autorizaciones | **✅ ★** | — | — | — | — | — | — |
 | Accesos directos al mantener pulsado en el lanzador | **✅ ★** | — | — | — | — | — | — |
 | Temas de iconos / acceso directo con foto propia | **✅ ★** | — | — | — | — | — | — |
@@ -117,7 +117,7 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Logs en directo / instantáneas / fallos separados | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Retorno de Root a ADB inalámbrico autorizado | **✅ ★** | — | — | — | — | — | — |
 | Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Tutorial de integración MonetSU API dentro de la app | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| Tutorial de integración MonetSU API dentro de la app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Se cuentan los idiomas con cobertura del 100% de recursos traducibles del módulo principal del gestor (idioma predeterminado incluido, chino simplificado/tradicional separados, variantes regionales sin duplicar, marcas y valores internos excluidos). Se excluyen traducciones parciales e idiomas README; no certifica calidad ni pruebas en todos los dispositivos.

@@ -106,7 +106,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Optional LSPosed startup helper | **✅ ★** | — | — | — | — | — | — |
 | Scene / Brevent independent ADB activation | **✅ ★** | — | — | — | — | — | — |
 | Termux integration + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR (supported devices) | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Restore defaults while retaining authorizations | **✅ ★** | — | — | — | — | — | — |
 | Launcher long-press shortcuts | **✅ ★** | — | — | — | — | — | — |
 | Launcher icon themes / custom photo shortcut | **✅ ★** | — | — | — | — | — | — |
@@ -121,7 +121,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Live logs / local snapshots / separate crash logs | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
 | Root startup fallback to authorized wireless ADB | **✅ ★** | — | — | — | — | — | — |
 | Optional fixed / random TCP port after authorization | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| In-app MonetSU API integration tutorial | **✅ ★** | — | — | — | ◐ | ◐ | — |
+| In-app MonetSU API integration tutorial | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Counts reflect 100% coverage of translatable default Android resources in the main manager module (including the default language; separate Chinese scripts; regional variants counted once; excluding brand names, non-translatable items and internal configuration values). Partial translations and README languages are excluded; resource coverage does not certify translation quality or on-device UI testing.
