@@ -61,7 +61,7 @@ MonetSU 是独立运行、独立维护的 Android 授权管理器，核心采用
 
 ## 界面预览
 
-![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
+![MonetSU 58.27.0101 · 界面预览](docs/screenshots/monetsu-preview-58-zh-CN.png)
 
 [58.27.0101 兼容性测试及 Android 12 模拟器设置页截图](docs/compatibility-matrix.md)
 
