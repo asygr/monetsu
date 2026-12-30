@@ -77,11 +77,12 @@ MonetSU is an independently maintained Android development, debugging and author
 
 Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
 
-| Feature | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
+| Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Fully localized interface languages | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | Project-specific authorization API beyond stock | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Separate Shizuku package compatibility plugin | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / device owner | **◐** | — | ✅ | — | ✅ | — | ✅ |
@@ -121,6 +122,11 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Root startup fallback to authorized wireless ADB | **✅ ★** | — | — | — | — | — | — |
 | Optional fixed / random TCP port after authorization | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | In-app MonetSU API integration tutorial | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Counts reflect 100% coverage of translatable default Android resources in the main manager module (including the default language; separate Chinese scripts; regional variants counted once; excluding brand names, non-translatable items and internal configuration values). Partial translations and README languages are excluded; resource coverage does not certify translation quality or on-device UI testing.
+
+Source snapshots (table column order): `v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Publicly documented support · ◐ Related or conditional support · — Not confirmed in public documentation (not necessarily absent) · ✕ Explicitly absent or not applicable
 

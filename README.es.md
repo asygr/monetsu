@@ -73,11 +73,12 @@ MonetSU es un proyecto Android independiente de desarrollo, depuración y autori
 
 Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-12-30; no es una lista exhaustiva, clasificación de rendimiento ni prueba en todos los dispositivos.
 
-| Función | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
+| Función | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Idiomas de interfaz con localización completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | API de autorización propia fuera de la original | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Complemento de compatibilidad de paquete Shizuku | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / propietario del dispositivo | **◐** | — | ✅ | — | ✅ | — | ✅ |
@@ -117,6 +118,11 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | Retorno de Root a ADB inalámbrico autorizado | **✅ ★** | — | — | — | — | — | — |
 | Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | Tutorial de integración MonetSU API dentro de la app | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Se cuentan los idiomas con cobertura del 100% de recursos traducibles del módulo principal del gestor (idioma predeterminado incluido, chino simplificado/tradicional separados, variantes regionales sin duplicar, marcas y valores internos excluidos). Se excluyen traducciones parciales e idiomas README; no certifica calidad ni pruebas en todos los dispositivos.
+
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Compatibilidad documentada · ◐ Función relacionada o condicional · — Sin confirmar en documentación pública (no implica ausencia) · ✕ No aplicable o retirada
 

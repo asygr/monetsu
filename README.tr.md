@@ -77,11 +77,12 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 
 MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özellikler karşılaştırılır; kapsamlı liste, performans sıralaması veya cihaz testi değildir.
 
-| Özellik | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
+| Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Tam yerelleştirilmiş arayüz dilleri | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | Projeye özgü yetkilendirme API'si | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Ayrı Shizuku paket uyumluluk eklentisi | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / cihaz sahibi | **◐** | — | ✅ | — | ✅ | — | ✅ |
@@ -121,6 +122,11 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | — | — | — | — | — | — |
 | Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (varsayılan dil dahil, basitleştirilmiş ve geleneksel Çince ayrı, bölgesel varyantlar tek, marka ve dahili değerler hariç). Kısmi çeviriler ve README dilleri sayılmaz; kaliteyi veya cihaz testlerini garanti etmez.
+
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Belgelenmiş · ◐ İlgili/koşullu · — Kamuya açık belgelerde doğrulanmadı · ✕ Uygulanamaz veya kaldırıldı
 
