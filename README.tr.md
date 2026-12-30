@@ -80,7 +80,8 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Tam yerelleştirilmiş arayüz dilleri | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -104,7 +105,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Caesar Mode: yetkili çevrimdışı yollar | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Resmi NFC/NDEF okuma-yazma | **✅ ★** | — | — | — | — | — | — |
 | Şarj sınırı / bypass rehberi | **✅ ★** | — | — | — | — | — | — |
-| İsteğe bağlı LSPosed yardımcısı | **✅ ★** | — | — | — | — | — | — |
+| LSPosed (LSP) yardımlı başlatma (mevcut Root yetkisi gerekir) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Scene / Brevent bağımsız ADB | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
 | Yetkileri koruyarak varsayılanlara dön | **✅ ★** | — | — | — | — | — | — |

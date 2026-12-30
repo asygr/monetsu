@@ -76,7 +76,8 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Recurso | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | API nativa de autorização MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Interface Liquid Glass em tempo real do gerenciador | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| Destaques HDR e fundos de opções (dispositivos compatíveis) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Idiomas de interface com localização completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Depuração sem fio / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidade Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -100,7 +101,7 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Caesar Mode: rotas offline autorizadas | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Leitura e gravação NFC/NDEF oficial | **✅ ★** | — | — | — | — | — | — |
 | Limite de carga / orientação bypass | **✅ ★** | — | — | — | — | — | — |
-| Assistente de início LSPosed opcional | **✅ ★** | — | — | — | — | — | — |
+| Modo de início assistido LSPosed (LSP) (Root previamente autorizado) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Ativação ADB independente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
 | Restaurar padrões mantendo autorizações | **✅ ★** | — | — | — | — | — | — |

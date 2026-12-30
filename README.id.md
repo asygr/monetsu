@@ -80,7 +80,8 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Liquid Glass + HDR | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| UI pengelola Liquid Glass waktu nyata | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| Sorotan HDR dan latar opsi (perangkat didukung) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Jumlah bahasa antarmuka lengkap | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -104,7 +105,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Caesar Mode: jalur offline terotorisasi | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
 | Baca/tulis NFC/NDEF resmi | **✅ ★** | — | — | — | — | — | — |
 | Batas pengisian / panduan bypass | **✅ ★** | — | — | — | — | — | — |
-| Bantuan mulai LSPosed opsional | **✅ ★** | — | — | — | — | — | — |
+| Mode mulai bantuan LSPosed (LSP) (Root terotorisasi diperlukan) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
 | Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
 | Pulihkan default tanpa hapus otorisasi | **✅ ★** | — | — | — | — | — | — |
