@@ -58,7 +58,7 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 MonetSU é um projeto Android de desenvolvimento, depuração e autorização mantido de forma independente, não apenas uma versão do Shizuku com outro nome ou aparência. Tem pacote, serviço, registros de autorização e [API nativa MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) próprios. Shizuku e Dhizuku são camadas de compatibilidade, não instalações obrigatórias. O repositório é mantido fora da rede de forks do GitHub, preservando as licenças e os créditos [NOTICE](NOTICE) do código aberto Shizuku.
 
-## 📱 Requisitos do sistema
+## Requisitos do sistema
 
 | Componente | Requisito |
 | --- | --- |
@@ -69,12 +69,14 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 | **Armazenamento** | APK oficial de cerca de 9.7 MB (58.27.0101); tamanho instalado varia por dispositivo, cache e plugins |
 | **Opcional** | Pareamento assistido exige autorização explícita; HDR, NFC e carregamento dependem do dispositivo |
 
-## 📊 Comparação de gerenciadores de autorização e ferramentas avançadas
+## Comparação de gerenciadores de autorização e ferramentas avançadas
 
 Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026-12-30; não é uma lista completa, classificação de desempenho ou teste em todos os dispositivos.
 
-| Recurso | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| Recurso | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| API nativa de autorização MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Idiomas de interface com localização completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Depuração sem fio / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidade Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | API própria de autorização além da original | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
@@ -116,6 +118,11 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Fallback Root para ADB sem fio autorizado | **✅ ★** | — | — | — | — | — | — |
 | Porta TCP fixa / aleatória opcional após autorização | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | Tutorial de integração MonetSU API no app | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Contagem de idiomas com 100% de cobertura dos recursos traduzíveis do módulo principal do gerenciador (idioma padrão incluso, chinês simplificado/tradicional separados, variantes regionais sem duplicar, marcas e valores internos excluídos). Traduções parciais e idiomas do README ficam de fora; não certifica qualidade nem testes em todos os dispositivos.
+
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Suporte documentado · ◐ Relacionado ou condicional · — Não confirmado em documentação pública (não implica ausência) · ✕ Não aplicável ou removido
 

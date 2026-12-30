@@ -62,7 +62,7 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelihara secara independen, bukan sekadar Shizuku yang diganti nama atau tampilannya. MonetSU memiliki paket, layanan, catatan otorisasi, serta [API MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) sendiri. Shizuku/Dhizuku merupakan lapisan kompatibilitas, bukan instalasi prasyarat. Repositori GitHub dikelola di luar jaringan fork dengan tetap mencantumkan sumber Shizuku, lisensi, dan [NOTICE](NOTICE).
 
-## 📱 Persyaratan sistem
+## Persyaratan sistem
 
 | Komponen | Persyaratan |
 | --- | --- |
@@ -73,12 +73,14 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 | **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
 | **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
 
-## 📊 Perbandingan pengelola otorisasi dan alat lanjutan
+## Perbandingan pengelola otorisasi dan alat lanjutan
 
 Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
 
-| Fitur | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Jumlah bahasa antarmuka lengkap | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | API otorisasi khusus proyek | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
@@ -120,6 +122,11 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | — | — | — | — | — | — |
 | Port TCP tetap / acak opsional setelah izin | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (bahasa default termasuk, Tionghoa sederhana dan tradisional terpisah, varian regional tidak dihitung ganda, merek/nilai internal dikecualikan). Terjemahan parsial dan bahasa README tidak dihitung; bukan sertifikasi mutu atau pengujian semua perangkat.
+
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Terdokumentasi · ◐ Terkait/bersyarat · — Belum terkonfirmasi dalam dokumen publik · ✕ Tidak berlaku/dihapus
 

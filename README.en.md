@@ -62,7 +62,7 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 MonetSU is an independently maintained Android development, debugging and authorization project, not merely a renamed or reskinned Shizuku fork. It has its own package identity, service, authorization records, [native MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) and developer integration. Shizuku and Dhizuku are compatibility layers, not prerequisite installations. Its GitHub repository is maintained outside the fork network; it derives from Shizuku open-source code and retains the applicable licenses and [NOTICE](NOTICE) attribution rather than claiming a from-scratch implementation.
 
-## 📱 System requirements
+## System requirements
 
 | Component | Requirement |
 | --- | --- |
@@ -73,12 +73,14 @@ MonetSU is an independently maintained Android development, debugging and author
 | **Storage** | Official APK about 9.7 MB (58.27.0101); installed size varies by device, cache and plugins |
 | **Optional** | Accessibility-assisted pairing requires opt-in permission; HDR, NFC and charging depend on hardware and OS |
 
-## 📊 Authorization managers and advanced tools
+## Authorization managers and advanced tools
 
 Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
 
-| Feature | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Fully localized interface languages | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Project-specific authorization API beyond stock | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
@@ -120,6 +122,11 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Root startup fallback to authorized wireless ADB | **✅ ★** | — | — | — | — | — | — |
 | Optional fixed / random TCP port after authorization | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | In-app MonetSU API integration tutorial | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+Counts reflect 100% coverage of translatable default Android resources in the main manager module (including the default language; separate Chinese scripts; regional variants counted once; excluding brand names, non-translatable items and internal configuration values). Partial translations and README languages are excluded; resource coverage does not certify translation quality or on-device UI testing.
+
+Source snapshots (table column order): `v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ Publicly documented support · ◐ Related or conditional support · — Not confirmed in public documentation (not necessarily absent) · ✕ Explicitly absent or not applicable
 

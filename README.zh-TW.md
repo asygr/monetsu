@@ -62,7 +62,7 @@ MonetSU 是基於 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度客製�
 
 MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是改名或改介面的 Shizuku 分支。具備獨立套件名稱、服務、授權紀錄、[MonetSU 原生 API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) 與開發者整合體系；Shizuku API、Dhizuku 為相容層，不需預先安裝原版。GitHub 儲存庫獨立於 Fork 網路維護，源自 Shizuku 開源程式碼並保留適用授權與 [NOTICE](NOTICE) 署名，並非從零實作
 
-## 📱 系統需求
+## 系統需求
 
 | 項目 | 需求 |
 | --- | --- |
@@ -73,12 +73,14 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | **儲存空間** | 正式 APK 約 9.7 MB（58.27.0101）；安裝後因裝置、快取和外掛而異 |
 | **選用條件** | 無障礙輔助配對需主動授權；HDR、NFC、旁路供電受系統與硬體限制 |
 
-## 📊 授權管理器與進階工具功能比較
+## 授權管理器與進階工具功能比較
 
 參考 MonetSU 58.27.0101 與其他專案截至 2026-12-30 的公開文件，聚焦獨立 API、相容性、啟動恢復與裝置工具，非完整功能、效能排名或全機型實測
 
-| 功能 | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
+| 功能 | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| MonetSU 原生授權 API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| 完整適配的介面語言數量 | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
 | 無線除錯 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 相容 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 獨立品牌授權 API（非原版介面） | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
@@ -120,6 +122,11 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | Root 啟動失敗後退回已授權無線 ADB | **✅ ★** | — | — | — | — | — | — |
 | 授權後可選固定 / 隨機 TCP 連接埠 | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
 | 應用程式內 MonetSU API 開發者整合教學 | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+
+語言數按管理端主模組預設可翻譯資源 100% 覆蓋統計（含預設語言；簡繁分計、地區變體不重複、排除品牌名、不可翻譯項及內部設定值）。不計部分翻譯；資源覆蓋不等於全裝置或翻譯品質實測，未計入 README 語種
+
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
 
 ✅ 公開支援　◐ 相關或有條件支援　— 未由公開文件確認（並非不支援）　✕ 明確不適用或已移除
 
