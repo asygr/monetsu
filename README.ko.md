@@ -353,6 +353,15 @@ JDK 21, Android SDK 36 및 37, Build Tools 36.0.0, NDK 29.0.14206865, CMake 3.31
 
 누구나 [프로젝트를 포크(Fork)](https://github.com/monetcarlos2026/MonetSU/fork) 하여 자신의 브랜치에서 새로운 기능을 추가하고 기존 기능을 개선하거나, 버그 수정, 기기 호환성 개선, 문서 및 번역 개선에 참여할 수 있습니다. 변경 및 테스트를 완료한 뒤 변경 내용과 테스트 결과를 설명하여 공식 저장소에 [Pull Request(PR)를 제출](https://github.com/monetcarlos2026/MonetSU/pulls)해 주세요. 함께 MonetSU를 더 나은 프로젝트로 만들어 갑시다.
 
+### 감사의 말 및 참고 자료
+
+소스 코드, 구성 요소, 기능 아이디어 및 인터랙션 디자인에 참고와 영감을 준 다음 개발자, 프로젝트 및 커뮤니티에 감사드립니다. 순서는 무관하며 목록은 이에 한정되지 않습니다.
+
+- **문서화된 소스 코드·구성 요소·API 출처**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **기능 및 디자인 참고와 개발자에 대한 감사**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+이 목록은 감사와 참고 출처를 밝히기 위한 것이며, 모든 프로젝트의 코드가 사용되었거나 해당 개발자가 MonetSU 개발에 참여했거나 MonetSU를 승인 또는 보증한다는 뜻은 아닙니다. 실제 사용·수정된 코드와 의존성, 적용되는 라이선스 및 저작자 표시는 [NOTICE](NOTICE), [LICENSE](LICENSE) 및 관련 제3자 라이선스 파일을 참고하세요.
+
 ## 출처 및 라이선스
 
 MonetSU는 MonetCarlos가 유지보수하고 있으며 소스 코드는 [공식 MonetSU GitHub 저장소](https://github.com/monetcarlos2026/MonetSU)에 공개됩니다. 소스 코드 또는 APK를 재배포할 때는 적용되는 라이선스에 따라 배포 대상에 해당하는 [NOTICE](NOTICE)의 출처 및 저작자 표기를 유지하세요.

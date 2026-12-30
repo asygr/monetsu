@@ -353,6 +353,15 @@ JDK 21، Android SDK 36 ۋە 37، Build Tools 36.0.0، NDK 29.0.14206865 ۋە CM
 
 ھەممەيلەننىڭ [بۇ تۈرنى Fork قىلىشىنى](https://github.com/monetcarlos2026/MonetSU/fork) قارشى ئالىمىز. ئۆزىڭىزنىڭ تارمىقىدا يېڭى ئىقتىدار قوشۇڭ، ھازىرقى ئىقتىدارلارنى ياخشىلاڭ، مەسىلىلەرنى تۈزىتىڭ، ئۈسكۈنىلەرگە ماسلىشىشچانلىقىنى ياخشىلاڭ ياكى ھۆججەت ۋە تەرجىمىلەرگە تۆھپە قوشۇڭ. ئۆزگەرتىش ۋە سىناقنى تاماملىغاندىن كېيىن، ئۆزگەرتىش مەزمۇنى ۋە سىناق نەتىجىسىنى چۈشەندۈرۈپ، رەسمىي ئامبارغا [Pull Request (PR) ئەۋەتىڭ](https://github.com/monetcarlos2026/MonetSU/pulls). MonetSU نى بىرلىكتە تېخىمۇ ياخشى قىلايلى.
 
+### تەشەككۈر ۋە پايدىلىنىش مەنبەلىرى
+
+مەنبە كودى، تەركىبلەر، ئىقتىدار پىكىرلىرى ۋە ئۆزئارا تەسىر لايىھەسىگە پايدىلىنىش مەنبەسى ۋە ئىلھام بەرگەن تۆۋەندىكى ئاپتورلار، تۈرلەر ۋە جامائەتلەرگە رەھمەت. تىزىملىك تەرتىپ بويىچە ئەمەس ۋە بۇلار بىلەنلا چەكلەنمەيدۇ.
+
+- **ھۆججەتلەشتۈرۈلگەن مەنبە كودى، تەركىبلەر ۋە API مەنبەلىرى**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **ئىقتىدار ۋە لايىھە پايدىلىنىش مەنبەلىرى، ئاپتورلارغا تەشەككۈر**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+بۇ تىزىملىك پەقەت تەشەككۈر ۋە پايدىلىنىش مەنبەلىرىنى بىلدۈرۈش ئۈچۈن بولۇپ، بارلىق تۈرلەرنىڭ مەنبە كودى ئىشلىتىلگەنلىكىنى، ئاپتورلىرىنىڭ MonetSU ئېچىشقا قاتناشقانلىقىنى ياكى ئۇنى ھوقۇق بېرىپ تەستىقلىغانلىقىنى بىلدۈرمەيدۇ. ئەمەلىي ئىشلىتىلگەن ۋە ئۆزگەرتىلگەن كود، بېقىنىشلار، ئىجازەتنامىلەر ۋە ئاپتور ئۇچۇرى ئۈچۈن [NOTICE](NOTICE)، [LICENSE](LICENSE) ۋە مۇناسىۋەتلىك ئۈچىنچى تەرەپ ئىجازەتنامە ھۆججەتلىرىنى كۆرۈڭ.
+
 ## مەنبەلەر ۋە ئىجازەتنامىلەر
 
 MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي MonetSU GitHub كود ئامبىرىدا](https://github.com/monetcarlos2026/MonetSU) ئېلان قىلىنىدۇ. مەنبە كودى ياكى APK نى قايتا تارقاتقاندا، مۇناسىۋەتلىك ئىجازەتنامىلەرگە ئاساسەن تارقىتىلغان ماتېرىيالغا مۇناسىۋەتلىك [NOTICE](NOTICE) دىكى ئاپتور ۋە مەنبە ئۇچۇرلىرىنى ساقلاڭ.

@@ -353,6 +353,15 @@ if (MonetSU.pingBinder()) {
 
 نرحب بالجميع [لإنشاء نسخة Fork من المشروع](https://github.com/monetcarlos2026/MonetSU/fork) وإضافة ميزات جديدة وتحسين الوظائف الحالية وإصلاح الأخطاء وتحسين توافق الأجهزة أو الوثائق والترجمات في فرعهم الخاص. بعد إكمال التعديلات واختبارها، يُرجى [إرسال طلب دمج (Pull Request)](https://github.com/monetcarlos2026/MonetSU/pulls) إلى المستودع الرسمي مع وصف التغييرات ونتائج الاختبار. لنعمل معًا على تحسين MonetSU.
 
+### الشكر والمراجع
+
+نشكر المؤلفين والمشاريع والمجتمعات التالية على الإلهام والمراجع في الشفرة المصدرية والمكونات وأفكار الميزات وتصميم التفاعل. القائمة غير حصرية ولا تتبع ترتيبًا معينًا.
+
+- **مصادر الشفرة والمكونات وواجهات API الموثقة**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **إلهام الميزات والتصميم والشكر للمؤلفين**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+هذه القائمة للشكر وبيان المراجع فقط، ولا تعني استخدام الشفرة المصدرية لجميع المشاريع المدرجة، أو مشاركة مؤلفيها في تطوير MonetSU، أو حصول المشروع على تفويضهم أو تأييدهم. تُراجع ملفات [NOTICE](NOTICE) و[LICENSE](LICENSE) وملفات تراخيص الجهات الخارجية ذات الصلة لمعرفة الشفرة والتبعيات المستخدمة أو المعدلة فعليًا وتراخيصها وإسنادها.
+
 ## المصادر والترخيص
 
 يتولى MonetCarlos صيانة MonetSU وتُنشر شفرته المصدرية في [المستودع الرسمي لـ MonetSU على GitHub](https://github.com/monetcarlos2026/MonetSU). عند إعادة توزيع الشفرة المصدرية أو ملفات APK، احتفظ بمعلومات المصدر ونسبة العمل إلى أصحابه الواردة في [NOTICE](NOTICE) والخاصة بالمواد الموزّعة، وفقًا للتراخيص السارية.

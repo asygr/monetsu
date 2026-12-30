@@ -351,6 +351,15 @@ MonetSU 保留 Shizuku 用戶端所需的 Binder 介面、序列化類型、參�
 
 歡迎大家 [Fork 本專案](https://github.com/monetcarlos2026/MonetSU/fork)，在自己的分支中新增功能、完善現有功能、修正問題、適配裝置或改進文件與翻譯。完成修改並進行測試後，歡迎向官方儲存庫 [提交 Pull Request（PR）](https://github.com/monetcarlos2026/MonetSU/pulls)，說明變更內容與測試結果，一起讓 MonetSU 變得更好
 
+### 致謝與參考
+
+感謝以下作者、專案與社群在原始碼、元件、功能構想與互動設計方面帶來的參考和啟發，排名不分先後，名單包括但不限於以下內容
+
+- **已記錄的原始碼、元件及介面來源**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **功能構想、設計參考及作者致謝**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+
+本清單僅用於致謝與說明參考來源，不代表所有專案的原始碼均被使用、相關作者參與 MonetSU 開發或對 MonetSU 給予授權或背書。實際使用、改編的原始碼與相依項目及其授權條款、署名資訊以 [NOTICE](NOTICE)、[LICENSE](LICENSE) 和對應第三方授權檔案為準
+
 ## 來源與授權條款
 
 MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲存庫](https://github.com/monetcarlos2026/MonetSU)。重新分發原始碼或 APK 時，請依適用授權條款保留 [NOTICE](NOTICE) 中與分發內容相關的署名及來源資訊
