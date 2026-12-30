@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
+  <strong>Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, mulai otomatis layanan otorisasi dan restart offline, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
 </p>
 
 <p align="center">
@@ -85,9 +85,15 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 
 Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
 
+Tabel ini membantu memilih alat sesuai kebutuhan, bukan peringkat proyek, kemampuan teknis, keamanan, atau pengembang. Kami menghormati kontribusi semua pengembang dan tidak mendorong penghinaan atau perbandingan beritikad buruk. ✅ berarti dukungan terverifikasi; ◐ dukungan terkait atau bersyarat; ✕ berarti implementasi bawaan tidak ditemukan dalam kode dan dokumen publik yang ditinjau atau tidak berlaku, bukan tidak akan pernah didukung. ★ menyoroti implementasi atau integrasi MonetSU sendiri, bukan hak eksklusif atau pembatasan implementasi serupa yang sah. Laporkan kesalahan atau kekurangan melalui Issue dengan bukti yang dapat diverifikasi.
+
+Restart offline berarti memulai ulang layanan otorisasi tanpa Wi-Fi dalam sesi boot yang sama selama otorisasi dan proses pembantu masih berlaku; bukan melewati otorisasi setelah perangkat direboot. Pemulihan otomatis bergantung pada pengaturan, sistem dan perangkat serta menghormati penghentian manual.
+
 | Fitur | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Pemasangan bersama dan penggunaan mandiri dengan Shizuku asli (lihat catatan) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [API otorisasi asli MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Plugin eksternal Super Monet (integrasi alat resmi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | UI pengelola Liquid Glass waktu nyata | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | Sorotan HDR dan latar opsi (perangkat didukung) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Jumlah bahasa antarmuka lengkap | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -98,6 +104,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Dhizuku API / pemilik perangkat | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Restart offline layanan otorisasi (sesi boot yang sama, otorisasi sebelumnya) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | Pairing dalam aplikasi + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | Pairing aksesibilitas opsional | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root → Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -132,6 +139,8 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | Port TCP tetap / acak opsional setelah izin | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Koeksistensi: catatan otorisasi MonetSU dan Shizuku asli terpisah; Super Monet 2.2.23+ dapat terhubung keduanya. Jangan pasang stub paket sama bersama aplikasi asli. ◐ berarti ko-instalasi, paket terisolasi atau solusi konflik terdokumentasi, tetapi penggunaan stabil kedua layanan tidak terverifikasi. Tergantung klien dan perangkat.
 
 Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (bahasa default termasuk, Tionghoa sederhana dan tradisional terpisah, varian regional tidak dihitung ganda, merek/nilai internal dikecualikan). Terjemahan parsial dan bahasa README tidak dihitung; bukan sertifikasi mutu atau pengujian semua perangkat.
 
@@ -270,6 +279,8 @@ Endpoint lama `newProcess()` tetap tersedia untuk kompatibilitas protokol lama, 
 - **Klien melaporkan layanan tidak berjalan:** Periksa status di halaman utama MonetSU, buka ulang klien, lalu minta otorisasi; pasang plugin kompatibilitas terkait hanya bila diperlukan. Periksa apakah pengelola lain bersaing melayani klien yang sama dan apakah klien menggunakan API yang berbeda
 - **Gagal mulai secara nirkabel atau dengan Root:** Periksa debugging nirkabel Android, penyandingan, akses jaringan lokal (Android 17 ke atas), atau persetujuan di pengelola Root. Jika mulai luring tidak tersedia, mulai sekali lagi melalui debugging nirkabel yang terotorisasi; apabila menggunakan komputer, salin perintah mulai terbaru dari MonetSU
 - **Dialog otorisasi tidak muncul atau operasi gagal:** Periksa status otorisasi aplikasi, mode “Hanya persetujuan manual”, serta identitas layanan. Jangan menonaktifkan keamanan sistem untuk memaksakan pemberian izin. Jika kegagalan terus berulang, gunakan Log sistem → Diagnostik mulai dan pemulihan, lalu sertakan versi MonetSU, versi Android, merek perangkat, cara memulai layanan, dan kesalahan yang relevan saat melaporkan masalah
+
+<a name="monetsu-api-guide"></a>
 
 ## Panduan Pengembang: Otorisasi MonetSU
 
@@ -436,7 +447,7 @@ Semua orang dipersilakan [melakukan fork proyek ini](https://github.com/monetcar
 Terima kasih kepada para penulis, proyek, dan komunitas berikut atas referensi dan inspirasi kode sumber, komponen, gagasan fitur, serta desain interaksi. Daftar ini tidak lengkap dan tidak diurutkan berdasarkan prioritas.
 
 - **Sumber kode, komponen, dan API yang terdokumentasi**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **Inspirasi fitur dan desain serta apresiasi kepada penulis**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+- **Inspirasi fitur dan desain serta apresiasi kepada penulis**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
 
 Daftar ini hanya merupakan ucapan terima kasih dan referensi; bukan berarti semua kode proyek tersebut digunakan, penulisnya ikut mengembangkan MonetSU, atau mereka memberikan izin maupun dukungan terhadap MonetSU. Untuk kode dan dependensi yang benar-benar digunakan atau diadaptasi, lisensi serta atribusinya, lihat [NOTICE](NOTICE), [LICENSE](LICENSE), dan berkas lisensi pihak ketiga terkait.
 

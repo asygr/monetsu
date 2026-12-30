@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Projeto gratuito de código aberto para desenvolvimento Android: API MonetSU, ADB/Root, compatibilidade Shizuku e Dhizuku, ferramentas avançadas e design Liquid Glass</strong>
+  <strong>Projeto gratuito de código aberto para desenvolvimento Android: API MonetSU, ADB/Root, início automático do serviço de autorização e reinício offline, compatibilidade Shizuku e Dhizuku, ferramentas avançadas e design Liquid Glass</strong>
 </p>
 
 <p align="center">
@@ -81,9 +81,15 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 
 Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026-12-30; não é uma lista completa, classificação de desempenho ou teste em todos os dispositivos.
 
+Esta tabela ajuda a escolher ferramentas conforme a necessidade; não classifica projetos, capacidade técnica, segurança nem desenvolvedores. Respeitamos as contribuições de todos os desenvolvedores e não incentivamos ataques ou comparações maliciosas. ✅ indica suporte verificado; ◐ suporte relacionado ou condicional; ✕ indica que a implementação integrada não foi encontrada no código e na documentação públicos analisados ou não se aplica, não uma ausência permanente. ★ destaca implementação ou integração própria do MonetSU, sem reivindicar exclusividade nem restringir implementações legais semelhantes. Envie um Issue com dados verificáveis em caso de erros, mudanças ou omissões.
+
+Reinício offline significa reiniciar o serviço de autorização sem Wi-Fi na mesma sessão de inicialização, com autorização prévia e auxiliar ainda válido; não dispensa autorização após reiniciar o dispositivo. A recuperação automática depende das configurações, do sistema e do dispositivo e respeita a parada manual.
+
 | Recurso | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| API nativa de autorização MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Instalação conjunta e uso independente com Shizuku original (ver nota) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [API nativa de autorização MonetSU](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Plugin externo Super Monet (integração oficial de ferramentas) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Interface Liquid Glass em tempo real do gerenciador | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | Destaques HDR e fundos de opções (dispositivos compatíveis) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Idiomas de interface com localização completa | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -94,6 +100,7 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Dhizuku API / proprietário do dispositivo | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | Início no boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | TCP local autorizado / início offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Reinício offline do serviço de autorização (mesma sessão de inicialização, autorização prévia) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | Pareamento no app + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | Pareamento assistido opcional | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Redução Root → Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -128,6 +135,8 @@ Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026
 | Porta TCP fixa / aleatória opcional após autorização | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | Tutorial de integração MonetSU API no app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+Coexistência: MonetSU e Shizuku original têm registros de autorização separados; Super Monet 2.2.23+ se conecta aos dois. Não instale o original ao lado de um stub com mesmo pacote. ◐ indica coinstalação documentada, pacotes isolados ou correção de conflitos, sem verificar uso estável dos dois serviços. Depende do dispositivo e cliente.
 
 Contagem de idiomas com 100% de cobertura dos recursos traduzíveis do módulo principal do gerenciador (idioma padrão incluso, chinês simplificado/tradicional separados, variantes regionais sem duplicar, marcas e valores internos excluídos). Traduções parciais e idiomas do README ficam de fora; não certifica qualidade nem testes em todos os dispositivos.
 
@@ -179,6 +188,8 @@ A compatibilidade Binder do Shizuku exige Provider protegida e autorização exp
 
 Modo offline prepara um auxiliar local autorizado para a sessão de boot atual; reiniciar ou atualizar pode invalidá-lo. Recuperação limitada a três tentativas, e desligamento manual pausa recuperação. Verifique Binder, permissões, UID, Wi-Fi, depuração e aprovação Root; inclua diagnósticos anonimizados se houver falha
 
+<a name="monetsu-api-guide"></a>
+
 ## Guia para desenvolvedores: autorização MonetSU
 
 API cliente em [api/](api), sob MIT. São quatro módulos necessários: `aidl`, `shared`, `api` e `provider`. Não existem coordenadas Maven públicas verificadas; fixe uma tag de versão e mantenha licenças. Consulte o [guia completo com Gradle, Manifest e Java](README.en.md#developer-guide-monetsu-authorization) e o [exemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
@@ -228,7 +239,7 @@ Crie um [fork](https://github.com/monetcarlos2026/MonetSU/fork), teste alteraç�
 
 Código e componentes: [Shizuku](https://github.com/RikkaApps/Shizuku), [Shizuku-API](https://github.com/RikkaApps/Shizuku-API), [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), Super Monet, Kesu (Xavier-nai), [LumaGlass](third_party/lumaglass/README.md), [libxposed API](https://github.com/libxposed/api) / LSPosed
 
-Ideias e design: Dhizuku, MT Manager, Xavierrr, PatrickAlex2019, Weishu, Shizuku Next, Shizuku Plus, Xhizuku, Stellar, OmniShizuku, Shevery, KernelSU, Ice Box, NFC Emulator, Dirty2ADB. Agradecer não implica contribuição de código nem endosso; veja [NOTICE](NOTICE) e respectivas licenças
+Ideias e design: Dhizuku, MT Manager, Xavierrr, PatrickAlex2019, Weishu, Shizuku Next, Shizuku Plus, Xhizuku, Stellar, OmniShizuku, Shevery, [Nightzuku](https://github.com/kerneldroid/Nightzuku), KernelSU, Ice Box, NFC Emulator, Dirty2ADB. Agradecer não implica contribuição de código nem endosso; veja [NOTICE](NOTICE) e respectivas licenças
 
 ## Fontes e licenciamento
 

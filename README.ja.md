@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 17 以降での利用を推奨する、完全無料のオープンソース Android ツール。ワイヤレスデバッグ、PC の ADB、Root による起動、アプリの権限付与、ADB プラグイン、アプリの凍結、NFC の読み書き、充電制御、権限のカスタマイズ、カエサルモード（Caesar Mode）、アプリのファイアウォール、Intent による自動化、ユーザー補助機能の権限管理、デバイスのセーフモード、高度な外部ツール、自動化連携、ターミナルコマンドと Termux ツールをサポートし、iOS スタイルのリアルタイム Liquid Glass UX デザインを採用</strong>
+  <strong>Android 17 以降での利用を推奨する、完全無料のオープンソース Android ツール。ワイヤレスデバッグ、PC の ADB、Root による起動、権限サービスの自動起動とオフライン再起動、アプリの権限付与、ADB プラグイン、アプリの凍結、NFC の読み書き、充電制御、権限のカスタマイズ、カエサルモード（Caesar Mode）、アプリのファイアウォール、Intent による自動化、ユーザー補助機能の権限管理、デバイスのセーフモード、高度な外部ツール、自動化連携、ターミナルコマンドと Termux ツールをサポートし、iOS スタイルのリアルタイム Liquid Glass UX デザインを採用</strong>
 </p>
 
 <p align="center">
@@ -85,9 +85,15 @@ MonetSU は独自に保守される Android 開発・デバッグ・権限管理
 
 MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であり、全機能一覧、性能順位、実機ベンチマークではありません。
 
+本表は用途に合うツール選びの参考であり、プロジェクトの優劣、技術力、安全性、開発者のランキングではありません。各プロジェクトの目的や実装、保守段階は異なります。すべての開発者の貢献を尊重し、中傷や対立を助長しません。✅ は資料で確認できた対応、◐ は関連・条件付き対応、✕ は今回確認した公開ソースと文書で該当の内蔵実装が見つからない、または対象外であることを示し、将来の対応を否定しません。★ は MonetSU の独自実装・統合を示すもので、独占権や合法的な類似実装の制限を意味しません。誤りや不足があれば、検証可能な資料を添えて Issue でお知らせください。
+
+オフライン再起動は同一ブート中、承認済みで補助プロセスが有効な場合に Wi-Fi なしで権限サービスを再起動する機能です。端末再起動後の承認回避ではありません。自動復旧は設定・システム・端末に依存し、手動停止を尊重します。
+
 | 機能 | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| MonetSU 独自の権限 API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| 原版 Shizuku との同時インストール・独立利用（注記参照） | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [MonetSU 独自の権限 API](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet 外部プラグイン（公式ツール連携） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 管理画面のリアルタイム Liquid Glass | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR ハイライトと設定背景（対応端末） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 完全対応の UI 言語数 | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -98,6 +104,7 @@ MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であ�
 | Dhizuku API / デバイス所有者 | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | 起動時開始 / 監視 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | 許可済みローカル TCP / オフライン起動 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 権限サービスのオフライン再起動（同一ブート中、承認済み） | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | アプリ内ペアリング + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | 任意の補助ペアリング | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root → Shell 降権 | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -132,6 +139,8 @@ MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であ�
 | 許可後の固定 / ランダム TCP ポート | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | アプリ内 MonetSU API 開発者ガイド | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+共存：MonetSU の権限記録は原版 Shizuku と独立し、Super Monet 2.2.23+ は両方に接続できます。同一パッケージの互換スタブと原版は同時インストール不可。◐ は同時インストールや独立パッケージ、回避策が確認されても、両サービスの安定した独立利用は未確認です。端末・クライアントの制限があります。
 
 管理アプリ主モジュールの翻訳対象リソース 100% を収録する言語のみ（既定言語含む、簡体・繁体別、地域変種の重複なし、ブランド名と非翻訳項目・内部設定値を除く）。README 言語や一部翻訳は除外。翻訳品質や全端末の実機検証を保証しません。
 
@@ -270,6 +279,8 @@ MonetSU 58.27.0101 と 2026-12-30 時点の公開資料に基づく抜粋であ�
 - **クライアントにサービスが動作していないと表示される：** MonetSU のホーム画面で状態を確認し、クライアントを開き直して権限をリクエストしてください。必要な場合のみ適切な互換プラグインをインストールします。別の管理アプリが同じクライアントと競合していないか、クライアントが別の API を使用していないか確認してください
 - **ワイヤレスまたは Root 起動に失敗する：** Android のワイヤレスデバッグ、ペアリング、ローカルネットワークへのアクセス（Android 17 以降）、または Root マネージャーでの承認を確認してください。オフライン起動が利用できない場合は、承認済みのワイヤレスデバッグで再度起動してください。PC を使う場合は MonetSU から現在の起動コマンドをコピーします
 - **承認ダイアログが表示されない、または処理に失敗する：** アプリの承認状態、「手動承認のみ」の設定、サービスの実行ユーザーを確認してください。権限付与を強制するためにシステムのセキュリティを無効にしないでください。問題が繰り返し発生する場合は、「システムログ → 起動と復旧の診断」を利用し、問題報告に MonetSU のバージョン、Android バージョン、端末メーカー、起動モード、関連するエラーを添付してください
+
+<a name="monetsu-api-guide"></a>
 
 ## 開発者ガイド：MonetSU の権限付与
 
@@ -436,7 +447,7 @@ JDK 21、Android SDK 36 および 37、Build Tools 36.0.0、NDK 29.0.14206865、
 ソースコード、コンポーネント、機能のアイデア、インタラクションデザインの参考や着想を与えてくださった以下の作者、プロジェクト、コミュニティに感謝します。順不同であり、この一覧に限られません。
 
 - **文書化されているソースコード・コンポーネント・API の出典**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **機能・デザインの参考と作者への謝辞**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+- **機能・デザインの参考と作者への謝辞**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
 
 この一覧は謝辞と参考元を示すものであり、すべてのプロジェクトのコードを使用していること、作者が MonetSU の開発に参加したこと、または MonetSU を許可・推奨していることを意味しません。実際に使用・改変したコードと依存関係、適用されるライセンスおよび帰属表示については、[NOTICE](NOTICE)、[LICENSE](LICENSE)、該当する第三者ライセンスファイルをご覧ください。
 

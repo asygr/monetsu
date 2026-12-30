@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
+  <strong>一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動、授權服務自動啟動與離線重啟，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
 </p>
 
 <p align="center">
@@ -85,9 +85,15 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 
 參考 MonetSU 58.27.0101 與其他專案截至 2026-12-30 的公開文件，聚焦獨立 API、相容性、啟動恢復與裝置工具，非完整功能、效能排名或全機型實測
 
+本表僅供使用者依需求選擇工具，並非專案優劣、技術水準、安全性或開發者能力排名。各專案定位、實作及維護階段不同，我們尊重所有開發者的貢獻，不鼓勵貶低、引戰或惡意比較。✅ 表示本次資料核對支援，◐ 表示相關或有條件支援，✕ 僅表示本次公開原始碼與文件未檢出相應內建實作或明確不適用，不代表永久不支援。★ 表示 MonetSU 自身特色實作或整合，不代表獨占功能或限制其他專案依法實作類似能力。如有遺漏、版本變更或統計差異，歡迎透過 Issue 提供可核實資料，我們會修正
+
+離線重啟指本次開機週期內、已有授權且離線輔助程式仍有效時，無 Wi-Fi 重新啟動授權服務，並非手機重啟後免授權。自動恢復受使用者設定、系統與裝置限制，尊重手動停止
+
 | 功能 | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| MonetSU 原生授權 API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| 與原版 Shizuku 同時安裝、獨立使用（見說明） | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [MonetSU 原生授權 API](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| 超級莫奈外置外掛（官方工具整合入口） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 管理器即時液態玻璃（Liquid Glass） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR 高光與選項背景（支援裝置） | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 完整適配的介面語言數量 | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -98,6 +104,7 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | Dhizuku API / 裝置擁有者 | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | 開機啟動 / 守護 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | 已授權本機 TCP / 離線啟動 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 離線重啟授權服務（本次開機、已有授權） | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | 應用程式內手動配對 + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | 選用無障礙輔助配對 | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root 降權至 Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -132,6 +139,8 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | 授權後可選固定 / 隨機 TCP 連接埠 | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | 應用程式內 MonetSU API 開發者整合教學 | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+並存說明：MonetSU 原生介面與原版 Shizuku 授權紀錄獨立，超級莫奈 2.2.23+ 可同時連接兩者；不得同時安裝原版與同套件名稱相容存根。◐ 表示公開資料支援同機安裝、獨立套件或需處理衝突，但未確認雙服務獨立穩定使用；皆受用戶端與裝置限制
 
 語言數按管理端主模組預設可翻譯資源 100% 覆蓋統計（含預設語言；簡繁分計、地區變體不重複、排除品牌名、不可翻譯項及內部設定值）。不計部分翻譯；資源覆蓋不等於全裝置或翻譯品質實測，未計入 README 語種
 
@@ -270,6 +279,8 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 - **用戶端顯示服務未執行**：先檢查 MonetSU 首頁服務狀態，再開啟用戶端申請授權；僅在需要時安裝對應相容外掛。檢查是否同時執行其他授權管理器造成用戶端連線衝突，以及用戶端是否使用其他 API
 - **無線或 Root 啟動失敗**：檢查無線偵錯、配對、本機網路存取權限（Android 17 及以上）或 Root 管理器授權。離線啟動不可使用時重新透過已獲授權的無線偵錯啟動一次；使用電腦啟動時從 MonetSU 重新複製目前的啟動命令
 - **沒有授權對話框或操作失敗**：檢查應用程式授權狀態、是否啟用僅允許手動授權及服務執行身分，不要為強行授權而關閉系統安全保護。反覆失敗時，在「系統記錄」查看啟動與復原診斷，回報 MonetSU 版本、Android 版本、裝置品牌、啟動方式及相關錯誤
+
+<a name="monetsu-api-guide"></a>
 
 ## 開發者接入 MonetSU 授權
 
@@ -434,7 +445,7 @@ MonetSU 保留 Shizuku 用戶端所需的 Binder 介面、序列化類型、參�
 感謝以下作者、專案與社群在原始碼、元件、功能構想與互動設計方面帶來的參考和啟發，排名不分先後，名單包括但不限於以下內容
 
 - **已記錄的原始碼、元件及介面來源**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **功能構想、設計參考及作者致謝**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+- **功能構想、設計參考及作者致謝**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
 
 本清單僅用於致謝與說明參考來源，不代表所有專案的原始碼均被使用、相關作者參與 MonetSU 開發或對 MonetSU 給予授權或背書。實際使用、改編的原始碼與相依項目及其授權條款、署名資訊以 [NOTICE](NOTICE)、[LICENSE](LICENSE) 和對應第三方授權檔案為準
 

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
+  <strong>Android 17 이상에서 사용을 권장하는 완전 무료 오픈 소스 Android 도구 프로젝트로, 무선 디버깅, PC ADB 및 Root를 통한 시작, 권한 서비스 자동 시작 및 오프라인 재시작, 앱 권한 부여, ADB 플러그인, 앱 동결, NFC 읽기 및 쓰기, 충전 제어, 사용자 지정 권한, 카이사르 모드(Caesar Mode), 앱 방화벽, Intent 자동화, 접근성 권한 관리, 기기 안전 모드, 고급 외부 도구, 자동화 연동, 터미널 명령 및 Termux 도구를 지원하며 iOS 스타일의 실시간 Liquid Glass UX 디자인을 적용</strong>
 </p>
 
 <p align="center">
@@ -85,9 +85,15 @@ MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리
 
 MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교이며 전체 기능 목록, 성능 순위 또는 실기기 벤치마크가 아닙니다.
 
+이 표는 필요에 맞는 도구 선택을 돕기 위한 것이며 프로젝트, 기술력, 보안 또는 개발자의 순위를 매기는 것이 아닙니다. 각 프로젝트의 목표와 구현, 유지 관리 단계는 다릅니다. 모든 개발자의 기여를 존중하며 비방이나 악의적 비교를 지양합니다. ✅는 검토한 자료에서 확인된 지원, ◐는 관련 또는 조건부 지원, ✕는 검토한 공개 소스와 문서에서 해당 내장 구현을 찾지 못했거나 해당되지 않음을 뜻하며 영구적인 미지원이 아닙니다. ★는 MonetSU의 자체 구현이나 통합을 강조하며 독점권 또는 합법적인 유사 구현 제한을 의미하지 않습니다. 오류나 누락은 검증 가능한 자료와 함께 Issue로 알려 주세요.
+
+오프라인 재시작은 같은 부팅 세션에서 기존 승인과 보조 프로세스가 유효할 때 Wi-Fi 없이 권한 서비스를 다시 시작하는 기능입니다. 기기 재부팅 후 승인을 우회하는 것이 아닙니다. 자동 복구는 설정, 시스템 및 기기에 따라 달라지며 수동 중지를 존중합니다.
+
 | 기능 | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| MonetSU 네이티브 권한 API (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| 원본 Shizuku 동시 설치 및 독립 사용(참고 참조) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| [MonetSU 네이티브 권한 API](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet 외부 플러그인(공식 도구 연동) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 관리자 실시간 Liquid Glass UI | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR 하이라이트 및 옵션 배경(지원 기기) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | 완전한 UI 현지화 언어 수 | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -98,6 +104,7 @@ MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교�
 | Dhizuku API / 기기 소유자 | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | 부팅 시작 / 감시 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | 승인된 로컬 TCP / 오프라인 시작 | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 권한 서비스 오프라인 재시작(동일 부팅 세션, 기존 승인) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | 앱 내 페어링 + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | 선택적 접근성 페어링 | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root → Shell 권한 낮춤 | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -132,6 +139,8 @@ MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교�
 | 승인 후 선택적 고정 / 무작위 TCP 포트 | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
 | 앱 내 MonetSU API 개발자 가이드 | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
+
+공존: MonetSU와 원본 Shizuku는 승인 기록이 독립적이며 Super Monet 2.2.23+는 둘 다 연결할 수 있습니다. 동일 패키지 호환 플러그인과 원본은 함께 설치할 수 없습니다. ◐는 동시 설치, 독립 패키지 또는 해결 방법은 확인되지만 두 서비스의 독립적 안정 사용은 미확인입니다. 기기와 클라이언트 제약이 적용됩니다.
 
 관리자 주 모듈의 번역 대상 기본 리소스 100%를 포함하는 언어만 계산(기본 언어 포함, 간체/번체 별도, 지역 변형 중복 제외, 브랜드·번역 불가 항목·내부 설정값 제외). 부분 번역과 README 언어는 제외하며 번역 품질이나 모든 기기 실측을 보증하지 않습니다.
 
@@ -270,6 +279,8 @@ MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교�
 - **클라이언트에 서비스가 실행 중이 아니라고 표시됨:** MonetSU 홈 화면의 서비스 상태를 확인하고 클라이언트를 다시 열어 권한을 요청하세요. 필요한 경우에만 적절한 호환 플러그인을 설치합니다. 다른 관리자 앱이 같은 클라이언트와 충돌하고 있지 않은지, 클라이언트가 다른 API를 사용하는지도 확인하세요.
 - **무선 또는 루트 권한으로 시작하지 못함:** Android의 무선 디버깅, 페어링, 로컬 네트워크 액세스(Android 17 이상) 또는 루트 관리자의 권한 승인을 확인하세요. 오프라인 시작을 사용할 수 없다면 승인된 무선 디버깅을 통해 한 번 다시 시작하세요. PC를 사용할 경우 MonetSU에서 현재 시작 명령을 복사합니다.
 - **권한 승인 대화상자가 표시되지 않거나 작업 실패:** 앱의 권한 승인 상태, ‘수동 승인만 허용’ 모드 및 서비스 실행 주체를 확인하세요. 권한을 강제로 승인하기 위해 시스템 보안 기능을 비활성화하지 마세요. 문제가 반복되면 ‘시스템 로그 → 시작 및 복구 진단’을 확인하고, 문제를 보고할 때 MonetSU 버전, Android 버전, 기기 브랜드, 시작 모드 및 관련 오류를 함께 첨부하세요.
+
+<a name="monetsu-api-guide"></a>
 
 ## 개발자 가이드: MonetSU 권한 부여 연동
 
@@ -436,7 +447,7 @@ JDK 21, Android SDK 36 및 37, Build Tools 36.0.0, NDK 29.0.14206865, CMake 3.31
 소스 코드, 구성 요소, 기능 아이디어 및 인터랙션 디자인에 참고와 영감을 준 다음 개발자, 프로젝트 및 커뮤니티에 감사드립니다. 순서는 무관하며 목록은 이에 한정되지 않습니다.
 
 - **문서화된 소스 코드·구성 요소·API 출처**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **기능 및 디자인 참고와 개발자에 대한 감사**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+- **기능 및 디자인 참고와 개발자에 대한 감사**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
 
 이 목록은 감사와 참고 출처를 밝히기 위한 것이며, 모든 프로젝트의 코드가 사용되었거나 해당 개발자가 MonetSU 개발에 참여했거나 MonetSU를 승인 또는 보증한다는 뜻은 아닙니다. 실제 사용·수정된 코드와 의존성, 적용되는 라이선스 및 저작자 표시는 [NOTICE](NOTICE), [LICENSE](LICENSE) 및 관련 제3자 라이선스 파일을 참고하세요.
 
