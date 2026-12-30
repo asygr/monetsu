@@ -464,9 +464,11 @@ Bu liste yalnızca teşekkür ve referans amacı taşır; tüm projelerin kaynak
 
 ## Kaynaklar ve Lisanslama
 
-MonetSU'nun bakımı MonetCarlos tarafından yapılır ve kaynak kodu [resmî MonetSU GitHub deposunda](https://github.com/monetcarlos2026/MonetSU) yayımlanır. Kaynak kodunu veya APK'ları yeniden dağıtırken geçerli lisanslara uygun biçimde, dağıtılan materyalle ilgili [NOTICE](NOTICE) dosyasındaki atıfları ve kaynak bilgilerini koruyun.
+MonetSU, MonetCarlos tarafından bağımsız olarak geliştirilip sürdürülür; kendi yerel yetkilendirme API’sine, hizmetine ve yetkilendirme yönetim sistemine sahiptir. [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) açık kaynak kodundan doğmuş ve bağımsız olarak gelişmeye devam etmektedir. Mevcut istemcilerle uyumluluk için uyarlanmış [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) içerir ve kaynak yazarlarının atıflarını korur.
 
-Bu proje, [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) temel alınarak bağımsız biçimde değiştirilmiştir ve [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) projesinin uyarlanmış bir sürümünü içerir. Arayüz bileşenleri Super Monet 2.2.22'den gelir ve uyarlanmış [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) kodu içerir. Bkz. [NOTICE](NOTICE), [Apache 2.0 lisansı](LICENSE) ve [API için MIT lisansı](api/LICENSE).
+Liquid Glass arayüzü Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) ve [LumaGlass](third_party/lumaglass/README.md) projelerinin ilgili açık kaynak bileşenlerini MonetSU’nun kendi uygulamalarıyla birleştirir. Ana proje [Apache-2.0](LICENSE), API [MIT](api/LICENSE), iki LumaGlass kütüphanesi ve bunların değişiklikleri [MIT](third_party/lumaglass/LICENSE-MIT.txt) lisansını kullanır. Diğer üçüncü taraf bileşenleri kendi geçerli lisanslarını korur; kaynaklar, sürümler ve lisanslar için [NOTICE](NOTICE) dosyasına bakın.
+
+[resmî MonetSU GitHub deposunda](https://github.com/monetcarlos2026/MonetSU) · yayımlanır. Kaynak kodunu veya APK'ları yeniden dağıtırken geçerli lisanslara uygun biçimde, dağıtılan materyalle ilgili [NOTICE](NOTICE) dosyasındaki atıfları ve kaynak bilgilerini koruyun.
 
 ### MonetSU Adının Kullanımı
 

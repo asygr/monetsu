@@ -256,7 +256,9 @@ Ideias e design: Dhizuku, MT Manager, Xavierrr, PatrickAlex2019, Weishu, Shizuku
 
 ## Fontes e licenciamento
 
-MonetSU é mantido por MonetCarlos no [repositório oficial](https://github.com/monetcarlos2026/MonetSU). Deriva de [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) e adapta [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). Projeto principal [Apache-2.0](LICENSE), API [MIT](api/LICENSE), duas bibliotecas LumaGlass e suas alterações [MIT](third_party/lumaglass/LICENSE-MIT.txt). Preserve [NOTICE](NOTICE) e créditos na redistribuição
+MonetSU é desenvolvido e mantido de forma independente por MonetCarlos no [repositório oficial](https://github.com/monetcarlos2026/MonetSU), com API nativa de autorização, serviço e sistema de gerenciamento próprios. Originou-se do código aberto de [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) e continua evoluindo de forma independente, incorporando uma adaptação de [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) para compatibilidade com clientes existentes e preservando os créditos originais.
+
+A interface Liquid Glass integra componentes de código aberto do Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) e [LumaGlass](third_party/lumaglass/README.md), além das implementações personalizadas do MonetSU. O projeto principal usa [Apache-2.0](LICENSE), a API usa [MIT](api/LICENSE) e as duas bibliotecas LumaGlass e suas alterações usam [MIT](third_party/lumaglass/LICENSE-MIT.txt). Os demais componentes mantêm suas licenças aplicáveis; consulte [NOTICE](NOTICE) para fontes, versões e licenças e preserve os créditos ao redistribuir o código ou APK
 
 ### Nome e versões derivadas
 

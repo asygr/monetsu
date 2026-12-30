@@ -462,9 +462,11 @@ This list is an acknowledgement and reference, not a claim that all listed proje
 
 ## Sources and Licensing
 
-MonetSU is maintained by MonetCarlos, and its source code is published in the [official MonetSU GitHub repository](https://github.com/monetcarlos2026/MonetSU). When redistributing source code or APKs, retain the attribution and source information in [NOTICE](NOTICE) relevant to the distributed material, in accordance with the applicable licenses.
+MonetSU is independently developed and maintained by MonetCarlos, with its own native authorization API, service and authorization management system. It originated from the open-source code of [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) and continues to evolve independently, incorporating an adapted [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) for compatibility with existing clients while retaining upstream attribution.
 
-This project is independently modified from [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) and includes an adapted version of [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). The interface components come from Super Monet 2.2.22 and include adapted [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) code. See [NOTICE](NOTICE), the [Apache 2.0 license](LICENSE), and the [MIT license for the API](api/LICENSE).
+The Liquid Glass interface integrates relevant open-source components from Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) and [LumaGlass](third_party/lumaglass/README.md), alongside MonetSU's own custom implementations. The main project uses [Apache-2.0](LICENSE), the API uses [MIT](api/LICENSE), and the two LumaGlass libraries and their library modifications use [MIT](third_party/lumaglass/LICENSE-MIT.txt). Other third-party components retain their applicable licenses; see [NOTICE](NOTICE) for sources, versions and licensing.
+
+[official MonetSU GitHub repository](https://github.com/monetcarlos2026/MonetSU) · When redistributing source code or APKs, retain the attribution and source information in [NOTICE](NOTICE) relevant to the distributed material, in accordance with the applicable licenses.
 
 ### Use of the MonetSU Name
 
