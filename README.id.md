@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Pengelola otorisasi ADB / Root untuk Android dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, alat pendamping, otomatisasi, dan utilitas terminal, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
+  <strong>Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
 </p>
 
 <p align="center">

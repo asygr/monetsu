@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Android ADB / Root authorization manager with wireless debugging, computer ADB and Root startup, app authorization, ADB plugins, app freezing, companion tools, automation and terminal utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
+  <strong>A completely free and open-source Android utility, recommended for Android 17 and later, with wireless debugging, computer ADB and Root startup, app authorization, ADB plugins, app freezing, NFC reading and writing, charging controls, custom permissions, Caesar Mode, an app firewall, automation Intents, accessibility authorization management, device safe mode, advanced external tools, automation integration, and terminal commands and Termux utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
 </p>
 
 <p align="center">
