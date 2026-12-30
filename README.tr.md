@@ -85,59 +85,59 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 
 MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özellikler karşılaştırılır; kapsamlı liste, performans sıralaması veya cihaz testi değildir.
 
-| Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
-| HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Tam yerelleştirilmiş arayüz dilleri | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
-| Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Projeye özgü yetkilendirme API'si | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
-| Ayrı Shizuku paket uyumluluk eklentisi | **✅ ★** | — | — | — | ✅ | — | ◐ |
-| Dhizuku API / cihaz sahibi | **◐** | — | ✅ | — | ✅ | — | ✅ |
-| Açılışta başlatma / gözetim | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| Yetkili yerel TCP / çevrimdışı başlatma | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| Uygulama içinde eşleştirme + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
-| İsteğe bağlı erişilebilirlik eşleştirmesi | **✅** | — | ✅ | — | — | — | ✅ |
-| Root → Shell yetki düşürme | **✅** | — | — | — | — | ✅ | — |
-| Eski rish uyumluluğu | **✅ ★** | — | — | — | ✅ | ✕ | — |
-| ADB ZIP modülleri | **✅** | — | ✅ | ✅ | — | — | ✅ |
-| Uygulama dondurma / geri yükleme | **✅** | — | — | — | ✅ | — | ✅ |
-| Uygulama izin yönetimi | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Uygulama güvenlik duvarı | **✅** | — | ✅ | — | — | — | ✅ |
-| Dahili terminal | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Sistem günlükleri / tanılama | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
-| Otomasyon Intent | **✅** | — | ✅ | — | ✅ | — | ✅ |
-| Biyometrik yetki koruması | **✅ ★** | — | — | — | — | — | — |
-| Caesar Mode: yetkili çevrimdışı yollar | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
-| Resmi NFC/NDEF okuma-yazma | **✅ ★** | — | — | — | — | — | — |
-| Şarj sınırı / bypass rehberi | **✅ ★** | — | — | — | — | — | — |
-| LSPosed (LSP) yardımlı başlatma (mevcut Root yetkisi gerekir) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Scene / Brevent bağımsız ADB | **✅ ★** | — | — | — | — | — | — |
-| Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Yetkileri koruyarak varsayılanlara dön | **✅ ★** | — | — | — | — | — | — |
-| Başlatıcı uzun basma kısayolları | **✅ ★** | — | — | — | — | — | — |
-| Simge temaları / özel fotoğraf kısayolu | **✅ ★** | — | — | — | — | — | — |
-| Ayrı Shell / ADB komut ön ayarları | **✅ ★** | — | — | — | ◐ | — | — |
-| Oturumu koruyan tam ekran terminal çıktısı | **✅ ★** | — | — | — | — | — | — |
-| Yerel sistem bilgisi (kernel / SELinux / Seccomp) | **✅** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Güç denetimi (yeniden başlat / Recovery / Fastboot / kapat / ekranı kapat) | **✅ ★** | — | ✅ | — | — | — | ◐ |
-| Wi-Fi / hotspot eşzamanlılık denetimi ve rehber | **✅ ★** | — | — | — | — | — | ◐ |
-| Erişilebilirlik yönetimi / yetkili geri yükleme | **✅ ★** | — | — | — | — | — | — |
-| Otomatik ve manuel güncelleme kontrolü ana anahtarı | **✅ ★** | — | — | — | — | — | — |
-| ADB modülleri güvenli / özel / tam erişim | **✅ ★** | — | ◐ | ◐ | — | — | ◐ |
-| Canlı günlük / yerel anlık görüntü / çökme günlüğü | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | — | — | — | — | — | — |
-| Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
+| HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Tam yerelleştirilmiş arayüz dilleri | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
+| Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Projeye özgü yetkilendirme API'si | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✅ | ✕ | ✅ | ✕ |
+| Ayrı Shizuku paket uyumluluk eklentisi | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ |
+| Dhizuku API / cihaz sahibi | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
+| Açılışta başlatma / gözetim | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
+| Yetkili yerel TCP / çevrimdışı başlatma | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Uygulama içinde eşleştirme + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
+| İsteğe bağlı erişilebilirlik eşleştirmesi | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
+| Root → Shell yetki düşürme | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Eski rish uyumluluğu | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ |
+| ADB ZIP modülleri | **✅** | ✕ | ✅ | ✅ | ◐ | ✕ | ✅ | ✕ | ✅ |
+| Uygulama dondurma / geri yükleme | **✅** | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ | ✕ | ◐ |
+| Uygulama izin yönetimi | **✅** | ✕ | ✅ | ◐ | ✅ | ◐ | ✅ | ✕ | ✅ |
+| Uygulama güvenlik duvarı | **✅** | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ |
+| Dahili terminal | **✅** | ✕ | ✅ | ✅ | ✅ | ✅ | ✅ | ✕ | ✅ |
+| Sistem günlükleri / tanılama | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Otomasyon Intent | **✅** | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ | ✅ | ✅ |
+| Biyometrik yetki koruması | **✅ ★** | ✕ | ✅ | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ |
+| Caesar Mode: yetkili çevrimdışı yollar | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Resmi NFC/NDEF okuma-yazma | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ |
+| Şarj sınırı / bypass rehberi | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ✕ | ✅ | ✕ | ✕ |
+| LSPosed (LSP) yardımlı başlatma (mevcut Root yetkisi gerekir) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Scene / Brevent bağımsız ADB | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Termux + rish UID 2000 | **✅ ★** | ◐ | ✕ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ |
+| Yetkileri koruyarak varsayılanlara dön | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Başlatıcı uzun basma kısayolları | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ◐ | ◐ | ✕ | ◐ |
+| Simge temaları / özel fotoğraf kısayolu | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ |
+| Ayrı Shell / ADB komut ön ayarları | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ |
+| Oturumu koruyan tam ekran terminal çıktısı | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| Yerel sistem bilgisi (kernel / SELinux / Seccomp) | **✅** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Güç denetimi (yeniden başlat / Recovery / Fastboot / kapat / ekranı kapat) | **✅ ★** | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ | ✕ | ✕ |
+| Wi-Fi / hotspot eşzamanlılık denetimi ve rehber | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
+| Erişilebilirlik yönetimi / yetkili geri yükleme | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ✅ |
+| Otomatik ve manuel güncelleme kontrolü ana anahtarı | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ |
+| ADB modülleri güvenli / özel / tam erişim | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Canlı günlük / yerel anlık görüntü / çökme günlüğü | **✅ ★** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
+| Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (varsayılan dil dahil, basitleştirilmiş ve geleneksel Çince ayrı, bölgesel varyantlar tek, marka ve dahili değerler hariç). Kısmi çeviriler ve README dilleri sayılmaz; kaliteyi veya cihaz testlerini garanti etmez.
 
-`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · `10b2a46` · `b828865` · 2026-12-30
 
-✅ Belgelenmiş · ◐ İlgili/koşullu · — Kamuya açık belgelerde doğrulanmadı · ✕ Uygulanamaz veya kaldırıldı
+✅ Doğrulanmış destek · ◐ İlgili/kısmi uygulama · ✕ İncelenen açık kaynak ve belgelerde yerleşik işlev bulunmadı veya uygulanamaz/kaldırıldı (gelecekteki sürümleri kapsamaz).
 
 ★ MonetSU'ya özgü uygulama veya entegrasyon (diğer projelerde benzer özelliklerin olmadığı anlamına gelmez; açık kaynak lisansları değişmez)
 

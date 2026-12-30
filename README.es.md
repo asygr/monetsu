@@ -81,59 +81,59 @@ MonetSU es un proyecto Android independiente de desarrollo, depuración y autori
 
 Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-12-30; no es una lista exhaustiva, clasificación de rendimiento ni prueba en todos los dispositivos.
 
-| Función | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Interfaz Liquid Glass en tiempo real del gestor | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
-| Brillos HDR y fondos de opciones (dispositivos compatibles) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Idiomas de interfaz con localización completa | **12** | 21 | 7 | 1 | 1 | 2 | 1 |
-| Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| API de autorización propia fuera de la original | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
-| Complemento de compatibilidad de paquete Shizuku | **✅ ★** | — | — | — | ✅ | — | ◐ |
-| Dhizuku API / propietario del dispositivo | **◐** | — | ✅ | — | ✅ | — | ✅ |
-| Inicio al arrancar / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| TCP local autorizado / inicio sin conexión | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| Emparejamiento en la app + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
-| Emparejamiento asistido opcional | **✅** | — | ✅ | — | — | — | ✅ |
-| Reducción Root → Shell | **✅** | — | — | — | — | ✅ | — |
-| Compatibilidad con rish antiguo | **✅ ★** | — | — | — | ✅ | ✕ | — |
-| Módulos ADB ZIP | **✅** | — | ✅ | ✅ | — | — | ✅ |
-| Congelar / restaurar apps | **✅** | — | — | — | ✅ | — | ✅ |
-| Gestión de permisos de apps | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Firewall por aplicación | **✅** | — | ✅ | — | — | — | ✅ |
-| Terminal integrado | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Registros del sistema / diagnóstico | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
-| Intents de automatización | **✅** | — | ✅ | — | ✅ | — | ✅ |
-| Protección biométrica de autorización | **✅ ★** | — | — | — | — | — | — |
-| Caesar Mode: rutas offline autorizadas | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
-| Lectura y escritura NFC/NDEF oficial | **✅ ★** | — | — | — | — | — | — |
-| Límite de carga / guía de bypass | **✅ ★** | — | — | — | — | — | — |
-| Modo de inicio asistido LSPosed (LSP) (requiere Root autorizado existente) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Activación ADB independiente Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
-| Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Restablecimiento sin borrar autorizaciones | **✅ ★** | — | — | — | — | — | — |
-| Accesos directos al mantener pulsado en el lanzador | **✅ ★** | — | — | — | — | — | — |
-| Temas de iconos / acceso directo con foto propia | **✅ ★** | — | — | — | — | — | — |
-| Preajustes separados de comandos Shell / ADB | **✅ ★** | — | — | — | ◐ | — | — |
-| Salida del terminal a pantalla completa conservando sesión | **✅ ★** | — | — | — | — | — | — |
-| Información local (kernel / SELinux / Seccomp) | **✅** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Energía (reinicio / Recovery / Fastboot / apagado / pantalla apagada) | **✅ ★** | — | ✅ | — | — | — | ◐ |
-| Comprobación de concurrencia Wi-Fi/hotspot y guía de ajustes | **✅ ★** | — | — | — | — | — | ◐ |
-| Gestión de accesibilidad / recuperación autorizada | **✅ ★** | — | — | — | — | — | — |
-| Interruptor general de comprobaciones de actualización | **✅ ★** | — | — | — | — | — | — |
-| Módulos ADB: seguro / personalizado / acceso completo | **✅ ★** | — | ◐ | ◐ | — | — | ◐ |
-| Logs en directo / instantáneas / fallos separados | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Retorno de Root a ADB inalámbrico autorizado | **✅ ★** | — | — | — | — | — | — |
-| Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Tutorial de integración MonetSU API dentro de la app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Función | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Interfaz Liquid Glass en tiempo real del gestor | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
+| Brillos HDR y fondos de opciones (dispositivos compatibles) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Idiomas de interfaz con localización completa | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
+| Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API de autorización propia fuera de la original | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✅ | ✕ | ✅ | ✕ |
+| Complemento de compatibilidad de paquete Shizuku | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ |
+| Dhizuku API / propietario del dispositivo | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
+| Inicio al arrancar / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
+| TCP local autorizado / inicio sin conexión | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Emparejamiento en la app + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
+| Emparejamiento asistido opcional | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
+| Reducción Root → Shell | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Compatibilidad con rish antiguo | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ |
+| Módulos ADB ZIP | **✅** | ✕ | ✅ | ✅ | ◐ | ✕ | ✅ | ✕ | ✅ |
+| Congelar / restaurar apps | **✅** | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ | ✕ | ◐ |
+| Gestión de permisos de apps | **✅** | ✕ | ✅ | ◐ | ✅ | ◐ | ✅ | ✕ | ✅ |
+| Firewall por aplicación | **✅** | ✕ | ✅ | ✕ | ◐ | ✕ | ✅ | ✕ | ✅ |
+| Terminal integrado | **✅** | ✕ | ✅ | ✅ | ✅ | ✅ | ✅ | ✕ | ✅ |
+| Registros del sistema / diagnóstico | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Intents de automatización | **✅** | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ | ✅ | ✅ |
+| Protección biométrica de autorización | **✅ ★** | ✕ | ✅ | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ |
+| Caesar Mode: rutas offline autorizadas | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Lectura y escritura NFC/NDEF oficial | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ |
+| Límite de carga / guía de bypass | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ✕ | ✅ | ✕ | ✕ |
+| Modo de inicio asistido LSPosed (LSP) (requiere Root autorizado existente) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Activación ADB independiente Scene / Brevent | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Termux + rish UID 2000 | **✅ ★** | ◐ | ✕ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ |
+| Restablecimiento sin borrar autorizaciones | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Accesos directos al mantener pulsado en el lanzador | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ◐ | ◐ | ✕ | ◐ |
+| Temas de iconos / acceso directo con foto propia | **✅ ★** | ✕ | ✕ | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ |
+| Preajustes separados de comandos Shell / ADB | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ |
+| Salida del terminal a pantalla completa conservando sesión | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ |
+| Información local (kernel / SELinux / Seccomp) | **✅** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Energía (reinicio / Recovery / Fastboot / apagado / pantalla apagada) | **✅ ★** | ✕ | ✅ | ✕ | ◐ | ✕ | ◐ | ✕ | ✕ |
+| Comprobación de concurrencia Wi-Fi/hotspot y guía de ajustes | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
+| Gestión de accesibilidad / recuperación autorizada | **✅ ★** | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ✕ | ✅ |
+| Interruptor general de comprobaciones de actualización | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ |
+| Módulos ADB: seguro / personalizado / acceso completo | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Logs en directo / instantáneas / fallos separados | **✅ ★** | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ |
+| Retorno de Root a ADB inalámbrico autorizado | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ |
+| Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ |
+| Tutorial de integración MonetSU API dentro de la app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 
 
 Se cuentan los idiomas con cobertura del 100% de recursos traducibles del módulo principal del gestor (idioma predeterminado incluido, chino simplificado/tradicional separados, variantes regionales sin duplicar, marcas y valores internos excluidos). Se excluyen traducciones parciales e idiomas README; no certifica calidad ni pruebas en todos los dispositivos.
 
-`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · 2026-12-30
+`v58.27.0101` · `b844bc4` · `32e79c1` · `6ee720e` · `7dc2289` · `bf1e06b` · `8eebdd2` · `10b2a46` · `b828865` · 2026-12-30
 
-✅ Compatibilidad documentada · ◐ Función relacionada o condicional · — Sin confirmar en documentación pública (no implica ausencia) · ✕ No aplicable o retirada
+✅ Soporte verificado · ◐ Implementación relacionada o parcial verificada · ✕ No se encontró la función integrada en el código y documentación públicos revisados, o no aplica/fue retirada (no incluye versiones futuras).
 
 ★ Implementación o integración propia de MonetSU (no implica que otros proyectos carezcan de funciones similares ni modifica las licencias de código abierto)
 
