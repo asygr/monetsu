@@ -54,6 +54,8 @@ jobs:
           ./gradlew --no-daemon --console=plain \
             :manager:assembleDebug \
             :crypto-regression:test :manager:testDebugUnitTest :server:testDebugUnitTest :api:testDebugUnitTest :server-shared:testDebugUnitTest
+      - name: Build native API developer sample
+        run: ./gradlew --no-daemon --console=plain -p examples/native-api-client :app:assembleDebug
       - name: Check debug APK output
         shell: bash
         run: |
