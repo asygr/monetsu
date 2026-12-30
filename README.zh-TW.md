@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動、授權服務自動啟動與離線重啟，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
+  <strong>MonetSU 是擁有獨立原生授權 API 的 Android 開發除錯與授權管理專案，Shizuku API 為相容介面，無須安裝原版 Shizuku<br>
+  一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動、授權服務自動啟動與離線重啟，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
 </p>
 
 <p align="center">
@@ -54,7 +55,7 @@
 
 本專案面向 **2027 年度** 進行開發與持續維護，首個正式發行版本 [MonetSU 27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0) 於 **2026 年 12 月 21 日** 發布，推薦使用 [最新版本](https://github.com/monetcarlos2026/MonetSU/releases/latest)
 
-MonetSU 是基於 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度客製化的 Android 授權管理器，完整原始碼由獨立的 GitHub 儲存庫維護。專案提供 MonetSU 授權介面、Shizuku API 13.6 相容能力及供開發者使用的特權 API。應用程式套件名稱為 `com.monetcarlos.monetsu`
+MonetSU 是獨立執行、獨立維護的 Android 授權管理器，核心採用 [MonetSU 原生授權 API](#monetsu-api-guide)，擁有獨立服務、授權體系與套件名稱 `com.monetcarlos.monetsu`。Shizuku API 13.6 僅作為相容介面支援既有用戶端，原生 MonetSU 接入及執行無須安裝原版 Shizuku；並提供部分 Dhizuku 相容能力。完整原始碼由獨立 GitHub 儲存庫維護
 
 透過無線偵錯、電腦 ADB 或現有的 Root 環境啟動 MonetSU 服務後，獲得使用者授權的第三方應用程式，可透過服務呼叫其執行身分允許的系統 API，無須應用程式本身取得 Root 權限。MonetSU 支援 Android 12（API 31）及以上版本，建議在 Android 17 或更新版本上使用
 
@@ -147,7 +148,7 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | 使用的開放原始碼授權條款（主專案 / 獨立元件） | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-CI 比較依據 2026-12-30（北京時間）各專案公開 GitHub Actions 預設分支最近已結束的相關執行與工作流程設定，可能對應不同提交，非同一環境橫評。✅ 表示相關檢查成功，◐ 表示僅部分涵蓋、已設定但未確認等效檢查通過或步驟被略過，⚠ 表示最近相關公開執行失敗，✕ 表示未檢出等效公開流程，不代表品質或安全性不合格。完整品質與供應鏈項指 Android Lint、已解析 SBOM 和密鑰洩漏檢查；正式 APK 驗證指重新下載已發佈 APK 並校驗簽章、套件資訊及 SHA-256，而非僅建置、簽章或預發行冒煙測試
+CI 比較依據 2026-12-30（臺北時間，UTC+8）各專案公開 GitHub Actions 預設分支最近已結束的相關執行與工作流程設定，可能對應不同提交，非同一環境橫評。✅ 表示相關檢查成功，◐ 表示僅部分涵蓋、已設定但未確認等效檢查通過或步驟被略過，⚠ 表示最近相關公開執行失敗，✕ 表示未檢出等效公開流程，不代表品質或安全性不合格。完整品質與供應鏈項指 Android Lint、已解析 SBOM 和密鑰洩漏檢查；正式 APK 驗證指重新下載已發佈 APK 並校驗簽章、套件資訊及 SHA-256，而非僅建置、簽章或預發行冒煙測試
 
 
 並存說明：MonetSU 原生介面與原版 Shizuku 授權紀錄獨立，超級莫奈 2.2.23+ 可同時連接兩者；不得同時安裝原版與同套件名稱相容存根。◐ 表示公開資料支援同機安裝、獨立套件或需處理衝突，但未確認雙服務獨立穩定使用；皆受用戶端與裝置限制

@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>A completely free and open-source Android utility, recommended for Android 17 and later, with wireless debugging, computer ADB and Root startup, automatic authorization service startup and offline restart, app authorization, ADB plugins, app freezing, NFC reading and writing, charging controls, custom permissions, Caesar Mode, an app firewall, automation Intents, accessibility authorization management, device safe mode, advanced external tools, automation integration, and terminal commands and Termux utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
+  <strong>An independently maintained Android authorization project with its own native MonetSU API; Shizuku API is supported for compatibility, not required for operation.<br>
+  A completely free and open-source Android utility, recommended for Android 17 and later, with wireless debugging, computer ADB and Root startup, automatic authorization service startup and offline restart, app authorization, ADB plugins, app freezing, NFC reading and writing, charging controls, custom permissions, Caesar Mode, an app firewall, automation Intents, accessibility authorization management, device safe mode, advanced external tools, automation integration, and terminal commands and Termux utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
 </p>
 
 <p align="center">
@@ -54,7 +55,7 @@
 
 This project was developed for **2027**, with ongoing development and maintenance. The first official release, [MonetSU 27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0), was published on **December 21, 2026**. We recommend using the [latest release](https://github.com/monetcarlos2026/MonetSU/releases/latest).
 
-MonetSU is an extensively customized Android authorization manager based on [Shizuku](https://github.com/RikkaApps/Shizuku), with its full source code maintained in an independent GitHub repository. It provides its own authorization interfaces, Shizuku API 13.6 compatibility, and privileged APIs for developers. Its Android package name is `com.monetcarlos.monetsu`.
+MonetSU is an independently maintained and independently running Android authorization manager built around its [native MonetSU authorization API](#monetsu-api-guide), with its own service, package identity (`com.monetcarlos.monetsu`) and authorization system. Shizuku API 13.6 is a compatibility interface for existing clients, not a prerequisite for native MonetSU integration or operation. Partial Dhizuku compatibility is also provided. The complete source is maintained in a separate GitHub repository.
 
 Once the MonetSU service is started through wireless debugging, computer ADB, or an existing Root environment, authorized third-party apps can use system APIs available to the service's execution identity without obtaining Root themselves. MonetSU supports Android 12 (API 31) and later. Android 17 or later is recommended.
 
@@ -147,7 +148,7 @@ The Liquid Glass style labels describe visual references used in this comparison
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Open-source licenses (main project / separate components) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-CI comparison uses each project’s latest completed relevant public GitHub Actions runs on its default branch and workflow configuration, checked 2026-12-30 (Beijing time); commits and environments differ. ✅ records a relevant passing check; ◐ means partial coverage, configuration without a confirmed equivalent pass, or skipped steps; ⚠ means the latest relevant completed public run failed; ✕ means no equivalent public workflow was found, not a judgment of quality or safety. Full quality/supply-chain coverage means Android Lint, resolved SBOM and secret-leak checks. Full official APK verification means re-downloading the published APK and checking signature, package and SHA-256, not merely building, signing or prerelease smoke-testing.
+CI comparison uses each project’s latest completed relevant public GitHub Actions runs on its default branch and workflow configuration, checked 2026-12-30 (Los Angeles, California, USA time, PST, UTC−8); commits and environments differ. ✅ records a relevant passing check; ◐ means partial coverage, configuration without a confirmed equivalent pass, or skipped steps; ⚠ means the latest relevant completed public run failed; ✕ means no equivalent public workflow was found, not a judgment of quality or safety. Full quality/supply-chain coverage means Android Lint, resolved SBOM and secret-leak checks. Full official APK verification means re-downloading the published APK and checking signature, package and SHA-256, not merely building, signing or prerelease smoke-testing.
 
 
 Coexistence: native MonetSU and stock Shizuku maintain separate authorization records; Super Monet 2.2.23+ can connect to both. Do not install the stock app and a same-package compatibility stub together. ◐ indicates documented co-installation, isolated packages or a workaround, but independent stable dual-service use is not verified. All projects remain subject to client and device constraints.

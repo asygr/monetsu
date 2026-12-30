@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, yetkilendirme hizmetini otomatik başlatma ve çevrimdışı yeniden başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
+  <strong>Kendi yerel MonetSU API’sine sahip bağımsız bir Android yetkilendirme projesi; Shizuku API uyumluluk içindir, çalışması için gerekli değildir.<br>
+  Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, yetkilendirme hizmetini otomatik başlatma ve çevrimdışı yeniden başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
 </p>
 
 <p align="center">
@@ -54,7 +55,7 @@
 
 Bu proje **2027** yılı için geliştirilmiştir ve geliştirme ile bakım çalışmaları devam etmektedir. İlk resmî sürüm olan [MonetSU 27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0), **21 Aralık 2026** tarihinde yayımlanmıştır. [En güncel sürümü](https://github.com/monetcarlos2026/MonetSU/releases/latest) kullanmanızı öneririz.
 
-MonetSU, [Shizuku](https://github.com/RikkaApps/Shizuku) temel alınarak kapsamlı şekilde özelleştirilmiş bir Android yetkilendirme yöneticisidir. Kaynak kodunun tamamı bağımsız bir GitHub deposunda güncel tutulur. Kendi yetkilendirme arayüzlerini, Shizuku API 13.6 uyumluluğunu ve geliştiriciler için ayrıcalıklı API'leri sunar. Android paket adı `com.monetcarlos.monetsu` şeklindedir.
+MonetSU, bağımsız çalışan ve bakımı yapılan bir Android yetkilendirme yöneticisidir. Kendi [yerel MonetSU yetkilendirme API’si](#monetsu-api-guide), hizmeti, paket adı (`com.monetcarlos.monetsu`) ve yetkilendirme sistemi vardır. Shizuku API 13.6 mevcut istemciler için bir uyumluluk arayüzüdür; MonetSU’nun yerel entegrasyonu ve çalışması için orijinal Shizuku kurulumu gerekmez. Dhizuku ile kısmi uyumluluk da sunulur. Tam kaynak kodu ayrı bir GitHub deposunda tutulur.
 
 MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut bir Root ortamı ile başlatıldıktan sonra, yetkilendirilmiş üçüncü taraf uygulamalar kendileri Root erişimi edinmeden hizmetin çalıştığı kimliğe açık sistem API'lerini kullanabilir. MonetSU, Android 12 (API 31) ve sonraki sürümleri destekler. Android 17 veya üzeri önerilir.
 
@@ -147,7 +148,7 @@ Liquid Glass stilleri görsel referanstır; Apple sertifikası, iOS uyumluluğu 
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Açık kaynak lisansları (ana proje / ayrı bileşenler) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-CI karşılaştırması 2026-12-30 (Pekin saati) itibarıyla projelerin varsayılan dalındaki en son tamamlanmış ilgili açık GitHub Actions çalıştırmalarına ve ayarlarına dayanır; commit ve ortamlar farklıdır. ✅ ilgili kontrol başarılı; ◐ kısmi kapsam, eşdeğer başarı doğrulanmamış yapılandırma veya atlanan adımlar; ⚠ en son ilgili açık çalıştırma başarısız; ✕ eşdeğer açık iş akışı bulunmadı, kalite veya güvenlik yargısı değildir. Tam kalite/tedarik zinciri kapsamı Android Lint, çözümlenmiş SBOM ve gizli bilgi sızıntısı kontrolüdür. Resmi APK doğrulaması yayımlanan APK’yı yeniden indirip imza, paket ve SHA-256 doğrulamasıdır; yalnızca derleme, imzalama veya yayın öncesi test değildir.
+CI karşılaştırması 2026-12-30 (İstanbul saati, TRT, UTC+3) itibarıyla projelerin varsayılan dalındaki en son tamamlanmış ilgili açık GitHub Actions çalıştırmalarına ve ayarlarına dayanır; commit ve ortamlar farklıdır. ✅ ilgili kontrol başarılı; ◐ kısmi kapsam, eşdeğer başarı doğrulanmamış yapılandırma veya atlanan adımlar; ⚠ en son ilgili açık çalıştırma başarısız; ✕ eşdeğer açık iş akışı bulunmadı, kalite veya güvenlik yargısı değildir. Tam kalite/tedarik zinciri kapsamı Android Lint, çözümlenmiş SBOM ve gizli bilgi sızıntısı kontrolüdür. Resmi APK doğrulaması yayımlanan APK’yı yeniden indirip imza, paket ve SHA-256 doğrulamasıdır; yalnızca derleme, imzalama veya yayın öncesi test değildir.
 
 
 Birlikte kullanım: MonetSU ve orijinal Shizuku ayrı yetki kayıtlarına sahiptir; Super Monet 2.2.23+ her ikisine bağlanır. Aynı paketli uyumluluk eklentisi ile orijinali birlikte kurmayın. ◐ birlikte kurulumu, bağımsız paketi veya geçici çözümü gösterir; iki hizmetin kararlı bağımsız kullanımı doğrulanmamıştır. İstemci ve cihaz kısıtları geçerlidir.

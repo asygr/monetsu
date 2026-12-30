@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, mulai otomatis layanan otorisasi dan restart offline, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
+  <strong>Proyek otorisasi Android independen dengan API native MonetSU sendiri; Shizuku API disediakan untuk kompatibilitas, bukan syarat pengoperasian.<br>
+  Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, mulai otomatis layanan otorisasi dan restart offline, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
 </p>
 
 <p align="center">
@@ -54,7 +55,7 @@
 
 Proyek ini dikembangkan untuk **tahun 2027** dan terus dikembangkan serta dipelihara. Rilis resmi pertama, [MonetSU 27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0), diterbitkan pada **21 Desember 2026**. Kami menyarankan penggunaan [rilis terbaru](https://github.com/monetcarlos2026/MonetSU/releases/latest).
 
-MonetSU adalah pengelola otorisasi Android yang dimodifikasi secara luas berdasarkan [Shizuku](https://github.com/RikkaApps/Shizuku), dengan kode sumber lengkap yang dipelihara dalam repositori GitHub tersendiri. MonetSU menyediakan antarmuka otorisasinya sendiri, kompatibilitas Shizuku API 13.6, dan API berhak istimewa untuk pengembang. Nama paket Android-nya adalah `com.monetcarlos.monetsu`.
+MonetSU adalah pengelola otorisasi Android yang beroperasi dan dipelihara secara independen, dengan [API otorisasi native MonetSU](#monetsu-api-guide), layanan, nama paket (`com.monetcarlos.monetsu`), dan sistem otorisasinya sendiri. Shizuku API 13.6 adalah antarmuka kompatibilitas bagi klien yang sudah ada; integrasi dan pengoperasian native MonetSU tidak memerlukan pemasangan Shizuku asli. Kompatibilitas sebagian dengan Dhizuku juga tersedia. Kode sumber lengkap dipelihara dalam repositori GitHub tersendiri.
 
 Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau lingkungan Root yang sudah ada, aplikasi pihak ketiga yang telah diberi otorisasi dapat menggunakan API sistem yang tersedia bagi identitas eksekusi layanan tanpa harus memperoleh Root sendiri. MonetSU mendukung Android 12 (API 31) dan versi yang lebih baru. Android 17 atau versi yang lebih baru disarankan.
 
@@ -147,7 +148,7 @@ Gaya Liquid Glass merupakan referensi visual, bukan sertifikasi Apple, kompatibi
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Lisensi sumber terbuka (proyek utama / komponen terpisah) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-Perbandingan CI menggunakan proses publik GitHub Actions yang relevan dan terakhir selesai pada cabang default serta konfigurasi proyek per 2026-12-30 (waktu Beijing); commit dan lingkungan berbeda. ✅ pemeriksaan lulus; ◐ cakupan sebagian, dikonfigurasi tanpa kelulusan setara yang terkonfirmasi atau langkah dilewati; ⚠ proses publik relevan terakhir gagal; ✕ alur publik setara tidak ditemukan, bukan penilaian kualitas atau keamanan. Cakupan penuh kualitas/rantai pasok meliputi Android Lint, SBOM terurai dan pemeriksaan kebocoran rahasia. Verifikasi APK resmi berarti mengunduh ulang APK terbitan dan memeriksa tanda tangan, paket dan SHA-256, bukan sekadar membangun, menandatangani, atau uji prarilis.
+Perbandingan CI menggunakan proses publik GitHub Actions yang relevan dan terakhir selesai pada cabang default serta konfigurasi proyek per 2026-12-30 (waktu Jakarta, WIB, UTC+7); commit dan lingkungan berbeda. ✅ pemeriksaan lulus; ◐ cakupan sebagian, dikonfigurasi tanpa kelulusan setara yang terkonfirmasi atau langkah dilewati; ⚠ proses publik relevan terakhir gagal; ✕ alur publik setara tidak ditemukan, bukan penilaian kualitas atau keamanan. Cakupan penuh kualitas/rantai pasok meliputi Android Lint, SBOM terurai dan pemeriksaan kebocoran rahasia. Verifikasi APK resmi berarti mengunduh ulang APK terbitan dan memeriksa tanda tangan, paket dan SHA-256, bukan sekadar membangun, menandatangani, atau uji prarilis.
 
 
 Koeksistensi: catatan otorisasi MonetSU dan Shizuku asli terpisah; Super Monet 2.2.23+ dapat terhubung keduanya. Jangan pasang stub paket sama bersama aplikasi asli. ◐ berarti ko-instalasi, paket terisolasi atau solusi konflik terdokumentasi, tetapi penggunaan stabil kedua layanan tidak terverifikasi. Tergantung klien dan perangkat.

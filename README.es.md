@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <strong>Proyecto gratuito de código abierto para desarrollo Android: API MonetSU, ADB/Root, inicio automático del servicio de autorización y reinicio sin conexión, compatibilidad Shizuku y Dhizuku, herramientas avanzadas y diseño Liquid Glass</strong>
+  <strong>Proyecto Android de autorización independiente con su propia API nativa MonetSU; la API de Shizuku se ofrece por compatibilidad, no como requisito.<br>
+  Proyecto gratuito de código abierto para desarrollo Android: API MonetSU, ADB/Root, inicio automático del servicio de autorización y reinicio sin conexión, compatibilidad Shizuku y Dhizuku, herramientas avanzadas y diseño Liquid Glass</strong>
 </p>
 
 <p align="center">
@@ -51,6 +52,8 @@
 ## Descripción
 
 Proyecto gratuito de código abierto para 2027, mantenido por MonetCarlos. La primera versión oficial [27.0.0](https://github.com/monetcarlos2026/MonetSU/releases/tag/v27.0.0) se publicó el 21 de diciembre de 2026. Recomendamos la [versión más reciente](https://github.com/monetcarlos2026/MonetSU/releases/latest)
+
+MonetSU es un gestor de autorización de Android de mantenimiento y funcionamiento independientes, centrado en su [API nativa MonetSU](#monetsu-api-guide), con su propio servicio y sistema de autorización. Shizuku API 13.6 se ofrece como interfaz de compatibilidad para clientes existentes; no es necesario instalar Shizuku para integrar o ejecutar MonetSU de forma nativa. También ofrece compatibilidad parcial con Dhizuku.
 
 MonetSU utiliza el paquete `com.monetcarlos.monetsu`, compatible con Android 12 (API 31) y posterior. Tras iniciar su servicio con ADB o Root autorizado, las aplicaciones aprobadas por el usuario pueden acceder a las API permitidas por la identidad del servicio. No adquieren Root automáticamente
 
@@ -143,7 +146,7 @@ Las etiquetas de estilo Liquid Glass son referencias visuales, no certificación
 | Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Licencias de código abierto (proyecto principal / componentes independientes) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
 
-La comparación de CI usa los últimos resultados públicos pertinentes y completados de GitHub Actions en la rama predeterminada y la configuración de cada proyecto, al 2026-12-30 (hora de Pekín); los commits y entornos difieren. ✅ prueba aprobada; ◐ cobertura parcial, configuración sin aprobación equivalente confirmada o pasos omitidos; ⚠ último resultado público pertinente fallido; ✕ no se encontró un flujo público equivalente, sin juzgar la calidad ni la seguridad. La cobertura completa de calidad y suministro incluye Android Lint, SBOM resuelto y análisis de secretos. La verificación del APK oficial implica volver a descargar el APK publicado y comprobar firma, paquete y SHA-256, no solo compilar, firmar o realizar pruebas de prepublicación.
+La comparación de CI usa los últimos resultados públicos pertinentes y completados de GitHub Actions en la rama predeterminada y la configuración de cada proyecto, al 2026-12-30 (hora de Madrid, CET, UTC+1); los commits y entornos difieren. ✅ prueba aprobada; ◐ cobertura parcial, configuración sin aprobación equivalente confirmada o pasos omitidos; ⚠ último resultado público pertinente fallido; ✕ no se encontró un flujo público equivalente, sin juzgar la calidad ni la seguridad. La cobertura completa de calidad y suministro incluye Android Lint, SBOM resuelto y análisis de secretos. La verificación del APK oficial implica volver a descargar el APK publicado y comprobar firma, paquete y SHA-256, no solo compilar, firmar o realizar pruebas de prepublicación.
 
 
 Coexistencia: MonetSU y Shizuku original tienen registros de autorización separados; Super Monet 2.2.23+ conecta ambos. No instales el original junto a un stub del mismo paquete. ◐ indica instalación conjunta documentada, paquetes independientes o solución de conflictos, sin verificar uso estable de ambos servicios. Depende del dispositivo y cliente.
