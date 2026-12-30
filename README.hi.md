@@ -464,9 +464,11 @@ Shizuku संगतता प्लगइन को रिलीज़ मे�
 
 ## स्रोत और लाइसेंस
 
-MonetSU का रखरखाव MonetCarlos करते हैं और इसका स्रोत कोड [आधिकारिक MonetSU GitHub रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) में प्रकाशित होता है। स्रोत कोड या APK पुनर्वितरित करते समय लागू लाइसेंस के अनुसार वितरित सामग्री से संबंधित [NOTICE](NOTICE) में दिए गए श्रेय और स्रोत जानकारी बनाए रखें।
+MonetSU का स्वतंत्र विकास और रखरखाव MonetCarlos करते हैं। इसका अपना मूल प्राधिकरण API, सेवा और प्राधिकरण प्रबंधन तंत्र है। यह [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) के ओपन-सोर्स कोड से विकसित हुआ है और स्वतंत्र रूप से आगे बढ़ रहा है; मौजूदा क्लाइंट की संगतता के लिए इसमें [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) का अनुकूलित संस्करण शामिल है और मूल लेखकों का श्रेय सुरक्षित रखा गया है।
 
-यह प्रोजेक्ट [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) के आधार पर स्वतंत्र रूप से संशोधित किया गया है और इसमें [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) का अनुकूलित संस्करण शामिल है। इंटरफ़ेस कॉम्पोनेंट Super Monet 2.2.22 से लिए गए हैं और इनमें अनुकूलित [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) कोड शामिल है। [NOTICE](NOTICE), [Apache 2.0 लाइसेंस](LICENSE) तथा [API का MIT लाइसेंस](api/LICENSE) देखें।
+Liquid Glass इंटरफ़ेस Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) और [LumaGlass](third_party/lumaglass/README.md) के संबंधित ओपन-सोर्स घटकों को MonetSU के स्वयं के कस्टम कार्यान्वयन के साथ जोड़ता है। मुख्य प्रोजेक्ट [Apache-2.0](LICENSE), API [MIT](api/LICENSE), और दोनों LumaGlass लाइब्रेरी तथा उनके संशोधन [MIT](third_party/lumaglass/LICENSE-MIT.txt) लाइसेंस के अंतर्गत हैं। अन्य तृतीय-पक्ष घटकों पर उनके लागू लाइसेंस बने रहते हैं; स्रोत, संस्करण और लाइसेंस के लिए [NOTICE](NOTICE) देखें।
+
+[आधिकारिक MonetSU GitHub रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) · में प्रकाशित होता है। स्रोत कोड या APK पुनर्वितरित करते समय लागू लाइसेंस के अनुसार वितरित सामग्री से संबंधित [NOTICE](NOTICE) में दिए गए श्रेय और स्रोत जानकारी बनाए रखें।
 
 ### MonetSU नाम का उपयोग
 

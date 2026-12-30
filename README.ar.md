@@ -464,9 +464,11 @@ if (MonetSU.pingBinder()) {
 
 ## المصادر والترخيص
 
-يتولى MonetCarlos صيانة MonetSU وتُنشر شفرته المصدرية في [المستودع الرسمي لـ MonetSU على GitHub](https://github.com/monetcarlos2026/MonetSU). عند إعادة توزيع الشفرة المصدرية أو ملفات APK، احتفظ بمعلومات المصدر ونسبة العمل إلى أصحابه الواردة في [NOTICE](NOTICE) والخاصة بالمواد الموزّعة، وفقًا للتراخيص السارية.
+يطوّر MonetCarlos مشروع MonetSU ويصونه بشكل مستقل، وله واجهة تفويض أصلية وخدمة ونظام إدارة تفويض خاص به. نشأ المشروع من الشفرة المفتوحة لـ [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) ويواصل التطور بشكل مستقل، ويضم نسخة مكيّفة من [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) للتوافق مع العملاء الحاليين مع الحفاظ على نسبة الشفرة الأصلية إلى أصحابها.
 
-عُدّل هذا المشروع بشكل مستقل انطلاقًا من [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) ويحتوي على نسخة مكيّفة من [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). تأتي مكونات الواجهة من Super Monet 2.2.22 وتشمل شفرة مكيّفة من [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass). راجع [NOTICE](NOTICE) و[ترخيص Apache 2.0](LICENSE) و[ترخيص MIT لواجهة API](api/LICENSE).
+تجمع واجهة Liquid Glass بين المكونات المفتوحة ذات الصلة من Super Monet 2.2.22 و[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) و[Glasmio](https://github.com/NEORUAA/Glasmio) و[Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) و[LumaGlass](third_party/lumaglass/README.md) وتطبيقات MonetSU المخصصة. يستخدم المشروع الرئيسي [Apache-2.0](LICENSE)، وتستخدم واجهة API ترخيص [MIT](api/LICENSE)، وتستخدم مكتبتا LumaGlass وتعديلاتهما ترخيص [MIT](third_party/lumaglass/LICENSE-MIT.txt). تحتفظ مكونات الطرف الثالث الأخرى بتراخيصها السارية؛ راجع [NOTICE](NOTICE) للمصادر والإصدارات والتراخيص.
+
+[المستودع الرسمي لـ MonetSU على GitHub](https://github.com/monetcarlos2026/MonetSU) · عند إعادة توزيع الشفرة المصدرية أو ملفات APK، احتفظ بمعلومات المصدر ونسبة العمل إلى أصحابه الواردة في [NOTICE](NOTICE) والخاصة بالمواد الموزّعة، وفقًا للتراخيص السارية.
 
 ### استخدام اسم MonetSU
 

@@ -256,7 +256,9 @@ Ideas y diseño: Dhizuku, MT Manager, Xavierrr, PatrickAlex2019, Weishu, Shizuku
 
 ## Fuentes y licencias
 
-MonetSU es mantenido por MonetCarlos, en el [repositorio oficial](https://github.com/monetcarlos2026/MonetSU). Deriva de [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) y adapta [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). Proyecto principal [Apache-2.0](LICENSE), API [MIT](api/LICENSE), dos bibliotecas LumaGlass y sus cambios [MIT](third_party/lumaglass/LICENSE-MIT.txt). Conserva [NOTICE](NOTICE) y atribuciones al redistribuir
+MonetSU es desarrollado y mantenido de forma independiente por MonetCarlos en el [repositorio oficial](https://github.com/monetcarlos2026/MonetSU), con API nativa de autorización, servicio y sistema de gestión propios. Nació del código abierto de [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) y sigue evolucionando de forma independiente; incorpora una adaptación de [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) para la compatibilidad con clientes existentes y conserva los créditos originales.
+
+La interfaz Liquid Glass integra componentes de código abierto de Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) y [LumaGlass](third_party/lumaglass/README.md), junto con las implementaciones personalizadas de MonetSU. El proyecto principal usa [Apache-2.0](LICENSE), la API usa [MIT](api/LICENSE) y las dos bibliotecas LumaGlass y sus modificaciones usan [MIT](third_party/lumaglass/LICENSE-MIT.txt). Los demás componentes conservan sus licencias aplicables; consulta [NOTICE](NOTICE) para fuentes, versiones y licencias, y conserva los créditos al redistribuir código o APK
 
 ### Nombre y versiones derivadas
 

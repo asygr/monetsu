@@ -464,9 +464,11 @@ JDK 21། Android SDK 36 དང་ 37། Build Tools 36.0.0། NDK 29.0.14206865
 
 ## ཁུངས་དང་ཆོག་མཆན།
 
-MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱེད་པ་དང་། དེའི་ཁུངས་ཨང་ [MonetSU གཞུང་ཕྱོགས་ GitHub མཛོད་](https://github.com/monetcarlos2026/MonetSU) ནང་སྤེལ་ཡོད། ཁུངས་ཨང་ངམ་ APK ཡང་བསྐྱར་སྤེལ་སྐབས་འབྲེལ་ཡོད་ཆོག་མཆན་ལྟར་སྤེལ་བའི་རྒྱུ་ཆ་དང་འབྲེལ་བའི་ [NOTICE](NOTICE) ནང་གི་ཁུངས་འདྲེན་དང་ཁུངས་ཆ་འཕྲིན་ཉར་ཚགས་བྱོས།
+MonetSU ནི་ MonetCarlos ཡིས་རང་ཚུགས་ངང་གསར་སྤེལ་དང་བདག་སྐྱོང་བྱེད། རང་གི་དབང་ཆ་ API དང་ཞབས་ཞུ། དབང་ཆ་དོ་དམ་མ་ལག་ཡོད། [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) ཡི་ཁུངས་གསང་མེད་པའི་ཨང་ནས་བྱུང་ཞིང་རང་ཚུགས་ངང་གསར་སྤེལ་བྱེད། སྔར་ཡོད་མཉེན་ཆས་དང་མཐུན་སྒྲིག་ཆེད་ [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) ཡི་བཟོ་བཅོས་ཐོན་རིམ་ཚུད་ཡོད་པ་དང་རྩོམ་པ་པོའི་མིང་ཉར་ཚགས་བྱེད།
 
-ལས་གཞི་འདི་ [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) ནས་རང་ཚུགས་ངང་བསྒྱུར་བ་ཡིན་ཞིང་། མཐུན་སྒྲིག་བྱས་པའི་ [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) པར་གཞི་ཚུད་ཡོད། ངོས་སྟོན་ཆ་ཤས་ནི་ Super Monet 2.2.22 ནས་བྱུང་ཞིང་། མཐུན་སྒྲིག་བྱས་པའི་ [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) ཁུངས་ཨང་ཚུད་ཡོད། [NOTICE](NOTICE)། [Apache 2.0 ཆོག་མཆན་](LICENSE) དང་ [API ཡི་ MIT ཆོག་མཆན་](api/LICENSE) ལ་ལྟ་རོགས།
+Liquid Glass ངོས་རིས་ནི་ Super Monet 2.2.22། [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)། [Glasmio](https://github.com/NEORUAA/Glasmio)། [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4)། [LumaGlass](third_party/lumaglass/README.md) ཡི་ཁུངས་གསང་མེད་པའི་ཆ་ཤས་དང་ MonetSU རང་གི་བཟོ་བཅོས་མཉམ་སྦྱོར་བྱས་པ་ཡིན། ལས་གཞི་གཙོ་བོར་ [Apache-2.0](LICENSE)། API ལ་ [MIT](api/LICENSE)། LumaGlass ཆ་ཤས་གཉིས་དང་དེའི་བཟོ་བཅོས་ལ་ [MIT](third_party/lumaglass/LICENSE-MIT.txt) ཆོག་མཆན་ཡོད། ཕྱོགས་གསུམ་པའི་ཆ་ཤས་གཞན་གྱི་ཆོག་མཆན་སོ་སོ་སྲུང་བ། ཁུངས། པར་གཞི་དང་ཆོག་མཆན་གྱི་ཞིབ་ཕྲར་ [NOTICE](NOTICE) ལ་ལྟ་རོགས།
+
+[MonetSU གཞུང་ཕྱོགས་ GitHub མཛོད་](https://github.com/monetcarlos2026/MonetSU) · ནང་སྤེལ་ཡོད། ཁུངས་ཨང་ངམ་ APK ཡང་བསྐྱར་སྤེལ་སྐབས་འབྲེལ་ཡོད་ཆོག་མཆན་ལྟར་སྤེལ་བའི་རྒྱུ་ཆ་དང་འབྲེལ་བའི་ [NOTICE](NOTICE) ནང་གི་ཁུངས་འདྲེན་དང་ཁུངས་ཆ་འཕྲིན་ཉར་ཚགས་བྱོས།
 
 ### MonetSU མིང་སྤྱོད་པ།
 

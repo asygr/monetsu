@@ -464,9 +464,11 @@ JDK 21، Android SDK 36 ۋە 37، Build Tools 36.0.0، NDK 29.0.14206865 ۋە CM
 
 ## مەنبەلەر ۋە ئىجازەتنامىلەر
 
-MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي MonetSU GitHub كود ئامبىرىدا](https://github.com/monetcarlos2026/MonetSU) ئېلان قىلىنىدۇ. مەنبە كودى ياكى APK نى قايتا تارقاتقاندا، مۇناسىۋەتلىك ئىجازەتنامىلەرگە ئاساسەن تارقىتىلغان ماتېرىيالغا مۇناسىۋەتلىك [NOTICE](NOTICE) دىكى ئاپتور ۋە مەنبە ئۇچۇرلىرىنى ساقلاڭ.
+MonetSU نى MonetCarlos مۇستەقىل تەرەققىي قىلدۇرىدۇ ۋە ئاسرايدۇ؛ ئۆزىگە خاس ھوقۇق API سى، مۇلازىمىتى ۋە ھوقۇق باشقۇرۇش سىستېمىسى بار. تۈر [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) نىڭ ئوچۇق مەنبە كودىدىن بارلىققا كەلگەن ۋە مۇستەقىل تەرەققىي قىلماقتا؛ مەۋجۇت خېرىدار ئەپلىرىنىڭ ماسلىشىشى ئۈچۈن [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) نىڭ ماسلاشتۇرۇلغان نەشرى بار، ئەسلى ئاپتورلارنىڭ نامى ساقلىنىدۇ.
 
-بۇ تۈر [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) ئاساسىدا مۇستەقىل ئۆزگەرتىلگەن ۋە [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) نىڭ ماسلاشتۇرۇلغان نەشرىنى ئۆز ئىچىگە ئالىدۇ. ئارايۈز زاپچاسلىرى Super Monet 2.2.22 دىن كەلگەن بولۇپ، [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) نىڭ ئۆزگەرتىلگەن كودىنى ئۆز ئىچىگە ئالىدۇ. [NOTICE](NOTICE)، [Apache 2.0 ئىجازەتنامىسى](LICENSE) ۋە [API نىڭ MIT ئىجازەتنامىسىنى](api/LICENSE) كۆرۈڭ.
+Liquid Glass ئارايۈزى Super Monet 2.2.22، [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)، [Glasmio](https://github.com/NEORUAA/Glasmio)، [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) ۋە [LumaGlass](third_party/lumaglass/README.md) نىڭ مۇناسىۋەتلىك ئوچۇق مەنبە تەركىبلىرىنى MonetSU نىڭ ئۆزىگە خاس ئىجراسى بىلەن بىرلەشتۈرىدۇ. ئاساسىي تۈر [Apache-2.0](LICENSE)، API [MIT](api/LICENSE)، ئىككى LumaGlass كۈتۈپخانىسى ۋە ئۇلارنىڭ ئۆزگەرتىشلىرى [MIT](third_party/lumaglass/LICENSE-MIT.txt) ئىجازەتنامىسىدە. باشقا ئۈچىنچى تەرەپ تەركىبلىرى ئۆز ئىجازەتنامىسىنى ساقلايدۇ؛ مەنبە، نەشر ۋە ئىجازەتنامىلەر ئۈچۈن [NOTICE](NOTICE) نى كۆرۈڭ.
+
+[رەسمىي MonetSU GitHub كود ئامبىرىدا](https://github.com/monetcarlos2026/MonetSU) · ئېلان قىلىنىدۇ. مەنبە كودى ياكى APK نى قايتا تارقاتقاندا، مۇناسىۋەتلىك ئىجازەتنامىلەرگە ئاساسەن تارقىتىلغان ماتېرىيالغا مۇناسىۋەتلىك [NOTICE](NOTICE) دىكى ئاپتور ۋە مەنبە ئۇچۇرلىرىنى ساقلاڭ.
 
 ### MonetSU نامىنى ئىشلىتىش
 

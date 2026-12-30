@@ -464,9 +464,11 @@ Daftar ini hanya merupakan ucapan terima kasih dan referensi; bukan berarti semu
 
 ## Sumber dan Lisensi
 
-MonetSU dipelihara oleh MonetCarlos, dan kode sumbernya dipublikasikan dalam [repositori GitHub resmi MonetSU](https://github.com/monetcarlos2026/MonetSU). Ketika mendistribusikan ulang kode sumber atau APK, pertahankan atribusi dan informasi sumber dalam [NOTICE](NOTICE) yang relevan dengan materi yang didistribusikan, sesuai lisensi yang berlaku.
+MonetSU dikembangkan dan dipelihara secara independen oleh MonetCarlos, dengan API otorisasi native, layanan, dan sistem manajemen otorisasi sendiri. Proyek ini berasal dari kode sumber terbuka [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) dan terus dikembangkan secara independen, dengan adaptasi [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) untuk kompatibilitas klien yang sudah ada serta tetap mempertahankan atribusi pengembang asal.
 
-Proyek ini dimodifikasi secara independen dari [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) dan mencakup versi adaptasi [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). Komponen antarmuka berasal dari Super Monet 2.2.22 dan mencakup kode [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) yang telah diadaptasi. Lihat [NOTICE](NOTICE), [lisensi Apache 2.0](LICENSE), dan [lisensi MIT untuk API](api/LICENSE).
+Antarmuka Liquid Glass menggabungkan komponen sumber terbuka terkait dari Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4), dan [LumaGlass](third_party/lumaglass/README.md) dengan implementasi khusus MonetSU. Proyek utama menggunakan [Apache-2.0](LICENSE), API menggunakan [MIT](api/LICENSE), dan kedua pustaka LumaGlass beserta modifikasinya menggunakan [MIT](third_party/lumaglass/LICENSE-MIT.txt). Komponen pihak ketiga lainnya mempertahankan lisensi masing-masing; lihat [NOTICE](NOTICE) untuk sumber, versi, dan lisensi.
+
+[repositori GitHub resmi MonetSU](https://github.com/monetcarlos2026/MonetSU) · Ketika mendistribusikan ulang kode sumber atau APK, pertahankan atribusi dan informasi sumber dalam [NOTICE](NOTICE) yang relevan dengan materi yang didistribusikan, sesuai lisensi yang berlaku.
 
 ### Penggunaan Nama MonetSU
 

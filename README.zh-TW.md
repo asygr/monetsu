@@ -462,9 +462,11 @@ MonetSU 保留 Shizuku 用戶端所需的 Binder 介面、序列化類型、參�
 
 ## 來源與授權條款
 
-MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲存庫](https://github.com/monetcarlos2026/MonetSU)。重新分發原始碼或 APK 時，請依適用授權條款保留 [NOTICE](NOTICE) 中與分發內容相關的署名及來源資訊
+MonetSU 由 MonetCarlos 獨立開發與維護，擁有原生授權 API、獨立服務及授權管理體系。專案源自 [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) 的開源程式碼並持續獨立擴充，內含 [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) 的適配版本，為既有用戶端提供相容能力，同時保留上游作者署名
 
-本專案獨立修改自 [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea)，並內含 [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) 的適配版本。介面元件來自超級莫奈 2.2.22，包含 [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) 的改編程式碼。詳見 [NOTICE](NOTICE)、[Apache 2.0](LICENSE) 和 [API 的 MIT 授權條款](api/LICENSE)
+液態玻璃介面融合超級莫奈 2.2.22、[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)、[Glasmio](https://github.com/NEORUAA/Glasmio)、[Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) 與 [LumaGlass](third_party/lumaglass/README.md) 的相關開源元件，以及 MonetSU 自身的客製化實作。主專案採用 [Apache-2.0](LICENSE)，API 採用 [MIT](api/LICENSE)，兩個 LumaGlass 函式庫及其修改部分採用 [MIT](third_party/lumaglass/LICENSE-MIT.txt)；其他第三方元件保留各自適用的授權條款，詳細來源、版本與授權請參閱 [NOTICE](NOTICE)
+
+[MonetSU 官方 GitHub 儲存庫](https://github.com/monetcarlos2026/MonetSU) · 重新分發原始碼或 APK 時，請依適用授權條款保留 [NOTICE](NOTICE) 中與分發內容相關的署名及來源資訊
 
 ### MonetSU 名稱使用
 

@@ -462,9 +462,11 @@ Super Monet 2.2.23 и более новые версии вместе с MonetSU
 
 ## Источники и лицензирование
 
-MonetSU поддерживается MonetCarlos; исходный код опубликован в [официальном репозитории MonetSU на GitHub](https://github.com/monetcarlos2026/MonetSU). При повторном распространении исходного кода или APK сохраняйте указание авторства и источников из [NOTICE](NOTICE), относящиеся к распространяемым материалам, согласно применимым лицензиям.
+MonetSU самостоятельно разрабатывается и поддерживается MonetCarlos, имеет собственные нативный API авторизации, службу и систему управления разрешениями. Проект происходит от открытого кода [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) и развивается независимо; адаптированный [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) обеспечивает совместимость с существующими клиентами с сохранением указания авторства исходного кода.
 
-Проект является самостоятельной модификацией [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) и включает адаптированную версию [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5). Компоненты интерфейса взяты из Super Monet 2.2.22 и включают адаптированный код [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass). См. [NOTICE](NOTICE), [лицензию Apache 2.0](LICENSE) и [лицензию MIT для API](api/LICENSE).
+Интерфейс Liquid Glass объединяет соответствующие открытые компоненты Super Monet 2.2.22, [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass), [Glasmio](https://github.com/NEORUAA/Glasmio), [Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4) и [LumaGlass](third_party/lumaglass/README.md) с собственными реализациями MonetSU. Основной проект использует [Apache-2.0](LICENSE), API — [MIT](api/LICENSE), две библиотеки LumaGlass и их изменения — [MIT](third_party/lumaglass/LICENSE-MIT.txt). Другие сторонние компоненты сохраняют применимые лицензии; источники, версии и лицензии указаны в [NOTICE](NOTICE).
+
+[официальном репозитории MonetSU на GitHub](https://github.com/monetcarlos2026/MonetSU) · При повторном распространении исходного кода или APK сохраняйте указание авторства и источников из [NOTICE](NOTICE), относящиеся к распространяемым материалам, согласно применимым лицензиям.
 
 ### Использование названия MonetSU
 

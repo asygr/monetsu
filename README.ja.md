@@ -464,9 +464,11 @@ JDK 21、Android SDK 36 および 37、Build Tools 36.0.0、NDK 29.0.14206865、
 
 ## ソースとライセンス
 
-MonetSU は MonetCarlos が保守しており、ソースコードは [MonetSU 公式 GitHub リポジトリ](https://github.com/monetcarlos2026/MonetSU) で公開されています。ソースコードや APK を再配布する際には適用されるライセンスに従い、配布物に関連する [NOTICE](NOTICE) 内の帰属表示と出典情報を保持してください
+MonetSU は MonetCarlos が独立して開発・保守しており、独自の権限 API、サービス、権限管理体系を備えています。[RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) のオープンソースコードを起源として独自に発展し、既存クライアントとの互換性のために [Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) の対応版を組み込んでいます。上流の作者表記は保持しています
 
-本プロジェクトは [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku/tree/b844bc491f1790c72328e1a8e5b2349f8978f0ea) を独自に改変したもので、[Shizuku-API](https://github.com/RikkaApps/Shizuku-API/tree/a27f6e4151ba7b39965ca47edb2bf0aeed7102e5) を適応させたバージョンを含みます。インターフェースコンポーネントは Super Monet 2.2.22 に由来し、[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) のコードを適応させたものを含みます。[NOTICE](NOTICE)、[Apache 2.0 ライセンス](LICENSE)、[API の MIT ライセンス](api/LICENSE) を参照してください
+Liquid Glass インターフェースは Super Monet 2.2.22、[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)、[Glasmio](https://github.com/NEORUAA/Glasmio)、[Kesu (Xavier-nai)](https://github.com/Xavier-nai/MonetSU/tree/409f9a4)、[LumaGlass](third_party/lumaglass/README.md) の関連オープンソースコンポーネントと MonetSU 独自のカスタマイズを組み合わせています。本体は [Apache-2.0](LICENSE)、API は [MIT](api/LICENSE)、2 つの LumaGlass ライブラリとそれらの変更部分は [MIT](third_party/lumaglass/LICENSE-MIT.txt) です。その他のサードパーティコンポーネントにはそれぞれのライセンスが適用されます。出典・バージョン・ライセンスの詳細は [NOTICE](NOTICE) を参照してください
+
+[MonetSU 公式 GitHub リポジトリ](https://github.com/monetcarlos2026/MonetSU) · で公開されています。ソースコードや APK を再配布する際には適用されるライセンスに従い、配布物に関連する [NOTICE](NOTICE) 内の帰属表示と出典情報を保持してください
 
 ### MonetSU の名称の使用
 
