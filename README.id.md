@@ -77,7 +77,7 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 
 Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
 
-| Fitur | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
+| Fitur | **MonetSU** | Shi\*\*ku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | OmniShi\*\*ku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
