@@ -58,6 +58,14 @@ MonetSU ནི་ [Shizuku](https://github.com/RikkaApps/Shizuku) ལ་གཞ�
 
 MonetSU ཞབས་ཞུ་སྐུད་མེད་ནོར་འཁྲུལ་སེལ་ཐབས་སམ། གློག་ཀླད་ ADB ཡང་ན་སྔར་ཡོད་ Root ཁོར་ཡུག་བརྒྱུད་ནས་འགོ་བཙུགས་རྗེས། ཆོག་མཆན་ཐོབ་པའི་ཕྱོགས་གསུམ་པའི་མཉེན་ཆས་ཀྱིས་རང་ཉིད་ལ་ Root དབང་ཆ་མ་ལོན་པར་ཞབས་ཞུའི་ལས་སྒྲུབ་ཐོབ་ཐང་ལ་ཡོད་པའི་མ་ལག་ API སྤྱོད་ཐུབ། MonetSU ཡིས་ Android 12 (API 31) དང་དེ་ལས་གསར་པའི་པར་གཞི་རྒྱབ་སྐྱོར་བྱེད། Android 17 ཡང་ན་དེ་ལས་གསར་པ་སྤྱོད་པར་གྲོས་འདོན་བྱེད།
 
+## ངོས་རིས་སྔོན་ལྟ།
+
+![MonetSU 54.27.0101 · ངོས་རིས་སྔོན་ལྟ།](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 ལ་ Caesar རྣམ་པ། རང་འགུལ་འབྲེལ་མཐུད་དང་ Wi-Fi སྒུག་པ། Root བསྐྱར་ལོག rish རྙིང་པ། མ་ལག་གནས་ཚུལ། NFC། གློག་ཚོད་འཛིན། API ལམ་སྟོན་བཅས་བསྣན་ཡོད། LumaGlass གཉིས་དང་བཟོ་བཅོས་ལ་ MIT དང་ MonetSU ལ Apache-2.0 ཡིན། Android 13+ vivo/iQOO རྒྱུན་ལྡན་རྣམ་པ་ཁོ་ནར་བཀོལ།
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## ལས་གཞིའི་རང་ཚུགས།
 
 MonetSU ནི་ Android གསར་སྤེལ་དང་ནོར་བཅོས། དབང་ཆ་དོ་དམ་གྱི་རང་ཚུགས་ལས་གཞི་ཡིན། Shizuku མིང་དང་ངོས་རིས་བརྗེ་བ་ཙམ་མིན། རང་གི་ཐུམ་མིང་། ཞབས་ཞུ། དབང་ཆའི་ཐོ་དང་ [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) ཡོད། Shizuku/Dhizuku མཐུན་སྒྲིག་རིམ་པ་ཡིན་པས་ལོགས་སུ་སྒྲིག་མི་དགོས། GitHub Fork དྲ་བ་ལས་ལོགས་སུ་དོ་དམ་བྱེད་ཅིང་ Shizuku ཁུངས་ཨང་གི་ཆོག་མཆན་དང་ [NOTICE](NOTICE) སྲུང་བ་ཡིན།
@@ -134,14 +142,6 @@ MonetSU 58.27.0101 དང་ 2026-12-30 བར་གྱི་སྤྱི་ཡ�
 ★ MonetSU རང་གི་བསྒྲུབ་ཐབས་དང་མཉམ་སྦྲེལ། ལས་གཞི་གཞན་ལ་ནུས་པ་འདྲ་པོ་མེད་པའི་བཤད་པ་མིན་ཞིང་ཆོག་མཆན་མི་འགྱུར།
 
 རང་གི API དང་མཐུན་སྒྲིག་སྦྱར་ཆས་གཉིས། Caesar Mode, rish, NFC, Termux, LSPosed, Liquid Glass བཅས་ཡོད། གློག་གསོག་ནི་ལམ་སྟོན་དང་མ་ལག་སྒྲིག་འགོད་ཙམ། Caesar/LSPosed དབང་ཆ་གསར་པ་མི་སྟེར། [ཞིབ་ཕྲ།](docs/startup-enhancements-preview.md)
-
-## ངོས་རིས་སྔོན་ལྟ།
-
-![MonetSU 54.27.0101 · ངོས་རིས་སྔོན་ལྟ།](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 ལ་ Caesar རྣམ་པ། རང་འགུལ་འབྲེལ་མཐུད་དང་ Wi-Fi སྒུག་པ། Root བསྐྱར་ལོག rish རྙིང་པ། མ་ལག་གནས་ཚུལ། NFC། གློག་ཚོད་འཛིན། API ལམ་སྟོན་བཅས་བསྣན་ཡོད། LumaGlass གཉིས་དང་བཟོ་བཅོས་ལ་ MIT དང་ MonetSU ལ Apache-2.0 ཡིན། Android 13+ vivo/iQOO རྒྱུན་ལྡན་རྣམ་པ་ཁོ་ནར་བཀོལ།
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## འགོ་འཛུགས། ཆོག་མཆན་དང་མཐའ་སྣེའི་ལམ་སྟོན།
 

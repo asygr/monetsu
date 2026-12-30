@@ -58,6 +58,14 @@ MonetSU 是基于 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度定制�
 
 通过无线调试、电脑 ADB 或已有的 Root 环境启动 MonetSU 服务后，获得用户授权的第三方应用可以通过服务调用其运行身份允许的系统 API，无需应用本身取得 Root 权限。MonetSU 支持 Android 12（API 31）及以上版本，推荐在 Android 17 或更新版本上体验
 
+## 界面预览
+
+![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 新增：凯撒模式、智能重连与等待 Wi-Fi、Root 回退、旧版 rish、系统信息、NFC 读写、电源管理、开发者接口指引及更新检测开关。旁路供电与充电上限使用厂商指引和原生设置，不绕过硬件限制。LumaGlass 两库及库修改部分 MIT，MonetSU 主项目仍为 Apache-2.0；仅在 Android 13+ vivo/iQOO 正常模式使用此渲染器
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## 项目定位
 
 MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而不只是更换名称或界面的 Shizuku 分支。它拥有独立的应用包名、服务、授权记录、[MonetSU 原生 API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) 和开发者接入体系；Shizuku API 与 Dhizuku 是兼容层，而非必须先安装的依赖。GitHub 仓库独立于 Fork 网络维护，项目源于 Shizuku 的开源代码并保留其许可及 [NOTICE](NOTICE) 署名，不宣称从零实现
@@ -134,14 +142,6 @@ MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而
 ★ MonetSU 专属特色实现 / 集成方案（不代表其他项目无法提供类似能力，不改变现有开源许可）
 
 MonetSU 的特色组合包括原生 API + 双兼容插件、凯撒模式、可选旧版 rish、NFC、充电系统入口、独立 ADB 激活、Termux、可选 LSPosed 助手及多 GPU 路径液态玻璃。充电工具仅提供厂商指引与系统入口；凯撒模式和 LSPosed 不提供额外权限，不绕过 Android 授权。详见 [功能与边界](docs/startup-enhancements-preview.md)、[充电工具](docs/charging-tools.md)、[LSPosed 助手](docs/lsposed-helper.md)
-
-## 界面预览
-
-![MonetSU 54.27.0101 · 界面预览](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 新增：凯撒模式、智能重连与等待 Wi-Fi、Root 回退、旧版 rish、系统信息、NFC 读写、电源管理、开发者接口指引及更新检测开关。旁路供电与充电上限使用厂商指引和原生设置，不绕过硬件限制。LumaGlass 两库及库修改部分 MIT，MonetSU 主项目仍为 Apache-2.0；仅在 Android 13+ vivo/iQOO 正常模式使用此渲染器
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## 进阶使用指南：启动、授权与终端
 

@@ -58,6 +58,14 @@ MonetSU هو مدير تفويض لنظام Android مبني على [Shizuku](ht
 
 بعد بدء خدمة MonetSU عبر التصحيح اللاسلكي أو ADB من الحاسوب أو بيئة Root موجودة، يمكن لتطبيقات الطرف الثالث المفوّضة استخدام واجهات API للنظام التي تتيحها هوية تشغيل الخدمة دون الحصول على Root بنفسها. يدعم MonetSU نظام Android 12 (API 31) فأحدث. يُنصح باستخدام Android 17 فأحدث.
 
+## معاينة الواجهة
+
+![MonetSU 54.27.0101 · معاينة الواجهة](docs/screenshots/monetsu-preview.jpg)
+
+يضيف 58.27.0101 وضع Caesar وإعادة الاتصال الذكي وانتظار Wi-Fi والرجوع عند فشل Root وrish القديم ومعلومات النظام وNFC وأدوات الطاقة ودليل API وخيار التحديث. تعتمد الشحن على إعدادات الشركة والنظام. مكتبتا LumaGlass وتعديلاتهما تحت MIT، وMonetSU تحت Apache-2.0. يعمل المصيّر فقط في الوضع العادي لأجهزة vivo/iQOO على Android 13+.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## هوية المشروع
 
 MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح الأخطاء والتفويض، وليس مجرد تغيير اسم أو واجهة Shizuku. له حزمة وخدمة وسجل أذونات و[واجهة MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) خاصة به. Shizuku وDhizuku طبقتا توافق لا تتطلبان تثبيتًا منفصلًا. يُدار المستودع خارج شبكة Fork مع الحفاظ على تراخيص شيفرة Shizuku وإسناد [NOTICE](NOTICE).
@@ -134,14 +142,6 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 ★ تنفيذ أو تكامل خاص بـ MonetSU (لا يعني غياب وظائف مماثلة في المشاريع الأخرى، ولا يغير تراخيص المصدر المفتوح)
 
 يجمع MonetSU واجهة مستقلة وملحقي توافق وCaesar Mode وrish القديم وNFC وإعدادات الشحن وتنشيط ADB وTermux ومساعد LSPosed وLiquid Glass. الشحن إرشادات وإعدادات نظام فقط؛ Caesar وLSPosed لا يمنحان امتيازات جديدة. [التفاصيل](docs/startup-enhancements-preview.md)
-
-## معاينة الواجهة
-
-![MonetSU 54.27.0101 · معاينة الواجهة](docs/screenshots/monetsu-preview.jpg)
-
-يضيف 58.27.0101 وضع Caesar وإعادة الاتصال الذكي وانتظار Wi-Fi والرجوع عند فشل Root وrish القديم ومعلومات النظام وNFC وأدوات الطاقة ودليل API وخيار التحديث. تعتمد الشحن على إعدادات الشركة والنظام. مكتبتا LumaGlass وتعديلاتهما تحت MIT، وMonetSU تحت Apache-2.0. يعمل المصيّر فقط في الوضع العادي لأجهزة vivo/iQOO على Android 13+.
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## دليل متقدم لبدء التشغيل والتفويض والطرفية
 

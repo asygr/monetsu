@@ -58,6 +58,14 @@ MonetSU एक Android प्राधिकरण प्रबंधक है,
 
 वायरलेस डिबगिंग, कंप्यूटर ADB या पहले से उपलब्ध Root वातावरण के माध्यम से MonetSU सेवा शुरू होने के बाद प्राधिकृत तृतीय-पक्ष ऐप स्वयं Root प्राप्त किए बिना सेवा की निष्पादन पहचान के लिए उपलब्ध सिस्टम API का उपयोग कर सकते हैं। MonetSU Android 12 (API 31) और इसके बाद के संस्करणों को सपोर्ट करता है। Android 17 या बाद का संस्करण अनुशंसित है।
 
+## इंटरफ़ेस का पूर्वावलोकन
+
+![MonetSU 54.27.0101 · इंटरफ़ेस का पूर्वावलोकन](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 में Caesar मोड, स्मार्ट पुनः कनेक्शन और Wi-Fi प्रतीक्षा, Root फ़ॉलबैक, पुराना rish, सिस्टम जानकारी, NFC, पावर नियंत्रण, API मार्गदर्शिका और अपडेट जाँच सेटिंग जोड़ी गई हैं। चार्जिंग निर्माता की सेटिंग पर निर्भर है। दोनों LumaGlass लाइब्रेरी और उनके बदलाव MIT हैं; MonetSU Apache-2.0 बना रहता है। रेंडरर केवल Android 13+ vivo/iQOO सामान्य मोड में चलता है।
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+
 ## परियोजना की पहचान
 
 MonetSU Android विकास, डीबगिंग और प्राधिकरण की स्वतंत्र रूप से संचालित परियोजना है, केवल नाम या रूप बदला हुआ Shizuku नहीं। इसका अपना पैकेज, सेवा, अनुमति रिकॉर्ड और [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) है। Shizuku/Dhizuku संगतता परतें हैं, अलग स्थापना आवश्यक नहीं। GitHub Fork नेटवर्क से स्वतंत्र रिपॉज़िटरी में Shizuku स्रोत के लाइसेंस और [NOTICE](NOTICE) श्रेय सुरक्षित हैं।
@@ -134,14 +142,6 @@ MonetSU 58.27.0101 और 2026-12-30 तक के सार्वजनिक �
 ★ MonetSU का विशिष्ट कार्यान्वयन या एकीकरण (इसका अर्थ यह नहीं कि अन्य परियोजनाओं में समान सुविधा नहीं है; ओपन-सोर्स लाइसेंस अपरिवर्तित हैं)
 
 MonetSU स्वयं का API, दो संगतता प्लगइन, Caesar Mode, पुराना rish, NFC, चार्जिंग सेटिंग, ADB सक्रियण, Termux, LSPosed सहायक और Liquid Glass जोड़ता है। चार्जिंग केवल मार्गदर्शन/सिस्टम सेटिंग है; Caesar/LSPosed नया अधिकार नहीं देते। [विवरण](docs/startup-enhancements-preview.md)
-
-## इंटरफ़ेस का पूर्वावलोकन
-
-![MonetSU 54.27.0101 · इंटरफ़ेस का पूर्वावलोकन](docs/screenshots/monetsu-preview.jpg)
-
-58.27.0101 में Caesar मोड, स्मार्ट पुनः कनेक्शन और Wi-Fi प्रतीक्षा, Root फ़ॉलबैक, पुराना rish, सिस्टम जानकारी, NFC, पावर नियंत्रण, API मार्गदर्शिका और अपडेट जाँच सेटिंग जोड़ी गई हैं। चार्जिंग निर्माता की सेटिंग पर निर्भर है। दोनों LumaGlass लाइब्रेरी और उनके बदलाव MIT हैं; MonetSU Apache-2.0 बना रहता है। रेंडरर केवल Android 13+ vivo/iQOO सामान्य मोड में चलता है।
-
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## उन्नत स्टार्टअप, प्राधिकरण और टर्मिनल गाइड
 
