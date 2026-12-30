@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>支持无线调试、电脑 ADB 和 Root 启动，提供应用授权、ADB 插件、应用冻结、超级外置工具、自动化接入和终端工具，采用 iOS 实时液态玻璃（Liquid Glass）UX 设计</strong>
+  <strong>一款安卓17以上推荐使用的完全免费开源工具项目，支持无线调试、电脑 ADB 和 Root 启动，提供应用授权、ADB 插件、应用冻结、NFC读写、充电控制、权限自定义、凯撒模式、应用防火墙、自动化Intent、无障碍授权管理、设备安全模式、超级外置工具、自动化接入和终端命令Termux工具，采用 iOS 实时液态玻璃（Liquid Glass）UX 设计</strong>
 </p>
 
 <p align="center">
