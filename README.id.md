@@ -73,61 +73,6 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 | **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
 | **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
 
-## 📊 Perbandingan pengelola otorisasi dan alat lanjutan
-
-Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
-
-| Fitur | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
-| API otorisasi khusus proyek | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
-| Plugin kompatibilitas paket Shizuku terpisah | **✅ ★** | — | — | — | ✅ | — | ◐ |
-| Dhizuku API / pemilik perangkat | **◐** | — | ✅ | — | ✅ | — | ✅ |
-| Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
-| Pairing dalam aplikasi + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
-| Pairing aksesibilitas opsional | **✅** | — | ✅ | — | — | — | ✅ |
-| Root → Shell | **✅** | — | — | — | — | ✅ | — |
-| Kompatibilitas rish lama | **✅ ★** | — | — | — | ✅ | ✕ | — |
-| Modul ZIP ADB | **✅** | — | ✅ | ✅ | — | — | ✅ |
-| Bekukan / pulihkan aplikasi | **✅** | — | — | — | ✅ | — | ✅ |
-| Pengelolaan izin aplikasi | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Firewall per aplikasi | **✅** | — | ✅ | — | — | — | ✅ |
-| Terminal bawaan | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
-| Log sistem / diagnostik | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
-| Intent otomatisasi | **✅** | — | ✅ | — | ✅ | — | ✅ |
-| Perlindungan biometrik | **✅ ★** | — | — | — | — | — | — |
-| Caesar Mode: jalur offline terotorisasi | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
-| Baca/tulis NFC/NDEF resmi | **✅ ★** | — | — | — | — | — | — |
-| Batas pengisian / panduan bypass | **✅ ★** | — | — | — | — | — | — |
-| Bantuan mulai LSPosed opsional | **✅ ★** | — | — | — | — | — | — |
-| Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
-| Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
-| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
-| Pulihkan default tanpa hapus otorisasi | **✅ ★** | — | — | — | — | — | — |
-| Pintasan tekan lama peluncur | **✅ ★** | — | — | — | — | — | — |
-| Tema ikon / pintasan foto khusus | **✅ ★** | — | — | — | — | — | — |
-| Preset perintah Shell / ADB terpisah | **✅ ★** | — | — | — | ◐ | — | — |
-| Output terminal layar penuh dengan sesi tetap | **✅ ★** | — | — | — | — | — | — |
-| Informasi sistem lokal (kernel / SELinux / Seccomp) | **✅** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Daya (mulai ulang / Recovery / Fastboot / mati / layar mati) | **✅ ★** | — | ✅ | — | — | — | ◐ |
-| Pemeriksaan Wi-Fi/hotspot bersamaan dan panduan | **✅ ★** | — | — | — | — | — | ◐ |
-| Manajemen aksesibilitas / pemulihan terotorisasi | **✅ ★** | — | — | — | — | — | — |
-| Sakelar utama pemeriksaan pembaruan | **✅ ★** | — | — | — | — | — | — |
-| Modul ADB aman / khusus / akses penuh | **✅ ★** | — | ◐ | ◐ | — | — | ◐ |
-| Log langsung / snapshot lokal / log crash terpisah | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
-| Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | — | — | — | — | — | — |
-| Port TCP tetap / acak opsional setelah izin | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
-| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | — | — | — | ◐ | ◐ | — |
-
-✅ Terdokumentasi · ◐ Terkait/bersyarat · — Belum terkonfirmasi dalam dokumen publik · ✕ Tidak berlaku/dihapus
-
-★ Implementasi atau integrasi khas MonetSU (tidak menyatakan proyek lain tidak memiliki fitur serupa; lisensi sumber terbuka tidak berubah)
-
-MonetSU memadukan API sendiri, dua plugin kompatibilitas, Caesar Mode, rish lama, NFC, pengisian daya, aktivasi ADB, Termux, bantuan LSPosed dan Liquid Glass. Pengisian daya hanya panduan/pengaturan sistem; Caesar/LSPosed tidak memberikan hak baru. [Rincian](docs/startup-enhancements-preview.md)
-
 ## Pratinjau Antarmuka
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
@@ -460,6 +405,61 @@ Saat mengutip MonetSU dalam makalah, laporan kuliah, skripsi, atau penelitian, g
 ## Dokumentasi pengembangan dan komunitas
 
 [CONTRIBUTING](CONTRIBUTING.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) · [SUPPORT](SUPPORT.md) · [CHANGELOG](CHANGELOG.md) · [ARCHITECTURE](ARCHITECTURE.md) · [TESTING](TESTING.md)
+
+## 📊 Perbandingan pengelola otorisasi dan alat lanjutan
+
+Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12-30; bukan daftar lengkap, peringkat kinerja atau uji lintas perangkat.
+
+| Fitur | **MonetSU** | Shizuku | Shi\*\*ku Next | Xhi\*\*ku | Shi\*\*ku Plus | St\*\*ar | Om\*\*Shi\*\*ku |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
+| API otorisasi khusus proyek | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
+| Plugin kompatibilitas paket Shizuku terpisah | **✅ ★** | — | — | — | ✅ | — | ◐ |
+| Dhizuku API / pemilik perangkat | **◐** | — | ✅ | — | ✅ | — | ✅ |
+| Mulai saat boot / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| TCP lokal terotorisasi / mulai offline | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ |
+| Pairing dalam aplikasi + mDNS | **✅** | — | ◐ | — | ◐ | — | ◐ |
+| Pairing aksesibilitas opsional | **✅** | — | ✅ | — | — | — | ✅ |
+| Root → Shell | **✅** | — | — | — | — | ✅ | — |
+| Kompatibilitas rish lama | **✅ ★** | — | — | — | ✅ | ✕ | — |
+| Modul ZIP ADB | **✅** | — | ✅ | ✅ | — | — | ✅ |
+| Bekukan / pulihkan aplikasi | **✅** | — | — | — | ✅ | — | ✅ |
+| Pengelolaan izin aplikasi | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| Firewall per aplikasi | **✅** | — | ✅ | — | — | — | ✅ |
+| Terminal bawaan | **✅** | — | ✅ | ✅ | ✅ | — | ✅ |
+| Log sistem / diagnostik | **✅** | ◐ | ✅ | ✅ | ✅ | — | ✅ |
+| Intent otomatisasi | **✅** | — | ✅ | — | ✅ | — | ✅ |
+| Perlindungan biometrik | **✅ ★** | — | — | — | — | — | — |
+| Caesar Mode: jalur offline terotorisasi | **✅ ★** | — | ◐ | — | ◐ | ◐ | — |
+| Baca/tulis NFC/NDEF resmi | **✅ ★** | — | — | — | — | — | — |
+| Batas pengisian / panduan bypass | **✅ ★** | — | — | — | — | — | — |
+| Bantuan mulai LSPosed opsional | **✅ ★** | — | — | — | — | — | — |
+| Aktivasi ADB mandiri Scene / Brevent | **✅ ★** | — | — | — | — | — | — |
+| Termux + rish UID 2000 | **✅ ★** | — | — | — | — | — | — |
+| Liquid Glass + HDR | **✅ ★** | — | — | — | — | — | — |
+| Pulihkan default tanpa hapus otorisasi | **✅ ★** | — | — | — | — | — | — |
+| Pintasan tekan lama peluncur | **✅ ★** | — | — | — | — | — | — |
+| Tema ikon / pintasan foto khusus | **✅ ★** | — | — | — | — | — | — |
+| Preset perintah Shell / ADB terpisah | **✅ ★** | — | — | — | ◐ | — | — |
+| Output terminal layar penuh dengan sesi tetap | **✅ ★** | — | — | — | — | — | — |
+| Informasi sistem lokal (kernel / SELinux / Seccomp) | **✅** | — | ◐ | ◐ | ◐ | — | ◐ |
+| Daya (mulai ulang / Recovery / Fastboot / mati / layar mati) | **✅ ★** | — | ✅ | — | — | — | ◐ |
+| Pemeriksaan Wi-Fi/hotspot bersamaan dan panduan | **✅ ★** | — | — | — | — | — | ◐ |
+| Manajemen aksesibilitas / pemulihan terotorisasi | **✅ ★** | — | — | — | — | — | — |
+| Sakelar utama pemeriksaan pembaruan | **✅ ★** | — | — | — | — | — | — |
+| Modul ADB aman / khusus / akses penuh | **✅ ★** | — | ◐ | ◐ | — | — | ◐ |
+| Log langsung / snapshot lokal / log crash terpisah | **✅ ★** | — | ◐ | ◐ | ◐ | — | ◐ |
+| Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | — | — | — | — | — | — |
+| Port TCP tetap / acak opsional setelah izin | **✅ ★** | — | ◐ | — | ◐ | ◐ | ◐ |
+| Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | — | — | — | ◐ | ◐ | — |
+
+✅ Terdokumentasi · ◐ Terkait/bersyarat · — Belum terkonfirmasi dalam dokumen publik · ✕ Tidak berlaku/dihapus
+
+★ Implementasi atau integrasi khas MonetSU (tidak menyatakan proyek lain tidak memiliki fitur serupa; lisensi sumber terbuka tidak berubah)
+
+MonetSU memadukan API sendiri, dua plugin kompatibilitas, Caesar Mode, rish lama, NFC, pengisian daya, aktivasi ADB, Termux, bantuan LSPosed dan Liquid Glass. Pengisian daya hanya panduan/pengaturan sistem; Caesar/LSPosed tidak memberikan hak baru. [Rincian](docs/startup-enhancements-preview.md)
 
 ## ⭐ Riwayat bintang
 
