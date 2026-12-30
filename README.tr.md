@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Sürümleri"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">İndir</a> · <a href="#monetsu-preview">Önizleme</a> · <a href="#monetsu-comparison">Karşılaştırma</a> · <a href="#monetsu-startup-guide">Başlatma rehberi</a> · <a href="#monetsu-api-guide">Geliştirici API</a>
+</p>
+
 > **Önemli güvenlik bildirimi**
 >
 > **Amaçlanan kullanım ve projenin tutumu** — MonetSU yalnızca geliştiricilerin yasal olarak yetkilendirilmiş cihaz ve ortamlarda yazılım geliştirme, hata ayıklama ve test yapmaları için tasarlanmış ve önerilmiştir. Proje bu amaçlarla ilgisiz kullanımları onaylamaz veya teşvik etmez; bu kullanımlara özel destek ya da onay sunmaz. Bu açıklama projenin amacını ve bakım tutumunu belirtir, geçerli açık kaynak lisanslarını değiştirmez.
@@ -59,6 +63,8 @@ MonetSU, bağımsız çalışan ve bakımı yapılan bir Android yetkilendirme y
 
 MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut bir Root ortamı ile başlatıldıktan sonra, yetkilendirilmiş üçüncü taraf uygulamalar kendileri Root erişimi edinmeden hizmetin çalıştığı kimliğe açık sistem API'lerini kullanabilir. MonetSU, Android 12 (API 31) ve sonraki sürümleri destekler. Android 17 veya üzeri önerilir.
 
+<a name="monetsu-preview"></a>
+
 ## Arayüz Önizlemesi
 
 ![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
@@ -73,6 +79,8 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve yetkilendirme projesidir; yalnızca adı veya görünümü değiştirilmiş bir Shizuku sürümü değildir. Kendi paket kimliği, hizmeti, yetki kayıtları ve [MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) arayüzü vardır. Shizuku/Dhizuku uyumluluk katmanlarıdır, ayrı kurulum gerekmez. GitHub fork ağı dışında yönetilir; Shizuku kaynak kodunun lisansları ve [NOTICE](NOTICE) atıfları korunur.
 
+<a name="monetsu-system-requirements"></a>
+
 ## Sistem gereksinimleri
 
 | Bileşen | Gereksinim |
@@ -83,6 +91,8 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 | **İzinler** | Ayrıcalıklı araçlar MonetSU hizmeti ve kullanıcı onayı gerektirir; normal NFC ADB/Root gerektirmez |
 | **Depolama** | Resmi APK yaklaşık 9.7 MB (58.27.0101); kurulu boyut değişir |
 | **İsteğe bağlı** | Erişilebilirlik eşleştirmesi onay gerektirir; HDR, NFC ve şarj donanıma bağlıdır |
+
+<a name="monetsu-comparison"></a>
 
 ## Yetkilendirme yöneticileri ve gelişmiş araçlar
 
@@ -164,6 +174,8 @@ Ana yönetici modülündeki çevrilebilir kaynakların %100 kapsamı sayılır (
 ★ MonetSU'ya özgü uygulama veya entegrasyon (diğer projelerde benzer özelliklerin olmadığı anlamına gelmez; açık kaynak lisansları değişmez)
 
 Özgün API, iki uyumluluk eklentisi, Caesar Mode, eski rish, NFC, şarj ayarları, bağımsız ADB etkinleştirmesi, Termux, LSPosed yardımcısı ve Liquid Glass birlikte sunulur. Şarj yalnızca yönerge ve sistem ayarıdır; Caesar ve LSPosed yeni yetki vermez. [Ayrıntılar](docs/startup-enhancements-preview.md)
+
+<a name="monetsu-startup-guide"></a>
 
 ## Gelişmiş başlatma, yetkilendirme ve terminal rehberi
 
@@ -484,7 +496,7 @@ Liquid Glass arayüzü Super Monet 2.2.22, [AndroidLiquidGlass](https://github.c
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Türev sürüm numarasının ilk sayısal bölümü, resmî MonetSU deposunda yayımlanan sınırı aşmamalıdır. Örneğin `58.27.0101` sürümünün ana sürümü, ilk noktadan önceki bölüm olan `58`'dır. Mevcut sınır **58**'dır: `58.x.x` bu kurala uygundur, `59.x.x` ise sınırı aşar. Bu kural [derleme zamanı sürüm denetimi](gradle/version-policy.gradle) ile uygulanır.
+- Bu deponun derleme ve katkı sözleşmesi kapsamında türev sürümün ilk sayısal bölümü resmî ana sürüm üst sınırıyla karşılaştırılır. `58.27.0101` örneğinde güncel sınır **58**’dir: `58.x.x` sözleşmeye uygundur, `59.x.x` sınırı aşar. [Derleme zamanı sürüm denetimi](gradle/version-policy.gradle) bu sözleşmeyi uygular. Bu sözleşme Apache-2.0, MIT veya diğer geçerli açık kaynak lisanslarını değiştirmez ve bunların tanıdığı hakları daraltmaz.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
 

@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">下载</a> · <a href="#monetsu-preview">界面预览</a> · <a href="#monetsu-comparison">功能对比</a> · <a href="#monetsu-startup-guide">启动指南</a> · <a href="#monetsu-api-guide">开发者 API</a>
+</p>
+
 > **重要安全提示**
 >
 > **项目用途与立场** — MonetSU 仅以开发者在合法授权的设备与环境中进行软件开发、调试和测试为设计与推荐用途。项目不赞同、不鼓励将其用于与上述目的无关的用途，也不为此类用途提供背书或专门支持。本声明仅说明项目定位与维护立场，不修改适用的开源许可证
@@ -59,6 +63,8 @@ MonetSU 是独立运行、独立维护的 Android 授权管理器，核心采用
 
 通过无线调试、电脑 ADB 或已有的 Root 环境启动 MonetSU 服务后，获得用户授权的第三方应用可以通过服务调用其运行身份允许的系统 API，无需应用本身取得 Root 权限。MonetSU 支持 Android 12（API 31）及以上版本，推荐在 Android 17 或更新版本上体验
 
+<a name="monetsu-preview"></a>
+
 ## 界面预览
 
 ![MonetSU 58.27.0101 · 界面预览](docs/screenshots/monetsu-preview-58-zh-CN.png)
@@ -73,6 +79,8 @@ MonetSU 是独立运行、独立维护的 Android 授权管理器，核心采用
 
 MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而不只是更换名称或界面的 Shizuku 分支。它拥有独立的应用包名、服务、授权记录、[MonetSU 原生 API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) 和开发者接入体系；Shizuku API 与 Dhizuku 是兼容层，而非必须先安装的依赖。GitHub 仓库独立于 Fork 网络维护，项目源于 Shizuku 的开源代码并保留其许可及 [NOTICE](NOTICE) 署名，不宣称从零实现
 
+<a name="monetsu-system-requirements"></a>
+
 ## 系统要求
 
 | 项目 | 要求 |
@@ -83,6 +91,8 @@ MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而
 | **权限要求** | 特权功能须启动 MonetSU 并由用户逐项授权，普通 NFC 不需 ADB/Root |
 | **存储空间** | 正式 APK 约 9.7 MB（58.27.0101）；安装后占用因设备、缓存与插件而异 |
 | **可选条件** | 无障碍辅助配对需主动授权；HDR、NFC、旁路供电等受系统与硬件限制 |
+
+<a name="monetsu-comparison"></a>
 
 ## 授权管理器与进阶工具功能对比
 
@@ -164,6 +174,8 @@ CI 对比依据 2026-12-30（北京时间）各项目公开 GitHub Actions 默�
 ★ MonetSU 专属特色实现 / 集成方案（不代表其他项目无法提供类似能力，不改变现有开源许可）
 
 MonetSU 的特色组合包括原生 API + 双兼容插件、凯撒模式、可选旧版 rish、NFC、充电系统入口、独立 ADB 激活、Termux、可选 LSPosed 助手及多 GPU 路径液态玻璃。充电工具仅提供厂商指引与系统入口；凯撒模式和 LSPosed 不提供额外权限，不绕过 Android 授权。详见 [功能与边界](docs/startup-enhancements-preview.md)、[充电工具](docs/charging-tools.md)、[LSPosed 助手](docs/lsposed-helper.md)
+
+<a name="monetsu-startup-guide"></a>
 
 ## 进阶使用指南：启动、授权与终端
 
@@ -482,7 +494,7 @@ MonetSU 由 MonetCarlos 独立开发与维护，拥有原生授权 API、独立�
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库
-- 衍生版的版本号第一段不得超过 MonetSU 官方仓库公布的上限。以 `58.27.0101` 为例，比较的是第一个点前的主版本号 `58`。当前上限为 **58**，`58.x.x` 符合本项规则，`59.x.x` 超过上限。构建时会校验 [版本检查](gradle/version-policy.gradle)
+- 本仓库的构建与贡献约定要求衍生版版本号的第一段不超过官方公布的主版本上限。以 `58.27.0101` 为例，当前上限为 **58**，`58.x.x` 符合约定，`59.x.x` 超过上限，由 [版本检查](gradle/version-policy.gradle) 执行。此约定不修改 Apache-2.0、MIT 等适用开源许可证，也不缩减其中已授予的权利
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)
 

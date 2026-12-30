@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">Download</a> · <a href="#monetsu-preview">Preview</a> · <a href="#monetsu-comparison">Feature comparison</a> · <a href="#monetsu-startup-guide">Startup guide</a> · <a href="#monetsu-api-guide">Developer API</a>
+</p>
+
 > **Important safety notice**
 >
 > **Intended use and project position** — MonetSU is designed and recommended solely for developers conducting software development, debugging and testing on lawfully authorized devices and in authorized environments. The project neither endorses nor encourages uses unrelated to these purposes and does not provide endorsement or dedicated support for them. This statement describes the project’s intended purpose and maintenance position; it does not modify the applicable open-source licenses.
@@ -59,6 +63,8 @@ MonetSU is an independently maintained and independently running Android authori
 
 Once the MonetSU service is started through wireless debugging, computer ADB, or an existing Root environment, authorized third-party apps can use system APIs available to the service's execution identity without obtaining Root themselves. MonetSU supports Android 12 (API 31) and later. Android 17 or later is recommended.
 
+<a name="monetsu-preview"></a>
+
 ## Interface Preview
 
 ![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
@@ -73,6 +79,8 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 MonetSU is an independently maintained Android development, debugging and authorization project, not merely a renamed or reskinned Shizuku fork. It has its own package identity, service, authorization records, [native MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) and developer integration. Shizuku and Dhizuku are compatibility layers, not prerequisite installations. Its GitHub repository is maintained outside the fork network; it derives from Shizuku open-source code and retains the applicable licenses and [NOTICE](NOTICE) attribution rather than claiming a from-scratch implementation.
 
+<a name="monetsu-system-requirements"></a>
+
 ## System requirements
 
 | Component | Requirement |
@@ -83,6 +91,8 @@ MonetSU is an independently maintained Android development, debugging and author
 | **Permissions** | Privileged tools need a running MonetSU service and appropriate user authorization; ordinary NFC needs neither ADB nor Root |
 | **Storage** | Official APK about 9.7 MB (58.27.0101); installed size varies by device, cache and plugins |
 | **Optional** | Accessibility-assisted pairing requires opt-in permission; HDR, NFC and charging depend on hardware and OS |
+
+<a name="monetsu-comparison"></a>
 
 ## Authorization managers and advanced tools
 
@@ -164,6 +174,8 @@ Source snapshots (table column order): `v58.27.0101` · `b844bc4` · `32e79c1` �
 ★ MonetSU-specific implementation or integration (not a claim that no other project has similar functionality; existing open-source licenses remain unchanged)
 
 MonetSU combines a native API, dual compatibility plugins, Caesar Mode, optional legacy rish, NFC, charging settings, independent ADB activation, Termux, an optional LSPosed helper and Liquid Glass GPU fallbacks. Charging is guidance/native settings only; Caesar Mode and LSPosed confer no new privileges or bypass Android authorization. See [feature boundaries](docs/startup-enhancements-preview.md), [charging tools](docs/charging-tools.md) and [LSPosed](docs/lsposed-helper.md).
+
+<a name="monetsu-startup-guide"></a>
 
 ## Advanced startup, authorization and terminal guide
 
@@ -482,7 +494,7 @@ Under [Section 6 of the Apache-2.0 license](LICENSE), using the MonetSU project 
 ### Derivative Versions and Original Author Attribution
 
 - Forks, modified versions, merged versions, and repackaged builds must retain the original author name **MonetCarlos** and the [original MonetSU repository](https://github.com/monetcarlos2026/MonetSU). Retain both in the project's README and applicable distribution credits, together with the relevant [NOTICE](NOTICE) contents. Downstream projects may also credit their own maintainers and repositories.
-- The first numeric segment of a derivative version must not exceed the limit published by the official MonetSU repository. For example, in `58.27.0101`, the major version is `58`, the segment before the first dot. The current limit is **58**: `58.x.x` complies with this rule, while `59.x.x` exceeds it. This is enforced by the [build-time version check](gradle/version-policy.gradle).
+- As a build and contribution convention of this repository, the first numeric segment of a derivative version is checked against the official major-version ceiling. For `58.27.0101`, the current ceiling is **58**: `58.x.x` conforms, whereas `59.x.x` exceeds it. The [build-time version check](gradle/version-policy.gradle) enforces this convention. It does not amend Apache-2.0, MIT or other applicable open-source licenses, or narrow the rights they grant.
 
 When contributing to this repository or using AI tools to merge, modify, or package the project, follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) and the [API license](api/LICENSE) for the source code licensing terms.
 

@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">Baixar</a> · <a href="#monetsu-preview">Prévia</a> · <a href="#monetsu-comparison">Comparação</a> · <a href="#monetsu-startup-guide">Guia de início</a> · <a href="#monetsu-api-guide">API de desenvolvedor</a>
+</p>
+
 > **Aviso importante de segurança**
 >
 > MonetSU foi projetado e é recomendado exclusivamente para desenvolvedores desenvolverem, depurarem e testarem software em dispositivos e ambientes legalmente autorizados. O projeto não aprova nem incentiva outros usos; essa posição não modifica as licenças de código aberto aplicáveis
@@ -57,6 +61,8 @@ MonetSU é um gerenciador de autorização Android de manutenção e funcionamen
 
 O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou posterior. Após iniciar o serviço com ADB ou Root autorizado, aplicativos aprovados pelo usuário podem acessar APIs permitidas pela identidade do serviço. Isso não concede Root automaticamente a outros apps
 
+<a name="monetsu-preview"></a>
+
 ## Prévia da interface
 
 ![MonetSU 58.27.0101 · English-localized interface preview (translated text overlay)](docs/screenshots/monetsu-preview-58-en.png)
@@ -71,6 +77,8 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 MonetSU é um projeto Android de desenvolvimento, depuração e autorização mantido de forma independente, não apenas uma versão do Shizuku com outro nome ou aparência. Tem pacote, serviço, registros de autorização e [API nativa MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) próprios. Shizuku e Dhizuku são camadas de compatibilidade, não instalações obrigatórias. O repositório é mantido fora da rede de forks do GitHub, preservando as licenças e os créditos [NOTICE](NOTICE) do código aberto Shizuku.
 
+<a name="monetsu-system-requirements"></a>
+
 ## Requisitos do sistema
 
 | Componente | Requisito |
@@ -81,6 +89,8 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 | **Permissões** | Ferramentas privilegiadas exigem serviço MonetSU e autorização do usuário; NFC comum não requer ADB/Root |
 | **Armazenamento** | APK oficial de cerca de 9.7 MB (58.27.0101); tamanho instalado varia por dispositivo, cache e plugins |
 | **Opcional** | Pareamento assistido exige autorização explícita; HDR, NFC e carregamento dependem do dispositivo |
+
+<a name="monetsu-comparison"></a>
 
 ## Comparação de gerenciadores de autorização e ferramentas avançadas
 
@@ -162,6 +172,8 @@ Contagem de idiomas com 100% de cobertura dos recursos traduzíveis do módulo p
 ★ Implementação ou integração própria do MonetSU (não significa que outros projetos não ofereçam funções semelhantes nem altera licenças de código aberto)
 
 MonetSU reúne API própria, dois plugins de compatibilidade, Caesar Mode, rish legado, NFC, ajustes de carregamento, ativação ADB independente, Termux, assistente LSPosed opcional e Liquid Glass. Carregamento oferece somente orientações e ajustes nativos; Caesar e LSPosed não concedem novos privilégios. [Detalhes](docs/startup-enhancements-preview.md)
+
+<a name="monetsu-startup-guide"></a>
 
 ## Guia avançado de inicialização, autorização e terminal
 
@@ -266,7 +278,7 @@ A interface Liquid Glass integra componentes de código aberto do Super Monet 2.
 
 ### Nome e versões derivadas
 
-Não use marca, ícones ou nomes confundíveis com MonetSU sem autorização; referências descritivas e de compatibilidade são permitidas pelas licenças. Preserve MonetCarlos, link original e avisos aplicáveis. A convenção de contribuição/build limita o primeiro segmento de versões derivadas ao teto publicado (atualmente 58); consulte [AGENTS.md](AGENTS.md) e [política de versões](gradle/version-policy.gradle). Isso não restringe direitos concedidos pelas licenças
+Não use marca, ícones ou nomes confundíveis com MonetSU sem autorização; referências descritivas e de compatibilidade são permitidas pelas licenças. Preserve MonetCarlos, link original e avisos aplicáveis. A convenção de contribuição/build limita o primeiro segmento de versões derivadas ao teto publicado (atualmente 58); consulte [AGENTS.md](AGENTS.md) e [política de versões](gradle/version-policy.gradle). Trata-se de uma convenção de build e contribuição deste repositório, não de uma alteração da Apache-2.0, MIT ou de outras licenças de código aberto aplicáveis, nem de uma restrição dos direitos que elas concedem
 
 ## Citação acadêmica
 
