@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MonetSU LSPosed ياردەمچى مودۇلى</string>
+    <string name="module_description">پەقەت MonetSU نىڭ يۈكلىنىش ھالىتىنى دوكلات قىلىدۇ. Hook، ئاپتوماتىك قوزغىتىش ياكى Root ۋە ADB ھوقۇقى بېرىش يوق.</string>
+</resources>

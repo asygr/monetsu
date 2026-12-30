@@ -46,6 +46,23 @@ include ':server', ':starter', ':shell'
 include ':manager', ':shizuku-compat', ':dhizuku-compat'
 include ':common', ':crypto-regression'
 
+// Optional module is an independent installable APK and not a manager dependency.
+// Ordinary manager/CI builds do not resolve its compile-only framework API.
+if (providers.gradleProperty("includeLsposedHelper").orElse("false").get().toBoolean()) {
+    dependencyResolutionManagement.repositories {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = "LibXposedMavenCentral"
+                    url = uri("https://repo.maven.apache.org/maven2/")
+                }
+            }
+            filter { includeModule("io.github.libxposed", "api") }
+        }
+    }
+    include ':lsposed-helper'
+}
+
 def root = "api"
 
 include ':aidl'

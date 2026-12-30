@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">ئايلانما توك قاچىلاش</string>
+    <string name="ms_charge_bypass_hint" formatted="false">ئىشلەپچىقارغۇچىنىڭ قوللاش ۋە تەڭشەش كۆرسەتمىسى</string>
+    <string name="ms_charge_limit" formatted="false">توك قاچىلاش چېكىنى قوغداش</string>
+    <string name="ms_charge_limit_hint" formatted="false">سىستېما باتارېيە قوغداش تەڭشىكىنى ئېچىش</string>
+    <string name="ms_charge_native_only" formatted="false">قوللاش ئۈسكۈنە ۋە سىستېمىغا باغلىق. Android ئوچۇق باتارېيە API سى قاتتىق دېتالنى كونترول قىلالمايدۇ. MonetSU توك قاچىلاش تەڭشىكىنى ئۆزگەرتمەيدۇ.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">قوللايدىغان vivo/iQOO ئۈسكۈنىسىدە ئويۇن جەريانىدا ئويۇن ياردەمچىسىدىن بىۋاسىتە توك تەمىنلەشنى ئېچىڭ.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">قوللايدىغان Galaxy ئۈسكۈنىسىدە Game Booster ئارقىلىق ئويۇن جەريانىدا USB PD توك قاچىلاشنى ۋاقىتلىق توختىتىڭ. 25 W ياكى ئۇنىڭدىن يۇقىرى PPS، ئويۇن ۋە %20 باتارېيە كېرەك.</string>
+    <string name="ms_charge_bypass_other" formatted="false">ئىشلەپچىقارغۇچىنىڭ ئويۇن ياكى باتارېيە تەڭشىكىدىن ئىزدەڭ. تاللاش بولمىسا قوللاش جەزملەشتۈرۈلمىگەن.</string>
+    <string name="ms_charge_limit_samsung" formatted="false">سىستېما باتارېيە قوغداش تەڭشىكىدىن ئەڭ يۇقىرى قوغداش ۋە بار چەكنى تاللاڭ.</string>
+    <string name="ms_charge_limit_pixel" formatted="false">سىستېما باتارېيە تەڭشىكىدە ئەلالاشتۇرۇشنى ئېچىپ، بار بولسا %80 چەكنى تاللاڭ.</string>
+    <string name="ms_charge_limit_other" formatted="false">سىستېما باتارېيە تەڭشىكىدىن توك قاچىلاش قوغداش ياكى چەكنى ئىزدەڭ. تاللاش بولمىسا MonetSU چەك بەلگىلىيەلمەيدۇ.</string>
+</resources>

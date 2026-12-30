@@ -15,8 +15,9 @@ public class SettingsDefaultsPolicyTest {
                 "glass_hdr_highlights", "hdr_option_backgrounds", "hdr_sliders",
                 "hdr_button_brightness", "hdr_header_brightness", "hdr_header_edge_brightness",
                 "hdr_slider_brightness", "hdr_dock_brightness", "show_fps", "hide_from_recents",
-                "refresh_status_on_resume", "keep_screen_on_during_startup", "check_updates_automatically",
-                "update_channel", "termux_default_rish_uid_2000", "wireless_start_with_root", "tcp_auto_enable_after_wireless_start", "startup_boot_mode", "restore_wireless_debugging");
+                "refresh_status_on_resume", "keep_screen_on_during_startup", "check_updates_automatically", "disable_update_detection",
+                "update_channel", "termux_default_rish_uid_2000", "wireless_start_with_root", "tcp_auto_enable_after_wireless_start", "root_adb_fallback", "smart_foreground_reconnect", "smart_reconnect_wait_wifi", "caesar_mode", "lsposed_startup_enabled",
+                "legacy_rish_keepalive", "pair_numeric_keyboard", "pair_prefer_manual", "startup_boot_mode", "restore_wireless_debugging");
         assertEquals(expected, Set.copyOf(SettingsDefaultsPolicy.removalKeys()));
         assertEquals(expected.size(), SettingsDefaultsPolicy.removalKeys().size());
     }

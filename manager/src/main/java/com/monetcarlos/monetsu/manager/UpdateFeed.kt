@@ -19,6 +19,9 @@ internal object UpdateFeed {
     private val redirects = setOf(301, 302, 303, 307, 308)
     internal const val AUTO = "check_updates_automatically"
     internal const val CHANNEL = "update_channel"
+    internal const val DISABLED = "disable_update_detection"
+
+    fun isDisabled(): Boolean = MonetSUSettings.getPreferences().getBoolean(DISABLED, false)
     internal const val DAY_MS = 24 * 60 * 60 * 1000L
 
     data class Release(val channel: UpdateChannel, val tag: String, val version: String, val notes: String, val newer: Boolean) {
@@ -33,6 +36,7 @@ internal object UpdateFeed {
             ?: UpdateChannel.GITHUB
 
     fun check(channel: UpdateChannel, installed: String): Release? {
+        if (isDisabled()) return null
         val published = runCatching { checkApi(channel, installed) }
         val info = published.getOrNull() ?: runCatching { checkPublic(channel, installed) }.getOrElse {
             throw published.exceptionOrNull() ?: it
@@ -123,6 +127,7 @@ internal object UpdateFeed {
         read: (HttpURLConnection, Int) -> T,
     ): T {
         val prefs = MonetSUSettings.getPreferences()
+        if (prefs.getBoolean(DISABLED, false)) throw IOException("Update detection is disabled")
         val cooldownKey = "update_retry_until_${channel.name}_${if (api) "api" else "public"}"
         val now = System.currentTimeMillis()
         if (now < prefs.getLong(cooldownKey, 0L)) throw IOException("Release endpoint is in its retry interval")

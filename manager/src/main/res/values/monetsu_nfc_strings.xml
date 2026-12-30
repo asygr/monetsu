@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel" tools:ignore="MissingTranslation">Cancel</string>
+    <string name="ms_nfc_cancelled" tools:ignore="MissingTranslation">Write cancelled or expired</string>
+    <string name="ms_nfc_capacity" tools:ignore="MissingTranslation">Capacity: %1$d bytes</string>
+    <string name="ms_nfc_confirm" tools:ignore="MissingTranslation">Confirm overwrite</string>
+    <string name="ms_nfc_empty" tools:ignore="MissingTranslation">No NDEF records</string>
+    <string name="ms_nfc_failed" tools:ignore="MissingTranslation">Unable to read the tag; keep it near the phone and try again</string>
+    <string name="ms_nfc_home_hint" tools:ignore="MissingTranslation">Read tag information and write standard text or web addresses</string>
+    <string name="ms_nfc_intro" tools:ignore="MissingTranslation">Use NFC locally without Root or ADB. Only ordinary NDEF text and HTTP(S) URLs are supported; protected card data and other record types are not accessed Use only your own tags.</string>
+    <string name="ms_nfc_no_ndef" tools:ignore="MissingTranslation">No standard NDEF data available; formatting is not supported</string>
+    <string name="ms_nfc_off" tools:ignore="MissingTranslation">NFC is switched off</string>
+    <string name="ms_nfc_overwrite" tools:ignore="MissingTranslation">This replaces all existing NDEF records on the scanned tag. Remove the tag, confirm the new content, then approach the same tag again within 45 seconds</string>
+    <string name="ms_nfc_preview" tools:ignore="MissingTranslation">Preview write</string>
+    <string name="ms_nfc_processing" tools:ignore="MissingTranslation">Checking tag…</string>
+    <string name="ms_nfc_read" tools:ignore="MissingTranslation">Tag read</string>
+    <string name="ms_nfc_readonly" tools:ignore="MissingTranslation">Read-only tag</string>
+    <string name="ms_nfc_rescan" tools:ignore="MissingTranslation">Remove the tag, then hold the same tag near the phone again within 45 seconds</string>
+    <string name="ms_nfc_scan_hint" tools:ignore="MissingTranslation">Hold an NFC tag near the phone to read it</string>
+    <string name="ms_nfc_settings" tools:ignore="MissingTranslation">Open NFC settings</string>
+    <string name="ms_nfc_tag_info" tools:ignore="MissingTranslation">Tag information</string>
+    <string name="ms_nfc_target_changed" tools:ignore="MissingTranslation">Tag changed, is not writable or cannot hold the message; no write performed</string>
+    <string name="ms_nfc_technology" tools:ignore="MissingTranslation">Technologies: %1$s</string>
+    <string name="ms_nfc_text" tools:ignore="MissingTranslation">Text</string>
+    <string name="ms_nfc_title" tools:ignore="MissingTranslation">NFC read and write</string>
+    <string name="ms_nfc_too_large" tools:ignore="MissingTranslation">Message exceeds tag capacity</string>
+    <string name="ms_nfc_type" tools:ignore="MissingTranslation">Type: %1$s</string>
+    <string name="ms_nfc_unavailable" tools:ignore="MissingTranslation">NFC is unavailable on this device</string>
+    <string name="ms_nfc_unsupported" tools:ignore="MissingTranslation">Unsupported NDEF records are not displayed; writing to this tag is disabled</string>
+    <string name="ms_nfc_url" tools:ignore="MissingTranslation">Web address</string>
+    <string name="ms_nfc_url_hint" tools:ignore="MissingTranslation">Enter an HTTP or HTTPS address without embedded credentials</string>
+    <string name="ms_nfc_verify_failed" tools:ignore="MissingTranslation">Write not verified. Scan the tag again before retrying</string>
+    <string name="ms_nfc_writable" tools:ignore="MissingTranslation">Writable tag</string>
+    <string name="ms_nfc_write" tools:ignore="MissingTranslation">Write NDEF</string>
+    <string name="ms_nfc_written" tools:ignore="MissingTranslation">Written and verified</string>
+</resources>

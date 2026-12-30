@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Pengelola otorisasi ADB / Root untuk Android dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, alat pendamping, otomatisasi, dan utilitas terminal, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
+  <strong>Proyek utilitas Android yang sepenuhnya gratis dan bersumber terbuka, direkomendasikan untuk Android 17 ke atas, dengan dukungan mulai melalui debugging nirkabel, ADB komputer, dan Root, otorisasi aplikasi, plugin ADB, pembekuan aplikasi, baca dan tulis NFC, kontrol pengisian daya, izin kustom, Mode Caesar, firewall aplikasi, Intent otomatisasi, manajemen izin aksesibilitas, mode aman perangkat, alat eksternal tingkat lanjut, integrasi otomatisasi, serta perintah terminal dan alat Termux, dengan desain UX Liquid Glass real-time bergaya iOS</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#compatibility"><img src="docs/badges/android.svg" alt="Minimum supported Android version: Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API level 31 and later"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 compatible"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 ## Pratinjau Antarmuka
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Panduan lanjutan pemulaian, otorisasi, dan terminal
 
@@ -190,10 +201,10 @@ Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android 
 
 API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Repositori ini belum menyediakan koordinat dependensi Maven publik yang telah diverifikasi. Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
 
-Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 57.27.0101:
+Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 58.27.0101:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Tambahkan konfigurasi berikut ke `settings.gradle` Groovy proyek Anda tanpa menghapus konfigurasi yang sudah ada:
@@ -342,6 +353,15 @@ Untuk menyertakan plugin kompatibilitas Shizuku dalam rilis, sediakan variabel l
 
 Semua orang dipersilakan [melakukan fork proyek ini](https://github.com/monetcarlos2026/MonetSU/fork) dan menambahkan fitur, menyempurnakan fungsi yang ada, memperbaiki bug, meningkatkan kompatibilitas perangkat, atau memperbaiki dokumentasi dan terjemahan di cabang masing-masing. Setelah menyelesaikan dan menguji perubahan, silakan [kirim Pull Request (PR)](https://github.com/monetcarlos2026/MonetSU/pulls) ke repositori resmi dengan penjelasan perubahan dan hasil pengujian. Mari kita buat MonetSU lebih baik bersama-sama.
 
+### Ucapan terima kasih dan referensi
+
+Terima kasih kepada para penulis, proyek, dan komunitas berikut atas referensi dan inspirasi kode sumber, komponen, gagasan fitur, serta desain interaksi. Daftar ini tidak lengkap dan tidak diurutkan berdasarkan prioritas.
+
+- **Sumber kode, komponen, dan API yang terdokumentasi**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **Inspirasi fitur dan desain serta apresiasi kepada penulis**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+Daftar ini hanya merupakan ucapan terima kasih dan referensi; bukan berarti semua kode proyek tersebut digunakan, penulisnya ikut mengembangkan MonetSU, atau mereka memberikan izin maupun dukungan terhadap MonetSU. Untuk kode dan dependensi yang benar-benar digunakan atau diadaptasi, lisensi serta atribusinya, lihat [NOTICE](NOTICE), [LICENSE](LICENSE), dan berkas lisensi pihak ketiga terkait.
+
 ## Sumber dan Lisensi
 
 MonetSU dipelihara oleh MonetCarlos, dan kode sumbernya dipublikasikan dalam [repositori GitHub resmi MonetSU](https://github.com/monetcarlos2026/MonetSU). Ketika mendistribusikan ulang kode sumber atau APK, pertahankan atribusi dan informasi sumber dalam [NOTICE](NOTICE) yang relevan dengan materi yang didistribusikan, sesuai lisensi yang berlaku.
@@ -358,7 +378,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 ### Versi Turunan dan Atribusi Penulis Asli
 
 - Fork, versi yang dimodifikasi, versi gabungan, dan build yang dikemas ulang harus mempertahankan nama penulis asli **MonetCarlos** dan [repositori asli MonetSU](https://github.com/monetcarlos2026/MonetSU). Pertahankan keduanya dalam README proyek dan kredit distribusi yang berlaku, beserta isi [NOTICE](NOTICE) yang relevan. Proyek turunan juga dapat mencantumkan pengelola dan repositorinya sendiri.
-- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `57.27.0101`, versi mayor adalah `57`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **57**: `57.x.x` mematuhi aturan ini, sedangkan `58.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
+- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `58.27.0101`, versi mayor adalah `58`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **58**: `58.x.x` mematuhi aturan ini, sedangkan `59.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
 

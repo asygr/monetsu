@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">취소</string>
+    <string name="ms_nfc_cancelled">쓰기가 취소되었거나 시간이 초과되었습니다</string>
+    <string name="ms_nfc_capacity">용량: %1$d바이트</string>
+    <string name="ms_nfc_confirm">덮어쓰기 확인</string>
+    <string name="ms_nfc_empty">NDEF 레코드 없음</string>
+    <string name="ms_nfc_failed">태그를 읽지 못했습니다. 휴대전화 가까이에 두고 다시 시도하세요</string>
+    <string name="ms_nfc_home_hint">태그 정보를 읽고 표준 텍스트 또는 웹 주소를 작성합니다</string>
+    <string name="ms_nfc_intro">Root 또는 ADB 없이 로컬 NFC를 사용합니다. 일반 NDEF 텍스트와 HTTP(S) 주소만 지원하며 보호된 카드 데이터 및 다른 레코드 유형에는 접근하지 않습니다 자신이 소유한 태그만 사용하세요.</string>
+    <string name="ms_nfc_no_ndef">사용 가능한 표준 NDEF 데이터가 없습니다. 포맷은 지원하지 않습니다</string>
+    <string name="ms_nfc_off">NFC가 꺼져 있습니다</string>
+    <string name="ms_nfc_overwrite">스캔한 태그의 모든 NDEF 레코드가 교체됩니다. 태그를 떼고 내용을 확인한 뒤 45초 안에 같은 태그를 다시 가까이 대세요</string>
+    <string name="ms_nfc_preview">쓰기 미리보기</string>
+    <string name="ms_nfc_processing">태그 확인 중…</string>
+    <string name="ms_nfc_read">태그 읽기 완료</string>
+    <string name="ms_nfc_readonly">읽기 전용 태그</string>
+    <string name="ms_nfc_rescan">태그를 떼고 45초 안에 같은 태그를 다시 가까이 대세요</string>
+    <string name="ms_nfc_scan_hint">NFC 태그를 휴대전화 가까이에 대어 읽으세요</string>
+    <string name="ms_nfc_settings">NFC 설정 열기</string>
+    <string name="ms_nfc_tag_info">태그 정보</string>
+    <string name="ms_nfc_target_changed">태그가 변경되었거나 쓰기 불가 또는 용량 부족으로 쓰지 않았습니다</string>
+    <string name="ms_nfc_technology">기술: %1$s</string>
+    <string name="ms_nfc_text">텍스트</string>
+    <string name="ms_nfc_title">NFC 읽기 및 쓰기</string>
+    <string name="ms_nfc_too_large">메시지가 태그 용량을 초과합니다</string>
+    <string name="ms_nfc_type">유형: %1$s</string>
+    <string name="ms_nfc_unavailable">이 기기에서 NFC를 사용할 수 없습니다</string>
+    <string name="ms_nfc_unsupported">지원하지 않는 NDEF 레코드는 표시되지 않으며 이 태그에 쓸 수 없습니다</string>
+    <string name="ms_nfc_url">웹 주소</string>
+    <string name="ms_nfc_url_hint">인증 정보가 포함되지 않은 HTTP 또는 HTTPS 주소를 입력하세요</string>
+    <string name="ms_nfc_verify_failed">쓰기를 확인하지 못했습니다. 다시 시도하기 전에 태그를 스캔하세요</string>
+    <string name="ms_nfc_writable">쓰기 가능한 태그</string>
+    <string name="ms_nfc_write">NDEF 쓰기</string>
+    <string name="ms_nfc_written">쓰기 및 확인 완료</string>
+</resources>

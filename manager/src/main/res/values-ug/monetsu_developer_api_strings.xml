@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_developer_api_title">ئاچقۇچىلارنىڭ بىرلەشتۈرۈشى</string>
+    <string name="ms_developer_api_hint">MonetSU API ھوقۇق بېرىش، سەپلەش ۋە كود مىسالى</string>
+    <string name="ms_developer_api_overview">پەقەت ھوقۇق بېرىلگەن ئۈسكۈنىدە ئىشلىتىڭ. ئىشلەتكۈچى Shell ياكى Root بىلەن MonetSU نى قوزغىتىپ كىلىيېنتقا ئېنىق رۇخسەت بېرىدۇ. Binder نى قوبۇل قىلىش ھوقۇق بېرىش ئەمەس. مىسال رۇخسەتتىن كېيىن پەقەت API نەشرى ۋە مۇلازىمەت UID نى ئوقۇيدۇ.</string>
+    <string name="ms_developer_api_source_title">1. مەنبە مودۇللىرىنى قوشۇش</string>
+    <string name="ms_developer_api_source">دەلىللەنگەن ئاممىۋى Maven كوئوردېناتى يوق. v57.27.0101 مەنبە بەلگىسىنى مۇقىملاشتۇرۇپ aidl، shared، api، provider مودۇللىرىنى قوشۇڭ. مىسال Groovy، AGP 8.11.1، JDK 21، SDK 36 (minSdk 31) ئىشلىتىدۇ. ماس كېلىدىغان قىستۇرما، google()/mavenCentral() ئامبىرى، LICENSE ۋە NOTICE نى ساقلاڭ؛ مودۇل نامى توقۇنۇشىنى ھەل قىلىڭ.</string>
+    <string name="ms_developer_api_provider_title">2. كىلىيېنت Provider نى ئېلان قىلىش</string>
+    <string name="ms_developer_api_provider">Manifest مىسالىنى ئۆز بوغچا ۋە Activity نامىڭىز بىلەن بىرلەشتۈرۈڭ. API_V23 بەلگىسى ۋە قوغدالغان .monetsu authority نى ساقلاڭ: exported=true، multiprocess=false، INTERACT_ACROSS_USERS_FULL. بۇ ھوقۇق بەرمەيدۇ. مىسال يەككە جەريان ئۈچۈن؛ جەريانلار ئارا ياردەمچى .shizuku ئىشلىتىدۇ. پەقەت MonetSU ئۈچۈن Provider قۇرۇلۇشتىن بۇرۇن Application تۇراقلىق باشلىنىشىدا MonetSUProvider.disableAutomaticSuiInitialization() نى چاقىرىشقا بولىدۇ.</string>
+    <string name="ms_developer_api_permission_title">3. ئۇلىنىشنى كۈتۈش ۋە رۇخسەت سوراش</string>
+    <string name="ms_developer_api_permission">Provider Binder نى قوبۇل قىلىپ ئەپنى ئۇلايدۇ. تەلەپتىن بۇرۇن sticky Binder ئۇلىنىش، ئۈزۈلۈش ۋە رۇخسەت نەتىجىسىنى ئاڭلىغۇچىلارنى تىزىملاڭ. ئۇلانغاندىن كېيىن pingBinder() ۋە checkSelfPermission() نى تەكشۈرۈڭ؛ پەقەت ئىشلەتكۈچى ھەرىكەت قىلغاندا requestPermission(1001) نى چاقىرىڭ. requestCode، نەتىجە ۋە ئۇلىنىشنى تەكشۈرۈڭ، رەت قىلىشقا ھۆرمەت قىلىڭ، ئېكران يوقىتىلغاندا ئاڭلىغۇچىلارنى ئۆچۈرۈڭ. مىسال بوغچىسىنى ئالماشتۇرۇڭ.</string>
+    <string name="ms_developer_api_identity_title">4. مۇلازىمەت كىملىكى ۋە API نەشرى</string>
+    <string name="ms_developer_api_identity">بۇ بەلگىنىڭ مۇلازىمېتىر API نەشرى 13، ياماق 6. getVersion() ۋە getUid() نى تەكشۈرۈڭ: 2000 Shell، 0 Root؛ ھوقۇقى تۆۋەنلىتىلگەن Root مۇ Shell بولۇشى مۇمكىن. checkRemotePermission() مۇلازىمەتنىڭ بەلگىلەنگەن رۇخسىتىنى تەكشۈرىدۇ، كىلىيېنت ھوقۇقىنى ئەمەس. Android ۋە ئۈسكۈنە سىياسىتى كۈچكە ئىگە. ئەڭ ئاز ھوقۇق ئىشلىتىڭ.</string>
+    <string name="ms_developer_api_revoke_title">5. ھوقۇقنى بىكار قىلىش ۋە دەلىللەش</string>
+    <string name="ms_developer_api_revoke">MonetSU ئەپلەر بېتىدە كىلىيېنت ھوقۇقىنى بىكار قىلىڭ. بىر قېتىملىق رۇخسەتنىڭ ۋاقتى توشۇشى مۇمكىن. رەت قىلىش، بىكار قىلىش، ئۈزۈلۈش ياكى بىخەتەرلىك خاتالىقىدا ئىمتىيازلىق ئىشنى دەرھال توختىتىڭ؛ ئاپتوماتىك قايتا سورىماڭ. ھەر بىر يىراق چاقىرىش مۇلازىمەت تەكشۈرۈشىدىن ئۆتىدۇ، غەملەككە تايانماڭ. رۇخسەت، رەت، بىكار قىلىش ۋە قايتا ئۇلىنىشنى سىناڭ.</string>
+    <string name="ms_developer_api_compat_title">6. Shizuku ماسلىشىشچانلىقى</string>
+    <string name="ms_developer_api_compat">مەۋجۇت كىلىيېنتلار ماس كېلىدىغان كېلىشىم ۋە ئىختىيارىي بوغچا تېپىش قىستۇرمىسىنى ئىشلىتەلەيدۇ. يەرلىك ئەپلەر com.monetcarlos.monetsu.MonetSU ۋە MonetSUProvider ئىشلىتىدۇ. MonetSU ھوقۇقى مۇستەقىل؛ ماسلىشىش Root ياكى بارلىق كونا API غا كاپالەت بەرمەيدۇ.</string>
+    <string name="ms_developer_api_docs">تولۇق مەنبە قوللانمىسىنى ئېچىش</string>
+    <string name="ms_developer_api_copied">كود كۆچۈرۈلدى</string>
+    <string name="ms_developer_api_sample_unavailable">مىسال كودىنى ئوقۇش ياكى كۆچۈرۈش مۇمكىن ئەمەس</string>
+</resources>

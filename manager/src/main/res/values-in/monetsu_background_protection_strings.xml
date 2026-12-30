@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">Perlindungan latar belakang</string>
+    <string name="ms_background_protection_hint">Kelola pembatasan baterai dan mulai otomatis MonetSU dan Termux melalui setelan Android</string>
+    <string name="ms_background_power_note">Pengecualian optimasi baterai dapat meningkatkan konsumsi daya. Anda mengonfirmasi setiap perubahan di setelan sistem; MonetSU tidak mengubah aplikasi lain secara diam-diam.</string>
+    <string name="ms_termux_power_title">Optimasi baterai Termux</string>
+    <string name="ms_termux_power_hint">Lihat Termux dan aplikasi pendamping yang terpasang, lalu kelola pembatasan baterai masing-masing</string>
+    <string name="ms_termux_power_none">Tidak ada aplikasi pendamping Termux yang didukung terpasang</string>
+    <string name="ms_phantom_title">Batas proses fantom</string>
+    <string name="ms_phantom_hint">Beberapa versi Android memiliki opsi pengembang untuk membatasi proses anak. Opsi ini memengaruhi seluruh sistem dan dapat meningkatkan penggunaan sumber daya. Ubah hanya jika perlu.</string>
+    <string name="ms_adb_authorization_expiry_title">Masa berlaku otorisasi ADB</string>
+    <string name="ms_adb_authorization_expiry_hint">Kelola kedaluwarsa otorisasi di opsi pengembang Android jika didukung. MonetSU mempertahankan setelan bawaan sistem dan tidak menonaktifkan kedaluwarsa secara otomatis.</string>
+    <string name="ms_starter_command_title">Perintah peluncur</string>
+    <string name="ms_starter_command_hint">Lihat dan salin perintah peluncuran menggunakan jalur aplikasi terpasang. Tidak ada berkas dapat dieksekusi yang disalin ke direktori sementara bersama.</string>
+</resources>

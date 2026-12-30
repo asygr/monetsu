@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed ياردىمىدە Root بىلەن قوزغىتىش</string>
+    <string name="ms_lsposed_start_hint">ئىختىيارىي ئىقتىدار. ئېچىلغان LSPosed ياردەمچى مودۇلى ۋە ئادەتتىكى Root (su) ھوقۇقى كېرەك. Root ھوقۇقى بەرمەيدۇ ياكى Android ھوقۇقلىرىدىن ئايلىنىپ ئۆتمەيدۇ. Shell غا ھوقۇق تۆۋەنلىتىش تەڭشىكى كۈچكە ئىگە؛ ADB غا ئاپتوماتىك ئالماشتۇرمايدۇ.</string>
+    <string name="ms_lsposed_setup_guide">ئوخشاش نەشر ۋە ئىمزا بىلەن ئايرىم تارقىتىلغان MonetSU LSPosed ياردەمچى مودۇلىنى قاچىلاڭ. LSPosed باشقۇرغۇچىسىدا مودۇلنى ئېچىپ پەقەت MonetSU نى دائىرە قىلىپ تاللاڭ، ئاندىن MonetSU نى قايتا قوزغىتىڭ. زامانىۋى LSPosed API 102 كېرەك؛ پەقەت كونا API نى قوللايدىغان رامكىلارنى قوللىمايدۇ.</string>
+    <string name="ms_lsposed_unavailable">LSPosed ياردىمىدە قوزغىتىشقا بولمايدۇ. ئادەتتىكى قوزغىتىش ئۇسۇللىرىنى ئىشلەتسىڭىز بولىدۇ.</string>
+    <string name="ms_lsposed_missing">ماس كېلىدىغان LSPosed ياردەمچى مودۇلى قاچىلانمىغان ياكى تاقالغان.</string>
+    <string name="ms_lsposed_mismatch">مودۇلنىڭ ئىمزاسى ياكى نەشرى MonetSU غا ماس كەلمەيدۇ. ماس كېلىدىغان ئىشەنچلىك مودۇلنى ئىشلىتىڭ.</string>
+    <string name="ms_lsposed_not_loaded">ياردەمچى مودۇل بۇ جەرياندىكى ئەپكە يۈكلەنمىگەن. پەقەت MonetSU نى دائىرە قىلىپ ئېچىڭ ۋە MonetSU نى قايتا قوزغىتىڭ.</string>
+    <string name="ms_lsposed_loaded">ياردەمچى مودۇل ھازىرقى MonetSU جەريانىغا يۈكلەندى. بۇ Root ھوقۇقى بېرىلگەنلىكىدىن دېرەك بەرمەيدۇ.</string>
+    <string name="ms_lsposed_opt_in">LSPosed ياردىمىدە قوزغىتىشنى ئېچىش</string>
+    <string name="ms_lsposed_opt_in_hint">سۈكۈتتىكى ھالەتتە تاقاق. پەقەت قولدا تاللانغاندا ئىشلىتىلىدۇ. تاقالغاندا قوزغىتىش تۈرى دەرھال يوشۇرۇلىدۇ. مودۇل دائىرىسى ئۆزگەرتىلگەندە ياكى مودۇل تاقالغاندا MonetSU نى قايتا قوزغىتىڭ.</string>
+</resources>

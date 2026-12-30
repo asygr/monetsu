@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_legacy_rish_keepalive">이전 rish 호환성</string>
+    <string name="ms_legacy_rish_keepalive_hint">권한 있는 서비스가 실행되는 동안 MonetSU 관리자를 연결 가능한 상태로 유지하여 Binder 요청 시간이 초과되는 이전 클라이언트를 지원합니다. 우선순위가 낮은 알림을 표시하며 접근 권한을 부여하지 않습니다</string>
+    <string name="ms_legacy_rish_keepalive_active">이전 rish 호환성이 활성화됨</string>
+    <string name="ms_legacy_rish_keepalive_notification">이전 클라이언트의 관리자 연결을 유지합니다. 기존 권한은 여전히 필요합니다</string>
+</resources>

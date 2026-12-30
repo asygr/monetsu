@@ -30,7 +30,7 @@ import io.github.neoruaa.glasmio.glass.render.effects.vibrancy
 // KeSu recipes adapted from Xavier-nai/MonetSU (Apache-2.0, see NOTICE).
 // Keep Glasmio's input, animation and live backdrop. Only change the optics.
 internal val useXavierGlass: Boolean
-    get() = GlassCompatibility.needsStableOptics && !useGlassCompatibility
+    get() = (GlassCompatibility.needsStableOptics || useKesuNormalGlass) && !useGlassCompatibility
 
 internal fun Modifier.xavierSurface(
     scene: Backdrop,
@@ -48,9 +48,10 @@ internal fun Modifier.xavierSurface(
     val shadow = if (dock) Shadow(radius = 14.dp, offset = DpOffset(0.dp, 4.dp),
         color = Color.Black.copy(alpha = if (light) .055f else .18f)) else glassShadow(light)
     val unsafeCompositor = GlassCompatibility.vendorCompositorRisk
+    val kesu = useKesuNormalGlass
     // Keep the transformed optical content inside the actual outline on OriginOS.
     val face = graphicsLayer(transform).outerGlassShadow(shape, shadow)
-        .then(if (unsafeCompositor) Modifier.clip(shape) else Modifier)
+        .then(if (unsafeCompositor || kesu) Modifier.clip(shape) else Modifier)
     val glass = if (fill != null) face.drawBehind { drawGlassSurface(shape, fill) }
     else face.drawPlainBackdrop(
         backdrop = scene, shape = contour,
@@ -58,17 +59,28 @@ internal fun Modifier.xavierSurface(
             vibrancy(1.5f)
             val amount = diffusion.floatValue
             val radius = if (dock) 1f + 16f * amount * amount else .5f + 6f * amount * amount
-            blur(radius.dp.toPx())
-            if (dock) lens(24.dp.toPx(), 24.dp.toPx())
-            else if (unsafeCompositor) lens(size.minDimension * .18f,
-                size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
-            else capsuleLens(size.minDimension * .18f,
-                size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
-            if (!unsafeCompositor) playbackGlass(light, amount)
+            if (kesu) {
+                // Kesu 1.3.4 LiquidButton: 2dp reference blur with the user's
+                // diffusion adjustment, capsule displacement and playback fill.
+                // One effect samples the captured page, not the foreground.
+                val frost = if (dock) 16f * amount * amount else if (amount <= .5f) 4f * amount else 2f + 6f * (amount - .5f)
+                if (frost > 0f) blur(frost.dp.toPx())
+                kesuCapsule(size.minDimension * .18f,
+                    size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)),
+                    light, amount)
+            } else {
+                blur(radius.dp.toPx())
+                if (dock) lens(24.dp.toPx(), 24.dp.toPx())
+                else if (unsafeCompositor) lens(size.minDimension * .18f,
+                    size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
+                else capsuleLens(size.minDimension * .18f,
+                    size.minDimension * (.26f + .13f * press().coerceIn(0f, 1f)))
+                if (!unsafeCompositor) playbackGlass(light, amount)
+            }
         },
         onDrawBehind = { drawLensBase(dark) },
         onDrawSurface = {
-            if (Build.VERSION.SDK_INT < 33 || unsafeCompositor) drawRect(glassFallback(light))
+            if (Build.VERSION.SDK_INT < 33 || (unsafeCompositor && (!kesu || !kesuRuntimeAvailable))) drawRect(glassFallback(light))
             val tint = (2f * diffusion.floatValue - 1f).coerceIn(0f, 1f)
             if (tint > 0f) drawRect(if (light) Color(0xFFE3E3E9) else Color(0xFF29292D), alpha = tint * .78f)
             if (dock && dark) drawRect(Color.White, alpha = (16f / 223f) * press().coerceIn(0f, 1f))
@@ -84,7 +96,10 @@ internal fun Modifier.xavierDialog(
     diffusion: FloatState,
 ): Modifier {
     val amount = diffusion.floatValue
-    val tint = paper.copy(alpha = (if (dark) .76f else .73f) + (amount - .5f) * .40f)
+    val kesu = useKesuNormalGlass
+    val referenceTint = if (kesu && scene != null) .40f else if (dark) .76f else .73f
+    val tint = paper.copy(alpha = if (kesu && scene != null && amount <= .5f) referenceTint * amount * 2f
+        else (referenceTint + (amount - .5f) * .40f).coerceIn(.20f, .96f))
     val panel = outerGlassShadow(shape, Shadow(radius = 18.dp, offset = DpOffset(0.dp, 6.dp),
         color = Color.Black.copy(alpha = .16f))).clip(shape)
     val face = if (scene == null) panel.background(if (windowBlur) tint else paper)
@@ -92,7 +107,8 @@ internal fun Modifier.xavierDialog(
         backdrop = scene, shape = { shape },
         effects = {
             vibrancy(1.5f)
-            blur((8f + 24f * amount).dp.toPx())
+            val frost = if (kesu && amount <= .5f) 40f * amount else 8f + 24f * amount
+            if (frost > 0f) blur(frost.dp.toPx())
             lens(12.dp.toPx(), 17.dp.toPx(), 34.dp.toPx())
         },
         onDrawBehind = { drawRect(paper) },
@@ -122,7 +138,17 @@ internal fun Modifier.xavierThumb(
             val raised = lift().coerceIn(0f, 1f)
             if (raised > 0f) {
                 blur(backdropBlur(raised).dp.toPx())
-                if (GlassCompatibility.vendorCompositorRisk) lens(5.dp.toPx() * raised, 10.dp.toPx() * raised)
+                if (useKesuNormalGlass && Build.VERSION.SDK_INT >= 33) {
+                    // Kesu ControlLens uses the signed inner and outer
+                    // displacements of the track, without a second page sample.
+                    val oldPadding = padding
+                    try {
+                        belowGlassWarp(material, raised, 1f, 1f)
+                    } catch (_: RuntimeException) {
+                        padding = oldPadding
+                        lens(5.dp.toPx() * raised, 10.dp.toPx() * raised)
+                    }
+                } else if (GlassCompatibility.vendorCompositorRisk) lens(5.dp.toPx() * raised, 10.dp.toPx() * raised)
                 else if (Build.VERSION.SDK_INT >= 33) belowGlassWarp(material, raised, 1f, 1f)
             }
         },
@@ -174,7 +200,10 @@ internal fun Modifier.xavierDockIndicator(
             effects = {
                 val raised = lift().coerceIn(0f, 1f)
                 blur(2.dp.toPx() * raised)
-                lens(14.dp.toPx() * raised, 10.dp.toPx() * raised)
+                if (useKesuNormalGlass) kesuCapsule(
+                    size.minDimension * .32f * raised, size.minDimension * .48f * raised,
+                    !dark, .5f, material = false,
+                ) else lens(14.dp.toPx() * raised, 10.dp.toPx() * raised)
             },
             onDrawBehind = { drawLensBase(dark) },
             onDrawSurface = {

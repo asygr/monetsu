@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">电源管理</string>
+    <string name="ms_power_tools_hint">重启、关机或熄屏</string>
+    <string name="ms_power_tools_intro">操作需要已运行的 ADB（Shell）或 Root 服务，每项操作均需单独确认，请先保存工作，不同设备的支持情况可能有所不同</string>
+    <string name="ms_power_reboot">重启</string>
+    <string name="ms_power_reboot_confirm">设备将立即重启，请先保存正在进行的工作</string>
+    <string name="ms_power_bootloader">重启到 Bootloader / Fastboot</string>
+    <string name="ms_power_bootloader_confirm">设备将重启并尝试进入 Bootloader 或 Fastboot，并非所有设备均支持，返回 Android 可能需要使用实体按键或电脑</string>
+    <string name="ms_power_shutdown">关机</string>
+    <string name="ms_power_shutdown_confirm">设备将关机，请先保存正在进行的工作</string>
+    <string name="ms_power_sleep">熄屏</string>
+    <string name="ms_power_sleep_confirm">设备将熄屏，锁定行为遵循 Android 的锁屏设置</string>
+    <string name="ms_power_service_required">请先通过 ADB 或 Root 启动 MonetSU 服务，再返回此页面</string>
+    <string name="ms_power_denied">当前服务缺少所需权限，或设备不支持此操作</string>
+    <string name="ms_power_service_changed">服务已切换或断开，请重新选择操作并确认</string>
+    <string name="ms_power_request_sent">已发送电源操作请求，请以设备实际状态为准</string>
+    <string name="ms_power_unconfirmed">无法确认操作结果，请检查设备状态，不会自动重试</string>
+    <string name="ms_power_reboot_hint">正常重新启动 Android</string>
+    <string name="ms_power_recovery_hint">尝试进入设备的 Recovery 模式</string>
+    <string name="ms_power_bootloader_hint">在支持的设备上进入 Bootloader 或 Fastboot</string>
+    <string name="ms_power_shutdown_hint">请求系统正常关机</string>
+    <string name="ms_power_sleep_hint">关闭屏幕而非切换亮屏状态</string>
+    <string name="ms_power_confirm_again">请返回已解锁的电源管理页面并重新确认</string>
+</resources>

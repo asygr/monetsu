@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">Запуск Root с помощью LSPosed</string>
+    <string name="ms_lsposed_start_hint">Необязательно. Требуется активный модуль LSPosed и обычное разрешение Root (su). Не предоставляет права Root и не обходит разрешения Android. Настройка понижения прав до Shell сохраняется; автоматического перехода на ADB нет.</string>
+    <string name="ms_lsposed_setup_guide">Установите отдельный помощник MonetSU LSPosed с совпадающими версией и подписью. В менеджере LSPosed включите модуль только для MonetSU, затем перезапустите MonetSU. Требуется современный LSPosed API 102; поддержка только старого API недостаточна.</string>
+    <string name="ms_lsposed_unavailable">Запуск с помощью LSPosed недоступен. Обычные способы запуска по-прежнему доступны.</string>
+    <string name="ms_lsposed_missing">Совместимый модуль LSPosed не установлен или отключён.</string>
+    <string name="ms_lsposed_mismatch">Подпись или версия модуля не совпадает с MonetSU. Используйте соответствующий доверенный модуль.</string>
+    <string name="ms_lsposed_not_loaded">Модуль не загружен в текущий процесс. Включите область только для MonetSU и перезапустите приложение.</string>
+    <string name="ms_lsposed_loaded">Модуль загружен в текущий процесс MonetSU. Это не означает, что разрешение Root получено.</string>
+    <string name="ms_lsposed_opt_in">Включить запуск с помощью LSPosed</string>
+    <string name="ms_lsposed_opt_in_hint">По умолчанию выключено. Использовать этот способ только при ручном выборе. Выключение сразу скрывает способ запуска. После изменения области или отключения модуля перезапустите MonetSU.</string>
+</resources>

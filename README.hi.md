@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>वायरलेस डिबगिंग, कंप्यूटर ADB और Root से सेवा शुरू करने, ऐप प्राधिकरण, ADB प्लगइन, ऐप फ्रीज़ करने, सहायक टूल, ऑटोमेशन और टर्मिनल टूल की सुविधा वाला Android ADB / Root प्राधिकरण प्रबंधक, जिसमें iOS शैली का रियल-टाइम Liquid Glass UX डिज़ाइन है</strong>
+  <strong>Android 17 और उसके बाद के संस्करणों पर उपयोग के लिए अनुशंसित, पूरी तरह मुफ़्त और ओपन-सोर्स Android टूल प्रोजेक्ट, जो वायरलेस डिबगिंग, कंप्यूटर ADB और Root से सेवा शुरू करने, ऐप प्राधिकरण, ADB प्लगइन, ऐप फ्रीज़ करने, NFC पढ़ने और लिखने, चार्जिंग नियंत्रण, अनुमतियों को अनुकूलित करने, सीज़र मोड (Caesar Mode), ऐप फ़ायरवॉल, Intent ऑटोमेशन, एक्सेसिबिलिटी अनुमति प्रबंधन, डिवाइस सुरक्षित मोड, उन्नत बाहरी टूल, ऑटोमेशन इंटीग्रेशन, टर्मिनल कमांड और Termux टूल का समर्थन करता है, जिसमें iOS शैली का रियल-टाइम Liquid Glass UX डिज़ाइन है</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#compatibility"><img src="docs/badges/android.svg" alt="न्यूनतम समर्थित Android संस्करण: Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API स्तर 31 और बाद के संस्करण"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 संगत"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU एक Android प्राधिकरण प्रबंधक है,
 ## इंटरफ़ेस का पूर्वावलोकन
 
 ![MonetSU 54.27.0101 · इंटरफ़ेस का पूर्वावलोकन](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 में Caesar मोड, स्मार्ट पुनः कनेक्शन और Wi-Fi प्रतीक्षा, Root फ़ॉलबैक, पुराना rish, सिस्टम जानकारी, NFC, पावर नियंत्रण, API मार्गदर्शिका और अपडेट जाँच सेटिंग जोड़ी गई हैं। चार्जिंग निर्माता की सेटिंग पर निर्भर है। दोनों LumaGlass लाइब्रेरी और उनके बदलाव MIT हैं; MonetSU Apache-2.0 बना रहता है। रेंडरर केवल Android 13+ vivo/iQOO सामान्य मोड में चलता है।
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## उन्नत स्टार्टअप, प्राधिकरण और टर्मिनल गाइड
 
@@ -190,10 +201,10 @@ MonetSU एक Android प्राधिकरण प्रबंधक है,
 
 क्लाइंट API [api/](api) डायरेक्टरी में है और इसके लिए चार Android Library मॉड्यूल आवश्यक हैं: `aidl`, `shared`, `api` और `provider`। वर्तमान में यह रिपॉज़िटरी सत्यापित सार्वजनिक Maven डिपेंडेंसी कोऑर्डिनेट उपलब्ध नहीं कराती है। पुनरुत्पाद्य बिल्ड के लिए स्रोत मॉड्यूल के रिलीज़ टैग को निश्चित रखने तथा [API लाइसेंस](api/LICENSE) और [NOTICE](NOTICE) के श्रेय को बनाए रखने की सलाह दी जाती है।
 
-उदाहरण के लिए, संस्करण 57.27.0101 का उपयोग करने के लिए अपने Android प्रोजेक्ट की रूट डायरेक्टरी से यह कमांड चलाएँ:
+उदाहरण के लिए, संस्करण 58.27.0101 का उपयोग करने के लिए अपने Android प्रोजेक्ट की रूट डायरेक्टरी से यह कमांड चलाएँ:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 अपने प्रोजेक्ट के Groovy `settings.gradle` में मौजूदा कॉन्फ़िगरेशन को बनाए रखते हुए निम्न कोड जोड़ें:
@@ -342,6 +353,15 @@ Shizuku संगतता प्लगइन को रिलीज़ मे�
 
 सभी का स्वागत है कि वे [इस प्रोजेक्ट को Fork करें](https://github.com/monetcarlos2026/MonetSU/fork) और अपनी ब्रांच में नए फ़ीचर जोड़ें, मौजूदा फ़ीचर सुधारें, बग ठीक करें, डिवाइस अनुकूलता बढ़ाएँ या दस्तावेज़ और अनुवाद बेहतर बनाएँ। बदलाव पूरे करने और परीक्षण के बाद, बदलावों और परीक्षण परिणामों का विवरण देकर आधिकारिक रिपॉज़िटरी में [Pull Request (PR) भेजें](https://github.com/monetcarlos2026/MonetSU/pulls)। आइए मिलकर MonetSU को बेहतर बनाएँ।
 
+### आभार और संदर्भ
+
+स्रोत कोड, घटकों, सुविधाओं के विचारों और इंटरैक्शन डिज़ाइन में प्रेरणा तथा संदर्भ देने वाले निम्नलिखित लेखकों, प्रोजेक्ट और समुदायों को धन्यवाद। सूची पूर्ण नहीं है और इसका कोई विशेष क्रम नहीं है।
+
+- **दस्तावेज़ों में दर्ज स्रोत कोड, घटक और API के स्रोत**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **सुविधाओं और डिज़ाइन की प्रेरणा व लेखकों के प्रति आभार**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+यह सूची केवल आभार और संदर्भ के लिए है; इसका अर्थ यह नहीं है कि सभी प्रोजेक्ट का स्रोत कोड इस्तेमाल किया गया है, उनके लेखकों ने MonetSU के विकास में भाग लिया है, या उन्होंने इसे अनुमति अथवा समर्थन दिया है। वास्तव में उपयोग या अनुकूलित किए गए कोड और निर्भरताओं, लागू लाइसेंस तथा श्रेय की जानकारी [NOTICE](NOTICE), [LICENSE](LICENSE) और संबंधित तृतीय-पक्ष लाइसेंस फ़ाइलों में देखें।
+
 ## स्रोत और लाइसेंस
 
 MonetSU का रखरखाव MonetCarlos करते हैं और इसका स्रोत कोड [आधिकारिक MonetSU GitHub रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) में प्रकाशित होता है। स्रोत कोड या APK पुनर्वितरित करते समय लागू लाइसेंस के अनुसार वितरित सामग्री से संबंधित [NOTICE](NOTICE) में दिए गए श्रेय और स्रोत जानकारी बनाए रखें।
@@ -358,7 +378,7 @@ MonetSU का रखरखाव MonetCarlos करते हैं और इ�
 ### व्युत्पन्न संस्करण और मूल लेखक को श्रेय
 
 - फ़ोर्क, संशोधित संस्करण, मर्ज किए गए संस्करण और रीपैकेज किए गए बिल्ड में मूल लेखक का नाम **MonetCarlos** और [मूल MonetSU रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) बनाए रखना होगा। दोनों को प्रोजेक्ट की README तथा लागू वितरण श्रेय में संबंधित [NOTICE](NOTICE) सामग्री के साथ शामिल करें। व्युत्पन्न प्रोजेक्ट अपने रखरखावकर्ताओं और रिपॉज़िटरी को भी श्रेय दे सकते हैं।
-- किसी व्युत्पन्न संस्करण के संस्करण नंबर का पहला संख्यात्मक हिस्सा आधिकारिक MonetSU रिपॉज़िटरी में प्रकाशित सीमा से अधिक नहीं होना चाहिए। उदाहरण के लिए, `57.27.0101` में मुख्य संस्करण पहले डॉट से पहले का `57` है। वर्तमान सीमा **57** है: `57.x.x` इस नियम का पालन करता है, जबकि `58.x.x` सीमा से अधिक है। यह नियम [बिल्ड के समय संस्करण जाँच](gradle/version-policy.gradle) द्वारा लागू किया जाता है।
+- किसी व्युत्पन्न संस्करण के संस्करण नंबर का पहला संख्यात्मक हिस्सा आधिकारिक MonetSU रिपॉज़िटरी में प्रकाशित सीमा से अधिक नहीं होना चाहिए। उदाहरण के लिए, `58.27.0101` में मुख्य संस्करण पहले डॉट से पहले का `58` है। वर्तमान सीमा **58** है: `58.x.x` इस नियम का पालन करता है, जबकि `59.x.x` सीमा से अधिक है। यह नियम [बिल्ड के समय संस्करण जाँच](gradle/version-policy.gradle) द्वारा लागू किया जाता है।
 
 इस रिपॉज़िटरी में योगदान देते समय या प्रोजेक्ट को मर्ज, संशोधित या पैकेज करने के लिए AI टूल का उपयोग करते समय [AGENTS.md](AGENTS.md) का पालन करें। स्रोत कोड की लाइसेंस शर्तों के लिए [LICENSE](LICENSE) और [API लाइसेंस](api/LICENSE) देखें।
 

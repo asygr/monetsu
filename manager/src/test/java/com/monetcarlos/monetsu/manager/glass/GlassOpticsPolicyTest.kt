@@ -89,6 +89,20 @@ class GlassOpticsPolicyTest {
         }
     }
 
+    @Test fun kesuSourceOpticsAreRestrictedToNormalVivoFamily() {
+        for (sdk in 31..37) {
+            for (device in listOf(original, iqoo, iqoo.copy(manufacturer = "iQOO", brand = "unknown"))) {
+                assertTrue(device.copy(sdk = sdk).useKesuNormal(false))
+                assertFalse(device.copy(sdk = sdk).useKesuNormal(true))
+            }
+            for (device in listOf(other, other.copy(manufacturer = "nubia", brand = "nubia"),
+                other.copy(manufacturer = "OPPO", brand = "OnePlus"))) {
+                assertFalse(device.copy(sdk = sdk).useKesuNormal(false))
+                assertFalse(device.copy(sdk = sdk).useKesuNormal(true))
+            }
+        }
+    }
+
     @Test fun vivoSpecificBehaviorIsIndependentOfOtherVendorChanges() {
         for (sdk in 31..37) {
             val device = iqoo.copy(sdk = sdk)
@@ -97,5 +111,15 @@ class GlassOpticsPolicyTest {
             assertTrue(device.vendorCompositorRisk == (sdk >= 33))
             assertTrue(device.stableOptics(false) == (sdk >= 33))
         }
+    }
+
+    @Test fun androidTwelveAndOtherBrandsNeverLoadLumaRenderer() {
+        val vivo = GlassDeviceProfile(31, "vivo", "vivo", "V2509A", "MT6993")
+        assertFalse(vivo.useLumaRenderer(false))
+        assertFalse(vivo.copy(sdk = 32).useLumaRenderer(false))
+        assertTrue(vivo.copy(sdk = 33).useLumaRenderer(false))
+        assertTrue(vivo.copy(sdk = 37, manufacturer = "iQOO", brand = "iQOO").useLumaRenderer(false))
+        assertFalse(vivo.copy(sdk = 37).useLumaRenderer(true))
+        assertFalse(vivo.copy(sdk = 37, manufacturer = "Xiaomi", brand = "Redmi").useLumaRenderer(false))
     }
 }

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Android ئۈچۈن ADB / Root ھوقۇق بېرىش باشقۇرغۇچىسى؛ سىمسىز سازلاش، كومپيۇتېر ئارقىلىق ADB ۋە Root قوزغىتىش، ئەپلەرگە ھوقۇق بېرىش، ADB قىستۇرمىلىرى، ئەپلەرنى توڭلىتىش، ياردەمچى قوراللار، ئاپتوماتلاشتۇرۇش ۋە تېرمىنال قوراللىرىنى قوللايدۇ؛ iOS ئۇسلۇبىدىكى ھەقىقىي ۋاقىتلىق Liquid Glass UX لايىھەسى قوللىنىلغان</strong>
+  <strong>Android 17 ۋە ئۇنىڭدىن يۇقىرى نەشرىدە ئىشلىتىش تەۋسىيە قىلىنىدىغان پۈتۈنلەي ھەقسىز ۋە ئوچۇق مەنبەلىك Android قورال تۈرى؛ سىمسىز سازلاش، كومپيۇتېر ئارقىلىق ADB ۋە Root قوزغىتىش، ئەپلەرگە ھوقۇق بېرىش، ADB قىستۇرمىلىرى، ئەپلەرنى توڭلىتىش، NFC ئوقۇش ۋە يېزىش، توك قاچىلاشنى كونترول قىلىش، ھوقۇق تەڭشەش، قەيسەر ھالىتى (Caesar Mode)، ئەپ مۇداپىئە تېمى، Intent ئاپتوماتلاشتۇرۇش، قولايلىق ئىشلىتىش ھوقۇقىنى باشقۇرۇش، ئۈسكۈنىنىڭ بىخەتەر ھالىتى، ئىلغار سىرتقى قوراللار، ئاپتوماتلاشتۇرۇش بىلەن بىرلەشتۈرۈش، تېرمىنال بۇيرۇقلىرى ۋە Termux قوراللىرىنى قوللايدۇ؛ iOS ئۇسلۇبىدىكى ھەقىقىي ۋاقىتلىق Liquid Glass UX لايىھەسى قوللىنىلغان</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#compatibility"><img src="docs/badges/android.svg" alt="ئەڭ تۆۋەن قوللايدىغان Android نەشرى: Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API 31 ۋە ئۇنىڭدىن يۇقىرى"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 بىلەن ماسلىشىدۇ"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU مۇلازىمىتى سىمسىز سازلاش، كومپيۇتېردى�
 ## ئارايۈزنى ئالدىن كۆرۈش
 
 ![MonetSU 54.27.0101 · ئارايۈزنى ئالدىن كۆرۈش](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 دا Caesar ھالىتى، ئەقلىي قايتا ئۇلاش، Wi-Fi كۈتۈش، Root زاپاس يولى، كونا rish، سىستېما ئۇچۇرى، NFC، توك باشقۇرۇش، API كۆرسەتمىسى ۋە يېڭىلاش تەڭشىكى قوشۇلدى. توك قاچىلاش سىستېما تەڭشىكىگە باغلىق. LumaGlass ئىككى كۈتۈپخانىسى ۋە ئۆزگەرتىشلىرى MIT؛ MonetSU Apache-2.0. رەسىم سىزغۇچ پەقەت Android 13+ vivo/iQOO ئادەتتىكى ھالىتىدە ئىشلەيدۇ.
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## ئىلغار قوزغىتىش، ھوقۇق بېرىش ۋە تېرمىنال قوللانمىسى
 
@@ -190,10 +201,10 @@ MonetSU مۇلازىمىتى سىمسىز سازلاش، كومپيۇتېردى�
 
 خېرىدار API سى [api/](api) مۇندەرىجىسىدە بولۇپ، تۆت Android Library مودۇلى لازىم: `aidl`، `shared`، `api` ۋە `provider`. بۇ كود ئامبىرى ھازىرچە دەلىللەنگەن ئاممىۋى Maven بېقىنىش كوردىناتلىرىنى تەمىنلىمەيدۇ. قايتا ھاسىل قىلغىلى بولىدىغان ياساش ئۈچۈن مەنبە مودۇللىرىنىڭ نەشر بەلگىسىنى مۇقىملاشتۇرۇپ، [API ئىجازەتنامىسىنى](api/LICENSE) ۋە [NOTICE](NOTICE) دا كۆرسىتىلگەن مەنبە ۋە ئاپتور ئۇچۇرلىرىنى ساقلاش تەۋسىيە قىلىنىدۇ.
 
-مەسىلەن، 57.27.0101 نەشرىنى ئىشلىتىش ئۈچۈن تۆۋەندىكى بۇيرۇقنى ئۆز Android تۈرىڭىزنىڭ يىلتىز مۇندەرىجىسىدە ئىجرا قىلىڭ:
+مەسىلەن، 58.27.0101 نەشرىنى ئىشلىتىش ئۈچۈن تۆۋەندىكى بۇيرۇقنى ئۆز Android تۈرىڭىزنىڭ يىلتىز مۇندەرىجىسىدە ئىجرا قىلىڭ:
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 تۆۋەندىكىلەرنى تۈرىڭىزنىڭ Groovy `settings.gradle` ھۆججىتىگە قوشۇڭ، مەۋجۇت تەڭشەكلىرىنى ساقلاڭ:
@@ -342,6 +353,15 @@ JDK 21، Android SDK 36 ۋە 37، Build Tools 36.0.0، NDK 29.0.14206865 ۋە CM
 
 ھەممەيلەننىڭ [بۇ تۈرنى Fork قىلىشىنى](https://github.com/monetcarlos2026/MonetSU/fork) قارشى ئالىمىز. ئۆزىڭىزنىڭ تارمىقىدا يېڭى ئىقتىدار قوشۇڭ، ھازىرقى ئىقتىدارلارنى ياخشىلاڭ، مەسىلىلەرنى تۈزىتىڭ، ئۈسكۈنىلەرگە ماسلىشىشچانلىقىنى ياخشىلاڭ ياكى ھۆججەت ۋە تەرجىمىلەرگە تۆھپە قوشۇڭ. ئۆزگەرتىش ۋە سىناقنى تاماملىغاندىن كېيىن، ئۆزگەرتىش مەزمۇنى ۋە سىناق نەتىجىسىنى چۈشەندۈرۈپ، رەسمىي ئامبارغا [Pull Request (PR) ئەۋەتىڭ](https://github.com/monetcarlos2026/MonetSU/pulls). MonetSU نى بىرلىكتە تېخىمۇ ياخشى قىلايلى.
 
+### تەشەككۈر ۋە پايدىلىنىش مەنبەلىرى
+
+مەنبە كودى، تەركىبلەر، ئىقتىدار پىكىرلىرى ۋە ئۆزئارا تەسىر لايىھەسىگە پايدىلىنىش مەنبەسى ۋە ئىلھام بەرگەن تۆۋەندىكى ئاپتورلار، تۈرلەر ۋە جامائەتلەرگە رەھمەت. تىزىملىك تەرتىپ بويىچە ئەمەس ۋە بۇلار بىلەنلا چەكلەنمەيدۇ.
+
+- **ھۆججەتلەشتۈرۈلگەن مەنبە كودى، تەركىبلەر ۋە API مەنبەلىرى**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **ئىقتىدار ۋە لايىھە پايدىلىنىش مەنبەلىرى، ئاپتورلارغا تەشەككۈر**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+
+بۇ تىزىملىك پەقەت تەشەككۈر ۋە پايدىلىنىش مەنبەلىرىنى بىلدۈرۈش ئۈچۈن بولۇپ، بارلىق تۈرلەرنىڭ مەنبە كودى ئىشلىتىلگەنلىكىنى، ئاپتورلىرىنىڭ MonetSU ئېچىشقا قاتناشقانلىقىنى ياكى ئۇنى ھوقۇق بېرىپ تەستىقلىغانلىقىنى بىلدۈرمەيدۇ. ئەمەلىي ئىشلىتىلگەن ۋە ئۆزگەرتىلگەن كود، بېقىنىشلار، ئىجازەتنامىلەر ۋە ئاپتور ئۇچۇرى ئۈچۈن [NOTICE](NOTICE)، [LICENSE](LICENSE) ۋە مۇناسىۋەتلىك ئۈچىنچى تەرەپ ئىجازەتنامە ھۆججەتلىرىنى كۆرۈڭ.
+
 ## مەنبەلەر ۋە ئىجازەتنامىلەر
 
 MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي MonetSU GitHub كود ئامبىرىدا](https://github.com/monetcarlos2026/MonetSU) ئېلان قىلىنىدۇ. مەنبە كودى ياكى APK نى قايتا تارقاتقاندا، مۇناسىۋەتلىك ئىجازەتنامىلەرگە ئاساسەن تارقىتىلغان ماتېرىيالغا مۇناسىۋەتلىك [NOTICE](NOTICE) دىكى ئاپتور ۋە مەنبە ئۇچۇرلىرىنى ساقلاڭ.
@@ -358,7 +378,7 @@ MonetSU نى MonetCarlos ئاسرايدۇ، مەنبە كودى [رەسمىي Mo
 ### تارماق نەشرلەر ۋە ئەسلى ئاپتور ئۇچۇرى
 
 - تارماق كود ئامبارلىرى، ئۆزگەرتىلگەن، بىرلەشتۈرۈلگەن ۋە قايتا بوغچىلانغان نەشرلەر چوقۇم ئەسلى ئاپتورنىڭ نامى **MonetCarlos** ۋە [ئەسلى MonetSU كود ئامبىرىنى](https://github.com/monetcarlos2026/MonetSU) ساقلىشى كېرەك. ھەر ئىككىسىنى تۈرنىڭ README ھۆججىتىدە ۋە مۇناسىۋەتلىك تارقىتىش ئاپتور ئۇچۇرلىرىدا، شۇنداقلا مۇناسىۋەتلىك [NOTICE](NOTICE) مەزمۇنلىرى بىلەن بىللە ساقلاڭ. كېيىنكى تارماق تۈرلەر ئۆز ئاسرىغۇچىلىرى ۋە كود ئامبارلىرىنىمۇ كۆرسىتەلەيدۇ.
-- تارماق نەشرنىڭ بىرىنچى سان بۆلىكى رەسمىي MonetSU كود ئامبىرى ئېلان قىلغان چەكتىن ئېشىپ كەتمەسلىكى كېرەك. مەسىلەن، `57.27.0101` نەشرىنىڭ ئاساسىي نەشر نومۇرى بىرىنچى چېكىتنىڭ ئالدىدىكى `57`. نۆۋەتتىكى چەك **57**: `57.x.x` بۇ قائىدىگە ماس كېلىدۇ، `58.x.x` چەكتىن ئېشىپ كېتىدۇ. بۇ قائىدە [ياساش ۋاقتىدىكى نەشر تەكشۈرۈشى](gradle/version-policy.gradle) ئارقىلىق ئىجرا قىلىنىدۇ.
+- تارماق نەشرنىڭ بىرىنچى سان بۆلىكى رەسمىي MonetSU كود ئامبىرى ئېلان قىلغان چەكتىن ئېشىپ كەتمەسلىكى كېرەك. مەسىلەن، `58.27.0101` نەشرىنىڭ ئاساسىي نەشر نومۇرى بىرىنچى چېكىتنىڭ ئالدىدىكى `58`. نۆۋەتتىكى چەك **58**: `58.x.x` بۇ قائىدىگە ماس كېلىدۇ، `59.x.x` چەكتىن ئېشىپ كېتىدۇ. بۇ قائىدە [ياساش ۋاقتىدىكى نەشر تەكشۈرۈشى](gradle/version-policy.gradle) ئارقىلىق ئىجرا قىلىنىدۇ.
 
 بۇ كود ئامبىرىغا تۆھپە قوشقاندا ياكى سۈنئىي ئەقىل قوراللىرىدىن پايدىلىنىپ تۈرنى بىرلەشتۈرگەندە، ئۆزگەرتكەندە ياكى بوغچىلىغاندا، [AGENTS.md](AGENTS.md) غا ئەمەل قىلىڭ. مەنبە كودىنىڭ ئىجازەت شەرتلىرى ئۈچۈن [LICENSE](LICENSE) ۋە [API ئىجازەتنامىسىنى](api/LICENSE) كۆرۈڭ.
 

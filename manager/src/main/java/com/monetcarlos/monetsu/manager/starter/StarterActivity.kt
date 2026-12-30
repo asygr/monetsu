@@ -26,6 +26,13 @@ import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.AppConstants.EXTRA
 import com.monetcarlos.monetsu.manager.R
 import com.monetcarlos.monetsu.manager.adb.AdbPairingTutorialActivity
+import com.monetcarlos.monetsu.MonetSU
+import com.monetcarlos.monetsu.manager.lsposed.LsposedStartupGate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,12 +45,14 @@ class StarterActivity : SubpageActivity() {
 
     private val rootStart by lazy { intent.getBooleanExtra(EXTRA_IS_ROOT, true) }
     private val offlineStart by lazy { intent.getBooleanExtra(EXTRA_OFFLINE, false) }
+    private val lsposedStart by lazy { intent.getBooleanExtra(EXTRA_LSPOSED, false) }
 
     private val viewModel by viewModels {
         StarterViewModel(
             if (rootStart) StartMode.ROOT else StartMode.WIRELESS,
             offlineStart,
-            intent.getBooleanExtra(EXTRA_REPLACE_RUNNING, false)
+            intent.getBooleanExtra(EXTRA_REPLACE_RUNNING, false),
+            lsposedStart
         )
     }
 
@@ -76,6 +85,8 @@ class StarterActivity : SubpageActivity() {
             Page(stringResource(R.string.ms_start_service), ::returnToParent) {
                 val failure = state.error
                 val method = when {
+                    lsposedStart -> R.string.ms_lsposed_start_title
+                    rootStart && state.started && StartMode.connected() == StartMode.WIRELESS -> R.string.ms_wireless_start
                     rootStart -> R.string.ms_root_start
                     offlineStart -> R.string.ms_offline_start
                     TcpDebugging.selectedPort() != null -> R.string.ms_tcp_mode
@@ -155,6 +166,7 @@ class StarterActivity : SubpageActivity() {
         const val EXTRA_IS_ROOT = "$EXTRA.IS_ROOT"
         const val EXTRA_OFFLINE = "$EXTRA.OFFLINE"
         const val EXTRA_REPLACE_RUNNING = "$EXTRA.REPLACE_RUNNING"
+        const val EXTRA_LSPOSED = "$EXTRA.LSPOSED"
         private val wirelessSettingsErrors = setOf(
             R.string.ms_diag_debugging_off, R.string.ms_diag_discovery_timeout,
             R.string.ms_diag_discovery_failed, R.string.cannot_connect_port
@@ -172,6 +184,7 @@ private class StarterViewModel(
     private val mode: StartMode,
     private val offline: Boolean,
     private val replaceRunning: Boolean,
+    private val lsposed: Boolean,
 ) : ViewModel() {
     private val output = MutableStateFlow(StartScreen())
     val state = output.asStateFlow()
@@ -186,8 +199,20 @@ private class StarterViewModel(
         output.value = StartScreen()
         startup = viewModelScope.launch {
             try {
+                if (lsposed && (mode != StartMode.ROOT || offline || replaceRunning ||
+                    !withContext(Dispatchers.IO) {
+                        LsposedStartupGate.allowed(application, requestedExplicitly = true) && !MonetSU.pingBinder()
+                    })) {
+                    output.update { it.copy(error = R.string.ms_lsposed_unavailable) }
+                    return@launch
+                }
                 ServiceRecovery.runManual(replaceRunning) {
-                    ServiceStartup.start(mode, StartSource.MANUAL, offline = offline, replaceRunning = replaceRunning) { line ->
+                    // The optional module is never a privilege source. Retain
+                    // existing su authorization; no Root->ADB fallback here.
+                    ServiceStartup.start(mode, StartSource.MANUAL,
+                        offline = offline, replaceRunning = replaceRunning,
+                        allowRootAdbFallback = !lsposed,
+                        allowed = { !lsposed || LsposedStartupGate.allowed(application, requestedExplicitly = true) }) { line ->
                         output.update {
                             it.copy(report = (it.report + "\n" + line.trimEnd()).takeLast(12_000).trimStart())
                         }
@@ -198,6 +223,11 @@ private class StarterViewModel(
                 }
             } catch (error: StartException) {
                 output.update { it.copy(error = error.reason.message) }
+            } catch (cancelled: CancellationException) {
+                // A revoked opt-in/disabled module is a refused optional route,
+                // not permission to try a different transport.
+                if (!lsposed || !currentCoroutineContext().isActive) throw cancelled
+                output.update { it.copy(error = R.string.ms_lsposed_unavailable) }
             }
         }
     }

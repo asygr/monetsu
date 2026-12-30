@@ -22,6 +22,7 @@ import io.github.neoruaa.glasmio.glass.render.drawBackdrop
 import io.github.neoruaa.glasmio.glass.render.effects.blur
 import io.github.neoruaa.glasmio.glass.render.effects.vibrancy
 import kotlin.math.tanh
+import com.monetcarlos.monetsu.manager.glass.xavier.playbackGlass
 
 // Header proportions and motion reference: Xavier-nai/MonetSU, LiquidButton.kt.
 // The shared Glasmio contour and its foreground read the exact same transform.
@@ -45,6 +46,7 @@ internal fun Modifier.headerGlass(
     center: () -> Offset,
 ): Modifier {
     val diffusion = appearance.resolvedGlassDiffusion
+    val kesu = useKesuNormalGlass && appearance.usesRefraction
     val tint = if (dark) Color(0xFF202020) else Color(0xFFF2F2F2)
     val opacity = if (appearance.reduceTransparency) 1f else
         (if (dark) .72f else .40f) + (diffusion - .5f) * .42f
@@ -57,7 +59,8 @@ internal fun Modifier.headerGlass(
         effects = {
             if (appearance.usesBackdrop) {
                 vibrancy(1.5f)
-                blur(2.dp.toPx())
+                val frost = if (kesu && diffusion <= .5f) 4f * diffusion else 2f
+                if (frost > 0f) blur(frost.dp.toPx())
                 val contact = shape() as? LiquidContactShape
                 if (appearance.usesRefraction && contact != null) {
                     // Capture includes transparent padding, so depth follows the actual face.
@@ -65,10 +68,19 @@ internal fun Modifier.headerGlass(
                     val lift = press.value.coerceIn(0f, 1f)
                     navigationContainerLens(contact, center(), depth * .18f,
                         depth * (.26f + .13f * lift), chromaticAberration = false)
+                    if (kesu && kesuRuntimeAvailable && diffusion > 0f) {
+                        try { playbackGlass(!dark, diffusion) }
+                        catch (error: RuntimeException) { rejectKesu(error) }
+                    }
+                } else if (kesu) {
+                    val depth = size.minDimension
+                    kesuCapsule(depth * .18f, depth * (.26f + .13f * press.value.coerceIn(0f, 1f)),
+                        !dark, diffusion)
                 }
             }
         },
-        onDrawSurface = { drawRect(tint, alpha = opacity) },
+        onDrawBehind = if (kesu) ({ drawLensBase(dark) }) else null,
+        onDrawSurface = { if (!kesu || !kesuRuntimeAvailable) drawRect(tint, alpha = opacity) },
     )
 }
 

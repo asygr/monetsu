@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">后台运行保护</string>
+    <string name="ms_background_protection_hint">通过系统设置管理 MonetSU 和 Termux 的电池限制与自启动</string>
+    <string name="ms_background_power_note">电池优化豁免可能增加耗电，每项变更均由你在系统设置中确认，MonetSU 不会静默修改其他应用</string>
+    <string name="ms_termux_power_title">Termux 电池优化</string>
+    <string name="ms_termux_power_hint">查看已安装的 Termux 及其配套应用，逐个管理电池限制</string>
+    <string name="ms_termux_power_none">未安装支持的 Termux 配套应用</string>
+    <string name="ms_phantom_title">幻影进程限制</string>
+    <string name="ms_phantom_hint">部分 Android 版本在开发者选项中提供子进程限制设置，此设置影响整个系统并可能增加资源占用，仅在必要时修改</string>
+    <string name="ms_adb_authorization_expiry_title">ADB 授权时限</string>
+    <string name="ms_adb_authorization_expiry_hint">在系统支持的开发者选项中管理授权过期时间，MonetSU 保持系统默认，不自动取消过期限制</string>
+    <string name="ms_starter_command_title">启动器命令</string>
+    <string name="ms_starter_command_hint">查看并复制使用已安装应用路径的启动命令，不向共享临时目录复制可执行文件</string>
+</resources>

@@ -23,6 +23,10 @@ class AdbMdns(
     private var registered = false
     @Volatile private var running = false
     private var serviceName: String? = null
+    private val resolutions = MdnsResolutionPolicy()
+    private data class PendingResolution(val info: NsdServiceInfo, val token: Long)
+    private val pending = LinkedHashMap<String, PendingResolution>()
+    private var resolving: PendingResolution? = null
     private val listener = DiscoveryListener(this)
     private val nsdManager: NsdManager = context.getSystemService(NsdManager::class.java)
 
@@ -45,6 +49,10 @@ class AdbMdns(
     fun stop() {
         if (!running) return
         running = false
+        serviceName = null
+        resolutions.clear()
+        pending.clear()
+        resolving = null
         if (registered) nsdManager.stopServiceDiscovery(listener)
     }
 
@@ -57,8 +65,14 @@ class AdbMdns(
 
     @Synchronized
     private fun onDiscoveryStop() {
+        val hadResult = running && serviceName != null
         registered = false
         running = false
+        serviceName = null
+        resolutions.clear()
+        pending.clear()
+        resolving = null
+        if (hadResult) observer.onChanged(-1)
     }
 
     private fun onDiscoveryFailed(errorCode: Int) {
@@ -66,24 +80,80 @@ class AdbMdns(
         discoveryFailed?.invoke(errorCode)
     }
 
+    @Synchronized
     private fun onServiceFound(info: NsdServiceInfo) {
-        if (running) runCatching { nsdManager.resolveService(info, ResolveListener(this)) }
+        if (!running) return
+        // A pairing advertisement must be explicitly of the pairing type;
+        // retain the existing TLS-connect route on OEMs omitting this field.
+        val announcedType = info.serviceType
+        if ((serviceType == TLS_PAIRING || !announcedType.isNullOrBlank()) &&
+            !MdnsResolutionPolicy.sameServiceType(serviceType, announcedType)) return
+        val token = resolutions.found(info.serviceName)
+        pending[info.serviceName] = PendingResolution(info, token)
+        resolveNext()
     }
 
+    // Android may reject a concurrent legacy resolveService call. Drain one
+    // request at a time, and skip advertisements lost while waiting in line.
+    private fun resolveNext() {
+        if (!running || resolving != null) return
+        while (pending.isNotEmpty()) {
+            val first = pending.entries.first()
+            val request = first.value
+            pending.remove(first.key)
+            if (!resolutions.current(request.info.serviceName, request.token)) continue
+            resolving = request
+            try {
+                nsdManager.resolveService(request.info, ResolveListener(this, request.info.serviceName, request.token))
+                return
+            } catch (_: RuntimeException) {
+                resolving = null
+            }
+        }
+    }
+
+    @Synchronized
+    private fun onResolveFinished(advertisedName: String, token: Long, resolvedService: NsdServiceInfo?) {
+        val current = resolving ?: return
+        // An earlier discovery or resolution must not release a newer request.
+        if (current.info.serviceName != advertisedName || current.token != token) return
+        resolving = null
+        if (resolvedService != null) onServiceResolved(resolvedService, advertisedName, token)
+        resolveNext()
+    }
+
+    @Synchronized
     private fun onServiceLost(info: NsdServiceInfo) {
-        if (info.serviceName == serviceName) observer.onChanged(-1)
+        if (!running) return
+        resolutions.lost(info.serviceName)
+        pending.remove(info.serviceName)
+        if (info.serviceName == serviceName) {
+            serviceName = null
+            observer.onChanged(-1)
+        }
     }
 
-    private fun onServiceResolved(resolvedService: NsdServiceInfo) {
-        if (running && NetworkInterface.getNetworkInterfaces()
-                .asSequence()
-                .any { networkInterface ->
-                    networkInterface.inetAddresses
-                        .asSequence()
-                        .any { resolvedService.host.hostAddress == it.hostAddress }
+    @Synchronized
+    private fun onServiceResolved(resolvedService: NsdServiceInfo, advertisedName: String, token: Long) {
+        if (!running || resolvedService.serviceName != advertisedName ||
+            !resolutions.current(advertisedName, token) ||
+            resolvedService.port !in 1..65535) return
+        // Some Android versions omit the service type from the resolved
+        // object; the original, typed advertisement and token already bind
+        // this lookup. A reported but different type is never accepted.
+        val resolvedType = resolvedService.serviceType
+        if (!resolvedType.isNullOrBlank() &&
+            !MdnsResolutionPolicy.sameServiceType(serviceType, resolvedType)) return
+        val host = resolvedService.host?.hostAddress ?: return
+        if (runCatching {
+                NetworkInterface.getNetworkInterfaces().asSequence().any { networkInterface ->
+                    networkInterface.inetAddresses.asSequence().any { host == it.hostAddress }
                 }
-            && isPortAvailable(resolvedService.port)
+            }.getOrDefault(false) && isPortAvailable(resolvedService.port)
         ) {
+            if (serviceName != null && serviceName != resolvedService.serviceName) {
+                observer.onChanged(-1)
+            }
             serviceName = resolvedService.serviceName
             observer.onChanged(resolvedService.port)
         }
@@ -133,11 +203,14 @@ class AdbMdns(
         }
     }
 
-    internal class ResolveListener(private val adbMdns: AdbMdns) : NsdManager.ResolveListener {
-        override fun onResolveFailed(nsdServiceInfo: NsdServiceInfo, i: Int) {}
+    internal class ResolveListener(private val adbMdns: AdbMdns, private val advertisedName: String,
+                                   private val token: Long) : NsdManager.ResolveListener {
+        override fun onResolveFailed(nsdServiceInfo: NsdServiceInfo, i: Int) {
+            adbMdns.onResolveFinished(advertisedName, token, null)
+        }
 
         override fun onServiceResolved(nsdServiceInfo: NsdServiceInfo) {
-            adbMdns.onServiceResolved(nsdServiceInfo)
+            adbMdns.onResolveFinished(advertisedName, token, nsdServiceInfo)
         }
 
     }

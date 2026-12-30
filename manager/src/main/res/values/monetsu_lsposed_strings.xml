@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_lsposed_start_title" tools:ignore="MissingTranslation">LSPosed-assisted Root startup</string>
+    <string name="ms_lsposed_start_hint" tools:ignore="MissingTranslation">Optional. Requires an enabled LSPosed helper and ordinary Root (su) authorization. It does not grant Root or bypass Android permissions. The existing Drop Root to Shell setting still applies; there is no automatic ADB fallback.</string>
+    <string name="ms_lsposed_setup_guide" tools:ignore="MissingTranslation">Install the separately distributed MonetSU LSPosed Helper of the same version and signature. In LSPosed Manager, enable it for MonetSU only, then restart MonetSU. Modern LSPosed API 102 is required; legacy-only frameworks are unsupported.</string>
+    <string name="ms_lsposed_unavailable" tools:ignore="MissingTranslation">LSPosed-assisted startup is unavailable. You can still use the ordinary startup options.</string>
+    <string name="ms_lsposed_missing" tools:ignore="MissingTranslation">The matching LSPosed helper is not installed or is disabled.</string>
+    <string name="ms_lsposed_mismatch" tools:ignore="MissingTranslation">The installed helper signature or version does not match MonetSU. Use the corresponding trusted helper.</string>
+    <string name="ms_lsposed_not_loaded" tools:ignore="MissingTranslation">The helper has not been loaded in this process. Enable its MonetSU-only scope and restart MonetSU.</string>
+    <string name="ms_lsposed_loaded" tools:ignore="MissingTranslation">The helper is loaded in the current MonetSU process. This does not indicate Root authorization.</string>
+    <string name="ms_lsposed_opt_in" tools:ignore="MissingTranslation">Enable LSPosed-assisted startup</string>
+    <string name="ms_lsposed_opt_in_hint" tools:ignore="MissingTranslation">Off by default. Only use this route when you choose it manually. Turning this off hides the startup entry immediately. Restart MonetSU after changing module scope or disabling the module.</string>
+</resources>

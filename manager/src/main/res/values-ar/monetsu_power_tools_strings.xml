@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">التحكم بالطاقة</string>
+    <string name="ms_power_tools_hint">إعادة التشغيل أو إيقاف تشغيل الجهاز أو الشاشة</string>
+    <string name="ms_power_tools_intro">تتطلب هذه العمليات خدمة ADB (Shell) أو Root قيد التشغيل وتأكيدًا منفصلًا لكل عملية. احفظ عملك أولًا، فقد يختلف الدعم حسب الجهاز</string>
+    <string name="ms_power_reboot">إعادة التشغيل</string>
+    <string name="ms_power_reboot_confirm">سيعاد تشغيل الجهاز فورًا. احفظ عملك أولًا</string>
+    <string name="ms_power_bootloader">إعادة التشغيل إلى Bootloader / Fastboot</string>
+    <string name="ms_power_bootloader_confirm">سيعاد تشغيل الجهاز في محاولة للدخول إلى Bootloader أو Fastboot. لا تدعم جميع الأجهزة ذلك، وقد تحتاج إلى الأزرار الفعلية أو حاسوب للعودة إلى Android</string>
+    <string name="ms_power_shutdown">إيقاف تشغيل الجهاز</string>
+    <string name="ms_power_shutdown_confirm">سيتم إيقاف تشغيل الجهاز. احفظ عملك أولًا</string>
+    <string name="ms_power_sleep">إطفاء الشاشة</string>
+    <string name="ms_power_sleep_confirm">ستنطفئ الشاشة؛ ويخضع قفلها لإعدادات شاشة القفل في Android</string>
+    <string name="ms_power_service_required">ابدأ خدمة MonetSU باستخدام ADB أو Root أولًا ثم عد إلى هذه الصفحة</string>
+    <string name="ms_power_denied">تفتقر الخدمة الحالية إلى الإذن المطلوب أو لا يدعم الجهاز هذه العملية</string>
+    <string name="ms_power_service_changed">تغيرت الخدمة أو انقطع اتصالها. اختر العملية مجددًا وأكدها</string>
+    <string name="ms_power_request_sent">أُرسل طلب التحكم بالطاقة. تحقق من حالة الجهاز الفعلية</string>
+    <string name="ms_power_unconfirmed">تعذر تأكيد النتيجة. تحقق من حالة الجهاز؛ لن تتم إعادة المحاولة تلقائيًا</string>
+    <string name="ms_power_reboot_hint">إعادة تشغيل Android بشكل عادي</string>
+    <string name="ms_power_recovery_hint">محاولة الدخول إلى وضع الاسترداد في الجهاز</string>
+    <string name="ms_power_bootloader_hint">الدخول إلى Bootloader أو Fastboot عند توفر الدعم</string>
+    <string name="ms_power_shutdown_hint">طلب إيقاف تشغيل النظام بالطريقة العادية</string>
+    <string name="ms_power_sleep_hint">إطفاء الشاشة دون إعادة تشغيلها</string>
+    <string name="ms_power_confirm_again">عد إلى صفحة التحكم بالطاقة والجهاز غير مقفل ثم أكد مجددًا</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string tools:ignore="MissingTranslation" name="ms_background_protection_title">Background protection</string>
+    <string tools:ignore="MissingTranslation" name="ms_background_protection_hint">Manage battery restrictions and startup settings for MonetSU and Termux through Android settings</string>
+    <string tools:ignore="MissingTranslation" name="ms_background_power_note">Background exemptions may increase battery use. You choose every change in system settings; MonetSU does not silently modify other apps.</string>
+    <string tools:ignore="MissingTranslation" name="ms_termux_power_title">Termux battery optimization</string>
+    <string tools:ignore="MissingTranslation" name="ms_termux_power_hint">Review installed Termux companion apps and manage their battery restrictions individually</string>
+    <string tools:ignore="MissingTranslation" name="ms_termux_power_none">No supported Termux companion apps installed</string>
+    <string tools:ignore="MissingTranslation" name="ms_phantom_title">Phantom process limit</string>
+    <string tools:ignore="MissingTranslation" name="ms_phantom_hint">Some Android versions expose a developer option for child process limits. This affects the whole system and may increase resource use. Only change it if necessary.</string>
+    <string tools:ignore="MissingTranslation" name="ms_adb_authorization_expiry_title">ADB authorization duration</string>
+    <string tools:ignore="MissingTranslation" name="ms_adb_authorization_expiry_hint">Manage authorization expiry in Android Developer options if supported. MonetSU keeps the system default and does not disable expiry automatically.</string>
+    <string tools:ignore="MissingTranslation" name="ms_starter_command_title">Starter command</string>
+    <string tools:ignore="MissingTranslation" name="ms_starter_command_hint">View and copy the launcher command using the installed app path. No executable is placed in a shared temporary directory.</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">معلومات النظام</string>
+    <string name="ms_system_information_hint">عرض حالة Android والنواة والأمان</string>
+    <string name="ms_system_information_intro">يتم قراءة معلومات التشخيص المحلية فقط. يوضح Seccomp حالة عملية تطبيق MonetSU وليس النظام بأكمله. تظهر المعلومات غير المتاحة أو المرفوضة بوضوح؛ راجعها قبل النسخ</string>
+    <string name="ms_system_information_manager">إصدار المدير</string>
+    <string name="ms_system_information_android">إصدار Android</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">إصدار النواة</string>
+    <string name="ms_system_information_manufacturer">الشركة المصنعة</string>
+    <string name="ms_system_information_model">طراز الجهاز</string>
+    <string name="ms_system_information_fingerprint">بصمة الإصدار</string>
+    <string name="ms_system_information_selinux">حالة SELinux</string>
+    <string name="ms_system_information_seccomp">حالة Seccomp (عملية التطبيق)</string>
+    <string name="ms_system_information_unknown">غير معروف / غير متاح</string>
+    <string name="ms_system_information_denied">تم رفض الوصول</string>
+    <string name="ms_system_information_enforcing">وضع الإنفاذ</string>
+    <string name="ms_system_information_permissive">وضع التساهل</string>
+    <string name="ms_system_information_disabled">معطّل (0)</string>
+    <string name="ms_system_information_strict">الوضع الصارم (1)</string>
+    <string name="ms_system_information_filter">وضع التصفية (2)</string>
+    <string name="ms_system_information_copy">نسخ معلومات التشخيص</string>
+    <string name="ms_system_information_copied">تم نسخ معلومات التشخيص</string>
+    <string name="ms_system_information_copy_failed">تعذر نسخ معلومات التشخيص</string>
+</resources>

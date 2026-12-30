@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_caesar_title" tools:ignore="MissingTranslation">Caesar mode</string>
+    <string name="ms_caesar_hint" tools:ignore="MissingTranslation">Prefer an existing authorized local connection when starting without Wi-Fi. No new listener is opened</string>
+    <string name="ms_caesar_guide" tools:ignore="MissingTranslation">Caesar authorization guide</string>
+    <string name="ms_caesar_first_authorization" tools:ignore="MissingTranslation">If ADB was never authorized and no local listener exists, an ordinary app cannot start a Shell service on its own. Choose a system-supported authorization method below. Caesar mode does not bypass Android authorization</string>
+    <string name="ms_caesar_status" tools:ignore="MissingTranslation">Local startup status</string>
+    <string name="ms_caesar_tcp_candidate" tools:ignore="MissingTranslation">A remembered TCP port may be available; its authorization and connection will be verified on start</string>
+    <string name="ms_caesar_no_route" tools:ignore="MissingTranslation">No authorized local starter or known TCP connection is ready. Use an authorization method below</string>
+    <string name="ms_caesar_existing_start" tools:ignore="MissingTranslation">Start using an existing authorization</string>
+    <string name="ms_caesar_usb_title" tools:ignore="MissingTranslation">USB ADB / OTG host</string>
+    <string name="ms_caesar_usb_hint" tools:ignore="MissingTranslation">Enable USB debugging, connect a computer or another USB-OTG host with an ADB tool, and accept Android\'s authorization prompt. Run the command below on that host, not inside MonetSU</string>
+    <string name="ms_caesar_usb_prepare_hint" tools:ignore="MissingTranslation">If offline startup is enabled, this command also prepares the local starter for the current boot. It cannot survive a reboot or a system process kill</string>
+    <string name="ms_caesar_root_hint" tools:ignore="MissingTranslation">Use only if the device already has Root access and you can authorize it in your Root manager</string>
+    <string name="ms_caesar_tcp_hint" tools:ignore="MissingTranslation">If this system already exposes a local TCP listener, enter its actual port and approve the Android RSA prompt. This does not open a port; do not enable an unprotected listener</string>
+    <string name="ms_caesar_hotspot_title" tools:ignore="MissingTranslation">System hotspot / network settings</string>
+    <string name="ms_caesar_hotspot_hint" tools:ignore="MissingTranslation">Connect this phone as a Wi-Fi client to a hotspot from another phone; internet access or mobile data is not required for a local connection. Android must still permit wireless debugging and you must approve its pairing code. Turning on this phone’s own hotspot does not mean it is connected to Wi-Fi, and support varies by manufacturer</string>
+</resources>

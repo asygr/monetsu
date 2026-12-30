@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">백그라운드 보호</string>
+    <string name="ms_background_protection_hint">Android 설정에서 MonetSU 및 Termux의 배터리 제한과 자동 시작을 관리합니다</string>
+    <string name="ms_background_power_note">배터리 최적화 제외 시 전력 소비가 늘어날 수 있습니다. 시스템 설정에서 변경을 직접 확인하며 MonetSU는 다른 앱을 몰래 변경하지 않습니다</string>
+    <string name="ms_termux_power_title">Termux 배터리 최적화</string>
+    <string name="ms_termux_power_hint">설치된 Termux 및 관련 앱의 배터리 제한을 개별적으로 관리합니다</string>
+    <string name="ms_termux_power_none">지원되는 Termux 관련 앱이 설치되지 않았습니다</string>
+    <string name="ms_phantom_title">팬텀 프로세스 제한</string>
+    <string name="ms_phantom_hint">일부 Android 버전의 개발자 옵션에는 하위 프로세스 제한이 있습니다. 시스템 전체에 영향을 주고 리소스 사용이 증가할 수 있으므로 필요한 경우에만 변경하세요</string>
+    <string name="ms_adb_authorization_expiry_title">ADB 인증 유효 기간</string>
+    <string name="ms_adb_authorization_expiry_hint">지원하는 Android 개발자 옵션에서 인증 만료를 관리하세요. MonetSU는 시스템 기본값을 유지하며 자동으로 만료를 해제하지 않습니다</string>
+    <string name="ms_starter_command_title">시작 명령</string>
+    <string name="ms_starter_command_hint">설치된 앱 경로를 사용하는 시작 명령을 확인하고 복사합니다. 공유 임시 디렉터리에 실행 파일을 두지 않습니다</string>
+</resources>

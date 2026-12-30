@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">جارٍ البحث عن منفذ الاقتران اللاسلكي المحلي (حتى 10 ثوانٍ)…</string>
+    <string name="ms_pair_port_auto_found">تم اكتشاف منفذ الاقتران المحلي الحالي. يمكنك تعديله.</string>
+    <string name="ms_pair_port_auto_manual">أدخل منفذ الاقتران الذي يعرضه Android يدويًا. لا يستبدل الاكتشاف التلقائي ما عدّلته أو مسحته.</string>
+</resources>

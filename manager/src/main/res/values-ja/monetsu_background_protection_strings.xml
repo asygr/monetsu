@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_background_protection_title">バックグラウンド保護</string>
+    <string name="ms_background_protection_hint">Android の設定で MonetSU と Termux のバッテリー制限や自動起動を管理します</string>
+    <string name="ms_background_power_note">バッテリー最適化の除外は電力消費を増やす場合があります。変更はシステム設定で個別に確認し、MonetSU は他のアプリを無断で変更しません</string>
+    <string name="ms_termux_power_title">Termux のバッテリー最適化</string>
+    <string name="ms_termux_power_hint">インストール済みの Termux と関連アプリのバッテリー制限を個別に管理します</string>
+    <string name="ms_termux_power_none">対応する Termux 関連アプリがインストールされていません</string>
+    <string name="ms_phantom_title">ファントムプロセス制限</string>
+    <string name="ms_phantom_hint">一部の Android では開発者向けオプションに子プロセス制限があります。システム全体に影響し、リソース消費が増える場合があるため、必要な場合のみ変更してください</string>
+    <string name="ms_adb_authorization_expiry_title">ADB 認証の有効期間</string>
+    <string name="ms_adb_authorization_expiry_hint">対応している場合は Android の開発者向けオプションで認証期限を管理できます。MonetSU はシステム既定値を維持し、自動的に期限を無効化しません</string>
+    <string name="ms_starter_command_title">スターターコマンド</string>
+    <string name="ms_starter_command_hint">インストール済みアプリのパスを使う起動コマンドを確認してコピーできます。共有一時ディレクトリに実行ファイルを置きません</string>
+</resources>

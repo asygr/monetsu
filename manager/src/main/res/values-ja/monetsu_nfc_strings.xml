@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">キャンセル</string>
+    <string name="ms_nfc_cancelled">書き込みが取り消されたか期限切れです</string>
+    <string name="ms_nfc_capacity">容量：%1$d バイト</string>
+    <string name="ms_nfc_confirm">上書きを確認</string>
+    <string name="ms_nfc_empty">NDEF レコードなし</string>
+    <string name="ms_nfc_failed">読み取れません。タグを端末に近づけたまま再試行してください</string>
+    <string name="ms_nfc_home_hint">タグ情報を読み取り、標準テキストやウェブアドレスを書き込む</string>
+    <string name="ms_nfc_intro">Root や ADB は不要です。通常の NDEF テキストと HTTP(S) URL のみを扱い、保護されたカードデータや他のレコードにはアクセスしません 自分が所有するタグのみを使用してください。</string>
+    <string name="ms_nfc_no_ndef">標準 NDEF データがありません。フォーマットには対応していません</string>
+    <string name="ms_nfc_off">NFC がオフです</string>
+    <string name="ms_nfc_overwrite">読み取ったタグ内の全 NDEF レコードを置き換えます。タグを離して内容を確認し、45 秒以内に同じタグを再度近づけてください</string>
+    <string name="ms_nfc_preview">書き込みのプレビュー</string>
+    <string name="ms_nfc_processing">タグを確認中…</string>
+    <string name="ms_nfc_read">読み取り完了</string>
+    <string name="ms_nfc_readonly">読み取り専用タグ</string>
+    <string name="ms_nfc_rescan">タグを離してから45秒以内に同じタグを再度近づけてください</string>
+    <string name="ms_nfc_scan_hint">NFC タグを端末に近づけて読み取る</string>
+    <string name="ms_nfc_settings">NFC 設定を開く</string>
+    <string name="ms_nfc_tag_info">タグ情報</string>
+    <string name="ms_nfc_target_changed">タグの変更、書き込み不可、または容量不足のため書き込みませんでした</string>
+    <string name="ms_nfc_technology">技術：%1$s</string>
+    <string name="ms_nfc_text">テキスト</string>
+    <string name="ms_nfc_title">NFC 読み書き</string>
+    <string name="ms_nfc_too_large">内容がタグの容量を超えています</string>
+    <string name="ms_nfc_type">種類：%1$s</string>
+    <string name="ms_nfc_unavailable">この端末は NFC に対応していません</string>
+    <string name="ms_nfc_unsupported">非対応の NDEF レコードは表示しません。このタグへの書き込みは無効です</string>
+    <string name="ms_nfc_url">ウェブアドレス</string>
+    <string name="ms_nfc_url_hint">認証情報を含まない HTTP または HTTPS アドレスを入力してください</string>
+    <string name="ms_nfc_verify_failed">書き込みを確認できません。再試行する前にタグを再スキャンしてください</string>
+    <string name="ms_nfc_writable">書き込み可能なタグ</string>
+    <string name="ms_nfc_write">NDEF 書き込み</string>
+    <string name="ms_nfc_written">書き込みと確認が完了しました</string>
+</resources>

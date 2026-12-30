@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">正在偵測本機無線配對連接埠（最多 10 秒）…</string>
+    <string name="ms_pair_port_auto_found">已偵測到本機目前的配對連接埠，可手動修改</string>
+    <string name="ms_pair_port_auto_manual">可以手動輸入 Android 顯示的配對連接埠，自動偵測不會覆蓋你修改或清空的內容</string>
+</resources>

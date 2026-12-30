@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">Informasi sistem</string>
+    <string name="ms_system_information_hint">Lihat status Android, kernel, dan keamanan</string>
+    <string name="ms_system_information_intro">Hanya membaca diagnostik lokal. Seccomp menunjukkan status proses aplikasi MonetSU, bukan seluruh sistem. Data yang tidak tersedia atau ditolak aksesnya ditandai; periksa informasi sebelum menyalin</string>
+    <string name="ms_system_information_manager">Versi pengelola</string>
+    <string name="ms_system_information_android">Versi Android</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">Versi kernel</string>
+    <string name="ms_system_information_manufacturer">Produsen</string>
+    <string name="ms_system_information_model">Model perangkat</string>
+    <string name="ms_system_information_fingerprint">Sidik jari build</string>
+    <string name="ms_system_information_selinux">Status SELinux</string>
+    <string name="ms_system_information_seccomp">Seccomp (proses aplikasi)</string>
+    <string name="ms_system_information_unknown">Tidak diketahui / tidak tersedia</string>
+    <string name="ms_system_information_denied">Akses ditolak</string>
+    <string name="ms_system_information_enforcing">Mode enforcing</string>
+    <string name="ms_system_information_permissive">Mode permissive</string>
+    <string name="ms_system_information_disabled">Dinonaktifkan (0)</string>
+    <string name="ms_system_information_strict">Mode ketat (1)</string>
+    <string name="ms_system_information_filter">Mode filter (2)</string>
+    <string name="ms_system_information_copy">Salin informasi diagnostik</string>
+    <string name="ms_system_information_copied">Informasi diagnostik disalin</string>
+    <string name="ms_system_information_copy_failed">Tidak dapat menyalin informasi diagnostik</string>
+</resources>

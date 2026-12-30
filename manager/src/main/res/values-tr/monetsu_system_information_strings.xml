@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">Sistem bilgileri</string>
+    <string name="ms_system_information_hint">Android, çekirdek ve güvenlik durumunu görüntüleyin</string>
+    <string name="ms_system_information_intro">Yalnızca yerel tanılama bilgileri okunur. Seccomp tüm sistemi değil MonetSU uygulama işlemini belirtir. Kullanılamayan ve erişimi reddedilen bilgiler belirtilir; kopyalamadan önce inceleyin</string>
+    <string name="ms_system_information_manager">Yönetici sürümü</string>
+    <string name="ms_system_information_android">Android sürümü</string>
+    <string name="ms_system_information_android_value">%1$s (SDK %2$d)</string>
+    <string name="ms_system_information_kernel">Çekirdek sürümü</string>
+    <string name="ms_system_information_manufacturer">Üretici</string>
+    <string name="ms_system_information_model">Cihaz modeli</string>
+    <string name="ms_system_information_fingerprint">Yapı parmak izi</string>
+    <string name="ms_system_information_selinux">SELinux durumu</string>
+    <string name="ms_system_information_seccomp">Seccomp (uygulama işlemi)</string>
+    <string name="ms_system_information_unknown">Bilinmiyor / kullanılamıyor</string>
+    <string name="ms_system_information_denied">Erişim reddedildi</string>
+    <string name="ms_system_information_enforcing">Zorlayıcı mod</string>
+    <string name="ms_system_information_permissive">İzin verici mod</string>
+    <string name="ms_system_information_disabled">Devre dışı (0)</string>
+    <string name="ms_system_information_strict">Katı mod (1)</string>
+    <string name="ms_system_information_filter">Filtre modu (2)</string>
+    <string name="ms_system_information_copy">Tanılama bilgilerini kopyala</string>
+    <string name="ms_system_information_copied">Tanılama bilgileri kopyalandı</string>
+    <string name="ms_system_information_copy_failed">Tanılama bilgileri kopyalanamadı</string>
+</resources>

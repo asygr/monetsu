@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_lsposed_start_title">LSPosed की सहायता से Root स्टार्ट</string>
+    <string name="ms_lsposed_start_hint">वैकल्पिक। सक्रिय LSPosed सहायक मॉड्यूल और सामान्य Root (su) अनुमति आवश्यक हैं। यह Root अनुमति नहीं देता या Android अनुमतियों को बायपास नहीं करता। Shell तक अधिकार घटाने वाली मौजूदा सेटिंग लागू रहती है; ADB पर अपने आप वापस नहीं जाता।</string>
+    <string name="ms_lsposed_setup_guide">समान वर्शन और हस्ताक्षर वाला अलग से दिया गया MonetSU LSPosed सहायक मॉड्यूल इंस्टॉल करें। LSPosed मैनेजर में उसे सक्षम करके केवल MonetSU चुनें, फिर MonetSU को दोबारा शुरू करें। आधुनिक LSPosed API 102 आवश्यक है; केवल पुराने API वाले फ़्रेमवर्क समर्थित नहीं हैं।</string>
+    <string name="ms_lsposed_unavailable">LSPosed की सहायता से स्टार्ट उपलब्ध नहीं है। सामान्य स्टार्ट विकल्प अभी भी उपयोग किए जा सकते हैं।</string>
+    <string name="ms_lsposed_missing">सही LSPosed सहायक मॉड्यूल इंस्टॉल नहीं है या अक्षम है।</string>
+    <string name="ms_lsposed_mismatch">सहायक मॉड्यूल का हस्ताक्षर या वर्शन MonetSU से मेल नहीं खाता। सही विश्वसनीय मॉड्यूल का उपयोग करें।</string>
+    <string name="ms_lsposed_not_loaded">वर्तमान प्रोसेस में सहायक मॉड्यूल लोड नहीं हुआ है। केवल MonetSU के लिए सक्षम करके MonetSU दोबारा शुरू करें।</string>
+    <string name="ms_lsposed_loaded">वर्तमान MonetSU प्रोसेस में मॉड्यूल लोड है। इसका मतलब Root अनुमति मिल जाना नहीं है।</string>
+    <string name="ms_lsposed_opt_in">LSPosed की सहायता से स्टार्ट सक्षम करें</string>
+    <string name="ms_lsposed_opt_in_hint">डिफ़ॉल्ट रूप से बंद। इस तरीके का उपयोग केवल मैन्युअल रूप से चुनने पर करें। बंद करने पर स्टार्ट विकल्प तुरंत छिप जाएगा। मॉड्यूल का स्कोप बदलने या उसे बंद करने के बाद MonetSU दोबारा शुरू करें।</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_nfc_cancel">取消</string>
+    <string name="ms_nfc_cancelled">寫入已取消或逾時</string>
+    <string name="ms_nfc_capacity">容量：%1$d 位元組</string>
+    <string name="ms_nfc_confirm">確認覆寫</string>
+    <string name="ms_nfc_empty">無 NDEF 記錄</string>
+    <string name="ms_nfc_failed">讀取標籤失敗，請保持靠近手機後重試</string>
+    <string name="ms_nfc_home_hint">讀取標籤資訊並寫入標準文字或網址</string>
+    <string name="ms_nfc_intro">在本機使用 NFC，無需 Root 或 ADB；僅支援一般 NDEF 文字與 HTTP(S) 網址，不存取受保護的卡片資料及其他記錄類型；請僅使用自己擁有的標籤</string>
+    <string name="ms_nfc_no_ndef">沒有可用的標準 NDEF 資料，不支援格式化標籤</string>
+    <string name="ms_nfc_off">NFC 已關閉</string>
+    <string name="ms_nfc_overwrite">此操作將取代已掃描標籤的全部 NDEF 記錄，請移開標籤，確認新內容後在 45 秒內重新靠近同一標籤</string>
+    <string name="ms_nfc_preview">預覽寫入內容</string>
+    <string name="ms_nfc_processing">正在檢查標籤…</string>
+    <string name="ms_nfc_read">讀取成功</string>
+    <string name="ms_nfc_readonly">唯讀標籤</string>
+    <string name="ms_nfc_rescan">請移開標籤，45 秒內重新將同一標籤靠近手機</string>
+    <string name="ms_nfc_scan_hint">將 NFC 標籤靠近手機即可讀取</string>
+    <string name="ms_nfc_settings">開啟 NFC 設定</string>
+    <string name="ms_nfc_tag_info">標籤資訊</string>
+    <string name="ms_nfc_target_changed">標籤已變更、不可寫入或容量不足，未進行寫入</string>
+    <string name="ms_nfc_technology">標籤技術：%1$s</string>
+    <string name="ms_nfc_text">文字</string>
+    <string name="ms_nfc_title">NFC 讀寫</string>
+    <string name="ms_nfc_too_large">內容超出標籤容量</string>
+    <string name="ms_nfc_type">類型：%1$s</string>
+    <string name="ms_nfc_unavailable">此裝置不支援 NFC</string>
+    <string name="ms_nfc_unsupported">不顯示不支援的 NDEF 記錄，禁止寫入此標籤</string>
+    <string name="ms_nfc_url">網址</string>
+    <string name="ms_nfc_url_hint">請輸入不含內嵌憑證的 HTTP 或 HTTPS 網址</string>
+    <string name="ms_nfc_verify_failed">無法驗證寫入結果，請重新掃描標籤後再試</string>
+    <string name="ms_nfc_writable">可寫入標籤</string>
+    <string name="ms_nfc_write">寫入 NDEF</string>
+    <string name="ms_nfc_written">寫入成功並已驗證</string>
+</resources>

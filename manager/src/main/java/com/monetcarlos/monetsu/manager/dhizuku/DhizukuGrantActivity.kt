@@ -6,6 +6,9 @@ import android.os.IBinder
 import android.os.Parcel
 import androidx.activity.addCallback
 import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
@@ -15,8 +18,27 @@ import com.monetcarlos.monetsu.manager.*
 import com.monetcarlos.monetsu.manager.R
 
 class DhizukuGrantActivity : LocalizedActivity() {
+    private var sent = false
+    private var closing by mutableStateOf(false)
+
+    override fun onStop() {
+        super.onStop()
+        if (sent && !isFinishing) finish()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("permission_reply_sent", sent)
+        super.onSaveInstanceState(outState)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState?.getBoolean("permission_reply_sent") == true) {
+            finish()
+            return
+        }
+        window.setWindowAnimations(0)
+        window.setDimAmount(0f)
         val arguments = intent.extras?.takeIf { it.containsKey("uid") } ?: intent.getBundleExtra("bundle")
         val callback = arguments?.getBinder("request_permission_binder")
         val client = arguments?.getInt("uid", -1)?.let { DhizukuBridge.requested(this, it) }
@@ -30,12 +52,11 @@ class DhizukuGrantActivity : LocalizedActivity() {
             finish()
             return
         }
-        var sent = false
         fun finishRequest(approved: Boolean, permanent: Boolean = false) {
             if (sent) return
             sent = true
             reply(callback, approved && callback.isBinderAlive && DhizukuBridge.authorize(this, client, permanent))
-            finish()
+            closing = true
         }
         val appLabel = runCatching {
             packageManager.getApplicationInfo(client.packageName, 0).loadLabel(packageManager).toString().take(80)
@@ -45,7 +66,7 @@ class DhizukuGrantActivity : LocalizedActivity() {
         setContentView(ComposeView(this).apply {
             filterTouchesWhenObscured = true
             setContent {
-                GlassDialogPanel(dialogWindow = window) {
+                AnimatedPermissionPanel(window, closing, onClosed = ::finish) {
                     FixedDialogLayout(
                         padding = 20.dp, spacing = 12.dp,
                         header = {
@@ -53,10 +74,10 @@ class DhizukuGrantActivity : LocalizedActivity() {
                         },
                         footer = {
                             Action(stringResource(R.string.ms_allow_always), Modifier.fillMaxWidth(), primary = true) {
-                                identity.run { finishRequest(true, permanent = true) }
+                                if (!sent) identity.run { finishRequest(true, permanent = true) }
                             }
                             Action(stringResource(R.string.ms_allow_once), Modifier.fillMaxWidth()) {
-                                identity.run { finishRequest(true) }
+                                if (!sent) identity.run { finishRequest(true) }
                             }
                             DismissAction(stringResource(R.string.ms_deny)) { finishRequest(false) }
                         },

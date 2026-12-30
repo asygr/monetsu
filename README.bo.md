@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Android ADB / Root དབང་ཆ་དོ་དམ་ཆས། སྐུད་མེད་ནོར་འཁྲུལ་སེལ་ཐབས། གློག་ཀླད་ ADB དང་ Root བརྒྱུད་ནས་འགོ་འཛུགས་པ། མཉེན་ཆས་ལ་ཆོག་མཆན་སྤྲོད་པ། ADB ཁ་སྣོན། མཉེན་ཆས་འཁྱག་སྡོམ། རོགས་རམ་ལག་ཆ། རང་འགུལ་ལས་འགུལ་དང་མཐའ་མཚམས་ཀྱི་ལག་ཆ་བཅས་ཡོད།། iOS ཡི་དུས་ཐོག Liquid Glass UX ཇུས་འགོད་བེད་སྤྱོད་བྱས་ཡོད།</strong>
+  <strong>Android 17 དང་དེ་ལས་གསར་བའི་ཐོན་རིམ་ནང་བེད་སྤྱོད་བྱ་རྒྱུ་འོས་སྦྱོར་བྱེད་པའི་རིན་མེད་དང་ཁུངས་གསང་མེད་ཀྱི་ལག་ཆའི་རྣམ་གྲངས། སྐུད་མེད་ནོར་འཁྲུལ་སེལ་ཐབས། གློག་ཀླད་ ADB དང་ Root བརྒྱུད་ནས་འགོ་འཛུགས་པ། མཉེན་ཆས་ལ་ཆོག་མཆན་སྤྲོད་པ། ADB ཁ་སྣོན། མཉེན་ཆས་འཁྱག་སྡོམ། NFC ཀློག་འབྲི། གློག་གསོའི་ཚོད་འཛིན། དབང་ཆ་རང་སྒྲིག ཀེ་སར་རྣམ་པ་ (Caesar Mode)། མཉེན་ཆས་ཀྱི་དྲ་སྲུང་ (firewall)། རང་འགུལ་ Intent། སྤྱོད་བདེའི་དབང་ཆ་དོ་དམ། སྒྲིག་ཆས་ཀྱི་བདེ་འཇགས་རྣམ་པ། ཕྱིའི་རོགས་རམ་ལག་ཆ། རང་འགུལ་མཐུད་སྦྱོར། མཐའ་མཚམས་བཀའ་བརྡ་དང་ Termux ལག་ཆ་བཅས་ཡོད། iOS ཡི་དུས་ཐོག Liquid Glass UX ཇུས་འགོད་བེད་སྤྱོད་བྱས་ཡོད།</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#compatibility"><img src="docs/badges/android.svg" alt="རྒྱབ་སྐྱོར་ཡོད་པའི་ Android པར་གཞི་དམའ་ཤོས། Android 12 (API 31)"></a>
   <a href="#compatibility"><img src="docs/badges/api-level.svg" alt="Android API 31 དང་དེ་ལས་གསར་པ།"></a>
   <a href="#compatibility"><img src="docs/badges/shizuku-api.svg" alt="Shizuku API 13.6 དང་མཐུན་སྒྲིག།"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU ཞབས་ཞུ་སྐུད་མེད་ནོར་འཁྲུ
 ## ངོས་རིས་སྔོན་ལྟ།
 
 ![MonetSU 54.27.0101 · ངོས་རིས་སྔོན་ལྟ།](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 ལ་ Caesar རྣམ་པ། རང་འགུལ་འབྲེལ་མཐུད་དང་ Wi-Fi སྒུག་པ། Root བསྐྱར་ལོག rish རྙིང་པ། མ་ལག་གནས་ཚུལ། NFC། གློག་ཚོད་འཛིན། API ལམ་སྟོན་བཅས་བསྣན་ཡོད། LumaGlass གཉིས་དང་བཟོ་བཅོས་ལ་ MIT དང་ MonetSU ལ Apache-2.0 ཡིན། Android 13+ vivo/iQOO རྒྱུན་ལྡན་རྣམ་པ་ཁོ་ནར་བཀོལ།
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## འགོ་འཛུགས། ཆོག་མཆན་དང་མཐའ་སྣེའི་ལམ་སྟོན།
 
@@ -190,10 +201,10 @@ Scene (`com.omarea.vtools`) དང་ Brevent (`me.piebridge.brevent`) ཡི་
 
 སྤྱོད་མཁན་ཕྱོགས་ཀྱི་ API ནི་ [api/](api) ནང་ཡོད་ཅིང་ Android Library ཆ་ཤས་བཞི་སྟེ། `aidl`། `shared`། `api`། `provider` བཅས་དགོས། མཛོད་འདིར་ད་ཆ་ཞིབ་བཤེར་བྱས་ཟིན་པའི་སྤྱི་སྤྱོད་ Maven བརྟེན་འབྲེལ་གནས་རྟགས་མཁོ་འདོན་བྱེད་ཀྱི་མེད། བཟོ་སྒྲིག་སླར་བསྐྲུན་ཐུབ་པའི་ཆེད་ཁུངས་ཨང་ཆ་ཤས་ཀྱི་པར་གཞིའི་རྟགས་གཏན་འཇགས་བཟོ་བ་དང་ [API ཆོག་མཆན་](api/LICENSE) དང་ [NOTICE](NOTICE) ཡི་ཁུངས་འདྲེན་ཉར་ཚགས་བྱེད་པར་གྲོས་འདོན་བྱེད།
 
-དཔེར་ན་པར་གཞི་ 57.27.0101 སྤྱོད་པར་རང་གི་ Android ལས་གཞིའི་རྩ་བའི་དཀར་ཆག་ནས་བཀའ་ཚིག་འདི་ལག་བསྟར་བྱོས།
+དཔེར་ན་པར་གཞི་ 58.27.0101 སྤྱོད་པར་རང་གི་ Android ལས་གཞིའི་རྩ་བའི་དཀར་ཆག་ནས་བཀའ་ཚིག་འདི་ལག་བསྟར་བྱོས།
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 སྔ་མོའི་སྒྲིག་སྟངས་སོར་བཞག་བྱེད་བཞིན་ཁྱེད་ཀྱི་ལས་གཞིའི་ Groovy `settings.gradle` ནང་གཤམ་གྱི་ནང་དོན་སྣོན།
@@ -342,6 +353,15 @@ JDK 21། Android SDK 36 དང་ 37། Build Tools 36.0.0། NDK 29.0.14206865
 
 ཚང་མས་ [ལས་གཞི་འདི་ Fork བྱེད་རོགས།](https://github.com/monetcarlos2026/MonetSU/fork) རང་གི་ཡན་ལག་ནང་ནུས་པ་གསར་པ་སྣོན་པ་དང་། ནུས་པ་ལེགས་བཅོས། ནོར་འཁྲུལ་བཅོས་པ། ཡིག་ཆ་དང་སྐད་བསྒྱུར་ལེགས་བཅོས་བྱེད་ཐུབ། བཅོས་སྒྱུར་དང་ཚོད་ལྟ་ཚར་རྗེས་བཅོས་སྒྱུར་ནང་དོན་དང་ཚོད་ལྟའི་གྲུབ་འབྲས་གསལ་བཤད་ཀྱིས་ [Pull Request (PR) འབུལ་རོགས།](https://github.com/monetcarlos2026/MonetSU/pulls) མཉམ་དུ་ MonetSU ལེགས་བཅོས་བྱེད།
 
+### ཐུགས་རྗེ་ཆེ་ཞུ་བ་དང་དཔྱད་གཞི།
+
+ཁུངས་ཨང་། ཆ་ཤས། ནུས་པའི་བསམ་གཞི་དང་ཇུས་འགོད་ཀྱི་དཔྱད་གཞི་སྤྲོད་མཁན་གྱི་རྩོམ་པ་པོ། རྣམ་གྲངས་དང་སྡེ་ཚོགས་ཚང་མར་ཐུགས་རྗེ་ཆེ་ཞུ། མིང་ཐོ་འདི་རིམ་པ་དང་ཁྱབ་ཁོངས་ཀྱི་ཚད་བཀག་མེད།
+
+- **ཟིན་ཐོར་བཀོད་པའི་ཁུངས་ཨང་། ཆ་ཤས་དང་ API ཡི་ཁུངས།**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **ནུས་པ་དང་ཇུས་འགོད་ཀྱི་དཔྱད་གཞི། རྩོམ་པ་པོར་ཐུགས་རྗེ་ཆེ་ཞུ་བ།**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+
+མིང་ཐོ་འདི་ནི་ཐུགས་རྗེ་ཆེ་ཞུ་བ་དང་དཔྱད་གཞི་མཚོན་པ་ཙམ་ཡིན། རྣམ་གྲངས་ཚང་མའི་ཁུངས་ཨང་བེད་སྤྱོད་བྱས་པའམ། རྩོམ་པ་པོ་དག་གིས་ MonetSU གསར་སྤེལ་ལ་ཆ་ཤས་བླངས་པ་དང་ཆོག་མཆན་ནམ་རྒྱབ་སྐྱོར་སྤྲད་པ་མི་མཚོན། དངོས་སུ་བེད་སྤྱོད་བྱས་པའི་ཁུངས་ཨང་དང་བརྟེན་ཆ། ཆོག་མཆན་དང་མིང་འགོད་ཀྱི་ཆ་འཕྲིན་ལ་ [NOTICE](NOTICE)། [LICENSE](LICENSE) དང་འབྲེལ་ཡོད་ཆོག་མཆན་ཡིག་ཆ་ལ་གཟིགས།
+
 ## ཁུངས་དང་ཆོག་མཆན།
 
 MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱེད་པ་དང་། དེའི་ཁུངས་ཨང་ [MonetSU གཞུང་ཕྱོགས་ GitHub མཛོད་](https://github.com/monetcarlos2026/MonetSU) ནང་སྤེལ་ཡོད། ཁུངས་ཨང་ངམ་ APK ཡང་བསྐྱར་སྤེལ་སྐབས་འབྲེལ་ཡོད་ཆོག་མཆན་ལྟར་སྤེལ་བའི་རྒྱུ་ཆ་དང་འབྲེལ་བའི་ [NOTICE](NOTICE) ནང་གི་ཁུངས་འདྲེན་དང་ཁུངས་ཆ་འཕྲིན་ཉར་ཚགས་བྱོས།
@@ -358,7 +378,7 @@ MonetSU ནི་ MonetCarlos ཡིས་བདག་སྐྱོང་བྱ�
 ### ཡན་ལག་པར་གཞི་དང་མ་གཞིའི་རྩོམ་པ་པོའི་ཁུངས་འདྲེན།
 
 - ཡན་ལག་མཛོད་དང་བསྒྱུར་བའི་པར་གཞི། མཉམ་སྦྱོར་པར་གཞི། བསྐྱར་ཐུམ་སྒྲིལ་བཟོ་སྒྲིག་བཅས་ཀྱིས་མ་གཞིའི་རྩོམ་པ་པོའི་མིང་ **MonetCarlos** དང་ [MonetSU མ་གཞིའི་མཛོད་](https://github.com/monetcarlos2026/MonetSU) ཉར་ཚགས་བྱེད་དགོས། གཉིས་ཀ་ལས་གཞིའི་ README དང་འབྲེལ་ཡོད་སྤེལ་བའི་ཁུངས་འདྲེན་ནང་ [NOTICE](NOTICE) ཡི་འབྲེལ་ཡོད་ནང་དོན་དང་མཉམ་དུ་ཉར་ཚགས་བྱོས། ཡན་ལག་ལས་གཞིས་རང་གི་བདག་སྐྱོང་མཁན་དང་མཛོད་ཀྱི་ཁུངས་ཀྱང་འདྲེན་ཐུབ།
-- ཡན་ལག་པར་གཞིའི་ཨང་གྲངས་ཆ་ཤས་དང་པོ་ནི་ MonetSU གཞུང་ཕྱོགས་མཛོད་ནས་སྤེལ་བའི་ཚད་ལས་བརྒལ་མི་རུང་། དཔེར་ན་ `57.27.0101` ནང་པར་གཞི་གཙོ་བོ་ནི་ཚེག་དང་པོའི་སྔོན་གྱི་ཆ་ཤས་ `57` ཡིན། ད་ལྟའི་ཚད་ནི་ **57** ཡིན། `57.x.x` སྒྲིག་ལམ་འདི་དང་མཐུན་པ་དང་ `58.x.x` ཚད་ལས་བརྒལ་བ་ཡིན། འདི་ [བཟོ་སྒྲིག་སྐབས་པར་གཞི་ཞིབ་བཤེར་](gradle/version-policy.gradle) གྱིས་ལག་བསྟར་བྱེད།
+- ཡན་ལག་པར་གཞིའི་ཨང་གྲངས་ཆ་ཤས་དང་པོ་ནི་ MonetSU གཞུང་ཕྱོགས་མཛོད་ནས་སྤེལ་བའི་ཚད་ལས་བརྒལ་མི་རུང་། དཔེར་ན་ `58.27.0101` ནང་པར་གཞི་གཙོ་བོ་ནི་ཚེག་དང་པོའི་སྔོན་གྱི་ཆ་ཤས་ `58` ཡིན། ད་ལྟའི་ཚད་ནི་ **58** ཡིན། `58.x.x` སྒྲིག་ལམ་འདི་དང་མཐུན་པ་དང་ `59.x.x` ཚད་ལས་བརྒལ་བ་ཡིན། འདི་ [བཟོ་སྒྲིག་སྐབས་པར་གཞི་ཞིབ་བཤེར་](gradle/version-policy.gradle) གྱིས་ལག་བསྟར་བྱེད།
 
 མཛོད་འདིར་ཞལ་འདེབས་བྱེད་སྐབས་སམ་ AI ལག་ཆ་སྤྱད་ནས་ལས་གཞི་མཉམ་སྦྱོར། བསྒྱུར་བ། ཐུམ་སྒྲིལ་བྱེད་སྐབས་ [AGENTS.md](AGENTS.md) ལ་བསྟུན་དགོས། ཁུངས་ཨང་གི་ཆོག་མཆན་དོན་ཚན་གྱི་ཆེད་ [LICENSE](LICENSE) དང་ [API ཆོག་མཆན་](api/LICENSE) ལ་ལྟ་རོགས།
 

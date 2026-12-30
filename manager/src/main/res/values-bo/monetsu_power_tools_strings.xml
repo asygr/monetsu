@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_power_tools">གློག་ཤུགས་དོ་དམ།</string>
+    <string name="ms_power_tools_hint">བསྐྱར་སློང་དང་། སྒོ་རྒྱག ཡང་ན་བརྙན་ངོས་གསོད་པ།</string>
+    <string name="ms_power_tools_intro">བྱ་སྤྱོད་འདི་དག་ལ་ ADB (Shell) ཡང་ན་ Root ཞབས་ཞུ་སྔོན་ནས་འཁོར་དགོས་པ་དང་སོ་སོར་གཏན་འཁེལ་དགོས། ལས་ཀ་སྔོན་ལ་ཉར་ཚགས་བྱོས། སྒྲིག་ཆས་ལྟར་རྒྱབ་སྐྱོར་མི་འདྲ།</string>
+    <string name="ms_power_reboot">བསྐྱར་སློང་།</string>
+    <string name="ms_power_reboot_confirm">སྒྲིག་ཆས་འཕྲལ་མར་བསྐྱར་སློང་བྱེད། ལས་ཀ་སྔོན་ལ་ཉར་ཚགས་བྱོས།</string>
+    <string name="ms_power_bootloader">Bootloader / Fastboot ནང་བསྐྱར་སློང་།</string>
+    <string name="ms_power_bootloader_confirm">སྒྲིག་ཆས་བསྐྱར་སློང་ནས་ Bootloader ཡང་ན་ Fastboot ནང་འཛུལ་ཐབས་བྱེད། སྒྲིག་ཆས་ཚང་མས་རྒྱབ་སྐྱོར་མི་བྱེད། Android ལ་ཕྱིར་ལོག་པར་མཐེབ་གཅུས་སམ་གློག་ཀླད་དགོས་སྲིད།</string>
+    <string name="ms_power_shutdown">སྒོ་རྒྱག་པ།</string>
+    <string name="ms_power_shutdown_confirm">སྒྲིག་ཆས་ཀྱི་སྒོ་རྒྱག་གི་རེད། ལས་ཀ་སྔོན་ལ་ཉར་ཚགས་བྱོས།</string>
+    <string name="ms_power_sleep">བརྙན་ངོས་གསོད་པ།</string>
+    <string name="ms_power_sleep_confirm">བརྙན་ངོས་གསོད་གི་རེད། དེའི་ཟྭ་རྒྱག་སྟངས་ནི་ Android ཡི་ཟྭ་བརྙན་སྒྲིག་བཀོད་ལྟར་ཡིན།</string>
+    <string name="ms_power_service_required">སྔོན་ལ་ ADB ཡང་ན་ Root བརྒྱུད་ MonetSU ཞབས་ཞུ་སྒོ་ཕྱེ་ནས་ཤོག་ངོས་འདིར་ཕྱིར་ལོག</string>
+    <string name="ms_power_denied">ད་ལྟའི་ཞབས་ཞུར་དགོས་པའི་ཆོག་མཆན་མེད་པའམ། སྒྲིག་ཆས་ཀྱིས་བྱ་སྤྱོད་འདིར་རྒྱབ་སྐྱོར་མི་བྱེད།</string>
+    <string name="ms_power_service_changed">ཞབས་ཞུ་བརྗེས་པའམ་འབྲེལ་མཐུད་ཆད་སོང་། བྱ་སྤྱོད་ཡང་བསྐྱར་བདམས་ནས་གཏན་འཁེལ་བྱོས།</string>
+    <string name="ms_power_request_sent">གློག་ཤུགས་བྱ་སྤྱོད་ཀྱི་རེ་ཞུ་བཏང་ཟིན། སྒྲིག་ཆས་ཀྱི་དངོས་ཡོད་གནས་སྟངས་ལ་ལྟོས།</string>
+    <string name="ms_power_unconfirmed">འབྲས་བུ་གཏན་འཁེལ་ཐུབ་མ་སོང་། སྒྲིག་ཆས་གནས་སྟངས་ལ་ལྟོས། རང་འགུལ་ངང་ཡང་བསྐྱར་ཚོད་ལྟ་མི་བྱེད།</string>
+    <string name="ms_power_reboot_hint">Android རྒྱུན་ལྡན་བསྐྱར་སློང་།</string>
+    <string name="ms_power_recovery_hint">སྒྲིག་ཆས་ཀྱི་ Recovery རྣམ་པར་འཛུལ་ཐབས་བྱེད།</string>
+    <string name="ms_power_bootloader_hint">རྒྱབ་སྐྱོར་ཡོད་ན་ Bootloader ཡང་ན་ Fastboot ནང་འཛུལ།</string>
+    <string name="ms_power_shutdown_hint">མ་ལག་རྒྱུན་ལྡན་སྒོ་རྒྱག་པའི་རེ་ཞུ་བྱེད།</string>
+    <string name="ms_power_sleep_hint">བརྙན་ངོས་སྒོ་མི་ཕྱེ་བར་གསོད་པ།</string>
+    <string name="ms_power_confirm_again">སྒྲིག་ཆས་ཀྱི་ཟྭ་ཕྱེ་ནས་གློག་ཤུགས་དོ་དམ་ཤོག་ངོས་སུ་ཕྱིར་ལོག་སྟེ་ཡང་བསྐྱར་གཏན་འཁེལ་བྱོས།</string>
+</resources>

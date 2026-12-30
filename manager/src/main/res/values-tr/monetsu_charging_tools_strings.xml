@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_charge_bypass" formatted="false">Baypas şarj</string>
+    <string name="ms_charge_bypass_hint" formatted="false">Üretici desteği ve kurulum kılavuzu</string>
+    <string name="ms_charge_limit" formatted="false">Şarj sınırı koruması</string>
+    <string name="ms_charge_limit_hint" formatted="false">Sistem pil koruma ayarlarını aç</string>
+    <string name="ms_charge_native_only" formatted="false">Destek cihaza ve yazılıma bağlıdır. Genel Android pil API’si şarj donanımını doğrulayamaz veya denetleyemez. MonetSU şarj ayarlarını değiştirmez.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false">Desteklenen vivo/iQOO cihazlarda oyun sırasında oyun yardımcısı kenar çubuğundan doğrudan güç beslemeyi açın.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false">Desteklenen Galaxy cihazlarda Game Booster üzerinden oyun sırasında USB PD şarjı duraklatmayı açın. En az 25 W uyumlu PPS şarj cihazı, açık oyun ve en az %20 pil gerekir.</string>
+    <string name="ms_charge_bypass_other" formatted="false">Üreticinin oyun veya pil ayarlarında baypas şarjı arayın. Seçenek yoksa destek doğrulanmamıştır.</string>
+    <string name="ms_charge_limit_samsung" formatted="false">Sistem pil korumasında Maksimum ve kullanılabilir sınırı seçin.</string>
+    <string name="ms_charge_limit_pixel" formatted="false">Sistem pil ayarlarında şarj optimizasyonundan destekleniyorsa %80 sınırını seçin.</string>
+    <string name="ms_charge_limit_other" formatted="false">Sistem pil ayarlarında şarj koruması veya sınırı arayın. Seçenek yoksa MonetSU sınırı uygulayamaz.</string>
+</resources>

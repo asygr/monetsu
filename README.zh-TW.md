@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>支援無線偵錯、電腦 ADB 和 Root 啟動，提供應用程式授權、ADB 外掛、應用程式凍結、超級外部工具、自動化整合與終端機工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
+  <strong>一款建議在 Android 17 及以上版本使用的完全免費開源工具專案，支援無線偵錯、電腦 ADB 和 Root 啟動，提供應用程式授權、ADB 外掛、應用程式凍結、NFC 讀寫、充電控制、權限自訂、凱撒模式、應用程式防火牆、自動化 Intent、無障礙授權管理、裝置安全模式、超級外部工具、自動化整合與終端機命令 Termux 工具，採用 iOS 即時液態玻璃（Liquid Glass）UX 設計</strong>
 </p>
 
 <p align="center">
@@ -25,6 +25,13 @@
   <a href="#相容性"><img src="docs/badges/android.svg" alt="最低支援 Android 12（API 31）"></a>
   <a href="#相容性"><img src="docs/badges/api-level.svg" alt="Android API Level 31 及以上"></a>
   <a href="#相容性"><img src="docs/badges/shizuku-api.svg" alt="相容 Shizuku API 13.6"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/android-ci.yml/badge.svg?branch=main&amp;event=push" alt="Android CI"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/security-codeql.yml/badge.svg?branch=main&amp;event=push" alt="Security CodeQL"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/quality-supply-chain.yml/badge.svg?branch=main&amp;event=push" alt="Android quality and supply chain"></a>
+  <a href="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml"><img src="https://github.com/monetcarlos2026/MonetSU/actions/workflows/release-verification.yml/badge.svg?event=release" alt="Verify official release APK"></a>
 </p>
 
 <p align="center">
@@ -53,6 +60,10 @@ MonetSU 是基於 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度客製�
 ## 介面預覽
 
 ![MonetSU 54.27.0101 · 介面預覽](docs/screenshots/monetsu-preview.jpg)
+
+58.27.0101 新增凱撒模式、智慧重連與等待 Wi-Fi、Root 回退、舊版 rish、系統資訊、NFC 讀寫、電源管理、開發者介面指引及更新偵測開關。旁路供電和充電上限使用廠商指引及原生設定。兩個 LumaGlass 函式庫及修改部分為 MIT；MonetSU 主專案維持 Apache-2.0，僅 Android 13+ vivo/iQOO 正常模式使用此渲染器
+
+[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## 進階使用指南：啟動、授權與終端
 
@@ -190,10 +201,10 @@ MonetSU 是基於 [Shizuku](https://github.com/RikkaApps/Shizuku) 深度客製�
 
 MonetSU 用戶端 API 原始碼位於 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四個必要的 Android Library 模組。目前此儲存庫未提供經驗證的公開 Maven 依賴座標，建議使用指定發行標籤的原始碼作為依賴，以利重現建置並保留 [API 授權條款](api/LICENSE) 與 [NOTICE](NOTICE) 的署名資訊
 
-以下以 57.27.0101 為例，在自己的 Android 專案根目錄執行：
+以下以 58.27.0101 為例，在自己的 Android 專案根目錄執行：
 
 ```sh
-git clone --depth 1 --branch v57.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 在專案的 Groovy `settings.gradle` 中加入以下內容（保留現有設定）：
@@ -340,6 +351,15 @@ MonetSU 保留 Shizuku 用戶端所需的 Binder 介面、序列化類型、參�
 
 歡迎大家 [Fork 本專案](https://github.com/monetcarlos2026/MonetSU/fork)，在自己的分支中新增功能、完善現有功能、修正問題、適配裝置或改進文件與翻譯。完成修改並進行測試後，歡迎向官方儲存庫 [提交 Pull Request（PR）](https://github.com/monetcarlos2026/MonetSU/pulls)，說明變更內容與測試結果，一起讓 MonetSU 變得更好
 
+### 致謝與參考
+
+感謝以下作者、專案與社群在原始碼、元件、功能構想與互動設計方面帶來的參考和啟發，排名不分先後，名單包括但不限於以下內容
+
+- **已記錄的原始碼、元件及介面來源**：[Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)（RikkaApps / RikkaW） · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)（Kyant） · [Glasmio](https://github.com/NEORUAA/Glasmio)（NEORUAA） · Super Monet · Kesu（Xavier-nai） · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
+- **功能構想、設計參考及作者致謝**：Dhizuku · MT管理器（MT Manager） · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱（Ice Box） · NFC模拟器（NFC Emulator） · Dirty2ADB
+
+本清單僅用於致謝與說明參考來源，不代表所有專案的原始碼均被使用、相關作者參與 MonetSU 開發或對 MonetSU 給予授權或背書。實際使用、改編的原始碼與相依項目及其授權條款、署名資訊以 [NOTICE](NOTICE)、[LICENSE](LICENSE) 和對應第三方授權檔案為準
+
 ## 來源與授權條款
 
 MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲存庫](https://github.com/monetcarlos2026/MonetSU)。重新分發原始碼或 APK 時，請依適用授權條款保留 [NOTICE](NOTICE) 中與分發內容相關的署名及來源資訊
@@ -356,7 +376,7 @@ MonetSU 由 MonetCarlos 維護，原始碼發布於 [MonetSU 官方 GitHub 儲�
 ### 衍生版本與原作者署名
 
 - Fork、修改版、合併版及重新封裝的版本須保留原作者名稱 **MonetCarlos** 與 [MonetSU 原始儲存庫網址](https://github.com/monetcarlos2026/MonetSU)。請在衍生專案的 README 與適用的分發署名中保留這兩項，並隨分發保留相關 [NOTICE](NOTICE) 內容。衍生專案可另列自己的維護者及儲存庫
-- 衍生版的版本號第一段不得超過 MonetSU 官方儲存庫公布的上限。以 `57.27.0101` 為例，比較的是第一個小數點前的主版本號 `57`。目前上限為 **57**：`57.x.x` 符合規則，`58.x.x` 超過上限。建置時會校驗 [版本檢查](gradle/version-policy.gradle)
+- 衍生版的版本號第一段不得超過 MonetSU 官方儲存庫公布的上限。以 `58.27.0101` 為例，比較的是第一個小數點前的主版本號 `58`。目前上限為 **58**：`58.x.x` 符合規則，`59.x.x` 超過上限。建置時會校驗 [版本檢查](gradle/version-policy.gradle)
 
 提交至本儲存庫或使用 AI 工具合併、修改及封裝時，請遵循 [AGENTS.md](AGENTS.md)。原始碼的授權條款見 [LICENSE](LICENSE) 和 [API 授權條款](api/LICENSE)
 

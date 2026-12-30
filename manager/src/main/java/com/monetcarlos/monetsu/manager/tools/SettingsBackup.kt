@@ -38,7 +38,7 @@ internal object SettingsBackup {
     private val boolKeys = setOf(
         InterfaceSettings.REDUCE, InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS,
         MonetSUSettings.GLASS_HDR_HIGHLIGHTS, MonetSUSettings.HDR_SLIDERS, MonetSUSettings.HDR_OPTION_BACKGROUNDS,
-        MonetSUSettings.HIDE_FROM_RECENTS, "runtime_logging_enabled", UpdateFeed.AUTO,
+        MonetSUSettings.HIDE_FROM_RECENTS, "runtime_logging_enabled", UpdateFeed.AUTO, UpdateFeed.DISABLED,
     )
     private val dockIds = DockTab.entries.filter { it != DockTab.SETTINGS }.map { it.name }.toSet()
     private val genders = setOf("FEMALE", "MALE", "INTERSEX", "OTHER", "UNSET")
@@ -142,7 +142,8 @@ internal object SettingsBackup {
             }
             for (key in boolKeys) {
                 if (configuration.has(key)) editor.putBoolean(key, configuration.getBoolean(key))
-                else editor.remove(key)
+                // Importing an older backup must not silently re-enable network updates.
+                else if (key != UpdateFeed.DISABLED) editor.remove(key)
             }
             for ((source, destination) in staged) {
                 if (store.restoreArchive(source, destination)) installed += destination

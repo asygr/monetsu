@@ -3,6 +3,7 @@ package com.monetcarlos.monetsu.manager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.SubcomposeLayout
@@ -14,6 +15,10 @@ import io.github.neoruaa.glasmio.glass.render.backdrops.rememberLayerBackdrop
 import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import com.monetcarlos.monetsu.manager.glass.progressiveEdgeBackdrop
+import com.monetcarlos.monetsu.manager.glass.useKesuNormalGlass
+import com.monetcarlos.monetsu.manager.glass.rememberKesuReferenceScene
+import com.monetcarlos.monetsu.manager.glass.kesuReferenceSource
+import com.monetcarlos.monetsu.manager.glass.LocalKesuReferenceScene
 
 private enum class ViewportSlot { Header, Scene }
 
@@ -27,8 +32,11 @@ internal fun ScrollViewport(
     content: @Composable (top: Dp, bottom: Dp) -> Unit,
 ) {
     val scene = canvasColor()
+    val diffusion = LocalGlassDiffusion.current
+    val kesuDiffusion: (() -> Float)? = if (useKesuNormalGlass) ({ diffusion.floatValue }) else null
     val hdrEdges = LocalGlassHdr.current?.optionBackgroundsEnabled == true
     val backdrop = rememberLayerBackdrop()
+    val kesuReferenceScene = if (dock != null) rememberKesuReferenceScene() else null
     val safeDrawing = WindowInsets.safeDrawing.union(WindowInsets.systemBarsIgnoringVisibility)
     val top = safeDrawing.asPaddingValues().calculateTopPadding()
     val navigation = WindowInsets.navigationBarsIgnoringVisibility.union(WindowInsets.mandatorySystemGestures)
@@ -55,23 +63,26 @@ internal fun ScrollViewport(
                 // Lifted controls may escape card/scroll clips for press feedback,
                 // but must stay in the scene sampled by the pinned header and dock.
                 // Rendering them in the outer page host would paint over both bars.
-                Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true).background(scene)) {
+                Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true)
+                    .kesuReferenceSource(kesuReferenceScene).background(scene)) {
                     LiftedControlHost(Modifier.fillMaxSize()) {
                         content(inset, bottom + if (dockVisible) 116.dp else 18.dp)
                     }
                 }
                 Box(
                     Modifier.align(Alignment.TopCenter).fillMaxWidth().height(inset)
-                        .progressiveEdgeBackdrop(backdrop, scene, hdrEdges)
+                        .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, kesuDiffusion = kesuDiffusion)
                 )
                 if (!keyboard) {
                     Box(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
                             .height(bottom + if (dockVisible) 94.dp else 12.dp)
-                            .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true)
+                            .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true, kesuDiffusion = kesuDiffusion)
                     )
                 }
-                if (dockVisible) dock?.invoke(this, backdrop, bottom)
+                if (dockVisible) CompositionLocalProvider(LocalKesuReferenceScene provides kesuReferenceScene) {
+                    dock?.invoke(this, backdrop, bottom)
+                }
                 // Transient previews sample the scene without changing its scroll range.
                 if (!keyboard) overlay?.invoke(this, backdrop, bottom)
             }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_pair_port_auto_searching">ローカルの無線ペア設定用ポートを検索中（最大 10 秒）…</string>
+    <string name="ms_pair_port_auto_found">現在のローカルペア設定用ポートを検出しました。手動で編集できます。</string>
+    <string name="ms_pair_port_auto_manual">Android に表示されるペア設定用ポートを手動で入力してください。自動検出で編集または消去した内容が上書きされることはありません。</string>
+</resources>

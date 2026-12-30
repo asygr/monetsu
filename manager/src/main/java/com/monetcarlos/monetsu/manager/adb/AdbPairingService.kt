@@ -16,6 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import com.monetcarlos.monetsu.manager.AppLanguage
 import com.monetcarlos.monetsu.RuntimeLog
 import com.monetcarlos.monetsu.manager.diagnostics.StartupJournal
@@ -47,6 +49,25 @@ class AdbPairingService : Service() {
         private const val portKey = "paring_code"
 
         @Volatile private var activeService: AdbPairingService? = null
+        internal data class NotificationDiscovery(val searching: Boolean = false, val port: Int? = null,
+                                                  val revision: Long = 0)
+        private val notificationDiscoveryState = MutableStateFlow(NotificationDiscovery())
+        internal val notificationDiscovery = notificationDiscoveryState.asStateFlow()
+        private val manualDiscoveryOwner = ManualPairingDiscoveryOwner()
+
+        private fun publishDiscovery(searching: Boolean = false, port: Int? = null) {
+            val previous = notificationDiscoveryState.value
+            if (previous.searching != searching || previous.port != port) {
+                notificationDiscoveryState.value = NotificationDiscovery(searching, port, previous.revision + 1)
+            }
+        }
+
+        // Page and notification discovery are coordinated on the main thread.
+        // An already-running notification search supplies its own live result.
+        internal fun claimManualDiscovery(owner: Any, cancel: () -> Unit): Boolean =
+            !notificationDiscoveryState.value.searching && manualDiscoveryOwner.claim(owner, cancel)
+
+        internal fun releaseManualDiscovery(owner: Any) = manualDiscoveryOwner.release(owner)
 
         internal fun hasLocalPairingSession(): Boolean = activeService?.isSearching() == true
 
@@ -88,15 +109,16 @@ class AdbPairingService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var adbMdns: AdbMdns? = null
+    private var discoveryGeneration = 0L
     @Volatile private var pairingPort = -1
 
     private fun isSearching(): Boolean = started && LocalNetworkAccess.granted(this) &&
         PairingStatus.phase.value in setOf(PairingStatus.Phase.SEARCHING, PairingStatus.Phase.CODE_FOUND)
 
-    private val observer = Observer<Int> { port ->
-        if (PairingStatus.phase.value != PairingStatus.Phase.SEARCHING &&
-            PairingStatus.phase.value != PairingStatus.Phase.CODE_FOUND) return@Observer
+    private fun discoveryObserver(generation: Long) = Observer<Int> { port -> mainExecutor.execute {
+        if (activeService !== this || generation != discoveryGeneration || !isSearching()) return@execute
         pairingPort = port
+        publishDiscovery(true, port.takeIf { it in 1..65535 })
         val notification = if (port > 0) {
             PairingStatus.update(PairingStatus.Phase.CODE_FOUND)
             createInputNotification(port)
@@ -107,15 +129,17 @@ class AdbPairingService : Service() {
         getSystemService(NotificationManager::class.java).notify(notificationId, notification)
         // NSD may resolve after the system dialog has already drawn its code.
         if (port > 0) mainExecutor.execute {
-            MonetSUAccessibilityService.connection.value?.inspectPairingWindow()
+            if (generation == discoveryGeneration && isSearching() && pairingPort == port)
+                MonetSUAccessibilityService.connection.value?.inspectPairingWindow()
         }
-    }
+    } }
 
     @Volatile private var started = false
 
     override fun onCreate() {
         super.onCreate()
         activeService = this
+        publishDiscovery()
 
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(
@@ -185,15 +209,37 @@ class AdbPairingService : Service() {
     private fun startSearch() {
         if (started) return
         started = true
+        pairingPort = -1
+        // Publish ownership before asking the page to synchronously abandon
+        // its own listener. Existing notification input and FGS behavior remain.
+        publishDiscovery(searching = true)
+        manualDiscoveryOwner.notificationStarting()
         PairingStatus.update(PairingStatus.Phase.SEARCHING)
         RuntimeLog.add("Wireless pairing search started")
-        adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, observer).apply { start() }
+        val generation = ++discoveryGeneration
+        adbMdns = AdbMdns(this, AdbMdns.TLS_PAIRING, discoveryObserver(generation)).apply {
+            discoveryFailed = { mainExecutor.execute {
+                if (activeService === this@AdbPairingService && started && generation == discoveryGeneration) {
+                    stopSearch()
+                    PairingStatus.update(PairingStatus.Phase.FAILED)
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                    stopSelf()
+                }
+            } }
+            start()
+        }
     }
 
     private fun stopSearch() {
         if (!started) return
         started = false
-        adbMdns?.stop()
+        ++discoveryGeneration
+        pairingPort = -1
+        if (activeService === this) publishDiscovery()
+        val previous = adbMdns
+        adbMdns = null
+        previous?.discoveryFailed = null
+        runCatching { previous?.stop() }
     }
 
     override fun onTimeout(startId: Int) {
@@ -206,6 +252,7 @@ class AdbPairingService : Service() {
     override fun onDestroy() {
         if (activeService === this) {
             activeService = null
+            publishDiscovery()
             MonetSUAccessibilityService.connection.value?.cancelPairingAssist()
         }
         scope.cancel()

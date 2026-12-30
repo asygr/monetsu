@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_system_information_title">系統資訊</string>
+    <string name="ms_system_information_hint">查看 Android、核心及安全狀態</string>
+    <string name="ms_system_information_intro">僅讀取本機診斷資訊。Seccomp 表示 MonetSU 應用程式進程的狀態，而非整個系統；無法讀取或無權限時會明確顯示，複製前請確認內容</string>
+    <string name="ms_system_information_manager">管理器版本</string>
+    <string name="ms_system_information_android">Android 版本</string>
+    <string name="ms_system_information_android_value">%1$s（SDK %2$d）</string>
+    <string name="ms_system_information_kernel">核心版本</string>
+    <string name="ms_system_information_manufacturer">裝置製造商</string>
+    <string name="ms_system_information_model">裝置型號</string>
+    <string name="ms_system_information_fingerprint">建置指紋</string>
+    <string name="ms_system_information_selinux">SELinux 狀態</string>
+    <string name="ms_system_information_seccomp">Seccomp 狀態（應用程式進程）</string>
+    <string name="ms_system_information_unknown">未知 / 無法使用</string>
+    <string name="ms_system_information_denied">無讀取權限</string>
+    <string name="ms_system_information_enforcing">強制模式</string>
+    <string name="ms_system_information_permissive">寬容模式</string>
+    <string name="ms_system_information_disabled">已停用（0）</string>
+    <string name="ms_system_information_strict">嚴格模式（1）</string>
+    <string name="ms_system_information_filter">過濾模式（2）</string>
+    <string name="ms_system_information_copy">複製診斷資訊</string>
+    <string name="ms_system_information_copied">診斷資訊已複製</string>
+    <string name="ms_system_information_copy_failed">無法複製診斷資訊</string>
+</resources>

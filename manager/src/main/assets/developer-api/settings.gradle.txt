@@ -1,0 +1,5 @@
+def monetApi = file('vendor/MonetSU/api')
+['aidl', 'shared', 'api', 'provider'].each { name ->
+    include(":$name")
+    project(":$name").projectDir = new File(monetApi, name)
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ms_charge_bypass" formatted="false" tools:ignore="MissingTranslation">Bypass charging</string>
+    <string name="ms_charge_bypass_hint" formatted="false" tools:ignore="MissingTranslation">Manufacturer support and setup guide</string>
+    <string name="ms_charge_limit" formatted="false" tools:ignore="MissingTranslation">Charging limit protection</string>
+    <string name="ms_charge_limit_hint" formatted="false" tools:ignore="MissingTranslation">Open native battery protection settings</string>
+    <string name="ms_charge_native_only" formatted="false" tools:ignore="MissingTranslation">Availability depends on the device and firmware. MonetSU cannot confirm or control charging hardware through the public Android battery API. It does not change charging settings itself.</string>
+    <string name="ms_charge_bypass_vivo" formatted="false" tools:ignore="MissingTranslation">On supported vivo or iQOO devices, open the Game Assistant sidebar during a game and enable direct power supply.</string>
+    <string name="ms_charge_bypass_samsung" formatted="false" tools:ignore="MissingTranslation">On supported Galaxy devices, open Game Booster settings and enable Pause USB PD charging when gaming. A compatible PPS charger of at least 25 W, an active game and at least 20% charge are required.</string>
+    <string name="ms_charge_bypass_other" formatted="false" tools:ignore="MissingTranslation">Check the device manufacturer’s game or battery settings for bypass charging. If no option exists, support is unverified.</string>
+    <string name="ms_charge_limit_samsung" formatted="false" tools:ignore="MissingTranslation">Open Battery in system settings, then Battery protection. Select Maximum and an available limit.</string>
+    <string name="ms_charge_limit_pixel" formatted="false" tools:ignore="MissingTranslation">Open Battery in system settings, then Charging optimization. Select Limit to 80% where available.</string>
+    <string name="ms_charge_limit_other" formatted="false" tools:ignore="MissingTranslation">Open system battery settings and look for charging protection or a charge limit. Available values depend on the device. If there is no option, MonetSU cannot enforce a limit.</string>
+</resources>
