@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">ダウンロード</a> · <a href="#monetsu-preview">画面プレビュー</a> · <a href="#monetsu-comparison">機能比較</a> · <a href="#monetsu-startup-guide">起動ガイド</a> · <a href="#monetsu-api-guide">開発者 API</a>
+</p>
+
 > **重要な安全上の注意**
 >
 > **想定用途とプロジェクトの立場** — MonetSU は、開発者が正当に許可された端末と環境でソフトウェアの開発、デバッグ、テストを行うためだけに設計され、その用途のみを推奨します。プロジェクトはこれらの目的と無関係な用途を支持・奨励せず、そのような用途への個別の支援やお墨付きも提供しません。この声明はプロジェクトの目的と保守方針を示すものであり、適用されるオープンソースライセンスを変更するものではありません。
@@ -59,6 +63,8 @@ MonetSU は独立して動作・保守される Android の権限管理ツール
 
 ワイヤレスデバッグ、PC の ADB、または既存の Root 環境を使用して MonetSU サービスを起動すると、許可されたサードパーティアプリは、自身で Root 権限を取得することなく、サービスの実行ユーザーが利用できるシステム API を使用できます。MonetSU は Android 12（API 31）以降に対応しています。Android 17 以降での利用を推奨します
 
+<a name="monetsu-preview"></a>
+
 ## 画面プレビュー
 
 ![MonetSU 54.27.0101 · 画面プレビュー](docs/screenshots/monetsu-preview.jpg)
@@ -71,6 +77,8 @@ MonetSU は独立して動作・保守される Android の権限管理ツール
 
 MonetSU は独自に保守される Android 開発・デバッグ・権限管理プロジェクトです。単なる Shizuku の改名や外観変更ではなく、独自パッケージ、サービス、権限記録、[MonetSU API](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) を備えます。Shizuku/Dhizuku は互換レイヤーであり、別途インストールは不要です。GitHub の Fork ネットワーク外で管理し、Shizuku 由来のコードとライセンス・[NOTICE](NOTICE) を明記します。
 
+<a name="monetsu-system-requirements"></a>
+
 ## システム要件
 
 | 項目 | 要件 |
@@ -81,6 +89,8 @@ MonetSU は独自に保守される Android 開発・デバッグ・権限管理
 | **権限** | 特権機能は MonetSU の起動とユーザー許可が必要、通常の NFC は ADB/Root 不要 |
 | **容量** | 正式 APK 約 9.7 MB (58.27.0101)、インストール後は端末・キャッシュ・プラグインによる |
 | **任意** | 補助ペアリングは明示的許可が必要、HDR/NFC/給電は端末依存 |
+
+<a name="monetsu-comparison"></a>
 
 ## 権限管理と高度な機能の比較
 
@@ -162,6 +172,8 @@ CI 比較は 2026-12-31（東京時間、JST、UTC+9）時点の各プロジェ�
 ★ MonetSU 独自の実装・統合（他のプロジェクトに類似機能がないという意味ではなく、ライセンスは変更しません）
 
 独自 API、2 種の互換プラグイン、Caesar Mode、旧 rish、NFC、充電設定、ADB 起動、Termux、LSPosed 補助、Liquid Glass を統合。充電は案内とシステム設定のみ。Caesar/LSPosed は権限を追加しません。[詳細](docs/startup-enhancements-preview.md)
+
+<a name="monetsu-startup-guide"></a>
 
 ## 起動・権限・端末の詳細ガイド
 
@@ -480,7 +492,7 @@ Liquid Glass インターフェースは Super Monet 2.2.22、[AndroidLiquidGlas
 ### 派生版と原作者の帰属表示
 
 - フォーク、改変版、マージ版、再パッケージ版では、原作者名 **MonetCarlos** と [MonetSU のオリジナルリポジトリ](https://github.com/monetcarlos2026/MonetSU) を保持する必要があります。プロジェクトの README と関連する配布クレジットに両方を記載し、関連する [NOTICE](NOTICE) の内容を保持してください。派生プロジェクト独自の保守者やリポジトリも記載できます
-- 派生版のバージョン番号の最初の数値要素は、MonetSU の公式リポジトリが公開する上限を超えてはなりません。たとえば `58.27.0101` のメジャーバージョンは、最初のドットより前の `58` です。現在の上限は **58** で、`58.x.x` はこの規則に適合しますが、`59.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) によってこの規則が適用されます
+- 本リポジトリのビルド・コントリビューション規約として、派生版の最初の数値要素は公式に公開するメジャーバージョンの上限を超えないものとします。例として `58.27.0101` の現在の上限は **58** で、`58.x.x` は規約に適合し、`59.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) で確認されます。この規約は Apache-2.0、MIT などの適用されるオープンソースライセンスを変更せず、付与された権利を制限するものでもありません
 
 本リポジトリへの貢献、AI ツールによるマージ、改変、パッケージ化の際には [AGENTS.md](AGENTS.md) に従ってください。ソースコードのライセンス条項については [LICENSE](LICENSE) と [API ライセンス](api/LICENSE) を参照してください
 

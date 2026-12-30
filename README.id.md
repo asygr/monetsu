@@ -41,6 +41,10 @@
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/monetcarlos2026/MonetSU/releases/latest">Unduh</a> · <a href="#monetsu-preview">Pratinjau</a> · <a href="#monetsu-comparison">Perbandingan</a> · <a href="#monetsu-startup-guide">Panduan startup</a> · <a href="#monetsu-api-guide">API pengembang</a>
+</p>
+
 > **Pemberitahuan keamanan penting**
 >
 > **Tujuan penggunaan dan sikap proyek** — MonetSU dirancang dan direkomendasikan semata-mata bagi pengembang untuk pengembangan perangkat lunak, debugging, dan pengujian pada perangkat dan lingkungan yang diotorisasi secara sah. Proyek tidak mendukung atau menganjurkan penggunaan di luar tujuan tersebut dan tidak memberikan dukungan khusus untuknya. Pernyataan ini menjelaskan tujuan dan sikap pemeliharaan proyek, tanpa mengubah lisensi sumber terbuka yang berlaku.
@@ -59,6 +63,8 @@ MonetSU adalah pengelola otorisasi Android yang beroperasi dan dipelihara secara
 
 Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau lingkungan Root yang sudah ada, aplikasi pihak ketiga yang telah diberi otorisasi dapat menggunakan API sistem yang tersedia bagi identitas eksekusi layanan tanpa harus memperoleh Root sendiri. MonetSU mendukung Android 12 (API 31) dan versi yang lebih baru. Android 17 atau versi yang lebih baru disarankan.
 
+<a name="monetsu-preview"></a>
+
 ## Pratinjau Antarmuka
 
 ![MonetSU 54.27.0101 · Pratinjau Antarmuka](docs/screenshots/monetsu-preview.jpg)
@@ -71,6 +77,8 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelihara secara independen, bukan sekadar Shizuku yang diganti nama atau tampilannya. MonetSU memiliki paket, layanan, catatan otorisasi, serta [API MonetSU](api/api/src/main/java/com/monetcarlos/monetsu/MonetSU.java) sendiri. Shizuku/Dhizuku merupakan lapisan kompatibilitas, bukan instalasi prasyarat. Repositori GitHub dikelola di luar jaringan fork dengan tetap mencantumkan sumber Shizuku, lisensi, dan [NOTICE](NOTICE).
 
+<a name="monetsu-system-requirements"></a>
+
 ## Persyaratan sistem
 
 | Komponen | Persyaratan |
@@ -81,6 +89,8 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 | **Izin** | Fungsi istimewa memerlukan layanan MonetSU dan otorisasi pengguna; NFC biasa tidak memerlukan ADB/Root |
 | **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
 | **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
+
+<a name="monetsu-comparison"></a>
 
 ## Perbandingan pengelola otorisasi dan alat lanjutan
 
@@ -162,6 +172,8 @@ Hanya bahasa dengan cakupan 100% sumber daya terjemahan modul pengelola utama (b
 ★ Implementasi atau integrasi khas MonetSU (tidak menyatakan proyek lain tidak memiliki fitur serupa; lisensi sumber terbuka tidak berubah)
 
 MonetSU memadukan API sendiri, dua plugin kompatibilitas, Caesar Mode, rish lama, NFC, pengisian daya, aktivasi ADB, Termux, bantuan LSPosed dan Liquid Glass. Pengisian daya hanya panduan/pengaturan sistem; Caesar/LSPosed tidak memberikan hak baru. [Rincian](docs/startup-enhancements-preview.md)
+
+<a name="monetsu-startup-guide"></a>
 
 ## Panduan lanjutan pemulaian, otorisasi, dan terminal
 
@@ -480,7 +492,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 ### Versi Turunan dan Atribusi Penulis Asli
 
 - Fork, versi yang dimodifikasi, versi gabungan, dan build yang dikemas ulang harus mempertahankan nama penulis asli **MonetCarlos** dan [repositori asli MonetSU](https://github.com/monetcarlos2026/MonetSU). Pertahankan keduanya dalam README proyek dan kredit distribusi yang berlaku, beserta isi [NOTICE](NOTICE) yang relevan. Proyek turunan juga dapat mencantumkan pengelola dan repositorinya sendiri.
-- Segmen numerik pertama versi turunan tidak boleh melampaui batas yang diterbitkan repositori resmi MonetSU. Sebagai contoh, pada `58.27.0101`, versi mayor adalah `58`, yaitu segmen sebelum titik pertama. Batas saat ini adalah **58**: `58.x.x` mematuhi aturan ini, sedangkan `59.x.x` melampauinya. Aturan ini ditegakkan oleh [pemeriksaan versi saat build](gradle/version-policy.gradle).
+- Sebagai konvensi build dan kontribusi repositori ini, segmen numerik pertama versi turunan diperiksa terhadap batas versi mayor resmi. Untuk `58.27.0101`, batas saat ini adalah **58**: `58.x.x` sesuai konvensi dan `59.x.x` melampauinya. Konvensi diterapkan melalui [pemeriksaan versi saat build](gradle/version-policy.gradle). Konvensi ini tidak mengubah lisensi sumber terbuka Apache-2.0, MIT atau lisensi lain yang berlaku dan tidak mempersempit hak yang diberikannya.
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
 
