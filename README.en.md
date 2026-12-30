@@ -77,7 +77,7 @@ MonetSU is an independently maintained Android development, debugging and author
 
 Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
 
-| Feature | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| Feature | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

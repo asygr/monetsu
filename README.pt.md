@@ -73,7 +73,7 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 
 Recursos selecionados do MonetSU 58.27.0101 e da documentação pública em 2026-12-30; não é uma lista completa, classificação de desempenho ou teste em todos os dispositivos.
 
-| Recurso | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| Recurso | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Depuração sem fio / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidade Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

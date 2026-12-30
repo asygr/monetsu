@@ -77,7 +77,7 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 
 MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özellikler karşılaştırılır; kapsamlı liste, performans sıralaması veya cihaz testi değildir.
 
-| Özellik | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| Özellik | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

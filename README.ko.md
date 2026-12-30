@@ -77,7 +77,7 @@ MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리
 
 MonetSU 58.27.0101 및 2026-12-30 기준 공개 자료의 일부 기능 비교이며 전체 기능 목록, 성능 순위 또는 실기기 벤치마크가 아닙니다.
 
-| 기능 | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| 기능 | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 무선 디버깅 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 호환 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

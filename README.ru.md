@@ -77,7 +77,7 @@ MonetSU — самостоятельно поддерживаемый проек
 
 Выбранные функции MonetSU 58.27.0101 и публичные документы на 2026-12-30; не полный список, рейтинг производительности или тест всех устройств.
 
-| Функция | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| Функция | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Беспроводная отладка / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Совместимость Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

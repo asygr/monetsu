@@ -77,7 +77,7 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 
 مقارنة ميزات مختارة من MonetSU 58.27.0101 والوثائق العامة حتى 2026-12-30؛ ليست قائمة شاملة أو ترتيب أداء أو اختبارًا على كل الأجهزة.
 
-| الميزة | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| الميزة | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | تصحيح لاسلكي / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | توافق Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

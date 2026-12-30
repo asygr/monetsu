@@ -77,7 +77,7 @@ MonetSU 是獨立維護的 Android 開發除錯與授權管理專案，不只是
 
 參考 MonetSU 58.27.0101 與其他專案截至 2026-12-30 的公開文件，聚焦獨立 API、相容性、啟動恢復與裝置工具，非完整功能、效能排名或全機型實測
 
-| 功能 | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| 功能 | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 無線除錯 / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API 相容 | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

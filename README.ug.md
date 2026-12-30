@@ -77,7 +77,7 @@ MonetSU مۇستەقىل ئاسرىلىدىغان Android ئېچىش، تەڭش�
 
 MonetSU 58.27.0101 ۋە 2026-12-30 غىچە بولغان ئاممىۋى ھۆججەتلەر ئاساسىدىكى تاللانغان سېلىشتۇرۇش؛ تولۇق تىزىملىك، سۈرئەت رەت تەرتىپى ياكى بارلىق ئۈسكۈنىدە سىناق ئەمەس.
 
-| ئىقتىدار | **MonetSU** | [Shizuku](https://github.com/RikkaApps/Shizuku) | [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) | [Xhizuku](https://github.com/xeonleonreal/Xhizuku) | [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) | [Stellar](https://github.com/roro2239/Stellar) | [OmniShizuku](https://github.com/krishna3163/OmniShizuku) |
+| ئىقتىدار | **MonetSU** | Shizuku | Shizuku Next | Xhizuku | Shizuku Plus | Stellar | OmniShizuku |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | سىمسىز تەڭشەش / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API ماسلىشىش | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
