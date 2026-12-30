@@ -81,6 +81,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Kablosuz hata ayıklama / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API uyumluluğu | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Yerel MonetSU yetkilendirme API’si (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | Projeye özgü yetkilendirme API'si | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Ayrı Shizuku paket uyumluluk eklentisi | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / cihaz sahibi | **◐** | — | ✅ | — | ✅ | — | ✅ |

@@ -81,6 +81,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Wireless debugging / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Shizuku API compatibility | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Native MonetSU authorization API (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | Project-specific authorization API beyond stock | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Separate Shizuku package compatibility plugin | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / device owner | **◐** | — | ✅ | — | ✅ | — | ✅ |

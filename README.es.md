@@ -77,6 +77,7 @@ Selección de funciones de MonetSU 58.27.0101 y documentación pública al 2026-
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Depuración inalámbrica / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Compatibilidad Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API nativa de autorización MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | API de autorización propia fuera de la original | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Complemento de compatibilidad de paquete Shizuku | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / propietario del dispositivo | **◐** | — | ✅ | — | ✅ | — | ✅ |

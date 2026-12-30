@@ -81,6 +81,7 @@ Perbandingan fitur pilihan MonetSU 58.27.0101 dan dokumentasi publik per 2026-12
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Debugging nirkabel / USB ADB / Root | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kompatibilitas Shizuku API | **✅** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| API otorisasi asli MonetSU (`com.monetcarlos.monetsu`) | **✅ ★** | — | — | — | — | — | — |
 | API otorisasi khusus proyek | **✅ ★** | ✕ | — | — | ✅ | ✅ | — |
 | Plugin kompatibilitas paket Shizuku terpisah | **✅ ★** | — | — | — | ✅ | — | ◐ |
 | Dhizuku API / pemilik perangkat | **◐** | — | ✅ | — | ✅ | — | ✅ |
