@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>A completely free and open-source Android utility, recommended for Android 17 and later, with wireless debugging, computer ADB and Root startup, app authorization, ADB plugins, app freezing, NFC reading and writing, charging controls, custom permissions, Caesar Mode, an app firewall, automation Intents, accessibility authorization management, device safe mode, advanced external tools, automation integration, and terminal commands and Termux utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
+  <strong>A completely free and open-source Android utility, recommended for Android 17 and later, with wireless debugging, computer ADB and Root startup, automatic authorization service startup and offline restart, app authorization, ADB plugins, app freezing, NFC reading and writing, charging controls, custom permissions, Caesar Mode, an app firewall, automation Intents, accessibility authorization management, device safe mode, advanced external tools, automation integration, and terminal commands and Termux utilities, featuring an iOS-inspired real-time Liquid Glass UX design</strong>
 </p>
 
 <p align="center">
@@ -85,11 +85,15 @@ MonetSU is an independently maintained Android development, debugging and author
 
 Selected capabilities of MonetSU 58.27.0101 and the other projects' public documentation as of 2026-12-30, focused on native APIs, compatibility, recovery, safety and device tools. Not an exhaustive list, performance ranking or cross-device benchmark.
 
+This table helps users choose tools for their needs; it is not a ranking of projects, technical ability, security or developers. Projects have different goals, implementations and maintenance stages. We respect every developer's contributions and discourage disparagement, hostility or malicious comparisons. ✅ means support was verified in the reviewed materials; ◐ means related or conditional support; ✕ means the corresponding built-in implementation was not found in the reviewed public source and documentation or does not apply, not that it can never be supported. ★ highlights MonetSU's own implementation or integration, not exclusive ownership or a restriction on lawful similar implementations. Please submit an Issue with verifiable evidence if anything is missing, outdated or measured differently.
+
+Offline restart means restarting the authorization service without Wi-Fi within the current boot session while prior authorization and the prepared helper remain valid, not bypassing authorization after a device reboot. Automatic recovery depends on user settings, the system and device, and respects manual stop.
+
 | Feature | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Co-installation and independent use with stock Shizuku (see note) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
 | [Native MonetSU authorization API](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Super Monet external tools (official integration entry) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet external plugin (official tool integration entry) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Real-time Liquid Glass manager UI | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR highlights and option backgrounds (supported devices) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Fully localized interface languages | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -100,6 +104,7 @@ Selected capabilities of MonetSU 58.27.0101 and the other projects' public docum
 | Dhizuku API / device owner | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | Boot startup / watchdog | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | Authorized local TCP / offline startup | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Offline restart of authorization service (same boot, prior authorization) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | In-app manual pairing + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | Opt-in accessibility pairing | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root-to-Shell downgrade | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -440,7 +445,7 @@ Everyone is welcome to [fork the project](https://github.com/monetcarlos2026/Mon
 Thanks to the following authors, projects, and communities for source code, components, feature ideas, and interaction design inspiration. This list is non-exhaustive and in no particular order.
 
 - **Documented source, component, and API references**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **Feature and design inspiration and author acknowledgements**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+- **Feature and design inspiration and author acknowledgements**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
 
 This list is an acknowledgement and reference, not a claim that all listed projects’ code is reused, that their authors contributed to MonetSU, or that they authorize or endorse MonetSU. For actual code and dependencies, their applicable licenses, and attribution, see [NOTICE](NOTICE), [LICENSE](LICENSE), and the corresponding third-party license files.
 

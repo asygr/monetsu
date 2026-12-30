@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
+  <strong>Android 17 ve üzeri için önerilen, tamamen ücretsiz ve açık kaynaklı bir araç projesi; kablosuz hata ayıklama, bilgisayar üzerinden ADB ve Root ile başlatma, yetkilendirme hizmetini otomatik başlatma ve çevrimdışı yeniden başlatma, uygulama yetkilendirme, ADB eklentileri, uygulama dondurma, NFC okuma ve yazma, şarj kontrolü, özel izin ayarları, Sezar Modu (Caesar Mode), uygulama güvenlik duvarı, otomasyon Intent’leri, erişilebilirlik yetkilendirme yönetimi, cihaz güvenli modu, gelişmiş harici araçlar, otomasyon entegrasyonu, terminal komutları ve Termux araçları sunar; iOS tarzı gerçek zamanlı Liquid Glass UX tasarımı kullanır</strong>
 </p>
 
 <p align="center">
@@ -85,11 +85,15 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 
 MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özellikler karşılaştırılır; kapsamlı liste, performans sıralaması veya cihaz testi değildir.
 
+Bu tablo ihtiyaçlara uygun araç seçimi içindir; projeleri, teknik yetkinliği, güvenliği veya geliştiricileri sıralamaz. Tüm geliştiricilerin katkılarına saygı duyuyor, hakaret ve kötü niyetli karşılaştırmaları teşvik etmiyoruz. ✅ incelenen kaynaklarda doğrulanmış destek, ◐ ilgili veya koşullu destek, ✕ ise incelenen açık kaynak ve belgelerde ilgili yerleşik uygulamanın bulunmadığı veya uygulanamadığı anlamına gelir; gelecekte desteği dışlamaz. ★ MonetSU'nun kendi uygulamasını veya entegrasyonunu vurgular; münhasır hak ya da yasal benzer uygulamalara kısıtlama anlamına gelmez. Hata ve eksikleri doğrulanabilir bilgilerle Issue üzerinden bildirebilirsiniz.
+
+Çevrimdışı yeniden başlatma, önceden yetki ve yardımcı süreç geçerliyken aynı açılış oturumunda Wi-Fi olmadan yetkilendirme hizmetini yeniden başlatır; cihaz yeniden başlatıldığında yetkiyi atlamaz. Otomatik kurtarma ayarlara, sisteme ve cihaza bağlıdır ve elle durdurmaya saygı gösterir.
+
 | Özellik | [**MonetSU**](https://github.com/monetcarlos2026/MonetSU) | Shizuku | Shi\*\*ku N\*\*t | Xhi\*\*ku | Shi\*\*ku P\*\*s | St\*\*ar | Om\*\*Shi\*\*ku | Nig\*\*zuku | She\*\*ry |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Orijinal Shizuku ile birlikte kurulum ve bağımsız kullanım (nota bakın) | **✅ ★** | ✕ | ✕ | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ |
 | [Yerel MonetSU yetkilendirme API’si](#monetsu-api-guide) (`com.monetcarlos.monetsu`) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
-| Super Monet harici araçları (resmi entegrasyon girişi) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Super Monet harici eklentisi (resmi araç entegrasyonu) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Gerçek zamanlı Liquid Glass yönetici arayüzü | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ◐ | ✕ | ✕ |
 | HDR vurguları ve seçenek arka planı (destekli cihazlar) | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
 | Tam yerelleştirilmiş arayüz dilleri | <img src="docs/badges/languages-monetsu.svg" alt="12" height="24"> | <img src="docs/badges/languages-shizuku.svg" alt="21" height="24"> | **7** | **1** | **1** | **2** | **1** | **5** | **1** |
@@ -100,6 +104,7 @@ MonetSU 58.27.0101 ve 2026-12-30 tarihindeki açık belgelerdeki seçili özelli
 | Dhizuku API / cihaz sahibi | **◐** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ◐ | ✅ |
 | Açılışta başlatma / gözetim | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ✅ |
 | Yetkili yerel TCP / çevrimdışı başlatma | **✅** | ◐ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Yetkilendirme hizmetini çevrimdışı yeniden başlatma (aynı açılış, önceden yetkili) | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ◐ | ◐ | ✅ | ◐ |
 | Uygulama içinde eşleştirme + mDNS | **✅** | ✅ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ |
 | İsteğe bağlı erişilebilirlik eşleştirmesi | **✅** | ✕ | ✅ | ✕ | ✅ | ✕ | ✅ | ✅ | ✕ |
 | Root → Shell yetki düşürme | **✅** | ✕ | ✕ | ✕ | ✕ | ✅ | ✕ | ✕ | ✕ |
@@ -442,7 +447,7 @@ Herkesi [projeyi fork etmeye](https://github.com/monetcarlos2026/MonetSU/fork), 
 Kaynak kodu, bileşenler, özellik fikirleri ve etkileşim tasarımı açısından ilham veren aşağıdaki yazarlara, projelere ve topluluklara teşekkür ederiz. Liste kapsamlı değildir ve sıralama önem taşımaz.
 
 - **Belgelenmiş kaynak kodu, bileşen ve API kaynakları**: [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) (RikkaApps / RikkaW) · [AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) (Kyant) · [Glasmio](https://github.com/NEORUAA/Glasmio) (NEORUAA) · Super Monet · Kesu (Xavier-nai) · [LumaGlass](third_party/lumaglass/README.md) · [libxposed API](https://github.com/libxposed/api) / LSPosed
-- **Özellik ve tasarım ilhamı ile yazarlara teşekkür**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
+- **Özellik ve tasarım ilhamı ile yazarlara teşekkür**: Dhizuku · MT管理器 (MT Manager) · Xavierrr · PatrickAlex2019 · Weishu · [Shizuku Next](https://github.com/rushiranpise/Shizuku-Next) · [Shizuku Plus](https://github.com/thejaustin/ShizukuPlus) · Stellar · Shevery · [Nightzuku](https://github.com/kerneldroid/Nightzuku) · KernelSU · 冰箱 (Ice Box) · NFC模拟器 (NFC Emulator) · Dirty2ADB
 
 Bu liste yalnızca teşekkür ve referans amacı taşır; tüm projelerin kaynak kodunun kullanıldığını, yazarlarının MonetSU geliştirmesine katıldığını veya MonetSU’ya izin ya da destek verdiğini göstermez. Kullanılan ve uyarlanan kod, bağımlılıklar, geçerli lisanslar ve atıflar için [NOTICE](NOTICE), [LICENSE](LICENSE) ve ilgili üçüncü taraf lisans dosyalarına bakın.
 
