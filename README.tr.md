@@ -141,7 +141,13 @@ Liquid Glass stilleri görsel referanstır; Apple sertifikası, iOS uyumluluğu 
 | Root başarısızlığında yetkili kablosuz ADB | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
 | Yetki sonrası isteğe bağlı sabit / rastgele TCP portu | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
 | Uygulama içi MonetSU API entegrasyon rehberi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Açık kaynak lisansları (ana proje / ayrı bileşenler) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+CI karşılaştırması 2026-12-30 (Pekin saati) itibarıyla projelerin varsayılan dalındaki en son tamamlanmış ilgili açık GitHub Actions çalıştırmalarına ve ayarlarına dayanır; commit ve ortamlar farklıdır. ✅ ilgili kontrol başarılı; ◐ kısmi kapsam, eşdeğer başarı doğrulanmamış yapılandırma veya atlanan adımlar; ⚠ en son ilgili açık çalıştırma başarısız; ✕ eşdeğer açık iş akışı bulunmadı, kalite veya güvenlik yargısı değildir. Tam kalite/tedarik zinciri kapsamı Android Lint, çözümlenmiş SBOM ve gizli bilgi sızıntısı kontrolüdür. Resmi APK doğrulaması yayımlanan APK’yı yeniden indirip imza, paket ve SHA-256 doğrulamasıdır; yalnızca derleme, imzalama veya yayın öncesi test değildir.
 
 
 Birlikte kullanım: MonetSU ve orijinal Shizuku ayrı yetki kayıtlarına sahiptir; Super Monet 2.2.23+ her ikisine bağlanır. Aynı paketli uyumluluk eklentisi ile orijinali birlikte kurmayın. ◐ birlikte kurulumu, bağımsız paketi veya geçici çözümü gösterir; iki hizmetin kararlı bağımsız kullanımı doğrulanmamıştır. İstemci ve cihaz kısıtları geçerlidir.

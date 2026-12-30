@@ -137,7 +137,13 @@ Las etiquetas de estilo Liquid Glass son referencias visuales, no certificación
 | Retorno de Root a ADB inalámbrico autorizado | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
 | Puerto TCP fijo / aleatorio opcional tras autorización | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
 | Tutorial de integración MonetSU API dentro de la app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Licencias de código abierto (proyecto principal / componentes independientes) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+La comparación de CI usa los últimos resultados públicos pertinentes y completados de GitHub Actions en la rama predeterminada y la configuración de cada proyecto, al 2026-12-30 (hora de Pekín); los commits y entornos difieren. ✅ prueba aprobada; ◐ cobertura parcial, configuración sin aprobación equivalente confirmada o pasos omitidos; ⚠ último resultado público pertinente fallido; ✕ no se encontró un flujo público equivalente, sin juzgar la calidad ni la seguridad. La cobertura completa de calidad y suministro incluye Android Lint, SBOM resuelto y análisis de secretos. La verificación del APK oficial implica volver a descargar el APK publicado y comprobar firma, paquete y SHA-256, no solo compilar, firmar o realizar pruebas de prepublicación.
 
 
 Coexistencia: MonetSU y Shizuku original tienen registros de autorización separados; Super Monet 2.2.23+ conecta ambos. No instales el original junto a un stub del mismo paquete. ◐ indica instalación conjunta documentada, paquetes independientes o solución de conflictos, sin verificar uso estable de ambos servicios. Depende del dispositivo y cliente.

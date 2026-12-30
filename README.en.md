@@ -141,7 +141,13 @@ The Liquid Glass style labels describe visual references used in this comparison
 | Root startup fallback to authorized wireless ADB | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
 | Optional fixed / random TCP port after authorization | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
 | In-app MonetSU API integration tutorial | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Open-source licenses (main project / separate components) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+CI comparison uses each project’s latest completed relevant public GitHub Actions runs on its default branch and workflow configuration, checked 2026-12-30 (Beijing time); commits and environments differ. ✅ records a relevant passing check; ◐ means partial coverage, configuration without a confirmed equivalent pass, or skipped steps; ⚠ means the latest relevant completed public run failed; ✕ means no equivalent public workflow was found, not a judgment of quality or safety. Full quality/supply-chain coverage means Android Lint, resolved SBOM and secret-leak checks. Full official APK verification means re-downloading the published APK and checking signature, package and SHA-256, not merely building, signing or prerelease smoke-testing.
 
 
 Coexistence: native MonetSU and stock Shizuku maintain separate authorization records; Super Monet 2.2.23+ can connect to both. Do not install the stock app and a same-package compatibility stub together. ◐ indicates documented co-installation, isolated packages or a workaround, but independent stable dual-service use is not verified. All projects remain subject to client and device constraints.

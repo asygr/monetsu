@@ -141,7 +141,13 @@ Gaya Liquid Glass merupakan referensi visual, bukan sertifikasi Apple, kompatibi
 | Fallback Root ke ADB nirkabel terotorisasi | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
 | Port TCP tetap / acak opsional setelah izin | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
 | Panduan integrasi MonetSU API dalam aplikasi | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Lisensi sumber terbuka (proyek utama / komponen terpisah) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+Perbandingan CI menggunakan proses publik GitHub Actions yang relevan dan terakhir selesai pada cabang default serta konfigurasi proyek per 2026-12-30 (waktu Beijing); commit dan lingkungan berbeda. ✅ pemeriksaan lulus; ◐ cakupan sebagian, dikonfigurasi tanpa kelulusan setara yang terkonfirmasi atau langkah dilewati; ⚠ proses publik relevan terakhir gagal; ✕ alur publik setara tidak ditemukan, bukan penilaian kualitas atau keamanan. Cakupan penuh kualitas/rantai pasok meliputi Android Lint, SBOM terurai dan pemeriksaan kebocoran rahasia. Verifikasi APK resmi berarti mengunduh ulang APK terbitan dan memeriksa tanda tangan, paket dan SHA-256, bukan sekadar membangun, menandatangani, atau uji prarilis.
 
 
 Koeksistensi: catatan otorisasi MonetSU dan Shizuku asli terpisah; Super Monet 2.2.23+ dapat terhubung keduanya. Jangan pasang stub paket sama bersama aplikasi asli. ◐ berarti ko-instalasi, paket terisolasi atau solusi konflik terdokumentasi, tetapi penggunaan stabil kedua layanan tidak terverifikasi. Tergantung klien dan perangkat.

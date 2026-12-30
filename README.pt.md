@@ -137,7 +137,13 @@ Os estilos Liquid Glass são referências visuais, não certificação da Apple,
 | Fallback Root para ADB sem fio autorizado | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ |
 | Porta TCP fixa / aleatória opcional após autorização | **✅ ★** | ✕ | ◐ | ◐ | ◐ | ✅ | ◐ | ◐ | ◐ | ◐ |
 | Tutorial de integração MonetSU API no app | **✅ ★** | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ | ✕ |
+| Android CI | **✅** | ⚠ | ✅ | ◐ | ✅ | ◐ | ✅ | ✅ | ✅ | ⚠ |
+| Security CodeQL | **✅** | ✕ | ✕ | ✕ | ✅ | ✕ | ✅ | ✕ | ✕ | ✕ |
+| Android quality and supply chain | **✅** | ◐ | ◐ | ◐ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
+| Verify official release APK | **✅** | ✕ | ◐ | ✕ | ◐ | ✕ | ◐ | ◐ | ◐ | ◐ |
 | Licenças de código aberto (projeto principal / componentes independentes) | **Apache-2.0**<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT<br>LGPL-3.0 | MPL-2.0 | GPL-3.0<br>MIT<br>Apache-2.0 | Apache-2.0<br>MIT | Apache-2.0<br>MIT | Apache-2.0<br>MIT |
+
+A comparação de CI usa as últimas execuções públicas relevantes concluídas do GitHub Actions no branch padrão e a configuração de cada projeto, em 2026-12-30 (horário de Pequim); commits e ambientes diferem. ✅ verificação aprovada; ◐ cobertura parcial, configuração sem aprovação equivalente confirmada ou etapas ignoradas; ⚠ última execução pública relevante falhou; ✕ fluxo público equivalente não encontrado, sem julgar qualidade ou segurança. A cobertura completa de qualidade e cadeia inclui Android Lint, SBOM resolvido e análise de segredos. Verificação do APK oficial significa baixar novamente o APK publicado e conferir assinatura, pacote e SHA-256, não apenas compilar, assinar ou testar pré-lançamentos.
 
 
 Coexistência: MonetSU e Shizuku original têm registros de autorização separados; Super Monet 2.2.23+ se conecta aos dois. Não instale o original ao lado de um stub com mesmo pacote. ◐ indica coinstalação documentada, pacotes isolados ou correção de conflitos, sem verificar uso estável dos dois serviços. Depende do dispositivo e cliente.
