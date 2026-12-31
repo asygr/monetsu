@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ms_first_use_help">Panduan penggunaan awal</string>
-    <string name="ms_first_use_help_hint">Kenali metode mulai dan otorisasi</string>
+    <string name="ms_first_use_help_hint">Pilih metode mulai, atasi kegagalan, dan atur tampilan</string>
     <string name="ms_first_use_help_hide">Jangan tampilkan lagi</string>
+    <string name="ms_help_choose_start">Buka metode mulai di Beranda. Jika ada proses debug nirkabel, sambungkan perangkat terlebih dahulu, lalu mulai. Jika tidak, gunakan komputer. Pilih Root hanya pada perangkat dengan akses root. Setelah layanan berjalan, buka Aplikasi dan izinkan aplikasi tepercaya saja.</string>
+    <string name="ms_help_start_diagnosis">Jika gagal, buka diagnosis mulai. Ikuti saran, ketuk Segarkan untuk memeriksa lagi, lalu coba lagi. Salin ringkasan diagnosis jika perlu bantuan. Jangan bagikan kode penyandingan.</string>
+    <string name="ms_help_appearance">Di Setelan → Tampilan, pilih gaya bilah atas. Normal memperkecil judul saat Anda menggeser ke atas. Klasik menjaga judul tetap besar. Jika kaca menjadi hitam atau tepi terlihat aneh, coba mode kompatibilitas kaca secara terpisah.</string>
+    <string name="ms_help_colors">Warna aksen, penggeser, dan sakelar dapat diatur secara terpisah.</string>
     <string name="ms_help_wireless">Tanpa Root, gunakan debugging nirkabel. Aktifkan opsi pengembang dan debugging nirkabel, pasangkan melalui sistem, lalu mulai MonetSU. Untuk mulai saat boot, pilih mulai otomatis debugging nirkabel dan berikan izin pengaturan aman bila diminta. Perangkat harus dibuka kuncinya terlebih dahulu dan tersambung ke Wi-Fi tepercaya.</string>
     <string name="ms_help_root">Mode Root biasa berjalan sebagai UID 0. Untuk fitur khusus Shell, aktifkan penurunan hak akses di pengaturan, hentikan layanan, lalu mulai ulang melalui Root. Layanan berjalan sebagai Shell UID 2000 tanpa hak Root dan tanpa pemasangan nirkabel. Pilih Shell untuk perintah; terminal ADB memerlukan pemasangan nirkabel tersendiri.</string>
     <string name="ms_help_tcp">TCP lama hanya tersambung ke port lokal non-TLS yang sudah mendengarkan dan diotorisasi. Mengatur nomor port tidak membukanya. Android memakai TLS untuk debugging nirkabel; beberapa HarmonyOS native memakai HDC, bukan ADB. Jangan membuka port TCP pada jaringan yang tidak tepercaya.</string>

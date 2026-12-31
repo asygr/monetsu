@@ -4,7 +4,7 @@
     <string name="ms_developer_api_hint">تفويض واجهة MonetSU وإعدادها وأمثلة التعليمات البرمجية</string>
     <string name="ms_developer_api_overview">استخدم فقط أجهزة مصرحًا بها. يبدأ المستخدم خدمة MonetSU عبر Shell أو Root ثم يوافق صراحةً على التطبيق العميل. استلام Binder ليس تفويضًا. يقرأ المثال إصدار API وUID الخدمة فقط بعد الموافقة.</string>
     <string name="ms_developer_api_source_title">1. استيراد وحدات المصدر</string>
-    <string name="ms_developer_api_source">لا توجد إحداثيات Maven عامة متحققة. ثبّت وسم المصدر v57.27.0101 واستورد aidl وshared وapi وprovider. يستخدم المثال Groovy وAGP 8.11.1 وJDK 21 وSDK 36 (minSdk 31). احتفظ بإصدارات الإضافات المتوافقة ومستودعات google()/mavenCentral() وملفي LICENSE وNOTICE، وحل تعارض أسماء الوحدات.</string>
+    <string name="ms_developer_api_source">لا توجد إحداثيات Maven عامة متحققة. ثبّت وسم المصدر %1$s واستورد aidl وshared وapi وprovider. يستخدم المثال Groovy وAGP 8.11.1 وJDK 21 وSDK 36 (minSdk 31). احتفظ بإصدارات الإضافات المتوافقة ومستودعات google()/mavenCentral() وملفي LICENSE وNOTICE، وحل تعارض أسماء الوحدات.</string>
     <string name="ms_developer_api_provider_title">2. تعريف Provider للعميل</string>
     <string name="ms_developer_api_provider">ادمج مثال Manifest باسم الحزمة وActivity الخاصين بك. احتفظ بعلامة API_V23 وسلطة .monetsu المحمية: exported=true وmultiprocess=false وINTERACT_ACROSS_USERS_FULL. لا يمنح ذلك امتيازًا. المثال لعملية واحدة؛ المساعد بين العمليات يستخدم .shizuku. لاستخدام MonetSU فقط، يمكن استدعاء MonetSUProvider.disableAutomaticSuiInitialization() في التهيئة الثابتة لـApplication قبل إنشاء Provider.</string>
     <string name="ms_developer_api_permission_title">3. انتظار الاتصال وطلب الإذن</string>

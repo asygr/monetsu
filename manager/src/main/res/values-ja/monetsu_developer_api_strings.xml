@@ -4,7 +4,7 @@
     <string name="ms_developer_api_hint">MonetSU API の認可、設定とサンプルコード</string>
     <string name="ms_developer_api_overview">認可された端末でのみ使用してください。ユーザーが Shell または Root のサービスを起動し、クライアントを明示的に許可します。Binder の受信は認可ではありません。サンプルは許可後に API バージョンとサービス UID のみ読み取ります。</string>
     <string name="ms_developer_api_source_title">1. ソースモジュールの導入</string>
-    <string name="ms_developer_api_source">検証済みの公開 Maven 座標はありません。v57.27.0101 タグを固定し、aidl、shared、api、provider を導入します。例は Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）を使用します。互換性のある既存プラグインと google()/mavenCentral()、LICENSE と NOTICE を維持し、モジュール名の競合を解消してください。</string>
+    <string name="ms_developer_api_source">検証済みの公開 Maven 座標はありません。%1$s タグを固定し、aidl、shared、api、provider を導入します。例は Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）を使用します。互換性のある既存プラグインと google()/mavenCentral()、LICENSE と NOTICE を維持し、モジュール名の競合を解消してください。</string>
     <string name="ms_developer_api_provider_title">2. クライアント Provider の宣言</string>
     <string name="ms_developer_api_provider">Manifest の例を独自のパッケージ名と Activity 名で統合します。API_V23 マーカーと保護された .monetsu authority（exported=true、multiprocess=false、INTERACT_ACROSS_USERS_FULL）を維持します。宣言は権限付与ではありません。例は単一プロセスで、プロセス間の補助機能は .shizuku を使用します。MonetSU のみ使用する場合は Provider 作成前の Application 静的初期化で MonetSUProvider.disableAutomaticSuiInitialization() を呼べます。</string>
     <string name="ms_developer_api_permission_title">3. 接続を待ち認可を要求</string>

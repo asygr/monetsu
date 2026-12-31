@@ -76,17 +76,21 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.(selection: () -> Float, reflection: Boolean, lensBlend: () -> Float) -> Unit
 ) {
     val darkGlass = isSystemInDarkTheme()
+    val kyantPreview = kyantGlassEffects
     val kesu = useKesuNormalGlass
     val diffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current
     val hdr = LocalGlassHdr.current
-    val safeForeground = GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics
+    val safeForeground = !kyantPreview && (GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics)
     val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
     val dockSurfaceBackdrop = rememberLayerBackdrop()
     val tabsBackdrop = rememberLayerBackdrop()
     val dockRimBackdrop = rememberLayerBackdrop()
     // Sample the finished dock glass (including its real top/bottom rim),
     // then the separate accent artwork. The lens must not sample itself.
-    val refractedTabs = rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, dockRimBackdrop, tabsBackdrop)
+    // The real dock already contains its rim. Refracting the extra compressed
+    // copy projects two coloured loops above and below the lifted selection.
+    val refractedTabs = if (kyantPreview) rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, tabsBackdrop)
+        else rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, dockRimBackdrop, tabsBackdrop)
     // The affected compositor cannot reliably re-record glyph layers. Preserve
     // the exact legacy material and rim sampling, but draw the live glyphs last.
     val refractedMaterial = rememberCombinedBackdrop(backdrop, dockSurfaceBackdrop, dockRimBackdrop)
@@ -230,7 +234,7 @@ fun LiquidBottomTabs(
                         shape = { GlassCapsule },
                         effects = {
                             vibrancy()
-                            val frost = if (kesu) 16f * diffusion.floatValue else 8f
+                            val frost = if (kesu || kyantPreview) 16f * diffusion.floatValue else 8f
                             if (frost > 0f) blur(frost.dp.toPx())
                             if (kesu) kesuDockCapsule(size.minDimension * .18f,
                                 size.minDimension * lerp(.26f, .39f, dockPressProgress()),
@@ -279,7 +283,7 @@ fun LiquidBottomTabs(
                 // coordinate space. Map the dock's rim back into that space
                 // so its 64dp edges remain within the texture sampled by
                 // the lifted (78dp) lens rather than falling outside it.
-                Box(
+                if (!kyantPreview) Box(
                     Modifier.alpha(0f)
                         .layerBackdrop(dockRimBackdrop)
                         .graphicsLayer {

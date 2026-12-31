@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -103,6 +102,7 @@ class StarterActivity : SubpageActivity() {
                         Label(stringResource(status), 23, weight = FontWeight.Bold)
                         if (state.started) Description(stringResource(R.string.ms_started))
                         if (failure != null) Description(stringResource(failure))
+                        state.problem?.let { StartDiagnosis(it, method, lifecycle) }
                     }
                 }
                 Block {
@@ -176,9 +176,11 @@ class StarterActivity : SubpageActivity() {
 
 private data class StartScreen(
     val report: String = "",
-    @StringRes val error: Int? = null,
+    val problem: StartProblem? = null,
     val started: Boolean = false,
-)
+) {
+    val error: Int? get() = problem?.message
+}
 
 private class StarterViewModel(
     private val mode: StartMode,
@@ -203,7 +205,7 @@ private class StarterViewModel(
                     !withContext(Dispatchers.IO) {
                         LsposedStartupGate.allowed(application, requestedExplicitly = true) && !MonetSU.pingBinder()
                     })) {
-                    output.update { it.copy(error = R.string.ms_lsposed_unavailable) }
+                    output.update { it.copy(problem = StartProblem(null)) }
                     return@launch
                 }
                 ServiceRecovery.runManual(replaceRunning) {
@@ -222,12 +224,12 @@ private class StarterViewModel(
                     it.copy(started = true)
                 }
             } catch (error: StartException) {
-                output.update { it.copy(error = error.reason.message) }
+                output.update { it.copy(problem = StartProblem.from(error)) }
             } catch (cancelled: CancellationException) {
                 // A revoked opt-in/disabled module is a refused optional route,
                 // not permission to try a different transport.
                 if (!lsposed || !currentCoroutineContext().isActive) throw cancelled
-                output.update { it.copy(error = R.string.ms_lsposed_unavailable) }
+                output.update { it.copy(problem = StartProblem(null)) }
             }
         }
     }

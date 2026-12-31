@@ -1,43 +1,75 @@
-// Build Glasmio 0.1.7 from its Apache-2.0 source artifacts. This keeps the host
+// Build Glasmio 0.1.8 from its Apache-2.0 source artifacts. This keeps the host
 // toolchain and omits glasmio-icons, demo assets and Tapback artwork entirely.
 def glasmioSources = configurations.create("glasmioSources") {
     canBeConsumed = false
     transitive = false
 }
+// Keep MonetSU's custom slider/detents on their validated 0.1.7 source pair
+// while the 0.1.8 slider rewrite is evaluated separately. Its rendering uses
+// the updated glass module. Pin and verify the retained source as well.
+def legacySliderSources = configurations.create("glasmioLegacySliderSources") {
+    canBeConsumed = false
+    transitive = false
+}
+def legacySliderDigest = '4ba7125672fc22fb422165fdb4dd60a5d2312cf0773f975444bb43c72ab091b5'
+def retainedSliderPaths = ['io/**/ui/GlasmioSlider.kt', 'io/**/ui/GlasmioSliderTrackConfiguration.kt']
 def digests = [
-    scaffold: '80a82d5f47b84fcc323ae759500f616731a1afc52a5e67ad20aa87549f671d41',
+    scaffold: 'f2b9ca624dba78b55734f799943e92ea925af48e62cf97ab4d266be83234e6ec',
     core: '9f37d266cc632288955227fe9bf17130518c508b29eac6c66f64af5180547400',
-    glass: '61074c4171707d264f570e9ba5a01be6cda4f3e641d8a5d370ddfeabae47b3ac',
-    ui: '4ba7125672fc22fb422165fdb4dd60a5d2312cf0773f975444bb43c72ab091b5',
+    glass: '71d3167e83f65641ad19a77d28dd8ba37d3254c958c77f3badd35465905cb42b',
+    ui: 'dc1f2f92329a4c5fed07cf5ea1b699f2244c977b2bfd892cebb207342b2d4af6',
 ]
 dependencies {
     digests.keySet().each { part ->
-        add("glasmioSources", "io.github.neoruaa.glasmio:glasmio-${part}:0.1.7:sources@jar")
+        add("glasmioSources", "io.github.neoruaa.glasmio:glasmio-${part}:0.1.8:sources@jar")
     }
+    add("glasmioLegacySliderSources", "io.github.neoruaa.glasmio:glasmio-ui:0.1.7:sources@jar")
     implementation 'androidx.compose.material3:material3:1.4.0'
-    implementation 'androidx.activity:activity-compose:1.12.4'
+    implementation 'androidx.activity:activity-compose:1.13.0'
     implementation 'io.github.kyant0:capsule:2.1.3'
 }
 def generated = layout.buildDirectory.dir('generated/glasmio')
 def unpack = tasks.register('prepareGlasmio', Sync) {
     inputs.file('glasmio.gradle')
     inputs.property('sha256', digests)
+    inputs.property('legacySliderSha256', legacySliderDigest)
     from(glasmioSources.elements.map { archives ->
         archives.collect { location ->
             def archive = location.asFile
             def key = archive.name.split('-')[1]
             def digest = java.security.MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
             if (digests[key] != digest) throw new GradleException("Unexpected Glasmio source: $archive")
-            zipTree(archive)
+            zipTree(archive).matching { exclude retainedSliderPaths }
+        }
+    })
+    from(legacySliderSources.elements.map { archives ->
+        archives.collect { location ->
+            def archive = location.asFile
+            def digest = java.security.MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
+            if (digest != legacySliderDigest) throw new GradleException("Unexpected retained Glasmio slider source: $archive")
+            zipTree(archive).matching { include retainedSliderPaths }
         }
     })
     include 'io/**/scaffold/GlasmioNavigationScrollState.kt'
+    // Keep the measured title and scroll-edge transitions from the same release.
+    // The rest of this file defines page hosts that MonetSU supplies itself.
+    include 'io/**/scaffold/IosPinnedListPage.kt'
+    filesMatching('**/IosPinnedListPage.kt') {
+        def complete = false
+        filter { line ->
+            if (complete) return null
+            if (line.trim() == 'index > 0 || offset > thresholdPx') complete = true
+            line
+        }
+    }
+    // Header motion constants and swipe release projection from the same pinned scaffold.
+    include 'io/**/scaffold/HeaderMotion.kt', 'io/**/scaffold/navigation/IosSwipeBack.kt'
     include 'io/**/scaffold/GlasmioPullToRefreshBox.kt', 'native/**', 'io/**/glass/**/*.kt', 'io/**/core/**/*.kt'
-    ['GlassBottomBar', 'GlassButtons', 'GlassControls', 'GlassSearchBar', 'GlasmioBadge',
+    ['GlassBottomBar', 'GlassButtons', 'GlassControls', 'GlassSearchBar', 'GlasmioBadge', 'GlasmioActivityIndicator',
      'GlasmioSlider', 'GlasmioSliderTrackConfiguration',
      'IosLists', 'IosInputs', 'IosAlerts', 'IosAlertMotion', 'IosSheetTextMaterial',
      'IosTextEditing', 'NavigationTabMotion', 'ControlLensBackground', 'ControlLensOverlay',
-     'IosMenus', 'IosCascadingMenu', 'IosAnchoredPlacement', 'IosSheetMaterial', 'IosSheetMotion',
+     'IosMenus', 'IosCascadingMenu', 'IosAnchoredPlacement', 'IosAnchoredPresentations', 'IosSheetMaterial', 'IosSheetMotion',
      'IosTextSelection', 'IosLoupeMotion', 'IosMagnifier', 'GlasmioListSwipeActions', 'EditingOverlayPlacement',
      'MenuPanelMotion', 'MenuDragTargets', 'IosPopoverShape', 'GlasmioTabBar', 'GlasmioSidebar',
      'IosToolbars', 'GlasmioSheetState', 'SheetBodyColumn', 'GlasmioHorizontalScroller'].each {
@@ -52,9 +84,26 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
         filter { line ->
             def code = line.trim()
             if (line.startsWith('package ')) return '@file:OptIn(kotlin.time.ExperimentalTime::class)\n' + line
+            // Only the phone preview supplies a switch density. Keep upstream's
+            // gesture arbitration and use the same motion clock as the slider.
+            if (code == 'private val lensStyle: NativeControlLensStyle? = null,')
+                return line + '\n    switchDensity: Float = 0f,'
+            if (code == 'private val valueAnimationSpec =') return '''    internal val switchMotion = if (switchDensity > 0f)
+        com.monetcarlos.monetsu.manager.glass.SwitchLensMotion(animationScope, switchDensity, initialValue, 22f, 37f)
+    else null
+''' + line
+            if (code == 'val value: Float get() = valueAnimation.value')
+                return line.replace('= valueAnimation.value', '= switchMotion?.value ?: valueAnimation.value')
+            if (code == 'val pressProgressState: State<Float> = pressProgressAnimation.asState()')
+                return line.replace('= pressProgressAnimation', '= switchMotion?.lift ?: pressProgressAnimation')
+            if (code == 'fun press() {') return line + '\n        switchMotion?.let { it.press(); return }'
+            if (code == 'fun release() {') return line + '\n        switchMotion?.let { it.release(); return }'
+            if (code == 'requestedTarget = targetValue')
+                return line + '\n        switchMotion?.let { it.moveTo(targetValue); return }'
             // Track the finger without overshoot. Once released, allow the thumb
             // to pass its destination and settle without bouncing the logical state.
-            if (code == 'spring(1f, 1000f, visibilityThreshold)') return line + '''
+            if (code == 'if (lensStyle == NativeControlLensStyle.SwitchThumb) spring(.75f, 438.64908f, visibilityThreshold)') return null
+            if (code == 'else spring(1f, 1000f, visibilityThreshold)') return '        spring(1f, 1000f, visibilityThreshold)' + '''
     private val switchSettle = spring(.56f, 540f, visibilityThreshold)
     private val positionSpec get() = if (lensStyle == NativeControlLensStyle.SwitchThumb && !isDragging)
         switchSettle else valueAnimationSpec'''
@@ -112,6 +161,33 @@ def unpack = tasks.register('prepareGlasmio', Sync) {
                 'blurRadius = (11f + 7f * appearance.resolvedGlassDiffusion).dp,')
         }
     }
+    // 0.1.8 menus share five helpers with the standalone popover/tooltip
+    // component. Extract those verbatim from the verified archive; the host
+    // owns its own sheet implementation, so do not import an unused sheet stack.
+    filesMatching('**/IosAnchoredPresentations.kt') {
+        def helperBody = false
+        filter { line ->
+            if (line.startsWith('package ') || line in [
+                'import android.view.WindowManager',
+                'import androidx.compose.animation.core.spring',
+                'import androidx.compose.ui.unit.dp',
+                'import androidx.compose.ui.window.PopupProperties',
+            ]) return line
+            if (line.startsWith('internal val PopoverPointerDepth =') ||
+                line.startsWith('internal val PopoverPointerInset =') ||
+                line.startsWith('internal fun popoverMotionScale(')) return line
+            if (line.startsWith('internal val PassivePopupProperties = PopupProperties(') ||
+                line.startsWith('internal fun popoverMotionSpring(')) {
+                helperBody = true
+                return line
+            }
+            if (helperBody) {
+                if (line == ')') helperBody = false
+                return line
+            }
+            return null
+        }
+    }
     // GraphicsLayerScope.outsets arrived after Compose 1.10. Keep the popup layout margin.
     filesMatching('**/IosMenus.kt') {
         filter { line ->
@@ -131,6 +207,8 @@ import com.monetcarlos.monetsu.manager.glass.switchFlex
 import com.monetcarlos.monetsu.manager.glass.switchStretch
 import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
             def code = line.trim()
+            if (code == 'lensStyle = NativeControlLensStyle.SwitchThumb,')
+                return line + '\n            switchDensity = if (com.monetcarlos.monetsu.manager.glass.normalGlassEffects) density.density else 0f,'
             if (code == 'var didDrag by remember { mutableStateOf(false) }')
                 return line + '\n    var dragPosition by remember { mutableFloatStateOf(0f) }'
             if (code == 'valueRange = 0f..1f,') return '            valueRange = -.16f..1.16f,'
@@ -151,13 +229,13 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
             }
             if (code == 'val padding = 2.dp.toPx()') return '''                        placeSwitchThumb(
                             animation.value, if (appearance.usesRefraction) animation.pressProgress else 0f,
-                            1f + switchStretch(animation.velocity), 63.dp.roundToPx(), ltr,
+                            animation.switchMotion?.scaleX ?: (1f + switchStretch(animation.velocity)), 63.dp.roundToPx(), ltr,
                         )'''
             if (code.startsWith('translationX = if (ltr) lerp(padding,') ||
                 code.startsWith('else lerp(-padding,')) return null
             if (code.contains('colorLerp(track, onColor, animation.value)'))
                 return line.replace('animation.value)', 'animation.value.coerceIn(0f, 1f))')
-            if (code == 'val velocity = animation.velocity / 50f') return line.replace(code, 'switchFlex(animation.velocity)')
+            if (code == 'val velocity = animation.velocity / 50f') return line.replace(code, 'animation.switchMotion?.applyFlex(this, ltr) ?: switchFlex(animation.velocity)')
             if (code.startsWith('scaleX = 1f / (1f - (velocity') || code.startsWith('scaleY = 1f - (velocity')) return null
             if (line.trim().startsWith('.then(if (appearance.usesRefraction && isLifted) thumbGlassModifier'))
                 return '                    .hdrSliderFill { if (appearance.usesRefraction) animation.pressProgress else 0f }\n' + line
@@ -175,11 +253,51 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
             if (line.trim() == 'onDragStopped = {') settlingSwitch = true
             if (settlingSwitch && line.trim() == 'updateValue(fraction)')
                 return '                if (optimisticChange) updateValue(fraction) else releaseId++'
-            if (line.trim() == 'currentOnCheckedChange(fraction == 1f)') settlingSwitch = false
-            if (line.trim() == 'LaunchedEffect(checked, enabled, animation) {')
-                return '    LaunchedEffect(checked, pendingChecked, enabled, animation, releaseId) {'
+            if (line.trim() == 'if (requested != currentChecked) currentOnCheckedChange(requested)') settlingSwitch = false
+            if (line.trim() == 'LaunchedEffect(checked, enabled, animation, settleRequest) {')
+                return '    LaunchedEffect(checked, pendingChecked, enabled, animation, releaseId, settleRequest) {'
             if (line.trim() == 'val target = if (checked) 1f else 0f')
                 return '        val target = if (pendingChecked ?: checked) 1f else 0f'
+            line
+        }
+    }
+
+    // Select the AGSL source before lookup so the normal and compatibility
+    // renderers never exchange compiled programs under the same cache key.
+    filesMatching('**/RuntimeShaderCache.kt') {
+        filter { line ->
+            if (line.trim() == 'override fun obtainRuntimeShader(key: String, string: String): RuntimeShader {')
+                return '''    override fun obtainRuntimeShader(key: String, string: String): RuntimeShader =
+        obtainProgram(key, com.monetcarlos.monetsu.manager.glass.glasmioProgram(string))
+
+    private fun obtainProgram(key: String, string: String): RuntimeShader {'''
+            line
+        }
+    }
+    filesMatching('**/NativeControlLensConsumerPool.kt') {
+        filter { line ->
+            line.replace('pools.get().snapshot(source,', 'pools.get().snapshot(com.monetcarlos.monetsu.manager.glass.glasmioProgram(source),')
+        }
+    }
+    // These effects and API 36 blenders are created directly outside the
+    // backdrop cache. Keep Glasmio's mask, material and refraction programs.
+    ['NavigationMaterialRenderer', 'NavigationInnerShadows', 'NativeVibrantColorMatrix',
+     'PressHighlightRenderer', 'HighlightModifier', 'NavigationShadowLift', 'GlassMorphRenderer'].each { renderer ->
+        filesMatching("**/${renderer}.kt") {
+            filter { line ->
+                line.replaceAll(/\b(?:android\.graphics\.)?RuntimeShader\(/,
+                        'com.monetcarlos.monetsu.manager.glass.glasmioShader(')
+                    .replace('RuntimeXfermode(', 'com.monetcarlos.monetsu.manager.glass.glasmioBlender(')
+            }
+        }
+    }
+    // 0.1.8 adds an optional fused control shader. Do not select this path
+    // on devices that already require MonetSU's stable optics.
+    filesMatching('**/NativeControlGlass.kt') {
+        filter { line ->
+            if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.useStableOptics'
+            if (line.trim() == '!storage.nativeGlassHardwareRendering || !storage.supportsNativeGlassHardwareLinearSampling ||')
+                return line.replace('!storage.nativeGlassHardwareRendering', 'useStableOptics || !storage.nativeGlassHardwareRendering')
             line
         }
     }
@@ -189,7 +307,7 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
         filter { line ->
             if (line.trim() == 'uniform float lensBelowAmount;') return line + '\nuniform float lensSliderZoom;'
             if (line.trim() == 'shader.setFloatUniform("lensBelowAmount", belowAmount)')
-                return line + '\n        shader.setFloatUniform("lensSliderZoom", if (style == NativeControlLensStyle.SliderThumb) materialOpacity else 0f)'
+                return line + '\n        shader.setFloatUniform("lensSliderZoom", if (style == NativeControlLensStyle.SliderThumb && !com.monetcarlos.monetsu.manager.glass.normalGlassEffects) materialOpacity else 0f)'
             if (line.trim().startsWith('float4 warped = lensSmall >')) return '''
     float2 samplePoint = p;
     if (lensSliderZoom > 0.0) {
@@ -295,7 +413,7 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.rememberSearchBounds\nimport kotlinx.coroutines.flow.first'
             if (line.trim() == 'focusRequester: FocusRequester = remember { FocusRequester() },')
-                return line + '\n    reveal: androidx.compose.runtime.State<Float>? = null,'
+                return line + '\n    reveal: androidx.compose.runtime.State<Float>? = null,\n    presented: androidx.compose.runtime.State<Boolean>? = null,'
             if (line.trim() == 'val isActive = active && enabled') return line + '\n    val searchBounds = rememberSearchBounds(reveal)\n    val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current'
             if (line.trim() == 'shape = Capsule(),') return line + '\n                        contactBounds = searchBounds,\n                        nativeNavigationFlex = searchBounds != null,'
             if (line.trim() == '.fillMaxSize()') return line + '''
@@ -316,8 +434,26 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
                             alpha = split
                             rotationZ = -45f * (1f - split)
                         },'''
+            // A prepared editor has stable open geometry, but no keyboard or
+            // back callback until its owner actually opens it.
+            if (line.trim() == 'LaunchedEffect(active, enabled) {') return '''    if (presented != null && reveal != null && isActive) {
+        com.monetcarlos.monetsu.manager.PreparedSearchEffects(presented, reveal, focusRequester, onClose)
+        return
+    }
+''' + line
             if (line.trim() == 'if (isActive) {') return line + '\n            if (reveal != null) androidx.compose.runtime.snapshotFlow { reveal.value }.first { it >= .87f }'
             line
+        }
+    }
+    // Material recipes are keyed by appearance. Only their owners need the
+    // live preview. The slider and theme keep the last committed settings.
+    ['GlassSurface', 'GlassBottomBar', 'BottomNavigationContact', 'IosToolbarActionGroup',
+     'GlassMorphRenderer', 'LiquidMenuMorphSurface', 'GlasmioSidebar', 'IosAlerts'].each { owner ->
+        filesMatching("**/${owner}.kt") {
+            filter { line ->
+                line.replace('val appearance = LocalGlassAppearance.current',
+                    'val appearance = com.monetcarlos.monetsu.manager.liveGlassAppearance(LocalGlassAppearance.current)')
+            }
         }
     }
     // Keep the optical edge soft against MonetSU's flat page colors. Button hit targets
@@ -329,9 +465,10 @@ import com.monetcarlos.monetsu.manager.glass.placeSwitchThumb'''
         filter { line ->
             if (line.startsWith('package ')) return line + '\nimport com.monetcarlos.monetsu.manager.glass.xavierSurface\nimport com.monetcarlos.monetsu.manager.glass.useGlassCompatibility\nimport com.monetcarlos.monetsu.manager.glass.liftPressedButton\nimport com.monetcarlos.monetsu.manager.glass.buttonTouchLight\nimport com.monetcarlos.monetsu.manager.glass.HdrSurface\nimport com.monetcarlos.monetsu.manager.glass.monetGlassHighlight\nimport com.monetcarlos.monetsu.manager.glass.toolbarGlassEdge\nimport com.monetcarlos.monetsu.manager.glass.headerFinish\nimport com.monetcarlos.monetsu.manager.glass.headerLift\nimport com.monetcarlos.monetsu.manager.glass.actionRim'
             if (line.trim() == 'val glassModifier = if (sharesToolbarSurface) {') return '''
-    // Use the same button finish on every normal-mode device. Keep shared toolbar
-    // contours and morphs in their owning renderer to avoid drawing a second rim.
+    // Restore MonetSU's original fill, reflection and rim on coloured actions.
+    // Unfilled lenses in the preview keep Glasmio's refracting surface.
     val xavierButton = buttonSurface && !useGlassCompatibility && !sharesToolbarSurface &&
+        (navigationSurfaceColor != null || !com.monetcarlos.monetsu.manager.glass.normalGlassEffects) &&
         !sharesContactSurface && !morphing && appearance.usesRefraction && lensRecording == null
     val glassModifier = if (xavierButton) {
         val diffusion = com.monetcarlos.monetsu.manager.LocalGlassDiffusion.current
@@ -445,9 +582,14 @@ import com.monetcarlos.monetsu.manager.glass.lensEdgeCorrection
 import com.monetcarlos.monetsu.manager.glass.sliderOutlineShadow
 import com.monetcarlos.monetsu.manager.glass.drawLensBase
 import io.github.neoruaa.glasmio.glass.render.effects.lens as sampledLens'''
+                // In the X300 A/B the exact same Glasmio lens showed a black
+                // capsule only after moving to the enclosing sheet's overlay.
+                // Keep the rail, native lens and drag animation in one composition.
+                if (control == 'GlasmioSlider' && code == 'val lensOverlay = rememberSheetControlLensOverlay()')
+                    return '        val lensOverlay = if (useStableOptics || com.monetcarlos.monetsu.manager.glass.normalGlassEffects) null else rememberSheetControlLensOverlay()'
                 // Keep the coloured rail rounded under a transparent lifted thumb.
                 if (control == 'GlasmioSlider' && code.startsWith('clipRect(left = minOf(neutralX, valueX)')) return '''
-                        if (useXavierGlass && appearance.usesRefraction && !isThumbless) {
+                        if ((useXavierGlass || com.monetcarlos.monetsu.manager.glass.normalGlassEffects) && appearance.usesRefraction && !isThumbless) {
                             val width = abs(valueX - neutralX)
                             if (width > 0f) drawRoundRect(tint, Offset(minOf(neutralX, valueX), top),
                                 Size(width, trackHeight), rounding)
@@ -573,7 +715,7 @@ import com.monetcarlos.monetsu.manager.glass.useXavierGlass'''
     }
     into generated
 }
-android.sourceSets.main.java.srcDir(generated)
+android.sourceSets.main.java.srcDir(generated.get().asFile)
 tasks.configureEach {
     if (name == 'preBuild' || name.startsWith('configureCMake') || name.startsWith('buildCMake')) dependsOn(unpack)
 }

@@ -36,7 +36,7 @@ import com.monetcarlos.monetsu.manager.R
 class DebugPauseService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var lastEventTime = 0L
-    private var foreground: String? = null
+    private val foreground = DebugPauseForeground()
     private var usbPaused = false
     private var developerPaused = false
     private val poll = object : Runnable {
@@ -56,7 +56,7 @@ class DebugPauseService : Service() {
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            foreground = null
+            foreground.clear()
             lastEventTime = System.currentTimeMillis()
             if (!restorePending(this@DebugPauseService)) {
                 stopMonitoring()
@@ -81,11 +81,11 @@ class DebugPauseService : Service() {
             stopMonitoring()
             return START_NOT_STICKY
         }
-        if (!canMonitor(this) || !postNotification()) {
+        val developer = intent.getBooleanExtra(DebugPauseActivity.EXTRA_DEVELOPER_OPTIONS, false)
+        if (!canMonitor(this) || !postNotification(developer)) {
             stopMonitoring()
             return START_NOT_STICKY
         }
-        val developer = intent.getBooleanExtra(DebugPauseActivity.EXTRA_DEVELOPER_OPTIONS, false)
         val key = if (developer) MODE_DEVELOPER else MODE_USB
         if (selectedApps(developer).isEmpty()) {
             if (activeModes.value.isEmpty()) stopMonitoring()
@@ -98,7 +98,7 @@ class DebugPauseService : Service() {
         if (activeModes.value.isEmpty()) {
             // The current activity is MonetSU; wait for subsequent app events.
             lastEventTime = System.currentTimeMillis()
-            foreground = null
+            foreground.clear()
         }
         activeModes.value = activeModes.value + key
         handler.removeCallbacks(poll)
@@ -111,12 +111,12 @@ class DebugPauseService : Service() {
             !getSystemService(KeyguardManager::class.java).isKeyguardLocked
         val now = System.currentTimeMillis()
         if (!interactive) {
-            foreground = null
+            foreground.clear()
             lastEventTime = now
         } else {
             if (now < lastEventTime) {
                 lastEventTime = now
-                foreground = null
+                foreground.clear()
             }
             val events = getSystemService(UsageStatsManager::class.java).queryEvents(lastEventTime, now)
                 ?: return false
@@ -125,17 +125,13 @@ class DebugPauseService : Service() {
             while (events.hasNextEvent()) {
                 events.getNextEvent(event)
                 latest = maxOf(latest, event.timeStamp)
-                when (event.eventType) {
-                    UsageEvents.Event.ACTIVITY_RESUMED -> foreground = event.packageName
-                    UsageEvents.Event.ACTIVITY_PAUSED, UsageEvents.Event.ACTIVITY_STOPPED ->
-                        if (foreground == event.packageName) foreground = null
-                }
+                foreground.accept(event.eventType, event.packageName, event.className)
             }
             // Repeating the newest millisecond is harmless and avoids dropping
             // different events emitted at the same timestamp.
             lastEventTime = maxOf(latest, now - 30_000L)
         }
-        val target = foreground
+        val target = foreground.packageName
         val usb = interactive && target != null && MODE_USB in activeModes.value &&
             target in selectedApps(false)
         val developer = interactive && target != null && MODE_DEVELOPER in activeModes.value &&
@@ -151,10 +147,12 @@ class DebugPauseService : Service() {
         if (developer && !developerPaused) {
             if (!snapshot(this, listOf(DEV, USB, WIFI))) return false
             if (!disable(this, DEV)) return false
+            confirmed.value = confirmed.value + MODE_DEVELOPER
         }
         if (usb) {
             if (!snapshot(this, listOf(USB))) return false
             if (!disable(this, USB)) return false
+            confirmed.value = confirmed.value + MODE_USB
         }
         usbPaused = usb
         developerPaused = developer
@@ -162,7 +160,7 @@ class DebugPauseService : Service() {
         return true
     }
 
-    private fun postNotification(): Boolean = runCatching {
+    private fun postNotification(developer: Boolean): Boolean = runCatching {
         val manager = getSystemService(NotificationManager::class.java)
         if (!manager.areNotificationsEnabled()) return@runCatching false
         val context = AppLanguage.localizedContext(this)
@@ -174,7 +172,8 @@ class DebugPauseService : Service() {
             Intent(this, DebugPauseService::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val open = PendingIntent.getActivity(this, 2,
-            Intent(this, DebugPauseActivity::class.java),
+            Intent(this, DebugPauseActivity::class.java)
+                .putExtra(DebugPauseActivity.EXTRA_DEVELOPER_OPTIONS, developer),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         startForeground(NOTIFICATION_ID, Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_system_icon)
@@ -192,6 +191,7 @@ class DebugPauseService : Service() {
     private fun stopMonitoring() {
         handler.removeCallbacks(poll)
         activeModes.value = emptySet()
+        confirmed.value = emptySet()
         restorePending(this)
         pausingDeveloperOptions = false
         stopSelf()
@@ -201,6 +201,7 @@ class DebugPauseService : Service() {
         handler.removeCallbacks(poll)
         runCatching { unregisterReceiver(screenReceiver) }
         activeModes.value = emptySet()
+        confirmed.value = emptySet()
         restorePending(this)
         pausingDeveloperOptions = false
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -220,6 +221,12 @@ class DebugPauseService : Service() {
         private val keys = listOf(DEV, USB, WIFI)
         private const val PREFIX = "debug_pause.original."
         internal val activeModes = mutableStateOf(emptySet<String>())
+        // A successful read-back at least once in this session. Never store
+        // package names, foreground history or a claim about the current value.
+        private val confirmed = mutableStateOf(emptySet<String>())
+        internal fun hasConfirmedOff(developer: Boolean): Boolean =
+            (if (developer) MODE_DEVELOPER else MODE_USB) in confirmed.value
+
         @Volatile private var pausingDeveloperOptions = false
 
         internal fun isPausingDeveloperOptions(context: Context): Boolean =
@@ -252,10 +259,12 @@ class DebugPauseService : Service() {
                 ) == AppOpsManager.MODE_ALLOWED
             }.getOrDefault(false)
 
-        internal fun canMonitor(context: Context): Boolean {
+        internal fun canMonitor(context: Context): Boolean =
+            hasSecurePermission(context) && hasUsageAccess(context) && canNotify(context)
+
+        internal fun canNotify(context: Context): Boolean {
             val notifications = context.getSystemService(NotificationManager::class.java)
-            return hasSecurePermission(context) && hasUsageAccess(context) &&
-                notifications.areNotificationsEnabled() &&
+            return notifications.areNotificationsEnabled() &&
                 notifications.getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE
         }
 
@@ -296,9 +305,13 @@ class DebugPauseService : Service() {
 
         private fun disable(context: Context, key: String): Boolean =
             hasSecurePermission(context) && runCatching {
-                Settings.Global.getInt(context.contentResolver, key, 0) == 0 ||
-                    (Settings.Global.putInt(context.contentResolver, key, 0) &&
-                        Settings.Global.getInt(context.contentResolver, key, 0) == 0)
+                // Missing or unreadable values must not count as a verified off state.
+                val resolver = context.contentResolver
+                when (Settings.Global.getInt(resolver, key)) {
+                    0 -> true
+                    1 -> Settings.Global.putInt(resolver, key, 0) && Settings.Global.getInt(resolver, key) == 0
+                    else -> false
+                }
             }.getOrDefault(false)
 
         /**

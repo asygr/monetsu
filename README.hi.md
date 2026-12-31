@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub रिलीज़"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee रिलीज़"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU स्वतंत्र रूप से संचालित और �
 
 [58.27.0101 संगतता परीक्षण और Android 12 एमुलेटर सेटिंग्स स्क्रीनशॉट](docs/compatibility-matrix.md)
 
-58.27.0101 में Caesar मोड, स्मार्ट पुनः कनेक्शन और Wi-Fi प्रतीक्षा, Root फ़ॉलबैक, पुराना rish, सिस्टम जानकारी, NFC, पावर नियंत्रण, API मार्गदर्शिका और अपडेट जाँच सेटिंग जोड़ी गई हैं। चार्जिंग निर्माता की सेटिंग पर निर्भर है। दोनों LumaGlass लाइब्रेरी और उनके बदलाव MIT हैं; MonetSU Apache-2.0 बना रहता है। रेंडरर केवल Android 13+ vivo/iQOO सामान्य मोड में चलता है।
+**60.27.0101** · सामान्य मोड में Glasmio 0.1.8 का उपयोग होता है। vivo और iQOO पर ग्लास के काला दिखने की समस्या सुधारी गई है। संगतता मोड अब भी मैन्युअल रूप से चुन सकते हैं। ऊपर की पट्टी और वापस जाने का ऐनिमेशन चुनें और हाइलाइट, स्लाइडर व स्विच के रंग अलग-अलग बदलें। सेवा शुरू न होने पर निदान देखें।
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## परियोजना की पहचान
 
@@ -89,7 +90,7 @@ MonetSU Android विकास, डीबगिंग और प्राधि
 | **CPU संरचना** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **सेवा शुरू करना** | अधिकृत वायरलेस डीबगिंग, PC USB ADB या मौजूदा Root; अलग Shizuku नहीं चाहिए |
 | **अनुमतियाँ** | विशेषाधिकार प्राप्त उपकरणों को MonetSU सेवा व उपयोगकर्ता अनुमति चाहिए; साधारण NFC को ADB/Root नहीं चाहिए |
-| **स्टोरेज** | आधिकारिक APK लगभग 9.7 MB (58.27.0101); स्थापित आकार बदलता है |
+| **स्टोरेज** | आधिकारिक APK लगभग 8.6 MB (60.27.0101); स्थापित आकार बदलता है |
 | **वैकल्पिक** | सहायक पेयरिंग के लिए स्पष्ट अनुमति; HDR, NFC और चार्जिंग डिवाइस पर निर्भर |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ MonetSU स्वयं का API, दो संगतता प्लगइन
 
 क्लाइंट API [api/](api) डायरेक्टरी में है और इसके लिए चार Android Library मॉड्यूल आवश्यक हैं: `aidl`, `shared`, `api` और `provider`। वर्तमान में यह रिपॉज़िटरी सत्यापित सार्वजनिक Maven डिपेंडेंसी कोऑर्डिनेट उपलब्ध नहीं कराती है। पुनरुत्पाद्य बिल्ड के लिए स्रोत मॉड्यूल के रिलीज़ टैग को निश्चित रखने तथा [API लाइसेंस](api/LICENSE) और [NOTICE](NOTICE) के श्रेय को बनाए रखने की सलाह दी जाती है।
 
-उदाहरण के लिए, संस्करण 58.27.0101 का उपयोग करने के लिए अपने Android प्रोजेक्ट की रूट डायरेक्टरी से यह कमांड चलाएँ:
+उदाहरण के लिए, संस्करण 60.27.0101 का उपयोग करने के लिए अपने Android प्रोजेक्ट की रूट डायरेक्टरी से यह कमांड चलाएँ:
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 अपने प्रोजेक्ट के Groovy `settings.gradle` में मौजूदा कॉन्फ़िगरेशन को बनाए रखते हुए निम्न कोड जोड़ें:
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-रूट `build.gradle` में सुनिश्चित करें कि Android Library प्लगइन रजिस्टर है और इन स्रोत मॉड्यूल के लिए SDK कॉन्फ़िगर करें। इस उदाहरण में MonetSU के AGP 8.11.1, JDK 21 और Android SDK 36 का प्रयोग किया गया है:
+रूट `build.gradle` में सुनिश्चित करें कि Android Library प्लगइन रजिस्टर है और इन स्रोत मॉड्यूल के लिए SDK कॉन्फ़िगर करें। इस उदाहरण में `examples/native-api-client` के AGP 8.11.1, JDK 21 और Android SDK 36 का प्रयोग किया गया है:
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ Liquid Glass इंटरफ़ेस Super Monet 2.2.22, [AndroidLiquidGlass](h
 ### व्युत्पन्न संस्करण और मूल लेखक को श्रेय
 
 - फ़ोर्क, संशोधित संस्करण, मर्ज किए गए संस्करण और रीपैकेज किए गए बिल्ड में मूल लेखक का नाम **MonetCarlos** और [मूल MonetSU रिपॉज़िटरी](https://github.com/monetcarlos2026/MonetSU) बनाए रखना होगा। दोनों को प्रोजेक्ट की README तथा लागू वितरण श्रेय में संबंधित [NOTICE](NOTICE) सामग्री के साथ शामिल करें। व्युत्पन्न प्रोजेक्ट अपने रखरखावकर्ताओं और रिपॉज़िटरी को भी श्रेय दे सकते हैं।
-- इस रिपॉज़िटरी की बिल्ड और योगदान परंपरा के अनुसार व्युत्पन्न संस्करण का पहला संख्यात्मक हिस्सा आधिकारिक मुख्य संस्करण सीमा के विरुद्ध जाँचा जाता है। `58.27.0101` के लिए वर्तमान सीमा **58** है: `58.x.x` परंपरा के अनुरूप है और `59.x.x` सीमा से अधिक है। इसे [बिल्ड के समय संस्करण जाँच](gradle/version-policy.gradle) लागू करती है। यह परंपरा Apache-2.0, MIT या अन्य लागू ओपन-सोर्स लाइसेंस को नहीं बदलती और उनसे प्राप्त अधिकारों को सीमित नहीं करती।
+- इस रिपॉज़िटरी की बिल्ड और योगदान परंपरा के अनुसार व्युत्पन्न संस्करण का पहला संख्यात्मक हिस्सा आधिकारिक मुख्य संस्करण सीमा के विरुद्ध जाँचा जाता है। `60.27.0101` के लिए वर्तमान सीमा **60** है: `60.x.x` परंपरा के अनुरूप है और `61.x.x` सीमा से अधिक है। इसे [बिल्ड के समय संस्करण जाँच](gradle/version-policy.gradle) लागू करती है। यह परंपरा Apache-2.0, MIT या अन्य लागू ओपन-सोर्स लाइसेंस को नहीं बदलती और उनसे प्राप्त अधिकारों को सीमित नहीं करती।
 
 इस रिपॉज़िटरी में योगदान देते समय या प्रोजेक्ट को मर्ज, संशोधित या पैकेज करने के लिए AI टूल का उपयोग करते समय [AGENTS.md](AGENTS.md) का पालन करें। स्रोत कोड की लाइसेंस शर्तों के लिए [LICENSE](LICENSE) और [API लाइसेंस](api/LICENSE) देखें।
 

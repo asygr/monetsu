@@ -2,8 +2,15 @@ package com.monetcarlos.monetsu.manager
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.*
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.ui.platform.LocalDensity
+import io.github.neoruaa.glasmio.glass.GlasmioTopBarBackground
+import io.github.neoruaa.glasmio.glass.rememberGlasmioHeaderReveal
+import io.github.neoruaa.glasmio.scaffold.GlasmioTitleTransitionState
+import io.github.neoruaa.glasmio.scaffold.rememberGlasmioHeaderScrollEdgeState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.SubcomposeLayout
@@ -16,9 +23,6 @@ import com.monetcarlos.monetsu.manager.glass.LiftedControlHost
 import com.monetcarlos.monetsu.manager.glass.LocalGlassHdr
 import com.monetcarlos.monetsu.manager.glass.progressiveEdgeBackdrop
 import com.monetcarlos.monetsu.manager.glass.useKesuNormalGlass
-import com.monetcarlos.monetsu.manager.glass.rememberKesuReferenceScene
-import com.monetcarlos.monetsu.manager.glass.kesuReferenceSource
-import com.monetcarlos.monetsu.manager.glass.LocalKesuReferenceScene
 
 private enum class ViewportSlot { Header, Scene }
 
@@ -26,17 +30,34 @@ private enum class ViewportSlot { Header, Scene }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ScrollViewport(
+    scroll: ScrollableState? = null,
+    titleMotion: GlasmioTitleTransitionState? = null,
     dock: (@Composable BoxScope.(Backdrop, Dp) -> Unit)? = null,
     overlay: (@Composable BoxScope.(Backdrop, Dp) -> Unit)? = null,
     header: @Composable () -> Unit,
     content: @Composable (top: Dp, bottom: Dp) -> Unit,
 ) {
+    val classic = LocalInterfaceSettings.current.classicHeader
+    val edge: (() -> Float)? = when {
+        classic -> null
+        titleMotion != null -> titleMotion
+        scroll is LazyListState -> {
+            val state = rememberGlasmioHeaderScrollEdgeState(scroll, 10.dp)
+            remember(state) { { state.value } }
+        }
+        scroll is ScrollState -> {
+            val gap = with(LocalDensity.current) { 10.dp.roundToPx() }
+            val raised by remember(scroll, gap) { derivedStateOf { scroll.value > gap } }
+            val state = rememberGlasmioHeaderReveal(raised)
+            remember(state) { { state.value } }
+        }
+        else -> null
+    }
     val scene = canvasColor()
     val diffusion = LocalGlassDiffusion.current
     val kesuDiffusion: (() -> Float)? = if (useKesuNormalGlass) ({ diffusion.floatValue }) else null
     val hdrEdges = LocalGlassHdr.current?.optionBackgroundsEnabled == true
     val backdrop = rememberLayerBackdrop()
-    val kesuReferenceScene = if (dock != null) rememberKesuReferenceScene() else null
     val safeDrawing = WindowInsets.safeDrawing.union(WindowInsets.systemBarsIgnoringVisibility)
     val top = safeDrawing.asPaddingValues().calculateTopPadding()
     val navigation = WindowInsets.navigationBarsIgnoringVisibility.union(WindowInsets.mandatorySystemGestures)
@@ -53,26 +74,33 @@ internal fun ScrollViewport(
             .imePadding()
     ) { constraints ->
         val toolbar = subcompose(ViewportSlot.Header) {
-            Box(Modifier.fillMaxWidth().consumePanelTaps().padding(top = top + 18.dp)) {
+            Box(Modifier.fillMaxWidth().consumePanelTaps().padding(top = top + if (classic) 18.dp else 10.dp)) {
                 header()
             }
         }.single().measure(constraints.copy(minHeight = 0))
-        val inset = toolbar.height.toDp() + 15.dp
+        val headerHeight = toolbar.height.toDp()
+        val inset = headerHeight + if (classic) 15.dp else 10.dp
         val body = subcompose(ViewportSlot.Scene) {
             Box(Modifier.fillMaxSize()) {
                 // Lifted controls may escape card/scroll clips for press feedback,
                 // but must stay in the scene sampled by the pinned header and dock.
                 // Rendering them in the outer page host would paint over both bars.
                 Box(Modifier.matchParentSize().layerBackdrop(backdrop, reuseContent = true)
-                    .kesuReferenceSource(kesuReferenceScene).background(scene)) {
+                    .background(scene)) {
                     LiftedControlHost(Modifier.fillMaxSize()) {
                         content(inset, bottom + if (dockVisible) 116.dp else 18.dp)
                     }
                 }
-                Box(
-                    Modifier.align(Alignment.TopCenter).fillMaxWidth().height(inset)
-                        .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, kesuDiffusion = kesuDiffusion)
-                )
+                if (edge != null) {
+                    val active by remember(edge) { derivedStateOf { edge() > 0f } }
+                    GlasmioTopBarBackground(
+                        backdrop, Modifier.align(Alignment.TopCenter).fillMaxWidth(), active, edge,
+                        headerHeight = headerHeight, headerTop = top, backgroundColor = scene,
+                    )
+                } else {
+                    Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(inset)
+                        .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, kesuDiffusion = kesuDiffusion))
+                }
                 if (!keyboard) {
                     Box(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
@@ -80,9 +108,7 @@ internal fun ScrollViewport(
                             .progressiveEdgeBackdrop(backdrop, scene, hdrEdges, bottom = true, kesuDiffusion = kesuDiffusion)
                     )
                 }
-                if (dockVisible) CompositionLocalProvider(LocalKesuReferenceScene provides kesuReferenceScene) {
-                    dock?.invoke(this, backdrop, bottom)
-                }
+                if (dockVisible) dock.invoke(this, backdrop, bottom)
                 // Transient previews sample the scene without changing its scroll range.
                 if (!keyboard) overlay?.invoke(this, backdrop, bottom)
             }

@@ -42,6 +42,7 @@ class DampedDragAnimation(
     val onDrag: DampedDragAnimation.(size: IntSize, dragAmount: Offset) -> Unit,
 ) {
 
+    internal var switchMotion: SwitchLensMotion? = null
     private val velocityAnimationSpec =
         spring(0.5f, 300f, visibilityThreshold * 10f)
     private val pressProgressAnimationSpec =
@@ -67,10 +68,10 @@ class DampedDragAnimation(
     private val velocityTracker = VelocityTracker()
     private var releaseJob: Job? = null
 
-    val value: Float get() = valueAnimation.value
+    val value: Float get() = switchMotion?.value ?: valueAnimation.value
     val progress: Float get() = (value - valueRange.start) / (valueRange.endInclusive - valueRange.start)
-    val targetValue: Float get() = valueAnimation.targetValue
-    val pressProgress: Float get() = pressProgressAnimation.value
+    val targetValue: Float get() = switchMotion?.target ?: valueAnimation.targetValue
+    val pressProgress: Float get() = switchMotion?.lift?.value ?: pressProgressAnimation.value
     fun horizontalStretch(velocityDivisor: Float): Float =
         1f / (1f - (velocityAnimation.value / velocityDivisor * .75f).coerceIn(-.2f, .2f))
 
@@ -116,6 +117,7 @@ class DampedDragAnimation(
     }
 
     fun press() {
+        switchMotion?.let { it.press(); return }
         releaseJob?.cancel()
         velocityTracker.resetTracking()
         animationScope.launch {
@@ -126,6 +128,7 @@ class DampedDragAnimation(
     }
 
     fun release() {
+        switchMotion?.let { it.release(); return }
         releaseJob?.cancel()
         releaseJob = animationScope.launch {
             awaitFrame()
@@ -143,6 +146,7 @@ class DampedDragAnimation(
 
     fun updateValue(value: Float) {
         val targetValue = value.coerceIn(valueRange)
+        switchMotion?.let { it.moveTo(targetValue); return }
         if (trackFinger) {
             animationScope.launch(start = CoroutineStart.UNDISPATCHED) {
                 valueAnimation.snapTo(targetValue)
@@ -154,6 +158,7 @@ class DampedDragAnimation(
     }
 
     fun animateToValue(value: Float, showPress: Boolean = true) {
+        switchMotion?.let { it.moveTo(value.coerceIn(valueRange)); return }
         animationScope.launch {
             mutatorMutex.mutate {
                 if (showPress) press()

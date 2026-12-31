@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ Once the MonetSU service is started through wireless debugging, computer ADB, or
 
 [58.27.0101 compatibility tests and Android 12 emulator settings screenshot](docs/compatibility-matrix.md)
 
-58.27.0101 adds Caesar Mode, smart reconnect and Wi-Fi waiting, Root fallback, legacy rish, system information, NFC NDEF tools, power controls, developer API help, and an update-check switch. Bypass charging and charge limits rely on manufacturer guidance and native settings. The two LumaGlass libraries and their modifications use MIT; MonetSU remains Apache-2.0. The renderer runs only in Android 13+ vivo/iQOO normal mode.
+**60.27.0101** · Normal mode uses Glasmio 0.1.8 and corrects black glass on vivo and iQOO. Manual compatibility mode remains available. Choose a top bar and back animation, set accent, slider and switch colors independently, and check diagnostics after a startup failure.
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Project identity
 
@@ -89,7 +90,7 @@ MonetSU is an independently maintained Android development, debugging and author
 | **CPU architectures** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **Service startup** | User-authorized wireless debugging, PC USB ADB or existing Root; no separate Shizuku installation required |
 | **Permissions** | Privileged tools need a running MonetSU service and appropriate user authorization; ordinary NFC needs neither ADB nor Root |
-| **Storage** | Official APK about 9.7 MB (58.27.0101); installed size varies by device, cache and plugins |
+| **Storage** | Official APK about 8.6 MB (60.27.0101); installed size varies by device, cache and plugins |
 | **Optional** | Accessibility-assisted pairing requires opt-in permission; HDR, NFC and charging depend on hardware and OS |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ If you are developing an ADB utility, app manager, or other Android app, you can
 
 The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. This repository does not currently provide verified public Maven dependency coordinates. We recommend pinning a release tag of the source modules for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
 
-For example, run this from the root of your own Android project to use version 58.27.0101:
+For example, run this from the root of your own Android project to use version 60.27.0101:
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Add the following to your project's Groovy `settings.gradle`, preserving its existing configuration:
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-In the root `build.gradle`, make sure the Android Library plugin is registered and configure the SDK for these source modules. This example uses MonetSU's AGP 8.11.1, JDK 21, and Android SDK 36:
+In the root `build.gradle`, make sure the Android Library plugin is registered and configure the SDK for these source modules. This example uses `examples/native-api-client`'s AGP 8.11.1, JDK 21, and Android SDK 36:
 
 ```groovy
 plugins {
@@ -494,7 +495,7 @@ Under [Section 6 of the Apache-2.0 license](LICENSE), using the MonetSU project 
 ### Derivative Versions and Original Author Attribution
 
 - Forks, modified versions, merged versions, and repackaged builds must retain the original author name **MonetCarlos** and the [original MonetSU repository](https://github.com/monetcarlos2026/MonetSU). Retain both in the project's README and applicable distribution credits, together with the relevant [NOTICE](NOTICE) contents. Downstream projects may also credit their own maintainers and repositories.
-- As a build and contribution convention of this repository, the first numeric segment of a derivative version is checked against the official major-version ceiling. For `58.27.0101`, the current ceiling is **58**: `58.x.x` conforms, whereas `59.x.x` exceeds it. The [build-time version check](gradle/version-policy.gradle) enforces this convention. It does not amend Apache-2.0, MIT or other applicable open-source licenses, or narrow the rights they grant.
+- As a build and contribution convention of this repository, the first numeric segment of a derivative version is checked against the official major-version ceiling. For `60.27.0101`, the current ceiling is **60**: `60.x.x` conforms, whereas `61.x.x` exceeds it. The [build-time version check](gradle/version-policy.gradle) enforces this convention. It does not amend Apache-2.0, MIT or other applicable open-source licenses, or narrow the rights they grant.
 
 When contributing to this repository or using AI tools to merge, modify, or package the project, follow [AGENTS.md](AGENTS.md). See [LICENSE](LICENSE) and the [API license](api/LICENSE) for the source code licensing terms.
 

@@ -9,7 +9,7 @@ import static org.junit.Assert.*;
 public class SettingsDefaultsPolicyTest {
     @Test public void allowlistMatchesExplicitFactoryDefaultsScope() {
         Set<String> expected = Set.of(
-                "night_mode", "language", "accent_color_hex", "track_color_hex",
+                "night_mode", "language", "accent_color_hex", "track_color_hex", "slider_color_hex", "switch_color_hex", "classic_header", "glasmio_back_animation",
                 "glass_diffusion", "reduce_transparency", "bold_text", "always_expand_dock",
                 "hidden_dock_tabs", "predictive_back", "shake_for_guide", "service_subject_gender",
                 "glass_hdr_highlights", "hdr_option_backgrounds", "hdr_sliders",

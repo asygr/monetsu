@@ -113,13 +113,32 @@ class GlassOpticsPolicyTest {
         }
     }
 
-    @Test fun androidTwelveAndOtherBrandsNeverLoadLumaRenderer() {
-        val vivo = GlassDeviceProfile(31, "vivo", "vivo", "V2509A", "MT6993")
-        assertFalse(vivo.useLumaRenderer(false))
-        assertFalse(vivo.copy(sdk = 32).useLumaRenderer(false))
-        assertTrue(vivo.copy(sdk = 33).useLumaRenderer(false))
-        assertTrue(vivo.copy(sdk = 37, manufacturer = "iQOO", brand = "iQOO").useLumaRenderer(false))
-        assertFalse(vivo.copy(sdk = 37).useLumaRenderer(true))
-        assertFalse(vivo.copy(sdk = 37, manufacturer = "Xiaomi", brand = "Redmi").useLumaRenderer(false))
+    @Test fun upstreamPreviewBypassesOnlyVivoVendorPathsAndOldProbeFailures() {
+        for (device in listOf(original, iqoo)) for (sdk in 31..37) {
+            val preview = device.copy(sdk = sdk, useUpstreamOnVivo = true)
+            assertTrue(preview.upstreamVivoActive)
+            assertFalse(preview.stableVendorFamily)
+            assertFalse(preview.vendorCompositorRisk)
+            assertFalse(preview.useLegacyDock(false))
+            assertFalse(preview.useKesuNormal(false))
+            assertFalse(preview.stableOptics(true))
+            assertFalse(preview.automaticLayout(true))
+            assertFalse(preview.compatibilityLayout(null, true))
+            assertFalse(preview.shouldProbe(true))
+            // Manual rescue is still available; it only affects preview preferences.
+            assertTrue(preview.compatibilityLayout(true, false))
+            assertTrue(preview.useLegacyDock(true))
+        }
+    }
+
+    @Test fun upstreamPreviewDoesNotChangeOtherBrands() {
+        val preview = other.copy(useUpstreamOnVivo = true)
+        assertFalse(preview.upstreamVivoActive)
+        for (failed in listOf(false, true)) {
+            assertTrue(preview.stableOptics(failed) == other.stableOptics(failed))
+            assertTrue(preview.automaticLayout(failed) == other.automaticLayout(failed))
+        }
+        assertTrue(preview.shouldProbe(true) == other.shouldProbe(true))
+        assertTrue(preview.useLegacyDock(false) == other.useLegacyDock(false))
     }
 }

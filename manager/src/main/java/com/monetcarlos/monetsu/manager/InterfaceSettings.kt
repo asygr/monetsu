@@ -32,11 +32,11 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.monetcarlos.monetsu.manager.glass.HdrBrightness
 import io.github.neoruaa.glasmio.core.swipeBackExcluded
 import io.github.neoruaa.glasmio.ui.GlasmioButtonSize
+import com.monetcarlos.monetsu.manager.glass.normalGlassEffects
 import io.github.neoruaa.glasmio.core.GlassAppearance
 import io.github.neoruaa.glasmio.core.LocalGlassAppearance
 import io.github.neoruaa.glasmio.ui.GlasmioListRowText
 import io.github.neoruaa.glasmio.ui.GlasmioSlider
-import com.monetcarlos.monetsu.manager.glass.KesuReferenceSlider
 import io.github.neoruaa.glasmio.ui.LocalSheetLensHost
 import io.github.neoruaa.glasmio.ui.GlasmioSliderTrackConfiguration
 import kotlinx.coroutines.delay
@@ -48,6 +48,7 @@ internal data class InterfaceSettings(
     val alwaysExpand: Boolean = true,
     val boldText: Boolean = false,
     val fps: Boolean = false,
+    val classicHeader: Boolean = false,
 ) {
     companion object {
         const val DIFFUSION = "glass_diffusion"
@@ -55,7 +56,12 @@ internal data class InterfaceSettings(
         const val BOLD_TEXT = "bold_text"
         const val EXPAND = "always_expand_dock"
         const val FPS = "show_fps"
+        const val CLASSIC_HEADER = "classic_header"
         const val PREDICTIVE_BACK = "predictive_back"
+        const val GLASMIO_BACK = "glasmio_back_animation"
+
+        fun useGlasmioBack(prefs: SharedPreferences = MonetSUSettings.getPreferences()): Boolean =
+            prefs.getBoolean(GLASMIO_BACK, true) && !useSystemBack(prefs)
 
         // This setting selects the cross-activity transition. In-app pages always
         // follow back progress when the system supplies it (Android 14+).
@@ -70,6 +76,7 @@ internal data class InterfaceSettings(
             alwaysExpand = prefs.getBoolean(EXPAND, true),
             boldText = prefs.getBoolean(BOLD_TEXT, false),
             fps = prefs.getBoolean(FPS, false),
+            classicHeader = prefs.getBoolean(CLASSIC_HEADER, false),
         )
     }
 }
@@ -77,6 +84,16 @@ internal data class InterfaceSettings(
 // The active window owns a draw-time preview. Only the final value goes to preferences.
 internal val LocalGlassDiffusion = staticCompositionLocalOf { mutableFloatStateOf(.5f) }
 internal val LocalInterfaceSettings = compositionLocalOf { InterfaceSettings() }
+
+// Observe the drag in material consumers only. Updating the static theme
+// would invalidate the entire screen, including the slider that owns the gesture.
+@Composable
+internal fun liveGlassAppearance(appearance: GlassAppearance): GlassAppearance {
+    if (!normalGlassEffects || !appearance.usesBackdrop) return appearance
+    val diffusion = LocalGlassDiffusion.current.floatValue
+    return if (diffusion == appearance.resolvedGlassDiffusion) appearance
+    else appearance.copy(glassDiffusion = diffusion)
+}
 
 @Composable
 internal fun rememberInterfaceSettings(): InterfaceSettings {
@@ -86,13 +103,35 @@ internal fun rememberInterfaceSettings(): InterfaceSettings {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { store, key ->
             when (key) {
                 null, InterfaceSettings.DIFFUSION, InterfaceSettings.REDUCE,
-                InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
+                InterfaceSettings.EXPAND, InterfaceSettings.BOLD_TEXT, InterfaceSettings.CLASSIC_HEADER, InterfaceSettings.FPS -> settings = InterfaceSettings.read(store)
             }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
     return settings
+}
+
+// The system transition and the app transition cannot own one Activity at
+// the same time. Preserve any explicit system choice until the user opts in.
+@Composable
+internal fun ReturnAnimationSetting() {
+    val prefs = MonetSUSettings.getPreferences()
+    var system by remember(prefs) { mutableStateOf(InterfaceSettings.useSystemBack(prefs)) }
+    var checked by remember(prefs) { mutableStateOf(InterfaceSettings.useGlasmioBack(prefs)) }
+    PreferenceSwitch(
+        R.string.ms_glasmio_back,
+        if (system) R.string.ms_glasmio_back_system else R.string.ms_glasmio_back_hint,
+        checked,
+    ) { value ->
+        val edit = prefs.edit().putBoolean(InterfaceSettings.GLASMIO_BACK, value)
+        if (value && system) {
+            edit.putBoolean(InterfaceSettings.PREDICTIVE_BACK, false)
+            system = false
+        }
+        edit.apply()
+        checked = value
+    }
 }
 
 @Composable
@@ -135,15 +174,12 @@ internal fun GlassDiffusionSetting() {
                 else -> percentLabel
             }
         }
-        if (!KesuReferenceSlider(preview, glass.usesBackdrop, sliderModifier,
-                change = { preview = it }, finished = finish)) {
-            GlasmioSlider(
-                value = preview, minimumTrackTintColor = trackColor(),
-                onValueChange = { preview = it }, onValueChangeFinished = finish,
-                enabled = glass.usesBackdrop, trackConfiguration = track,
-                modifier = sliderModifier,
-            )
-        }
+        GlasmioSlider(
+            value = preview, minimumTrackTintColor = sliderColor(),
+            onValueChange = { preview = it }, onValueChangeFinished = finish,
+            enabled = glass.usesBackdrop, trackConfiguration = track,
+            modifier = sliderModifier,
+        )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             labels.forEach { Label(it, 12, muted()) }
         }
@@ -217,7 +253,7 @@ internal fun HdrBrightnessSetting(
                 },
                 enabled = enabled,
                 thumbTintColor = if (enabled) Color.Unspecified else Color.White,
-                minimumTrackTintColor = if (enabled) trackColor() else muted().copy(alpha = .5f),
+                minimumTrackTintColor = if (enabled) sliderColor() else muted().copy(alpha = .5f),
                 modifier = Modifier.fillMaxWidth().swipeBackExcluded().semantics {
                     contentDescription = title
                     stateDescription = label

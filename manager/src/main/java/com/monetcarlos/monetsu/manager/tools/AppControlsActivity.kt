@@ -96,7 +96,7 @@ class AppControlsActivity : SubpageActivity() {
             val list = rememberLazyListState()
             val detail = app?.takeUnless { firewall }
             Box(Modifier.fillMaxSize().behindModal(detail != null)) {
-                ScrollViewport(header = {
+                ScrollViewport(scroll = list, header = {
                     SearchHeader(
                         query, { query = it; list.requestScrollToItem(0) },
                         modifier = Modifier.padding(horizontal = 18.dp),
@@ -174,7 +174,8 @@ class AppControlsActivity : SubpageActivity() {
         val permissions = app.permissions ?: produceState<List<Triple<String, String, Boolean>>?>(null, app.info) {
             value = withContext(Dispatchers.IO) { runtimePermissions(app.info) }
         }.value
-        ScrollViewport(header = {
+        val pageList = androidx.compose.foundation.lazy.rememberLazyListState()
+        ScrollViewport(scroll = pageList, header = {
             Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(ControlGap),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -184,7 +185,7 @@ class AppControlsActivity : SubpageActivity() {
             }
         }) { top, bottom ->
             LazyColumn(
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxSize(), state = pageList,
                 contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
                 verticalArrangement = appListArrangement(permissions == null)
             ) {

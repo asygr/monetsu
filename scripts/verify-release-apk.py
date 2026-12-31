@@ -23,7 +23,7 @@ LEGACY_SBOM_HASHES = {
     "v58.27.0101": "db12a454f73b9672f031917087ff0039f2d6e86edcf73828aba71dedc3b6bfad",
 }
 KNOWN_SBOMS = frozenset(LEGACY_SBOM_HASHES) | {"v54.27.0102"}
-KNOWN_HELPERS = {"v58.27.0101"}
+KNOWN_HELPERS = {"v58.27.0101", "v60.27.0101"}
 
 
 def release_version(tag):

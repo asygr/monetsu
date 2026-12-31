@@ -40,6 +40,7 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.shadow.Shadow
+import com.kyant.backdrop.shadow.InnerShadow
 import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.abs
 
@@ -54,6 +55,7 @@ fun LiquidToggle(
     optimistic: Boolean = true,
 ) {
     val isLightTheme = !isSystemInDarkTheme()
+    val kyantPreview = kyantGlassEffects
     val accentColor = com.monetcarlos.monetsu.manager.trackColor()
     val trackColor =
         if (isLightTheme) Color(0xFF787878).copy(0.2f)
@@ -66,7 +68,7 @@ fun LiquidToggle(
     var didDrag by remember { mutableStateOf(false) }
     var fraction by remember { mutableFloatStateOf(if (selected()) 1f else 0f) }
     var dragFraction by remember { mutableFloatStateOf(fraction) }
-    val dampedDragAnimation = remember(animationScope, dragWidth, isLtr, optimistic) {
+    val dampedDragAnimation = remember(animationScope, dragWidth, isLtr, optimistic, kyantPreview) {
         DampedDragAnimation(
             animationScope = animationScope,
             initialValue = fraction,
@@ -100,7 +102,9 @@ fun LiquidToggle(
                 // Keep the state within the track while allowing the lens to yield at each end.
                 fraction = endpoint + EDGE_TRAVEL * excess / (EDGE_TRAVEL + abs(excess))
             }
-        )
+        ).apply {
+            if (kyantPreview) switchMotion = SwitchLensMotion(animationScope, density.density, fraction, 20f, 40f)
+        }
     }
     LaunchedEffect(dampedDragAnimation) {
         snapshotFlow { fraction }
@@ -120,7 +124,11 @@ fun LiquidToggle(
     }
 
     val trackBackdrop = rememberLayerBackdrop()
-    val horizontalScale = { dampedDragAnimation.horizontalScale(50f).coerceAtMost(1.3f) }
+    val motion = dampedDragAnimation.switchMotion
+    val horizontalScale = {
+        if (motion != null) (1f + .43f * motion.lift.value) * motion.scaleX
+        else dampedDragAnimation.horizontalScale(50f).coerceAtMost(1.3f)
+    }
 
     Box(
         modifier.height(44.dp).then(dampedDragAnimation.modifier),
@@ -141,6 +149,7 @@ fun LiquidToggle(
                 .graphicsLayer {
                     placeSwitchThumb(dampedDragAnimation.value, dampedDragAnimation.pressProgress,
                         horizontalScale(), 64.dp.roundToPx(), isLtr)
+                    if (motion != null) translationX += motion.drift(isLtr)
                 }
                 .semantics {
                     role = Role.Switch
@@ -151,21 +160,31 @@ fun LiquidToggle(
                     // so a missing recording cannot expose black during lift.
                     backdrop = rememberBackdrop(trackBackdrop) { drawTrack ->
                         val lift = dampedDragAnimation.pressProgress.coerceIn(0f, 1f)
-                        if (lift > 0f) scale(lerp(2f / 3f, .75f, lift), .75f * lift) {
+                        // The layer is magnified as the thumb lifts. Leave the edges
+                        // clear so the original track can bend inside the lens.
+                        if (kyantPreview && lift > 0f) {
+                            scale(lerp(1f, .76f, lift), lerp(1f, .74f, lift)) { drawTrack() }
+                        } else if (lift > 0f) scale(lerp(2f / 3f, .75f, lift), .75f * lift) {
                             drawTrack()
                         }
                     },
                     shape = { GlassCapsule },
                     effects = {
                         val lift = dampedDragAnimation.pressProgress.coerceIn(0f, 1f)
-                        lens(5.dp.toPx() * lift, 10.dp.toPx() * lift, depthEffect = true)
+                        if (kyantPreview) lens(7.dp.toPx() * lift, 6.dp.toPx() * lift, depthEffect = true)
+                        else lens(5.dp.toPx() * lift, 10.dp.toPx() * lift, depthEffect = true)
                     },
                     highlight = null,
+                    innerShadow = {
+                        if (motion != null) InnerShadow(radius = 6.dp, alpha = .68f * motion.lift.value.coerceIn(0f, 1f))
+                        else null
+                    },
                     shadow = { Shadow(radius = 4.dp, color = Color.Black.copy(alpha = .08f)) },
                     onDrawBehind = { drawCapsuleSurface(background) },
                     layerBlock = {
                         scaleX = horizontalScale()
-                        scaleY = dampedDragAnimation.verticalScale(50f).coerceAtMost(1.65f)
+                        scaleY = if (motion != null) (1f + .56f * motion.lift.value) * motion.scaleY
+                        else dampedDragAnimation.verticalScale(50f).coerceAtMost(1.65f)
                     },
                     onDrawSurface = {
                         val progress = dampedDragAnimation.pressProgress

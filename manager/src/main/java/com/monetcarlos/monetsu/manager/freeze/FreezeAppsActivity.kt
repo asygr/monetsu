@@ -139,7 +139,7 @@ class FreezeAppsActivity : SubpageActivity() {
         }
 
         val list = rememberLazyListState()
-        ScrollViewport(header = {
+        ScrollViewport(scroll = list, header = {
             SearchHeader(search, { search = it; selected = emptySet(); list.requestScrollToItem(0) },
                 modifier = Modifier.padding(horizontal = 18.dp),
                 searchable = liveBinder != null && error == null,

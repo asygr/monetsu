@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="ms_about">About MonetSU</string>
     <string name="ms_about_details">Start via wireless debugging, ADB, or Root. Grant access only to apps you trust.</string>
     <string name="ms_allow_always">Always allow</string>
@@ -148,6 +148,20 @@
     <string name="ms_start_methods_detail">Wireless debugging, computer ADB, or Root</string>
     <string name="ms_recovery">Recover after disconnection</string>
     <string name="ms_recovery_hint">While MonetSU is running, retry up to three times after an unexpected stop. Stopping manually pauses recovery.</string>
+    <string name="ms_diagnose_start" tools:ignore="MissingTranslation">Diagnose startup</string>
+    <string name="ms_hide_diagnosis" tools:ignore="MissingTranslation">Hide diagnosis</string>
+    <string name="ms_check_connected" tools:ignore="MissingTranslation">This may be the previous service. Check the active mode on Home before retrying.</string>
+    <string name="ms_check_current" tools:ignore="MissingTranslation">Current status</string>
+    <string name="ms_copy_diagnosis" tools:ignore="MissingTranslation">Copy diagnostic summary</string>
+    <string name="ms_check_root" tools:ignore="MissingTranslation">Check the authorization history and system compatibility in the Root manager.</string>
+    <string name="ms_check_pair" tools:ignore="MissingTranslation">Check that MonetSU is still in the paired devices list under Wireless debugging. Pair again if the entry is invalid.</string>
+    <string name="ms_check_timeout" tools:ignore="MissingTranslation">Refresh the service status. If disconnected, check whether the system restricts MonetSU in the background.</string>
+    <string name="ms_check_report" tools:ignore="MissingTranslation">Check the details for this attempt. Copy the diagnostic summary when reporting a problem to keep pairing codes and addresses private.</string>
+    <string name="ms_glasmio_back" tools:ignore="MissingTranslation">iOS27 back animation</string>
+    <string name="ms_glasmio_back_hint" tools:ignore="MissingTranslation">Swipe right within a subpage to animate the previous page and back button together. Turn off for the original slide.</string>
+    <string name="ms_glasmio_back_system" tools:ignore="MissingTranslation">System back animation is active. Turning this on disables Predictive back in MonetSU gestures.</string>
+    <string name="ms_header_style" tools:ignore="MissingTranslation">Top bar style</string>
+    <string name="ms_mode_classic" tools:ignore="MissingTranslation">Classic mode</string>
     <string name="ms_startup_diagnostics">Startup and recovery diagnostics</string>
     <string name="ms_diag_boot_queued">Boot startup scheduled</string>
     <string name="ms_diag_boot_wait_wifi">Boot startup is waiting for Wi-Fi</string>
@@ -432,7 +446,7 @@
     <string name="ms_accessibility_authorization_hint">Start ADB or Root to manage app access</string>
     <string name="ms_automation_choose_action">Choose action</string>
     <string name="ms_firewall_checking">Checking network access…</string>
-    <string name="ms_settings_appearance_hint">Choose a theme, accent, and slider and switch color</string>
+    <string name="ms_settings_appearance_hint">Set the top bar, back animation, glass effects and colors</string>
     <string name="ms_settings_app_icon_hint">Change the home screen icon or create a shortcut with a photo</string>
     <string name="ms_settings_dock_tabs_hint">Choose which pages appear in the bottom bar</string>
     <string name="ms_settings_language_hint">Change the language used in MonetSU</string>
@@ -493,6 +507,8 @@
     <string name="ms_glass_compatibility">Glass compatibility mode</string>
     <string name="ms_glass_compatibility_hint">Turn on if the bottom bar or sliders flash black when pressed, or if glass edges look gray. Keeps refraction.</string>
     <string name="ms_glass_restore_auto">Restore automatic detection at startup</string>
+    <string name="ms_slider_color" tools:ignore="MissingTranslation">Slider color</string>
+    <string name="ms_switch_color" tools:ignore="MissingTranslation">Switch color</string>
     <string name="ms_track_color">Slider and switch color</string>
     <string name="ms_track_color_hint">Set the slider fill and the color of switches when on</string>
     <string name="ms_accent_hex_hint">Choose a color or enter a six-digit hex value</string>
@@ -577,6 +593,9 @@
     <string name="ms_debug_pause_restore_pending">Some previous settings could not be restored. Restore them manually in Android settings if retrying fails.</string>
     <string name="ms_debug_pause_restore">Retry restoring settings</string>
     <string name="ms_debug_pause_monitoring">Debugging pause monitoring is active</string>
+    <string name="ms_debug_pause_waiting" tools:ignore="MissingTranslation">Monitoring is on. Android has not yet confirmed that this setting is off</string>
+    <string name="ms_debug_pause_confirmed" tools:ignore="MissingTranslation">Android confirmed this setting was off at least once during this session. MonetSU restores it after you leave the selected apps</string>
+    <string name="ms_debug_pause_other_mode" tools:ignore="MissingTranslation">Only the other option is being monitored. Start monitoring here separately</string>
     <string name="ms_debug_pause_monitoring_hint">Temporary device-wide changes for selected apps</string>
     <string name="ms_debug_pause_start">Start monitoring</string>
     <string name="ms_debug_pause_stop">Stop all monitoring and restore settings</string>

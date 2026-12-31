@@ -4,7 +4,7 @@
     <string name="ms_developer_api_hint">MonetSU 權限 API、接入教學與範例程式碼</string>
     <string name="ms_developer_api_overview">僅在合法授權的裝置使用。使用者先透過 Shell 或 Root 啟動 MonetSU，再明確授權用戶端。收到 Binder 不等於授權；範例只在授權後讀取 API 版本及服務 UID</string>
     <string name="ms_developer_api_source_title">1. 匯入 API 原始碼模組</string>
-    <string name="ms_developer_api_source">目前沒有經驗證的公開 Maven 依賴座標。固定使用 v57.27.0101 原始碼標籤，匯入 aidl、shared、api、provider 四個模組。範例使用 Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）。保留專案既有的相容外掛版本與 google()/mavenCentral()，處理同名模組，保留 LICENSE 與 NOTICE</string>
+    <string name="ms_developer_api_source">目前沒有經驗證的公開 Maven 依賴座標。固定使用 %1$s 原始碼標籤，匯入 aidl、shared、api、provider 四個模組。範例使用 Groovy、AGP 8.11.1、JDK 21、SDK 36（minSdk 31）。保留專案既有的相容外掛版本與 google()/mavenCentral()，處理同名模組，保留 LICENSE 與 NOTICE</string>
     <string name="ms_developer_api_provider_title">2. 宣告用戶端 Provider</string>
     <string name="ms_developer_api_provider">合併 Manifest 範例並替換為自己的套件名稱和 Activity。保留 API_V23 標記及受保護的 .monetsu authority：exported=true、multiprocess=false、INTERACT_ACROSS_USERS_FULL。宣告不代表取得權限。本例限單一程序；內建跨程序輔助仍用 .shizuku。僅接入 MonetSU 時，可在 Application 靜態初始化、Provider 建立前呼叫 MonetSUProvider.disableAutomaticSuiInitialization()</string>
     <string name="ms_developer_api_permission_title">3. 等待連線與申請授權</string>

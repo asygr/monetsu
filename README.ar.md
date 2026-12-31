@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="إصدارات GitHub"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="إصدارات Gitee"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU مدير تفويض لنظام Android يعمل ويُصان بشكل م
 
 [اختبارات توافق 58.27.0101 ولقطة إعدادات محاكي Android 12](docs/compatibility-matrix.md)
 
-يضيف 58.27.0101 وضع Caesar وإعادة الاتصال الذكي وانتظار Wi-Fi والرجوع عند فشل Root وrish القديم ومعلومات النظام وNFC وأدوات الطاقة ودليل API وخيار التحديث. تعتمد الشحن على إعدادات الشركة والنظام. مكتبتا LumaGlass وتعديلاتهما تحت MIT، وMonetSU تحت Apache-2.0. يعمل المصيّر فقط في الوضع العادي لأجهزة vivo/iQOO على Android 13+.
+**60.27.0101** · يستخدم الوضع العادي Glasmio 0.1.8 ويعالج ظهور الزجاج باللون الأسود على أجهزة vivo وiQOO. ما زال وضع التوافق اليدوي متاحًا. يمكنك اختيار نمط الشريط العلوي وحركة الرجوع وضبط ألوان التمييز وأشرطة التمرير والمفاتيح كلٌّ على حدة، والاطّلاع على التشخيص عند تعذّر بدء التشغيل.
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## هوية المشروع
 
@@ -89,7 +90,7 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 | **معمارية المعالج** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **تشغيل الخدمة** | تصحيح لاسلكي مصرح به أو USB ADB عبر الحاسوب أو Root موجود؛ لا يلزم Shizuku منفصل |
 | **الأذونات** | تتطلب الأدوات ذات الامتياز خدمة MonetSU وموافقة المستخدم، ولا يحتاج NFC العادي إلى ADB/Root |
-| **التخزين** | حجم APK الرسمي نحو 9.7 MB (58.27.0101)، ويتغير حجم التثبيت |
+| **التخزين** | حجم APK الرسمي نحو 8.6 MB (60.27.0101)، ويتغير حجم التثبيت |
 | **اختياري** | يتطلب الاقتران المساعد إذنًا صريحًا؛ تعتمد HDR وNFC والشحن على الجهاز |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 
 توجد واجهة API للعميل في [api/](api) وتتطلب أربع وحدات Android Library: `aidl` و`shared` و`api` و`provider`. لا يوفر هذا المستودع حاليًا معرّفات تبعيات Maven عامة متحقّقًا منها. نوصي بتثبيت وسم إصدار الوحدات المصدرية لضمان إمكانية إعادة إنتاج البناء، والإبقاء على [ترخيص API](api/LICENSE) ونسبة العمل إلى أصحابه في [NOTICE](NOTICE).
 
-على سبيل المثال، نفّذ الأمر التالي من جذر مشروع Android الخاص بك لاستخدام الإصدار 58.27.0101:
+على سبيل المثال، نفّذ الأمر التالي من جذر مشروع Android الخاص بك لاستخدام الإصدار 60.27.0101:
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 أضف ما يلي إلى ملف Groovy المسمى `settings.gradle` في مشروعك، مع الإبقاء على إعداداته الحالية:
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-في ملف `build.gradle` الجذري، تأكد من تسجيل إضافة Android Library واضبط SDK لهذه الوحدات المصدرية. يستخدم هذا المثال AGP 8.11.1 وJDK 21 وAndroid SDK 36 التي يعتمدها MonetSU:
+في ملف `build.gradle` الجذري، تأكد من تسجيل إضافة Android Library واضبط SDK لهذه الوحدات المصدرية. يستخدم هذا المثال AGP 8.11.1 وJDK 21 وAndroid SDK 36 التي يعتمدها `examples/native-api-client`:
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ if (MonetSU.pingBinder()) {
 ### الإصدارات المشتقة ونسبة العمل إلى المؤلف الأصلي
 
 - يجب أن تحتفظ المشاريع المتفرعة والإصدارات المعدّلة والمدمجة والمعاد تحزيمها باسم المؤلف الأصلي **MonetCarlos** و[المستودع الأصلي لـ MonetSU](https://github.com/monetcarlos2026/MonetSU). احتفظ بكليهما في README للمشروع وفي بيانات نسب العمل الخاصة بالتوزيع عند انطباقها، مع محتويات [NOTICE](NOTICE) ذات الصلة. يمكن للمشاريع المشتقة أيضًا ذكر القائمين على صيانتها ومستودعاتها الخاصة.
-- وفق اتفاقية البناء والمساهمة في هذا المستودع، يُفحَص المقطع العددي الأول من الإصدار المشتق مقابل الحد الرسمي للإصدار الرئيسي. على سبيل المثال، الحد الحالي لـ `58.27.0101` هو **58**: يتوافق `58.x.x` مع الاتفاقية بينما يتجاوزها `59.x.x`. تُطبَّق الاتفاقية بواسطة [فحص الإصدار في وقت البناء](gradle/version-policy.gradle). ولا تُعدّل Apache-2.0 أو MIT أو أي تراخيص مفتوحة المصدر سارية أخرى، ولا تنتقص من الحقوق الممنوحة بموجبها.
+- وفق اتفاقية البناء والمساهمة في هذا المستودع، يُفحَص المقطع العددي الأول من الإصدار المشتق مقابل الحد الرسمي للإصدار الرئيسي. على سبيل المثال، الحد الحالي لـ `60.27.0101` هو **60**: يتوافق `60.x.x` مع الاتفاقية بينما يتجاوزها `61.x.x`. تُطبَّق الاتفاقية بواسطة [فحص الإصدار في وقت البناء](gradle/version-policy.gradle). ولا تُعدّل Apache-2.0 أو MIT أو أي تراخيص مفتوحة المصدر سارية أخرى، ولا تنتقص من الحقوق الممنوحة بموجبها.
 
 عند المساهمة في هذا المستودع أو استخدام أدوات الذكاء الاصطناعي لدمج المشروع أو تعديله أو تحزيمه، اتبع [AGENTS.md](AGENTS.md). راجع [LICENSE](LICENSE) و[ترخيص API](api/LICENSE) لمعرفة شروط ترخيص الشفرة المصدرية.
 

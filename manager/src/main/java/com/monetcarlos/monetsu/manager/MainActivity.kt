@@ -26,8 +26,6 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Transition
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
@@ -35,8 +33,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -182,6 +178,8 @@ private enum class Sheet(@StringRes val title: Int) {
     APPEARANCE(R.string.ms_appearance),
     ACCENT_COLOR(R.string.ms_accent_color),
     TRACK_COLOR(R.string.ms_track_color),
+    SLIDER_COLOR(R.string.ms_slider_color),
+    SWITCH_COLOR(R.string.ms_switch_color),
     APP_ICON(R.string.ms_app_icon),
     APP_ICON_PIN(R.string.ms_app_icon_pin_title),
     UPDATES(R.string.ms_update_title),
@@ -224,7 +222,8 @@ private val CompatibilityPlugin.State.label: Int get() = when (this) {
     CompatibilityPlugin.State.CONFLICT -> R.string.ms_shizuku_compat_conflict
 }
 
-private val Sheet.isColorPicker get() = this == Sheet.ACCENT_COLOR || this == Sheet.TRACK_COLOR
+private val Sheet.isColorPicker get() = this == Sheet.ACCENT_COLOR || this == Sheet.TRACK_COLOR ||
+    this == Sheet.SLIDER_COLOR || this == Sheet.SWITCH_COLOR
 
 private class DetailPage(
     val sheet: Sheet,
@@ -249,28 +248,9 @@ private data class RunningService(
         }
 }
 
-// The header and list use the same transition. Each page travels exactly
-// one viewport width, so even a paused back gesture never blends text.
-@Composable
-private fun Transition<Int>.TabPages(sliding: Boolean, content: @Composable (Int) -> Unit) {
-    AnimatedContent(
-        transitionSpec = {
-            if (sliding) {
-                val direction = if (targetState == DockTab.HOME.page) 1 else -1
-                val spec = tween<IntOffset>(250, easing = LinearEasing)
-                (slideInHorizontally(spec) { -direction * it } togetherWith
-                    slideOutHorizontally(spec) { direction * it }).using(null)
-            } else {
-                (fadeIn(tween()) togetherWith fadeOut(tween())).using(null)
-            }
-        },
-    ) { page ->
-        Box(Modifier.fillMaxWidth().graphicsLayer { clip = sliding }) { content(page) }
-    }
-}
-
 class MainActivity : LocalizedActivity() {
     private var tab by mutableIntStateOf(0)
+    private val dockPages = DockPageCache()
     private var homePreview by mutableStateOf<Float?>(null)
     private val tabBack = object : OnBackPressedCallback(true) {
         override fun handleOnBackStarted(backEvent: BackEventCompat) {
@@ -584,7 +564,9 @@ class MainActivity : LocalizedActivity() {
         MonetSUSettings.getPreferences().registerOnSharedPreferenceChangeListener(iconPreferenceListener)
         onBackPressedDispatcher.addCallback(this, tabBack)
         setContentView(ComposeView(this).apply { setContent {
-            CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) { MonetScreen { Screen() } }
+            CompositionLocalProvider(LocalGlassHdr provides hdr, LocalSliderHdr provides hdr) {
+                GlasmioWindowLayer { MonetScreen { Screen() } }
+            }
             GlassRenderProbe()
         } })
         MonetSU.addBinderReceivedListenerSticky(connected)
@@ -727,6 +709,7 @@ class MainActivity : LocalizedActivity() {
         window.decorView.removeCallbacks(markStartupHealthy)
         StartupCrashRecovery.healthyOrStopped(this)
         if (diagnosticRedirect) { super.onStop(); return }
+        dockPages.releaseExcept(tab)
         if (toolsDelegate.isInitialized()) tools.onBackground()
         hdr.stop()
         super.onStop()
@@ -741,11 +724,42 @@ class MainActivity : LocalizedActivity() {
     }
 
     @Composable private fun Screen() {
-        val titles = listOf(R.string.app_name, R.string.ms_authorization, R.string.ms_settings,
-            R.string.ms_tools_addons, R.string.ms_tools_terminal)
+        val accessibility by MonetSUAccessibilityService.connection.collectAsState()
+        val connected = accessibility != null
+        var accessibilityRunning by remember { mutableStateOf(connected) }
+        LaunchedEffect(connected) {
+            // Use the same grace period as the service status when Android rebinds.
+            if (accessibilityRunning && !connected) delay(1_000L)
+            accessibilityRunning = connected
+        }
+        val firstTitle = homeTitle(service != null || accessibilityRunning)
+        val titles = remember(firstTitle) {
+            listOf(firstTitle, R.string.ms_authorization, R.string.ms_settings,
+                R.string.ms_tools_addons, R.string.ms_tools_terminal)
+        }
         val guides = listOf(R.string.ms_guide_home, R.string.ms_guide_apps, R.string.ms_guide_settings,
             R.string.ms_tools_modules_hint, R.string.ms_guide_terminal)
-        val lists = titles.map { rememberLazyListState() }
+        val pageStates = titles.map { rememberLazyListState() }
+        val lists = remember(pageStates) { pageStates }
+        SideEffect { dockPages.add(tab) }
+        // Use an idle interval to measure a single lazy viewport at a time.
+        // Do not perform the active tab’s scans, polls or permission work here.
+        val lowRam = remember { getSystemService(ActivityManager::class.java).isLowRamDevice }
+        if (!lowRam) LaunchedEffect(hiddenDockTabs, tab, detailPage == null) {
+            if (detailPage != null) return@LaunchedEffect
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                snapshotFlow { lists[tab].isScrollInProgress || homePreview != null }.collectLatest { busy ->
+                    if (busy) return@collectLatest
+                    delay(640)
+                    for (item in listOf(DockTab.APPS, DockTab.SETTINGS, DockTab.PLUGINS, DockTab.TERMINAL)) {
+                        if (item.name in hiddenDockTabs || dockPages.contains(item.page)) continue
+                        withFrameNanos { }
+                        dockPages.add(item.page)
+                        delay(360)
+                    }
+                }
+            }
+        }
         val shellAvailable = service?.uid == SHELL_UID
         LaunchedEffect(tab) {
             if (tab == DockTab.SETTINGS.page && !cacheClearing) {
@@ -795,11 +809,17 @@ class MainActivity : LocalizedActivity() {
                 }
             }
         }
+        val motion = transition.rememberDockMotion(sliding)
+        val motions = if (settings.classicHeader) null else lists.map {
+            io.github.neoruaa.glasmio.scaffold.rememberGlasmioTitleTransitionState(it)
+        }
+        val titleMotions = remember(motions) { motions }
         val alwaysExpand = settings.alwaysExpand
         val dockScroll = rememberGlasmioNavigationScrollState(listState = lists[tab], enabled = !alwaysExpand)
         LaunchedEffect(alwaysExpand, tab) { dockScroll.expand() }
         ModalHost(titles[tab], guides[tab], shellAvailable) {
             ScrollViewport(
+                titleMotion = titleMotions?.get(tab),
                 header = {
                     // Both pages are measured until the last frame. Reserve the same
                     // toolbar height for every localized title, including Latin-only tabs.
@@ -810,7 +830,7 @@ class MainActivity : LocalizedActivity() {
                         names.maxOf { measurer.measure(it, style, maxLines = 1).size.height }
                     }
                     val toolbarHeight = with(LocalDensity.current) { maxOf(48.dp, titleHeight.toDp()) }
-                    transition.TabPages(sliding) { page ->
+                    motion.DockPages(dockPages, header = true) { page ->
                         SearchHeader(
                             query = when (page) {
                                 1 -> query
@@ -825,6 +845,8 @@ class MainActivity : LocalizedActivity() {
                                 .heightIn(min = toolbarHeight),
                             placeholder = if (page == 2) R.string.ms_settings_search else R.string.ms_search_apps,
                             searchable = page == 2 || (page == 1 && service != null),
+                            prepareEditor = page == DockTab.APPS.page,
+                            pageActive = { page == tab },
                             actions = if (page != 1) null else ({
                                 if (service != null) {
                                     val selecting = selection != null
@@ -836,11 +858,17 @@ class MainActivity : LocalizedActivity() {
                                         else if (!updatingPermissions) selection = emptySet()
                                     }
                                 }
-                                RefreshIconButton(::reload)
+                                RefreshIconButton {
+                                    dockPages.rebuildApps()
+                                    reload()
+                                }
                             }),
                         ) {
-                            Label(names[page],
-                                34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
+                            if (titleMotions != null) InlineTitle(
+                                names[page], titleMotions[page].title,
+                                alignToStart = page == DockTab.APPS.page,
+                            )
+                            else Label(names[page], 34, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 1)
                         }
                     }
                 },
@@ -851,7 +879,7 @@ class MainActivity : LocalizedActivity() {
                     }
                 }
             ) { top, bottom ->
-                transition.TabPages(sliding) { page ->
+                motion.DockPages(dockPages) { page ->
                     // Keep draft text and in-flight actions alive when the TCP card scrolls off screen.
                     val tcpPanel = remember { lazy { TcpPanelState() } }
                     LazyColumn(
@@ -862,8 +890,11 @@ class MainActivity : LocalizedActivity() {
                             if (page == DockTab.SETTINGS.page) 16.dp else 15.dp,
                         )
                     ) {
+                        if (titleMotions != null) item(key = "monetsu-scrolling-title") {
+                            ScrollingTitle(stringResource(titles[page]), titleMotions[page].title)
+                        }
                         when (page) {
-                            0 -> item { Home() }
+                            0 -> item { Home(accessibilityRunning) }
                             1 -> apps()
                             2 -> preferences(tcpPanel)
                             3 -> with(tools) {
@@ -893,10 +924,12 @@ class MainActivity : LocalizedActivity() {
         ShakeGuide(lifecycle, title, guide, available = !modal)
         val dialogBackdrop = rememberLayerBackdrop()
         // Decode and enqueue the texture upload while Settings is visible.
-        val aboutIcon = produceState<ImageBitmap?>(null, tab == DockTab.SETTINGS.page, GlasmioTheme.colors.isDark) {
-            if (tab == DockTab.SETTINGS.page) value = withContext(Dispatchers.IO) {
-                android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_launcher)
-                    ?.also { it.prepareToDraw() }?.asImageBitmap()
+        val aboutIcon = key(GlasmioTheme.colors.isDark) {
+            produceState<ImageBitmap?>(null, tab == DockTab.SETTINGS.page) {
+                if (tab == DockTab.SETTINGS.page && value == null) value = withContext(Dispatchers.IO) {
+                    android.graphics.BitmapFactory.decodeResource(resources, R.drawable.ic_launcher)
+                        ?.also { it.prepareToDraw() }?.asImageBitmap()
+                }
             }
         }
         Box(Modifier.fillMaxSize()) {
@@ -912,6 +945,7 @@ class MainActivity : LocalizedActivity() {
                 .behindModal(modal)) {
                 PageSwipeBack(
                     enabled = !modal && tab != DockTab.HOME.page && homePreview == null,
+                    activeExclusions = { dockPages.registry(tab) },
                     onBack = { if (!modal && tab != DockTab.HOME.page) onBackPressedDispatcher.onBackPressed() },
                     // Recreate remembered renderers when their compositing path changes.
                     content = { key(GlassCompatibility.enabled) { content() } },
@@ -922,17 +956,9 @@ class MainActivity : LocalizedActivity() {
         }
     }
 
-    @Composable private fun Home() {
+    @Composable private fun Home(accessibilityRunning: Boolean) {
         val activeService = service
         val offlineStarter by OfflineAccess.connection.collectAsState()
-        val accessibility by MonetSUAccessibilityService.connection.collectAsState()
-        val accessibilityConnected = accessibility != null
-        var accessibilityRunning by remember { mutableStateOf(accessibilityConnected) }
-        LaunchedEffect(accessibilityConnected) {
-            // Android can briefly unbind the service while reconnecting it.
-            if (accessibilityRunning && !accessibilityConnected) delay(1_000L)
-            accessibilityRunning = accessibilityConnected
-        }
         val running = activeService != null || accessibilityRunning
         Column(verticalArrangement=Arrangement.spacedBy(16.dp)) {
             Block {
@@ -1925,6 +1951,7 @@ class MainActivity : LocalizedActivity() {
         }
         group {
             setting(R.string.ms_first_use_help, R.string.ms_first_use_help_hint,
+                R.string.ms_help_choose_start, R.string.ms_help_start_diagnosis, R.string.ms_help_appearance,
                 R.string.ms_help_wireless, R.string.ms_help_root, R.string.ms_help_tcp,
                 R.string.ms_help_independent, R.string.ms_help_compat, R.string.ms_help_modules) {
                 Line(stringResource(R.string.ms_first_use_help), stringResource(R.string.ms_first_use_help_hint),
@@ -1949,8 +1976,11 @@ class MainActivity : LocalizedActivity() {
         group {
             setting(
                 R.string.ms_appearance, R.string.ms_settings_appearance_hint, appearance.label,
+                R.string.ms_header_style, R.string.ms_mode_classic,
+                R.string.ms_glasmio_back, R.string.ms_glasmio_back_hint, R.string.ms_glasmio_back_system,
                 R.string.ms_accent_color, R.string.ms_accent_hint,
-                R.string.ms_track_color, R.string.ms_track_color_hint, R.string.ms_bold_text, R.string.ms_bold_text_hint,
+                R.string.ms_track_color, R.string.ms_track_color_hint,
+                R.string.ms_slider_color, R.string.ms_switch_color, R.string.ms_bold_text, R.string.ms_bold_text_hint,
                 R.string.ms_glass_compatibility, R.string.ms_glass_compatibility_hint,
                 R.string.ms_display_mode, R.string.ms_mode_normal, R.string.ms_mode_compatible,
                 extra = { AccentPreference.entries.joinToString(" ") { it.hex.orEmpty() } },
@@ -3227,17 +3257,36 @@ class MainActivity : LocalizedActivity() {
                                     MonetSUSettings.setNightMode(this@MainActivity, option.nightMode)
                                 }
                             }
+                            Label(stringResource(R.string.ms_header_style), 17, weight = FontWeight.SemiBold)
+                            SegmentedOptions(
+                                options = listOf(false, true),
+                                selection = LocalInterfaceSettings.current.classicHeader,
+                                label = { classic ->
+                                    stringResource(if (classic) R.string.ms_mode_classic else R.string.ms_mode_normal)
+                                },
+                                onSelect = { classic ->
+                                    MonetSUSettings.getPreferences().edit().putBoolean(InterfaceSettings.CLASSIC_HEADER, classic).apply()
+                                },
+                            )
                             Block {
+                                ReturnAnimationSetting()
+                                Rule()
                                 Line(stringResource(R.string.ms_accent_color), stringResource(R.string.ms_accent_hint),
                                     value = AccentPreference.Interface.hex ?: stringResource(R.string.ms_glass_default),
                                     trailing = { AccentSample(accent()) }) {
                                     openSheet(Sheet.ACCENT_COLOR)
                                 }
                                 Rule()
-                                Line(stringResource(R.string.ms_track_color), stringResource(R.string.ms_track_color_hint),
-                                    value = AccentPreference.Tracks.hex ?: stringResource(R.string.ms_glass_default),
+                                Line(stringResource(R.string.ms_slider_color),
+                                    value = AccentPreference.Slider.hex ?: stringResource(R.string.ms_glass_default),
+                                    trailing = { AccentSample(sliderColor()) }) {
+                                    openSheet(Sheet.SLIDER_COLOR)
+                                }
+                                Rule()
+                                Line(stringResource(R.string.ms_switch_color),
+                                    value = AccentPreference.Switch.hex ?: stringResource(R.string.ms_glass_default),
                                     trailing = { AccentSample(trackColor()) }) {
-                                    openSheet(Sheet.TRACK_COLOR)
+                                    openSheet(Sheet.SWITCH_COLOR)
                                 }
                                 Rule()
                                 PreferenceFlag(InterfaceSettings.BOLD_TEXT, false, R.string.ms_bold_text, R.string.ms_bold_text_hint)
@@ -3254,6 +3303,8 @@ class MainActivity : LocalizedActivity() {
                         }
                         Sheet.ACCENT_COLOR -> AccentColorOptions(AccentPreference.Interface, close)
                         Sheet.TRACK_COLOR -> AccentColorOptions(AccentPreference.Tracks, close)
+                        Sheet.SLIDER_COLOR -> AccentColorOptions(AccentPreference.Slider, close)
+                        Sheet.SWITCH_COLOR -> AccentColorOptions(AccentPreference.Switch, close)
                         Sheet.LANGUAGE -> {
                             val current = AppLanguage.current(this@MainActivity)
                             ChoiceOptions(AppLanguage.entries, current, { it.displayName(stringResource(R.string.ms_follow_system)) }) { option ->
@@ -3347,6 +3398,9 @@ class MainActivity : LocalizedActivity() {
                         Sheet.DEBUG_STATUS -> DebugStatus(lifecycle)
                         Sheet.FIRST_USE_HELP -> {
                             val sections = listOf(
+                                R.string.ms_start_methods to R.string.ms_help_choose_start,
+                                R.string.ms_diagnose_start to R.string.ms_help_start_diagnosis,
+                                R.string.ms_appearance to R.string.ms_help_appearance,
                                 R.string.ms_wireless_debugging to R.string.ms_help_wireless,
                                 R.string.ms_root_start to R.string.ms_help_root,
                                 R.string.ms_tcp_mode to R.string.ms_help_tcp,
@@ -3361,6 +3415,12 @@ class MainActivity : LocalizedActivity() {
                                         verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Label(stringResource(title), 17, weight = FontWeight.SemiBold)
                                         Description(stringResource(detail))
+                                        if (detail == R.string.ms_help_appearance) {
+                                            Description(stringResource(R.string.ms_help_colors))
+                                            Description(stringResource(R.string.ms_glasmio_back) + " · " +
+                                                stringResource(if (InterfaceSettings.useSystemBack()) R.string.ms_glasmio_back_system
+                                                    else R.string.ms_glasmio_back_hint))
+                                        }
                                     }
                                 }
                             }
@@ -3478,7 +3538,7 @@ class MainActivity : LocalizedActivity() {
                         Sheet.LICENSES -> {
                             if (document == null) {
                                 Description(stringResource(R.string.ms_license_intro))
-                                Label("Glasmio 0.1.7 · NEORUAA · Apache-2.0", 14, muted())
+                                Label("Glasmio 0.1.8 · NEORUAA · Apache-2.0", 14, muted())
                                 Block {
                                     RepositoryLink(UpdateChannel.GITHUB, inLicenses = true)
                                     listOf("NOTICE", "Apache-2.0", "API-MIT", "AndroidLiquidGlass", "LumaGlass-MIT").forEach { id ->

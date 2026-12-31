@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -69,9 +70,9 @@ MonetSU utiliza el paquete `com.monetcarlos.monetsu`, compatible con Android 12 
 
 [Pruebas de compatibilidad 58.27.0101 y captura de ajustes del emulador Android 12](docs/compatibility-matrix.md)
 
-58.27.0101 incluye Caesar Mode, reconexión inteligente, espera de Wi-Fi, retorno de Root a ADB, rish legado, información del sistema, NFC, controles de energía, guía API y opción de desactivar la búsqueda de actualizaciones. El renderizador LumaGlass (MIT para las dos bibliotecas y sus modificaciones) se usa únicamente en modo normal vivo/iQOO con Android 13+; el proyecto principal mantiene Apache-2.0
+**60.27.0101** · El modo normal usa Glasmio 0.1.8 y corrige el efecto de cristal negro en vivo e iQOO. Se conserva el modo de compatibilidad manual. Se puede elegir la barra superior y la animación de retroceso, ajustar por separado los colores de acento, deslizadores e interruptores y consultar el diagnóstico si falla el inicio.
 
-[Versión 58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carga](docs/charging-tools.md)
+[Versión 60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carga](docs/charging-tools.md)
 
 ## Identidad del proyecto
 
@@ -87,7 +88,7 @@ MonetSU es un proyecto Android independiente de desarrollo, depuración y autori
 | **Arquitecturas CPU** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **Inicio del servicio** | Depuración inalámbrica autorizada, USB ADB desde PC o Root existente; no requiere Shizuku separado |
 | **Permisos** | Las funciones privilegiadas requieren servicio MonetSU y autorización del usuario; NFC ordinario no necesita ADB/Root |
-| **Almacenamiento** | APK oficial de unos 9.7 MB (58.27.0101); el tamaño instalado varía según dispositivo, caché y complementos |
+| **Almacenamiento** | APK oficial de unos 8.6 MB (60.27.0101); el tamaño instalado varía según dispositivo, caché y complementos |
 | **Opcional** | Emparejamiento asistido requiere autorización explícita; HDR, NFC y carga dependen del dispositivo |
 
 <a name="monetsu-comparison"></a>
@@ -278,7 +279,7 @@ La interfaz Liquid Glass integra componentes de código abierto de Super Monet 2
 
 ### Nombre y versiones derivadas
 
-No utilices la marca, iconos o nombres confundibles con MonetSU sin autorización; las referencias descriptivas y de compatibilidad están permitidas conforme a las licencias. Conserva MonetCarlos, enlace original y avisos aplicables. La convención de contribución/build limita el primer segmento de versiones derivadas al máximo publicado (actualmente 58); consulta [AGENTS.md](AGENTS.md) y [política de versiones](gradle/version-policy.gradle). Es una convención de compilación y contribución de este repositorio, no una modificación de Apache-2.0, MIT u otras licencias de código abierto aplicables ni una restricción de los derechos que conceden
+No utilices la marca, iconos o nombres confundibles con MonetSU sin autorización; las referencias descriptivas y de compatibilidad están permitidas conforme a las licencias. Conserva MonetCarlos, enlace original y avisos aplicables. La convención de contribución/build limita el primer segmento de versiones derivadas al máximo publicado (actualmente 60); consulta [AGENTS.md](AGENTS.md) y [política de versiones](gradle/version-policy.gradle). Es una convención de compilación y contribución de este repositorio, no una modificación de Apache-2.0, MIT u otras licencias de código abierto aplicables ni una restricción de los derechos que conceden
 
 ## Cita académica
 

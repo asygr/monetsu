@@ -4,7 +4,7 @@
     <string name="ms_developer_api_hint">MonetSU API དབང་སྤྲོད་དང་སྒྲིག་སྦྱོར། དཔེ་གཞི</string>
     <string name="ms_developer_api_overview">དབང་ཆ་ཐོབ་པའི་སྒྲིག་ཆས་ཁོ་ནར་སྤྱོད། སྤྱོད་མཁན་གྱིས Shell ཡང་ན Root ནས MonetSU འགོ་ཚུགས་ཏེ་མཁོ་སྤྱོད་པར་དབང་ཆ་སྤྲོད། Binder ཐོབ་པ་དབང་ཆ་ཐོབ་པ་མིན། དཔེ་གཞིས་དབང་ཆ་ཐོབ་རྗེས API པར་གཞི་དང་ཞབས་ཞུ UID ཁོ་ན་ཀློག</string>
     <string name="ms_developer_api_source_title">1. མ་ཀོད་ཚན་པ་ནང་འདྲེན</string>
-    <string name="ms_developer_api_source">ར་སྤྲོད་བྱས་པའི Maven མཉམ་གནས་ཁ་བྱང་མེད། v57.27.0101 མ་ཀོད་བྱང་བུ་གཏན་འབེབས་བྱས་ནས aidl, shared, api, provider ནང་འདྲེན་བྱ། དཔེ་གཞིས Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31) སྤྱོད། མཐུན་འགྱུར་མཐུད་སྣོན་དང google()/mavenCentral() མཛོད། LICENSE དང NOTICE ཉར་ཚགས་བྱ། ཚན་པའི་མིང་མཐུན་པ་སྒྲིག</string>
+    <string name="ms_developer_api_source">ར་སྤྲོད་བྱས་པའི Maven མཉམ་གནས་ཁ་བྱང་མེད། %1$s མ་ཀོད་བྱང་བུ་གཏན་འབེབས་བྱས་ནས aidl, shared, api, provider ནང་འདྲེན་བྱ། དཔེ་གཞིས Groovy, AGP 8.11.1, JDK 21, SDK 36 (minSdk 31) སྤྱོད། མཐུན་འགྱུར་མཐུད་སྣོན་དང google()/mavenCentral() མཛོད། LICENSE དང NOTICE ཉར་ཚགས་བྱ། ཚན་པའི་མིང་མཐུན་པ་སྒྲིག</string>
     <string name="ms_developer_api_provider_title">2. མཁོ་སྤྱོད་པའི Provider འགྲེལ</string>
     <string name="ms_developer_api_provider">Manifest དཔེ་གཞི་རང་གི་ཐུམ་མིང་དང Activity མིང་ལ་སྦྱར། API_V23 རྟགས་དང་སྲུང་སྐྱོབ་བྱས་པའི .monetsu authority ཉར། exported=true, multiprocess=false, INTERACT_ACROSS_USERS_FULL། འདིས་དབང་ཆ་སྤྲོད་མི་བྱེད། དཔེ་གཞི་གཅིག་ཁོ་ན་ལས་རིམ་དུ་སྤྱོད། ལས་རིམ་བར .shizuku སྤྱོད། MonetSU ཁོ་ནར Provider མ་བཟོ་གོང་ Application ཐོག་མར MonetSUProvider.disableAutomaticSuiInitialization() འབོད་ཆོག</string>
     <string name="ms_developer_api_permission_title">3. མཐུད་སྦྲེལ་སྒུག་ནས་དབང་ཆ་ཞུ</string>

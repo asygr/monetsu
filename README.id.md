@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ Setelah layanan MonetSU dimulai melalui debugging nirkabel, ADB komputer, atau l
 
 [Tes kompatibilitas 58.27.0101 dan tangkapan layar pengaturan emulator Android 12](docs/compatibility-matrix.md)
 
-58.27.0101 menambahkan mode Caesar, sambung ulang cerdas dan tunggu Wi-Fi, fallback Root, rish lama, info sistem, NFC, kontrol daya, panduan API, dan opsi pemeriksaan pembaruan. Pengisian mengikuti panduan produsen dan pengaturan sistem. Dua pustaka LumaGlass dan perubahannya menggunakan MIT; MonetSU tetap Apache-2.0. Renderer hanya dipakai dalam mode normal vivo/iQOO pada Android 13+.
+**60.27.0101** · Mode normal menggunakan Glasmio 0.1.8 dan memperbaiki efek kaca yang menghitam di vivo dan iQOO. Mode kompatibilitas tetap dapat dipilih secara manual. Atur bilah atas dan animasi kembali, sesuaikan warna aksen, penggeser dan sakelar secara terpisah, serta periksa diagnosis jika layanan gagal dimulai.
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Identitas proyek
 
@@ -89,7 +90,7 @@ MonetSU adalah proyek pengembangan, debugging dan otorisasi Android yang dipelih
 | **Arsitektur CPU** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **Memulai layanan** | Debugging nirkabel yang telah diizinkan, USB ADB lewat PC atau Root yang tersedia; tidak perlu Shizuku terpisah |
 | **Izin** | Fungsi istimewa memerlukan layanan MonetSU dan otorisasi pengguna; NFC biasa tidak memerlukan ADB/Root |
-| **Penyimpanan** | APK resmi sekitar 9.7 MB (58.27.0101); ukuran terpasang bervariasi |
+| **Penyimpanan** | APK resmi sekitar 8.6 MB (60.27.0101); ukuran terpasang bervariasi |
 | **Opsional** | Pemasangan pasangan aksesibilitas perlu izin eksplisit; HDR, NFC dan pengisian daya bergantung perangkat |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android 
 
 API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Repositori ini belum menyediakan koordinat dependensi Maven publik yang telah diverifikasi. Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
 
-Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 58.27.0101:
+Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 60.27.0101:
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Tambahkan konfigurasi berikut ke `settings.gradle` Groovy proyek Anda tanpa menghapus konfigurasi yang sudah ada:
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-Di `build.gradle` utama, pastikan plugin Android Library terdaftar dan konfigurasikan SDK untuk modul sumber ini. Contoh ini menggunakan AGP 8.11.1, JDK 21, dan Android SDK 36 milik MonetSU:
+Di `build.gradle` utama, pastikan plugin Android Library terdaftar dan konfigurasikan SDK untuk modul sumber ini. Contoh ini menggunakan AGP 8.11.1, JDK 21, dan Android SDK 36 milik `examples/native-api-client`:
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ Berdasarkan [Pasal 6 lisensi Apache-2.0](LICENSE), penggunaan nama proyek MonetS
 ### Versi Turunan dan Atribusi Penulis Asli
 
 - Fork, versi yang dimodifikasi, versi gabungan, dan build yang dikemas ulang harus mempertahankan nama penulis asli **MonetCarlos** dan [repositori asli MonetSU](https://github.com/monetcarlos2026/MonetSU). Pertahankan keduanya dalam README proyek dan kredit distribusi yang berlaku, beserta isi [NOTICE](NOTICE) yang relevan. Proyek turunan juga dapat mencantumkan pengelola dan repositorinya sendiri.
-- Sebagai konvensi build dan kontribusi repositori ini, segmen numerik pertama versi turunan diperiksa terhadap batas versi mayor resmi. Untuk `58.27.0101`, batas saat ini adalah **58**: `58.x.x` sesuai konvensi dan `59.x.x` melampauinya. Konvensi diterapkan melalui [pemeriksaan versi saat build](gradle/version-policy.gradle). Konvensi ini tidak mengubah lisensi sumber terbuka Apache-2.0, MIT atau lisensi lain yang berlaku dan tidak mempersempit hak yang diberikannya.
+- Sebagai konvensi build dan kontribusi repositori ini, segmen numerik pertama versi turunan diperiksa terhadap batas versi mayor resmi. Untuk `60.27.0101`, batas saat ini adalah **60**: `60.x.x` sesuai konvensi dan `61.x.x` melampauinya. Konvensi diterapkan melalui [pemeriksaan versi saat build](gradle/version-policy.gradle). Konvensi ini tidak mengubah lisensi sumber terbuka Apache-2.0, MIT atau lisensi lain yang berlaku dan tidak mempersempit hak yang diberikannya.
 
 Saat berkontribusi pada repositori ini atau menggunakan alat AI untuk menggabungkan, memodifikasi, atau mengemas proyek, ikuti [AGENTS.md](AGENTS.md). Lihat [LICENSE](LICENSE) dan [lisensi API](api/LICENSE) untuk ketentuan lisensi kode sumber.
 

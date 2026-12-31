@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU 是独立运行、独立维护的 Android 授权管理器，核心采用
 
 [58.27.0101 兼容性测试及 Android 12 模拟器设置页截图](docs/compatibility-matrix.md)
 
-58.27.0101 新增：凯撒模式、智能重连与等待 Wi-Fi、Root 回退、旧版 rish、系统信息、NFC 读写、电源管理、开发者接口指引及更新检测开关。旁路供电与充电上限使用厂商指引和原生设置，不绕过硬件限制。LumaGlass 两库及库修改部分 MIT，MonetSU 主项目仍为 Apache-2.0；仅在 Android 13+ vivo/iQOO 正常模式使用此渲染器
+**60.27.0101** · 正常模式使用 Glasmio 0.1.8，修复 vivo 和 iQOO 的玻璃发黑问题，保留手动兼容模式。外观设置可切换顶栏样式和返回动画，分别调整高亮色、滑条和开关颜色。启动失败时可查看诊断建议
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## 项目定位
 
@@ -89,7 +90,7 @@ MonetSU 是一个独立维护的 Android 开发调试与授权管理项目，而
 | **CPU 架构** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **服务启动** | 系统已授权的无线调试、电脑 USB ADB 或已有 Root，无需另装 Shizuku |
 | **权限要求** | 特权功能须启动 MonetSU 并由用户逐项授权，普通 NFC 不需 ADB/Root |
-| **存储空间** | 正式 APK 约 9.7 MB（58.27.0101）；安装后占用因设备、缓存与插件而异 |
+| **存储空间** | 正式 APK 约 8.6 MB（60.27.0101）；安装后占用因设备、缓存与插件而异 |
 | **可选条件** | 无障碍辅助配对需主动授权；HDR、NFC、旁路供电等受系统与硬件限制 |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ MonetSU 的特色组合包括原生 API + 双兼容插件、凯撒模式、可�
 
 MonetSU 客户端 API 源码位于 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四个所需 Android Library 模块。目前本仓库未提供经验证的公开 Maven 依赖坐标，建议使用指定发行标签的源码作为依赖，方便复现构建并保留 [API 许可](api/LICENSE) 和 [NOTICE](NOTICE) 的署名信息
 
-以下以 58.27.0101 为例，在你自己的 Android 项目根目录中执行：
+以下以 60.27.0101 为例，在你自己的 Android 项目根目录中执行：
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 在项目的 Groovy `settings.gradle` 中加入以下内容（保留现有设置）：
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-在根目录 `build.gradle` 中确保已注册 Android Library 插件，并为这些独立源码模块设置 SDK。示例以 MonetSU 使用的 AGP 8.11.1、JDK 21 和 Android SDK 36 为准：
+在根目录 `build.gradle` 中确保已注册 Android Library 插件，并为这些独立源码模块设置 SDK。示例以 `examples/native-api-client` 使用的 AGP 8.11.1、JDK 21 和 Android SDK 36 为准：
 
 ```groovy
 plugins {
@@ -494,7 +495,7 @@ MonetSU 由 MonetCarlos 独立开发与维护，拥有原生授权 API、独立�
 ### 衍生版本与原作者署名
 
 - Fork、修改版、合并版和重新打包的版本须保留原作者名 **MonetCarlos** 与 [MonetSU 原仓库地址](https://github.com/monetcarlos2026/MonetSU)。请在衍生项目的 README 与适用的分发署名中保留这两项，并随分发保留相关的 [NOTICE](NOTICE) 内容。衍生项目可另列自己的维护者和仓库
-- 本仓库的构建与贡献约定要求衍生版版本号的第一段不超过官方公布的主版本上限。以 `58.27.0101` 为例，当前上限为 **58**，`58.x.x` 符合约定，`59.x.x` 超过上限，由 [版本检查](gradle/version-policy.gradle) 执行。此约定不修改 Apache-2.0、MIT 等适用开源许可证，也不缩减其中已授予的权利
+- 本仓库的构建与贡献约定要求衍生版版本号的第一段不超过官方公布的主版本上限。以 `60.27.0101` 为例，当前上限为 **60**，`60.x.x` 符合约定，`61.x.x` 超过上限，由 [版本检查](gradle/version-policy.gradle) 执行。此约定不修改 Apache-2.0、MIT 等适用开源许可证，也不缩减其中已授予的权利
 
 提交到本仓库或使用 AI 工具合并、修改及打包时，请遵循 [AGENTS.md](AGENTS.md)。源码的许可条款见 [LICENSE](LICENSE) 和 [API 许可](api/LICENSE)
 

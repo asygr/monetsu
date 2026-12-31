@@ -1,6 +1,10 @@
 // Modified for MonetSU by MonetCarlos. See NOTICE.
 plugins {
     id("idea")
+    id("com.android.application") apply false
+    id("com.android.library") apply false
+    id("org.jetbrains.kotlin.android") apply false
+    id("org.jetbrains.kotlin.plugin.compose") apply false
 }
 
 idea.module {
@@ -27,8 +31,8 @@ subprojects {
 
 apply from: 'api/manifest.gradle'
 ext {
-    versionCode = 58270101
-    versionName = '58.27.0101'
+    versionCode = 60270101
+    versionName = '60.27.0101'
     bouncyCastleVersion = '1.87'
 }
 

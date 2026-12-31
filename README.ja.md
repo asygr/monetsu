@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU は独立して動作・保守される Android の権限管理ツール
 
 [58.27.0101 の互換性テストと Android 12 エミュレーターの設定画面](docs/compatibility-matrix.md)
 
-58.27.0101 では Caesar モード、スマート再接続と Wi-Fi 待機、Root フォールバック、旧 rish、システム情報、NFC、電源管理、開発者 API ガイド、更新確認の設定を追加しました。充電はメーカーの案内と端末設定に従います。LumaGlass の 2 ライブラリと変更部分は MIT、MonetSU は Apache-2.0 のままです。レンダラーは Android 13+ vivo/iQOO の通常モードでのみ動作します。
+**60.27.0101** · 通常モードに Glasmio 0.1.8 を採用し、vivo と iQOO でガラスが黒くなる問題を修正しました。互換モードは手動で選べます。上部バーと戻るアニメーションを選択でき、アクセント、スライダー、スイッチの色を個別に設定できます。起動に失敗した場合は診断を確認できます。
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## プロジェクトの独自性
 
@@ -89,7 +90,7 @@ MonetSU は独自に保守される Android 開発・デバッグ・権限管理
 | **CPU アーキテクチャ** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **サービス起動** | 許可済み無線デバッグ、PC USB ADB、既存 Root（Shizuku の別途導入不要） |
 | **権限** | 特権機能は MonetSU の起動とユーザー許可が必要、通常の NFC は ADB/Root 不要 |
-| **容量** | 正式 APK 約 9.7 MB (58.27.0101)、インストール後は端末・キャッシュ・プラグインによる |
+| **容量** | 正式 APK 約 8.6 MB (60.27.0101)、インストール後は端末・キャッシュ・プラグインによる |
 | **任意** | 補助ペアリングは明示的許可が必要、HDR/NFC/給電は端末依存 |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ ADB ユーティリティ、アプリ管理ツール、その他の Android ア�
 
 クライアント API は [api/](api) にあり、`aidl`、`shared`、`api`、`provider` の 4 つの Android Library モジュールが必要です。現時点でこのリポジトリでは、検証済みの公開 Maven 依存関係の座標を提供していません。ビルドの再現性を確保するため、ソースモジュールのリリースタグを固定し、[API ライセンス](api/LICENSE) と [NOTICE](NOTICE) の帰属表示を保持することを推奨します
 
-たとえば、バージョン 58.27.0101 を使用する場合、自分の Android プロジェクトのルートで次を実行します
+たとえば、バージョン 60.27.0101 を使用する場合、自分の Android プロジェクトのルートで次を実行します
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 プロジェクトの Groovy 形式の `settings.gradle` に既存の設定を保持したまま以下を追加します
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-ルートの `build.gradle` で Android Library プラグインが登録されていることを確認し、ソースモジュールの SDK を設定します。この例では MonetSU の AGP 8.11.1、JDK 21、Android SDK 36 を使用します
+ルートの `build.gradle` で Android Library プラグインが登録されていることを確認し、ソースモジュールの SDK を設定します。この例では `examples/native-api-client` の AGP 8.11.1、JDK 21、Android SDK 36 を使用します
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ Liquid Glass インターフェースは Super Monet 2.2.22、[AndroidLiquidGlas
 ### 派生版と原作者の帰属表示
 
 - フォーク、改変版、マージ版、再パッケージ版では、原作者名 **MonetCarlos** と [MonetSU のオリジナルリポジトリ](https://github.com/monetcarlos2026/MonetSU) を保持する必要があります。プロジェクトの README と関連する配布クレジットに両方を記載し、関連する [NOTICE](NOTICE) の内容を保持してください。派生プロジェクト独自の保守者やリポジトリも記載できます
-- 本リポジトリのビルド・コントリビューション規約として、派生版の最初の数値要素は公式に公開するメジャーバージョンの上限を超えないものとします。例として `58.27.0101` の現在の上限は **58** で、`58.x.x` は規約に適合し、`59.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) で確認されます。この規約は Apache-2.0、MIT などの適用されるオープンソースライセンスを変更せず、付与された権利を制限するものでもありません
+- 本リポジトリのビルド・コントリビューション規約として、派生版の最初の数値要素は公式に公開するメジャーバージョンの上限を超えないものとします。例として `60.27.0101` の現在の上限は **60** で、`60.x.x` は規約に適合し、`61.x.x` は上限を超えます。[ビルド時のバージョンチェック](gradle/version-policy.gradle) で確認されます。この規約は Apache-2.0、MIT などの適用されるオープンソースライセンスを変更せず、付与された権利を制限するものでもありません
 
 本リポジトリへの貢献、AI ツールによるマージ、改変、パッケージ化の際には [AGENTS.md](AGENTS.md) に従ってください。ソースコードのライセンス条項については [LICENSE](LICENSE) と [API ライセンス](api/LICENSE) を参照してください
 

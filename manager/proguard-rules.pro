@@ -77,13 +77,20 @@
 -keep class com.monetcarlos.monetsu.server.MonetSUConfig$PackageEntry { *; }
 
 # Optional vendor WindowManager extensions, accessed by AndroidX reflection guards only.
+-dontwarn androidx.window.extensions.WindowExtensions
+-dontwarn androidx.window.extensions.WindowExtensionsProvider
+-dontwarn androidx.window.extensions.layout.DisplayFeature
+-dontwarn androidx.window.extensions.layout.FoldingFeature
+-dontwarn androidx.window.extensions.layout.WindowLayoutComponent
+-dontwarn androidx.window.extensions.layout.WindowLayoutInfo
+-dontwarn androidx.window.sidecar.SidecarDeviceState
+-dontwarn androidx.window.sidecar.SidecarDisplayFeature
+-dontwarn androidx.window.sidecar.SidecarInterface$SidecarCallback
+-dontwarn androidx.window.sidecar.SidecarInterface
+-dontwarn androidx.window.sidecar.SidecarProvider
+-dontwarn androidx.window.sidecar.SidecarWindowLayoutInfo
 -dontwarn androidx.window.extensions.area.ExtensionWindowAreaPresentation
 -dontwarn androidx.window.extensions.core.util.function.Consumer
 -dontwarn androidx.window.extensions.core.util.function.Function
 -dontwarn androidx.window.extensions.core.util.function.Predicate
 -keep class io.github.neoruaa.glasmio.glass.LiquidMenuNativeField { *; }
-
-# Keep the API 33 renderer behind the API-safe facade; never inline its code
-# into callers that run on Android 12/12L.
--keep class com.monetcarlos.monetsu.manager.glass.KesuReferenceRendererKt { *; }
--keep class com.monetcarlos.monetsu.manager.glass.KesuTrackBridge { *; }

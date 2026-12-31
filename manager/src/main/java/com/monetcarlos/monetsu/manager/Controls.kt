@@ -22,6 +22,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.em
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.focus.onFocusChanged
@@ -201,9 +203,7 @@ private fun groupAndActionFill(): Color {
     ) {
         GlasmioGroupedList(modifier) {
             GlasmioBackdropProvider(rememberCanvasBackdrop(surface)) {
-                KesuReferencePanel(surface) {
-                    Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
-                }
+                Column(Modifier.fillMaxWidth().hdrOptionFill(LocalGlassHdr.current), content = content)
             }
         }
     }
@@ -468,9 +468,6 @@ internal fun Switch(
     pendingChecked: Boolean? = null, toggle: (Boolean) -> Unit,
 ) {
     if (useGlassCompatibility) return ClassicSwitch(pendingChecked ?: value, title, optimistic, toggle)
-    // Reference switch uses the actual checked value and retains the pending
-    // authorization state. The confirmed service value never changes here.
-    if (KesuReferenceSwitch(value, title, pendingChecked, toggle)) return
     val view = LocalView.current
     GlasmioSwitch(
         checked = value, modifier = Modifier.swipeBackExcluded().semantics { contentDescription = title },
@@ -523,7 +520,7 @@ internal fun BoxScope.PageDock(
             Box(modifier, contentAlignment = Alignment.Center) {
                 ClassicPageHeaderIconButton(stringResource(selected.label), selected.icon, scroll::expand)
             }
-        } else if (!KesuReferenceDock(tab, tabs, choose, modifier)) {
+        } else {
             ClassicDock(tab, tabs, choose, back.classicBackdrop(), modifier)
         }
         return
@@ -542,7 +539,11 @@ internal fun BoxScope.PageDock(
 
 @Composable
 internal fun PageBackButton(back: () -> Unit) {
-    PageHeaderIconButton(stringResource(R.string.ms_back), "back", back)
+    val page = LocalPageHeader.current
+    if (page == null) PageHeaderIconButton(stringResource(R.string.ms_back), "back", back)
+    else Box(Modifier.recordPageBack(page)) {
+        PageHeaderIconButton(stringResource(R.string.ms_back), "back", back)
+    }
 }
 
 @Composable
@@ -570,6 +571,21 @@ private fun HeaderIcon(label: String, icon: String, onClick: () -> Unit) {
     ) { Glyph(symbol, if (GlasmioTheme.colors.isDark) Color.White else Color.Black, 22) }
 }
 
+// Measure against the space the real toolbar controls leave. Keep a single
+// baseline and the full accessibility label even at large system font sizes.
+@Composable
+internal fun RowScope.PageHeaderTitle(title: String) {
+    val sizing = remember { TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 26.sp, stepSize = .5.sp) }
+    BasicText(
+        text = title,
+        modifier = Modifier.weight(1f),
+        style = TextStyle(color = ink(), fontWeight = FontWeight.Bold, lineHeight = 1.24.em),
+        autoSize = sizing,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
 @Composable
 internal fun PageTitleBar(title: String, back: () -> Unit) {
     Row(
@@ -578,15 +594,16 @@ internal fun PageTitleBar(title: String, back: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(ControlGap),
     ) {
         PageBackButton(back)
-        Label(title, 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+        PageHeaderTitle(title)
     }
 }
 
 @Composable
 internal fun Page(title: String, back: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    ScrollViewport(header = { PageTitleBar(title, back) }) { top, bottom ->
+    val pageScroll = rememberScrollState()
+    ScrollViewport(scroll = pageScroll, header = { PageTitleBar(title, back) }) { top, bottom ->
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            Modifier.fillMaxSize().verticalScroll(pageScroll)
                 .padding(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             content = content,

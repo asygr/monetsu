@@ -68,5 +68,8 @@ internal object StartupCrashRecovery {
     }
 
     private fun preferences(context: Context) =
-        context.createDeviceProtectedStorageContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        context.createDeviceProtectedStorageContext().getSharedPreferences(
+            PREFS,
+            Context.MODE_PRIVATE,
+        )
 }

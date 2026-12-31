@@ -1,5 +1,6 @@
 """Require complete resource coverage in the app's declared supported languages."""
 from pathlib import Path
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -54,6 +55,23 @@ class SupportedLocaleTests(unittest.TestCase):
                     if key[0] == "plurals":
                         items = translated[key]
                         self.assertIn("other", {item.get("quantity") for item in items})
+
+    def test_format_arguments_match_in_all_declared_languages(self):
+        # Include arguments in styled links as well as plain and CDATA text.
+        def arguments(node):
+            if node.get("formatted") == "false":
+                return set()
+            content = ET.tostring(node, encoding="unicode").replace("%%", "")
+            return set(re.findall(r"%(?:([0-9]+)\$)?[-#+0,(]*[0-9]*(?:\.[0-9]+)?([a-zA-Z])", content))
+
+        required = resources(("values",))
+        for locale, folders in LOCALE_FOLDERS.items():
+            translated = resources(folders)
+            for key, node in required.items():
+                if key[0] != "string" or node.get("formatted") == "false":
+                    continue
+                with self.subTest(locale=locale, resource=key[1]):
+                    self.assertEqual(arguments(node), arguments(translated[key]))
 
     def test_lint_baseline_only_contains_existing_translation_debt(self):
         entries = list(ET.parse(BASELINE).getroot())

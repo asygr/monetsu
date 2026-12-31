@@ -1,6 +1,5 @@
 package com.monetcarlos.monetsu.manager.tools
 
-import android.app.NotificationManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -54,7 +53,7 @@ class DebugPauseActivity : SubpageActivity() {
             val searching = rememberSaveable { mutableStateOf(query.isNotEmpty()) }
             val pageList = rememberLazyListState()
             val searchList = rememberLazyListState()
-            ScrollViewport(header = {
+            ScrollViewport(scroll = if (searching.value) searchList else pageList, header = {
                 SearchPageTitle(title, ::returnToParent, searching, query, {
                     query = it
                     searchList.requestScrollToItem(0)
@@ -101,7 +100,13 @@ class DebugPauseActivity : SubpageActivity() {
                                             refreshPermissions()
                                         }
                                     }
-                                    if (active) Label(stringResource(R.string.ms_debug_pause_monitoring), 15, accent())
+                                    if (active) {
+                                        Label(stringResource(R.string.ms_debug_pause_monitoring), 15, accent())
+                                        Description(stringResource(if (DebugPauseService.hasConfirmedOff(developer))
+                                            R.string.ms_debug_pause_confirmed else R.string.ms_debug_pause_waiting))
+                                    } else if (monitoring) {
+                                        Description(stringResource(R.string.ms_debug_pause_other_mode))
+                                    }
                                     if (!active && usageAllowed && secureAllowed && notificationAllowed && selected.isNotEmpty()) {
                                         Action(stringResource(R.string.ms_debug_pause_start), Modifier.fillMaxWidth(), primary = true) {
                                             if (!DebugPauseService.start(this@DebugPauseActivity, developer))
@@ -170,7 +175,7 @@ class DebugPauseActivity : SubpageActivity() {
     private fun refreshPermissions() {
         usageAllowed = DebugPauseService.hasUsageAccess(this)
         secureAllowed = DebugPauseService.hasSecurePermission(this)
-        notificationAllowed = getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+        notificationAllowed = DebugPauseService.canNotify(this)
         pendingRestore = DebugPauseService.hasPendingRestore(this)
     }
 

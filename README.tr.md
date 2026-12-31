@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Sürümleri"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Sürümleri"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU hizmeti kablosuz hata ayıklama, bilgisayar üzerinden ADB veya mevcut b
 
 [58.27.0101 uyumluluk testleri ve Android 12 emülatör ayarları ekran görüntüsü](docs/compatibility-matrix.md)
 
-58.27.0101; Caesar modu, akıllı yeniden bağlantı ve Wi-Fi bekleme, Root geri dönüşü, eski rish, sistem bilgileri, NFC, güç denetimi, geliştirici API kılavuzu ve güncelleme ayarını ekler. Şarj seçenekleri üreticinin kılavuzuna ve sistem ayarlarına dayanır. İki LumaGlass kütüphanesi ve değişiklikleri MIT, MonetSU Apache-2.0 lisansındadır. Görüntüleyici yalnızca Android 13+ vivo/iQOO normal modunda çalışır.
+**60.27.0101** · Normal mod Glasmio 0.1.8 kullanır ve vivo ile iQOO cihazlarda camın siyah görünmesi sorununu giderir. Uyumluluk modu elle seçilebilir. Üst çubuğu ve geri dönüş animasyonunu seçebilir, vurgu, kaydırıcı ve anahtar renklerini ayrı ayarlayabilir ve başlatma başarısız olursa tanılama bilgilerine bakabilirsiniz.
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## Proje kimliği
 
@@ -89,7 +90,7 @@ MonetSU bağımsız bakımı yapılan bir Android geliştirme, hata ayıklama ve
 | **CPU mimarisi** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **Hizmeti başlatma** | Yetkili kablosuz hata ayıklama, PC USB ADB veya mevcut Root; ayrı Shizuku gerekmez |
 | **İzinler** | Ayrıcalıklı araçlar MonetSU hizmeti ve kullanıcı onayı gerektirir; normal NFC ADB/Root gerektirmez |
-| **Depolama** | Resmi APK yaklaşık 9.7 MB (58.27.0101); kurulu boyut değişir |
+| **Depolama** | Resmi APK yaklaşık 8.6 MB (60.27.0101); kurulu boyut değişir |
 | **İsteğe bağlı** | Erişilebilirlik eşleştirmesi onay gerektirir; HDR, NFC ve şarj donanıma bağlıdır |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
-Örneğin, 58.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
+Örneğin, 60.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 Mevcut yapılandırmayı koruyarak projenizin Groovy `settings.gradle` dosyasına şunları ekleyin:
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-Kök `build.gradle` dosyasında Android Library eklentisinin tanımlandığından emin olun ve bu kaynak modülleri için SDK'yı yapılandırın. Bu örnekte MonetSU'nun kullandığı AGP 8.11.1, JDK 21 ve Android SDK 36 kullanılır:
+Kök `build.gradle` dosyasında Android Library eklentisinin tanımlandığından emin olun ve bu kaynak modülleri için SDK'yı yapılandırın. Bu örnekte `examples/native-api-client`'nun kullandığı AGP 8.11.1, JDK 21 ve Android SDK 36 kullanılır:
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ Liquid Glass arayüzü Super Monet 2.2.22, [AndroidLiquidGlass](https://github.c
 ### Türev Sürümler ve Orijinal Yazara Atıf
 
 - Çatallar, değiştirilmiş sürümler, birleştirilmiş sürümler ve yeniden paketlenmiş derlemeler, orijinal yazar adı **MonetCarlos** ile [orijinal MonetSU deposunu](https://github.com/monetcarlos2026/MonetSU) korumalıdır. Her ikisini de projenin README dosyasına ve ilgili dağıtım atıflarına, ilgili [NOTICE](NOTICE) içeriğiyle birlikte dâhil edin. Türev projeler kendi bakımcılarını ve depolarını da belirtebilir.
-- Bu deponun derleme ve katkı sözleşmesi kapsamında türev sürümün ilk sayısal bölümü resmî ana sürüm üst sınırıyla karşılaştırılır. `58.27.0101` örneğinde güncel sınır **58**’dir: `58.x.x` sözleşmeye uygundur, `59.x.x` sınırı aşar. [Derleme zamanı sürüm denetimi](gradle/version-policy.gradle) bu sözleşmeyi uygular. Bu sözleşme Apache-2.0, MIT veya diğer geçerli açık kaynak lisanslarını değiştirmez ve bunların tanıdığı hakları daraltmaz.
+- Bu deponun derleme ve katkı sözleşmesi kapsamında türev sürümün ilk sayısal bölümü resmî ana sürüm üst sınırıyla karşılaştırılır. `60.27.0101` örneğinde güncel sınır **60**’dir: `60.x.x` sözleşmeye uygundur, `61.x.x` sınırı aşar. [Derleme zamanı sürüm denetimi](gradle/version-policy.gradle) bu sözleşmeyi uygular. Bu sözleşme Apache-2.0, MIT veya diğer geçerli açık kaynak lisanslarını değiştirmez ve bunların tanıdığı hakları daraltmaz.
 
 Bu depoya katkıda bulunurken veya projeyi birleştirmek, değiştirmek ya da paketlemek için yapay zekâ araçları kullanırken [AGENTS.md](AGENTS.md) kurallarına uyun. Kaynak kodu lisans koşulları için [LICENSE](LICENSE) ve [API lisansı](api/LICENSE) dosyalarına bakın.
 

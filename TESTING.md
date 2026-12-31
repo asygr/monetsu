@@ -17,6 +17,25 @@
 
 独立 Lint：`./gradlew :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug`。新增本机 JVM 客户端授权回归测试使用模拟 Binder 和配置，不调用高权限命令；真实系统权限路径仍需在授权设备验证。实际结果记录见 [兼容性测试记录](docs/compatibility-matrix.md)，供应链检查见 [发行验证](docs/release-verification.md)
 
+### 玻璃与动效
+
+运行 `./gradlew :manager:assembleDebug :manager:testDebugUnitTest`。各品牌共用正常模式，vivo 和 iQOO 单独修正白色转换，保留用户手动选择的兼容模式。使用同一台设备、相同显示设置和 Glasmio 0.1.8 Demo 对照。用桌面图标打开正常模式，滚动首页，让文字经过底栏。记录静止、拖动和松手后的选中胶囊。在设置中按住液态玻璃滑块，检查透镜下是否仍能看见轨道、刻度和填充端点。在外观和底栏显示弹窗里检查开关按压、圆角及固定按钮。切回应用后重复观察。记录实际截图和未验证的模式。
+
+在「设置 → 外观」依次给高亮色、滑条颜色和开关颜色选不同颜色，分别恢复默认配色，检查未编辑项保持原值。在两种模式下按住开关、滑到一半、反向拖动再取消，检查轨道两端、折射、回弹及最终状态。在同一按压中拖动液态玻璃和各项 HDR 滑条，松手前对比可见区域，HDR 另用保留显示色彩的截图检查白色滑块和边缘亮度。用「开发者接入」等普通子页测试右滑返回，分别中途取消和完成，检查左上角返回按钮、前页圆角和后页视差。测试结束还原原先的偏好。
+
+在「设置 → 外观」切换顶栏样式，分别滚动设置与应用授权。正常模式下，设置标题缩小居中，应用授权缩小靠左。经典模式保留原来的顶栏。切换「iOS27返回动画」后从设置进入开发者接入，对比右滑中途、反向取消和完成返回。系统预测性返回开启时，先核对开关旁的动画说明
+
+对照 12 种应用语言检查首次使用帮助、开发者接入、设置搜索和长标题。检查「临时关闭 USB 调试」在静止、上滑和搜索展开时的布局、阿拉伯语和维吾尔语的镜像方向。不要修改系统调试设置。应用授权页连续展开、关闭搜索框，输入应用名称后检查筛选及清空，验证隐藏的输入框不会截获返回键。只查看列表，不更改应用授权。用应用进程的帧时间记录比较同机展开初期的停顿
+
+### 切页、调试监控与开发者接入
+
+- 同一台设备、相同显示设置下，从桌面启动，依次切换到应用、插件、终端、设置、首页，首轮和重复切换分开记录帧时间。向上滚动应用授权页，切到首页再切回，检查列表位置、筛选、搜索词及小标题。只有右上角刷新会显式重建列表，后台释放和重建 Activity 仍遵循系统生命周期。数据同步和授权变化应继续反映在列表中，不要为验证 UI 更改授权
+- 首页标题应与服务卡片状态一致，运行时显示 MonetSU Pro，未运行时显示 MonetSU。验证标题无需启停服务
+- 从设置分别打开临时关闭 USB 调试和临时关闭开发者选项，核对通知、监控状态和两份独立名单。用 DebugPauseForegroundTest 重放同一应用内旧页面晚停、跨应用、锁屏和缺失页面名称的情况。监控启动、系统回读确认和第三方应用行为需要分别记录，测试不自动授予权限或改动设备设置
+- 每次调整版本后运行 DeveloperApiSourceTest，打开「设置 → 开发者接入」并展开 git clone，核对 12 种语言的源码标签、显示与复制的命令、接入文档和安全建议链接均使用 v 加当前构建的 versionName。独立示例工具链和协议号分别维护
+
+在独立测试环境模拟启动失败，检查「启动诊断」的原因、实时状态、刷新与复制。诊断本身不得重试、发起授权、修改系统设置或在摘要中附加配对码、地址、端口、原始日志
+
 ## 回归测试矩阵
 
 | 范围 | 建议覆盖 |
@@ -63,6 +82,20 @@ Build with the repository Gradle Wrapper, JDK 21, Android SDK 36/37.0, Build Too
 Build release separately if needed. Debug builds are not official releases; do not supply official release credentials to public CI. A Gradle NO-SOURCE result means no tests ran, not functional verification.
 
 Run Android Lint separately with `./gradlew :manager:lintDebug :shell:lintDebug :server:lintDebug :server-shared:lintDebug`. The client registry regression tests use fake Binder clients and in-memory configuration, not real privileged device calls. See the [compatibility test record](docs/compatibility-matrix.md) and [release verification guide](docs/release-verification.md).
+
+Use the standard debug build on all brands. Check the vivo/iQOO color correction and the saved manual compatibility setting. Compare the 0.1.8 demo and the launcher entry on the same device without changing display settings. Capture the dock at rest, mid-drag, and after release with scrolling text behind it. Check the rail under the pressed slider, switch lenses, dialog corners, and footer buttons. Repeat after returning from another app and record any modes that remain untested.
+
+Assign distinct accent, slider and switch colors in Appearance, then reset each independently. Check reversing a half-drag on a switch in both modes. During a continuous drag, compare the dock behind the diffusion slider and use display-color captures for the HDR highlights and white resting thumb. Cancel and complete a back swipe from an informational page. Check the back button, moving corners and parallax. Restore prior preferences.
+
+Check normal and classic headers. On scroll, Apps should align the compact title to the start and Settings should center it. Compare a cancelled and a completed swipe from Developer integration with the iOS27 back animation on and off. Verify the behavior when system back is selected. Check first-use help and search. Compare repeated search openings in Apps, including focus, filtering, clearing and Back, without granting permissions.
+
+### Tab retention, monitoring and integration guide
+
+- Compare the first and repeated Home → Apps → Modules → Terminal → Settings → Home cycles on the same device. Check scroll position, filters, search text and compact title after switching back. Explicit toolbar refresh rebuilds the Apps list. Ordinary data updates still apply. Verify the home title against the service status without toggling any permission or service
+- Open each debug pause entry in Settings. Check the notification channel, independent selections and the distinction between monitoring and observed off state. Run DebugPauseForegroundTest for overlapping activity lifecycles, missing identities, screen off and leaving the app. Synthetic events do not prove device behavior
+- After each version change run DeveloperApiSourceTest. In Settings → Developer integration, check that all localized source tags, displayed and copied checkout commands and both document links use the built versionName prefixed with v. Example toolchain and protocol versions are independent
+
+Simulate startup failures in an isolated test host. Verify that the diagnostic panel refreshes without starting a service or changing settings and copies only summary fields without pairing data, raw logs or network identifiers.
 
 Test the minimum Android API 31 and newer/API 37 environments, startup and recovery using authorized identities, allow/deny/revoke and Binder disconnect, supported compatibility modes, reversible operations on disposable test apps, light/dark and Glass fallback, RTL and text scaling in all locales, installation/update behavior and signing. Record the actual version, device or emulator, Android version, build variant, steps, observed results, and untested areas.
 

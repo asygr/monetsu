@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -24,7 +25,9 @@ import androidx.compose.ui.unit.dp
 
 internal enum class AccentPreference(val key: String) {
     Interface("accent_color_hex"),
-    Tracks("track_color_hex");
+    Tracks("track_color_hex"),
+    Slider("slider_color_hex"),
+    Switch("switch_color_hex");
 
     companion object {
         private val format = Regex("[0-9a-fA-F]{6}")
@@ -46,18 +49,31 @@ internal enum class AccentPreference(val key: String) {
     val hex: String?
         get() {
             initialized
-            return stored
+            // Preserve a shared colour from an older install until that particular
+            // control is edited. An explicit reset must not revive the shared value.
+            return if (this == Slider || this == Switch) independentColor(stored, Tracks.hex) else stored
         }
 
     val color: Color? get() = hex?.let { parse(it) }
 
     fun set(value: String?) {
-        preferences.edit().putString(key, value).apply()
+        val resetOverride = (this == Slider || this == Switch) && Tracks.hex != null
+        preferences.edit().putString(key, value ?: if (resetOverride) "" else null).apply()
     }
 }
 
+internal fun independentColor(override: String?, shared: String?): String? =
+    (override ?: shared)?.takeIf { it.isNotEmpty() }
+
 @Composable
-internal fun trackColor(): Color = AccentPreference.Tracks.color ?: defaultTrackColor()
+internal fun trackColor(): Color = AccentPreference.Switch.color ?: defaultTrackColor()
+
+@Composable
+private fun defaultSliderColor() =
+    if (GlasmioTheme.colors.isDark) Color(0xFF0091FF) else Color(0xFF0088FF)
+
+@Composable
+internal fun sliderColor(): Color = AccentPreference.Slider.color ?: defaultSliderColor()
 
 @Composable
 private fun defaultTrackColor() =
@@ -91,7 +107,11 @@ private val swatches = listOf("#1668CD", "#00845D", "#8752CF", "#B63F70", "#AF52
 
 @Composable
 internal fun AccentColorOptions(preference: AccentPreference, close: () -> Unit) {
-    val tracks = preference == AccentPreference.Tracks
+    val default = when (preference) {
+        AccentPreference.Slider -> defaultSliderColor()
+        AccentPreference.Switch, AccentPreference.Tracks -> defaultTrackColor()
+        AccentPreference.Interface -> androidx.compose.ui.res.colorResource(R.color.link)
+    }
     var input by rememberSaveable(preference) { mutableStateOf(preference.hex.orEmpty()) }
     val custom = AccentPreference.parse(input)
     val hint = stringResource(R.string.ms_accent_hex_hint)
@@ -119,9 +139,9 @@ internal fun AccentColorOptions(preference: AccentPreference, close: () -> Unit)
         GlasmioTextField(
             value = input, onValueChange = { input = it },
             modifier = Modifier.semantics { contentDescription = hint },
-            placeholder = if (tracks) (if (GlasmioTheme.colors.isDark) "#30D158" else "#34C759") else "#1668CD",
+            placeholder = "#%06X".format(default.toArgb() and 0xffffff),
             trailing = {
-                AccentSample(custom ?: if (tracks) defaultTrackColor() else accent())
+                AccentSample(custom ?: default)
             },
         )
     }

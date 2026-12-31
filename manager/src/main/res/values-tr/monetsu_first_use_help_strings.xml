@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ms_first_use_help">İlk kullanım kılavuzu</string>
-    <string name="ms_first_use_help_hint">Başlatma ve yetkilendirme yöntemlerini öğrenin</string>
+    <string name="ms_first_use_help_hint">Başlatma, sorun giderme ve görünüm</string>
     <string name="ms_first_use_help_hide">Bir daha gösterme</string>
+    <string name="ms_help_choose_start">Ana sayfada başlatma yöntemlerini açın. Kablosuz hata ayıklama varsa önce eşleyip sonra başlatın. Yoksa bilgisayar kullanın. Yalnızca root erişimi olan cihazlarda Root seçin. Hizmet çalışınca Uygulamalar bölümünde sadece güvendiğiniz uygulamalara izin verin.</string>
+    <string name="ms_help_start_diagnosis">Başlatma başarısız olursa tanılamayı açın. Önerileri uygulayıp Yenile ile durumu kontrol edin ve yeniden deneyin. Destek için tanılama özetini kopyalayabilirsiniz. Eşleme kodunu paylaşmayın.</string>
+    <string name="ms_help_appearance">Ayarlar → Görünüm bölümünde üst çubuk stilini seçin. Yukarı kaydırınca normal modda başlık küçülür, klasik modda büyük kalır. Cam kararıyor veya kenarlar bozuluyorsa cam uyumluluk modunu ayrıca deneyin.</string>
+    <string name="ms_help_colors">Vurgu, kaydırıcı ve anahtar renklerini ayrı ayrı ayarlayabilirsiniz.</string>
     <string name="ms_help_wireless">Root yoksa kablosuz hata ayıklama önerilir. Geliştirici seçeneklerini ve kablosuz hata ayıklamayı açın, önce sistem eşleştirmesini yapıp MonetSU uygulamasını başlatın. Açılışta otomatik başlatmayı seçin ve istenirse güvenli ayarları değiştirme izni verin. İlk kilit açma ve güvenilir Wi-Fi gerekir.</string>
     <string name="ms_help_root">Normal Root modu UID 0 olarak çalışır. Yalnızca Shell işlevleri için ayarlarda ayrıcalık düşürmeyi etkinleştirin, hizmeti durdurun ve Root ile yeniden başlatın. Kablosuz eşleştirme olmadan Shell UID 2000 olur ve Root yetkileri kalkar. Komutlar için Shell seçin; ADB terminali ayrı kablosuz eşleştirme ister.</string>
     <string name="ms_help_tcp">Geleneksel TCP, yalnızca dinleyen ve yetkilendirilmiş yerel TLS olmayan porta bağlanır. Port numarasını ayarlamak onu açmaz. Android kablosuz hata ayıklama TLS, bazı HarmonyOS sürümleri ise ADB yerine HDC kullanır. Güvenilmeyen ağda TCP portu açmayın.</string>

@@ -55,13 +55,14 @@ internal fun LiquidIconButton(
     val highlight = remember(scope) { InteractiveHighlight(scope) }
     val glassShadow = remember(darkGlass) { regularGlassShadow(darkGlass) }
     val hdr = Modifier.monetGlassHighlight(HdrSurface.Header)
+    val behind = hdrForeground && !kyantGlassEffects
     Box(
         Modifier.size(48.dp)
             .semantics { contentDescription = label }
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
             .then(highlight.gestureModifier)
             .padding(2.dp)
-            .then(if (hdrForeground) hdr else Modifier)
+            .then(if (behind) hdr else Modifier)
             .regularGlassControl(
                 backdrop = backdrop,
                 darkGlass = darkGlass,
@@ -78,7 +79,7 @@ internal fun LiquidIconButton(
                     scaleY = 1f + lift / height
                 }
             )
-            .then(if (hdrForeground) Modifier else hdr)
+            .then(if (behind) Modifier else hdr)
             .then(if (darkGlass) highlight.modifier else highlight.lightModifier),
         contentAlignment = Alignment.Center
     ) { icon() }
@@ -100,6 +101,8 @@ fun LiquidButton(
 ) {
     val animationScope = rememberCoroutineScope()
     val interactions = remember { MutableInteractionSource() }
+    val kyantPreview = kyantGlassEffects
+    val highlightLayer = Modifier.monetGlassHighlight(HdrSurface.Button)
     val pressed by interactions.collectIsPressedAsState()
     val clickProgress by animateFloatAsState(
         if (isInteractive && enabled && pressed) 1f else 0f,
@@ -125,7 +128,7 @@ fun LiquidButton(
             )
             .height(if (compact) 38.dp else 48.dp)
             .padding(pressSpace)
-            .monetGlassHighlight(HdrSurface.Button)
+            .then(if (kyantPreview) Modifier else highlightLayer)
             .drawBackdrop(
                 backdrop = backdrop,
                 shape = { GlassCapsule },
@@ -163,6 +166,7 @@ fun LiquidButton(
                 },
                 onDrawFront = { drawGlassEdge(GlassCapsule) }
             )
+            .then(if (kyantPreview) highlightLayer else Modifier)
             .then(
                 if (isInteractive && enabled) {
                     Modifier

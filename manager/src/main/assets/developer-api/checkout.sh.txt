@@ -1,1 +1,1 @@
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch @MONETSU_TAG@ https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU

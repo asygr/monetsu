@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ms_first_use_help">初回利用ガイド</string>
-    <string name="ms_first_use_help_hint">起動方式と認証方法を確認</string>
+    <string name="ms_first_use_help_hint">起動方法、起動できないときの対処、外観の調整</string>
     <string name="ms_first_use_help_hide">今後表示しない</string>
+    <string name="ms_help_choose_start">ホームで起動方法を選びます。ワイヤレス デバッグが使える場合はペア設定してから起動し、使えない場合はパソコンから起動します。Root は取得済みの端末専用です。サービスの実行を確認したら、アプリ画面で信頼できるアプリだけを許可します。</string>
+    <string name="ms_help_start_diagnosis">起動に失敗したら起動診断を開きます。案内に従って対処し、更新して状態を確認してから再試行します。相談するときは診断の概要をコピーできます。ペア設定コードは送らないでください。</string>
+    <string name="ms_help_appearance">設定 → 外観で上部バーのスタイルを選べます。通常は上にスクロールするとタイトルが小さくなり、クラシックは大きいままです。ガラスが黒くなったり縁が乱れたりする場合は、別途ガラス互換モードを試してください。</string>
+    <string name="ms_help_colors">アクセント、スライダー、スイッチの色は個別に設定できます。</string>
     <string name="ms_help_wireless">Root なしではワイヤレスデバッグを推奨します。開発者向けオプションとワイヤレスデバッグを有効にし、初回にシステムでペア設定して MonetSU を起動します。起動時の自動起動には設定でワイヤレス自動起動を選び、必要な安全設定の権限を許可してください。初回ロック解除と信頼済み Wi-Fi が必要です</string>
     <string name="ms_help_root">通常の Root モードは UID 0 です。Shell 専用機能を使うには設定で権限降格を有効にし、サービスを停止して Root 起動し直します。ワイヤレスペア設定なしで Shell UID 2000 として動作し、Root 専用権限はなくなります。コマンドには Shell を選択し、ADB 端末は別途ワイヤレスペア設定が必要です</string>
     <string name="ms_help_tcp">従来の TCP は認証済みで待受中のローカル非 TLS ポートだけを使います。設定したポート番号だけでは待受開始を意味しません。通常の Android は TLS、一部のネイティブ HarmonyOS は ADB ではなく HDC を使います。信頼できないネットワークで TCP ポートを開かないでください</string>

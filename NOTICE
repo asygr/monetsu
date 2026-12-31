@@ -13,11 +13,17 @@ Adapted components from Super Monet 2.2.22, including AndroidLiquidGlass
 Copyright 2025 Kyant, Apache License 2.0.
 License texts and attribution are included in the app under Settings.
 
-Glasmio v0.1.7, Copyright 2026 NEORUAA and contributors, Apache License 2.0.
-https://github.com/NEORUAA/Glasmio, revision 43e47b599e5d5765185e427be29cb29784381142.
+Glasmio v0.1.8, Copyright 2026 NEORUAA and contributors, Apache License 2.0.
+https://github.com/NEORUAA/Glasmio, revision ee1e02054de7e70339ee43f25a3efb5885c18350.
 MonetSU builds Glasmio core, glass and selected UI components from the pinned
-Apache-2.0 source artifacts. Changes include Compose compatibility, controlled
-switches, fixed alert content, cross-window alert backdrops, button and lens
+Apache-2.0 source artifacts. The custom slider and track configuration retain
+the pinned v0.1.7 source (43e47b599e5d5765185e427be29cb29784381142).
+The vivo/iQOO preview uses the v0.1.8 native lens in the slider's own layer
+and corrects linear white in Glasmio shaders and edge blenders. It adapts
+Glasmio header motion and swipe release to activity transitions, shares the
+slider motion with switches and refracts live tabs in the Kyant layout.
+Other changes include Compose compatibility, controlled switches, fixed alert
+content, cross-window alert backdrops, button and lens
 overlays, slider refraction and motion, shared toolbar contact highlights,
 directional edges, moving press lights, search separation, configurable HDR
 highlights and a MonetSU icon adapter.
@@ -29,7 +35,8 @@ Source: https://github.com/Xavier-nai/MonetSU (409f9a4, Apache-2.0).
 Includes modified AndroidLiquidGlass components by Kyant (Apache 2.0).
 Glass effects adapted to Glasmio for MonetSU's normal display mode.
 
-Android LumaGlass glass and UIKit (the local 0.9.0 components), supplied and
+The source archive retains historical Android LumaGlass glass and UIKit
+0.9.0 components. The application no longer links either AAR. Supplied and
 authorized by the MonetSU maintainer for redistribution under the MIT License.
 MonetSU-specific binary changes: diffusion-controlled Clock tab blur, switch
 thumb shadow removal, and user-selected track colors. Kesu reference

@@ -77,7 +77,7 @@ class AccessibilityManagerActivity : SubpageActivity() {
             LaunchedEffect(query, searching.value) {
                 if (searching.value) searchScroll.scrollTo(0)
             }
-            ScrollViewport(header = {
+            ScrollViewport(scroll = if (searching.value) searchScroll else pageScroll, header = {
                 SearchPageTitle(stringResource(R.string.ms_accessibility_manager), ::returnToParent,
                     searching, query, { query = it }, R.string.ms_accessibility_search)
             }) { top, bottom ->

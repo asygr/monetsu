@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -69,9 +70,9 @@ O pacote é `com.monetcarlos.monetsu`, com suporte a Android 12 (API 31) ou post
 
 [Testes de compatibilidade 58.27.0101 e captura das configurações do emulador Android 12](docs/compatibility-matrix.md)
 
-58.27.0101 inclui Caesar Mode, reconexão inteligente, espera por Wi-Fi, fallback Root/ADB, rish legado, informações do sistema, NFC, controles de energia, guia API e opção de desativar verificação de atualizações. LumaGlass (MIT para as duas bibliotecas e suas alterações) só é usado no modo normal vivo/iQOO com Android 13+; o projeto principal permanece Apache-2.0
+**60.27.0101** · O modo normal usa o Glasmio 0.1.8 e corrige o efeito de vidro preto em aparelhos vivo e iQOO. O modo de compatibilidade manual continua disponível. Escolha a barra superior e a animação de retorno, ajuste separadamente as cores de destaque, dos controles deslizantes e dos interruptores e consulte o diagnóstico se a inicialização falhar.
 
-[Versão 58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carregamento](docs/charging-tools.md)
+[Versão 60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Carregamento](docs/charging-tools.md)
 
 ## Identidade do projeto
 
@@ -87,7 +88,7 @@ MonetSU é um projeto Android de desenvolvimento, depuração e autorização ma
 | **Arquiteturas CPU** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **Início do serviço** | Depuração sem fio autorizada, USB ADB pelo PC ou Root existente; não requer Shizuku separado |
 | **Permissões** | Ferramentas privilegiadas exigem serviço MonetSU e autorização do usuário; NFC comum não requer ADB/Root |
-| **Armazenamento** | APK oficial de cerca de 9.7 MB (58.27.0101); tamanho instalado varia por dispositivo, cache e plugins |
+| **Armazenamento** | APK oficial de cerca de 8.6 MB (60.27.0101); tamanho instalado varia por dispositivo, cache e plugins |
 | **Opcional** | Pareamento assistido exige autorização explícita; HDR, NFC e carregamento dependem do dispositivo |
 
 <a name="monetsu-comparison"></a>
@@ -278,7 +279,7 @@ A interface Liquid Glass integra componentes de código aberto do Super Monet 2.
 
 ### Nome e versões derivadas
 
-Não use marca, ícones ou nomes confundíveis com MonetSU sem autorização; referências descritivas e de compatibilidade são permitidas pelas licenças. Preserve MonetCarlos, link original e avisos aplicáveis. A convenção de contribuição/build limita o primeiro segmento de versões derivadas ao teto publicado (atualmente 58); consulte [AGENTS.md](AGENTS.md) e [política de versões](gradle/version-policy.gradle). Trata-se de uma convenção de build e contribuição deste repositório, não de uma alteração da Apache-2.0, MIT ou de outras licenças de código aberto aplicáveis, nem de uma restrição dos direitos que elas concedem
+Não use marca, ícones ou nomes confundíveis com MonetSU sem autorização; referências descritivas e de compatibilidade são permitidas pelas licenças. Preserve MonetCarlos, link original e avisos aplicáveis. A convenção de contribuição/build limita o primeiro segmento de versões derivadas ao teto publicado (atualmente 60); consulte [AGENTS.md](AGENTS.md) e [política de versões](gradle/version-policy.gradle). Trata-se de uma convenção de build e contribuição deste repositório, não de uma alteração da Apache-2.0, MIT ou de outras licenças de código aberto aplicáveis, nem de uma restrição dos direitos que elas concedem
 
 ## Citação acadêmica
 

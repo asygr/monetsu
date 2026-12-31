@@ -36,6 +36,7 @@ class HdrSettingsActivity : SubpageActivity() {
             val scope = rememberCoroutineScope()
             val preview = remember(scope) { DockPreview(scope) }
             ScrollViewport(
+                scroll = scroll,
                 header = { PageTitleBar(stringResource(title), ::returnToParent) },
                 overlay = { backdrop, bottom ->
                     AnimatedVisibility(

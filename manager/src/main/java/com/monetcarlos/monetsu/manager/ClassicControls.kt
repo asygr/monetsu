@@ -262,7 +262,7 @@ internal fun ClassicLine(
 
 @Composable
 internal fun ClassicSwitch(value: Boolean, title: String, optimistic: Boolean = true, toggle: (Boolean) -> Unit) {
-    val base = paper()
+    val base = if (kyantGlassEffects && LocalDialogGroup.current) colorResource(R.color.soft) else paper()
     val current = rememberUpdatedState(value)
     val act = rememberUpdatedState(toggle)
     val view = LocalView.current
@@ -291,7 +291,7 @@ internal fun ClassicSwitch(value: Boolean, title: String, optimistic: Boolean = 
         else if (isSystemInDarkTheme()) Color(0xFF0091FF) else Color(0xFF0088FF)
     LiquidBottomTabs(read, write, back, tabs.size, modifier, showSelection = visibleSelection) { selection, reflection, lensBlend ->
         val blend = rememberUpdatedState(lensBlend)
-        val safeForeground = GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics
+        val safeForeground = !kyantGlassEffects && (GlassCompatibility.stableVendorFamily || GlassCompatibility.needsStableOptics)
         tabs.forEachIndexed { i, item ->
             val strength by remember(selection,i,safeForeground) { derivedStateOf {
                 (1f - abs(selection() - i).coerceAtMost(1f)) * (if (safeForeground) 1f else 1f - blend.value())

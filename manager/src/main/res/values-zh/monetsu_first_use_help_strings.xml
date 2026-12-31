@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ms_first_use_help">首次使用帮助</string>
-    <string name="ms_first_use_help_hint">了解不同启动方式与授权方法</string>
+    <string name="ms_first_use_help_hint">选择启动方式、排查启动失败、调整外观</string>
     <string name="ms_first_use_help_hide">不再提示</string>
+    <string name="ms_help_choose_start">在首页点「启动方式」。支持无线调试就先配对，再启动。没有无线调试入口可用「电脑启动」。仅已 Root 的设备选「Root 启动」。首页显示「服务运行中」后，去「应用」给可信应用授权</string>
+    <string name="ms_help_start_diagnosis">启动失败时点「启动诊断」，按提示处理后点「刷新」复查，再重试。需要反馈时可点「复制诊断摘要」。请勿发送配对码</string>
+    <string name="ms_help_appearance">在「设置 → 外观」选顶栏样式。正常模式上滑时标题缩小，经典模式保留大标题。玻璃发黑或边缘异常时，可单独开启「玻璃兼容模式」</string>
+    <string name="ms_help_colors">高亮色、滑条颜色和开关颜色可分别调整</string>
     <string name="ms_help_wireless">无 Root 用户推荐无线调试。开启开发者选项和无线调试，首次通过系统配对后启动 MonetSU。需要开机自启时，在设置选择「无线调试自启」，按提示授予修改安全设置的权限；仍需首次解锁并连接可信 Wi-Fi</string>
     <string name="ms_help_root">已 Root 的设备可以使用普通 Root 模式（UID 0）。如果需要使用仅支持 Shell 的功能，可在设置搜索「降权启动」，打开后停止当前服务并重新使用 Root 启动，无需无线配对；此时为 Shell UID 2000，不再具有 Root 专属权限。执行命令请选择 Shell，ADB 终端则需要独立的无线配对连接</string>
     <string name="ms_help_tcp">传统 TCP 仅连接已经监听且已授权的本机非 TLS 端口，输入配置端口不代表已开启。普通 Android 无线调试使用 TLS；部分原生鸿蒙使用 HDC 而非 ADB。不要在不可信网络开放 TCP 端口</string>

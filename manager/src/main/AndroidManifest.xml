@@ -4,10 +4,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- LumaGlass is called only on API 33+ vivo/iQOO normal mode. The
-         facade never loads its implementation on Android 12/12L. -->
-    <uses-sdk tools:overrideLibrary="dev.lumaglass,dev.lumaglass.uikit" />
-
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Optional, user-granted permission for the explicit Termux RUN_COMMAND API. -->
     <uses-permission android:name="com.termux.permission.RUN_COMMAND" />

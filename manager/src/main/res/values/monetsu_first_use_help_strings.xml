@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="ms_first_use_help" tools:ignore="MissingTranslation">First-use help</string>
-    <string name="ms_first_use_help_hint" tools:ignore="MissingTranslation">Choose the right service and authorization method</string>
+    <string name="ms_first_use_help_hint" tools:ignore="MissingTranslation">Choose how to start, fix startup problems and adjust appearance</string>
     <string name="ms_first_use_help_hide" tools:ignore="MissingTranslation">Do not show again</string>
+    <string name="ms_help_choose_start" tools:ignore="MissingTranslation">Open Start methods on Home. If wireless debugging is available, pair first, then start. Otherwise use a computer. Choose Root only on a rooted device. When Home shows the service is running, open Apps and authorize only apps you trust.</string>
+    <string name="ms_help_start_diagnosis" tools:ignore="MissingTranslation">If startup fails, tap Diagnose startup. Follow the advice, tap Refresh to check again, then retry. You can copy the diagnostic summary for support. Never share a pairing code.</string>
+    <string name="ms_help_appearance" tools:ignore="MissingTranslation">In Settings → Appearance, choose the top bar style. Normal shrinks the title as you scroll up. Classic keeps it large. If glass turns black or edges look wrong, try glass compatibility mode separately.</string>
+    <string name="ms_help_colors" tools:ignore="MissingTranslation">You can set accent, slider and switch colors independently.</string>
     <string name="ms_help_wireless" tools:ignore="MissingTranslation">Recommended without Root. Turn on developer options and wireless debugging, pair once through the system, then start MonetSU. For boot startup, select Wireless debugging auto-start and grant the indicated secure settings permission if needed. First unlock and trusted Wi-Fi are still required.</string>
     <string name="ms_help_root" tools:ignore="MissingTranslation">On a rooted device, normal Root mode runs as UID 0. To use Shell-only features without wireless pairing, search for Drop privileges in Settings, enable it, stop the current service and restart through Root. This runs as Shell UID 2000 and no longer has Root privileges. Use the Shell terminal for commands; the ADB terminal needs its own paired wireless connection.</string>
     <string name="ms_help_tcp" tools:ignore="MissingTranslation">Find only an already listening, authorized local non-TLS TCP port. A configured port is not proof of a listener. Native Android wireless debugging uses TLS; some native HarmonyOS systems use HDC instead of ADB. Do not open a TCP port on an untrusted network.</string>

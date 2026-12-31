@@ -81,7 +81,8 @@ class RuntimeLogsActivity : LogExportActivity() {
         filter = Diagnostics.filter()
         retention = Diagnostics.retention()
         showSubpage {
-            ScrollViewport(header = {
+            val pageList = androidx.compose.foundation.lazy.rememberLazyListState()
+            ScrollViewport(scroll = pageList, header = {
                 SearchHeader(
                     query, { query = it.take(256) },
                     modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 8.dp),
@@ -93,7 +94,7 @@ class RuntimeLogsActivity : LogExportActivity() {
                 }
             }) { top, bottom ->
                 LazyColumn(
-                    Modifier.fillMaxSize(),
+                    Modifier.fillMaxSize(), state = pageList,
                     contentPadding = PaddingValues(start = 18.dp, top = top, end = 18.dp, bottom = bottom),
                     verticalArrangement = Arrangement.spacedBy(ControlGap)
                 ) {

@@ -16,7 +16,7 @@ final class SettingsDefaultsPolicy {
             "night_mode",
             "language",
             "accent_color_hex",
-            "track_color_hex",
+            "track_color_hex", "slider_color_hex", "switch_color_hex", "classic_header", "glasmio_back_animation",
             "glass_diffusion",
             "reduce_transparency",
             "bold_text",

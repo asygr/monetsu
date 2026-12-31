@@ -35,12 +35,20 @@ internal object GlassCompatibility {
     // Keep the optical safety decision independent from classic/normal layout.
     private val profile = GlassDeviceProfile(
         Build.VERSION.SDK_INT, Build.MANUFACTURER, Build.BRAND, Build.MODEL, Build.SOC_MODEL,
+        useUpstreamOnVivo = true,
     )
-    val vendorCompositorRisk: Boolean = profile.vendorCompositorRisk
-    val stableVendorFamily: Boolean = profile.stableVendorFamily
+    val useUpstreamOnVivo: Boolean get() = profile.upstreamVivoActive
+    // Keep the installed user's explicit mode. Old automatic probe results
+    // must not force the previous vendor renderer back on.
+    private const val preferenceKey = KEY
+    // A manual rescue switch (or a confirmed startup crash) still restores
+    // vendor-specific safe composition; normal mode keeps it disabled.
+    val vendorCompositorRisk: Boolean
+        get() = profile.vendorCompositorRisk || (useUpstreamOnVivo && enabled && profile.sdk >= 33)
+    val stableVendorFamily: Boolean
+        get() = profile.stableVendorFamily || (useUpstreamOnVivo && enabled)
     val legacyDock: Boolean get() = profile.useLegacyDock(enabled)
     val kesuNormal: Boolean get() = profile.useKesuNormal(enabled)
-    val lumaRendererAllowed: Boolean get() = profile.useLumaRenderer(enabled)
 
     private fun lastProbeFailed() = preferences.getBoolean(LAST_RESULT, false)
 
@@ -52,24 +60,24 @@ internal object GlassCompatibility {
     private fun automaticDefault() = profile.automaticLayout(lastProbeFailed())
 
     var enabled by mutableStateOf(
-        profile.compatibilityLayout(if (preferences.contains(KEY)) preferences.getBoolean(KEY, false) else null,
+        profile.compatibilityLayout(if (preferences.contains(preferenceKey)) preferences.getBoolean(preferenceKey, false) else null,
             lastProbeFailed()),
     )
         private set
-    var automatic by mutableStateOf(!preferences.contains(KEY))
+    var automatic by mutableStateOf(!preferences.contains(preferenceKey))
         private set
     var probePending by mutableStateOf(profile.shouldProbe(automatic))
         private set
 
     fun update(value: Boolean) {
-        preferences.edit().putBoolean(KEY, value).apply()
+        preferences.edit().putBoolean(preferenceKey, value).apply()
         automatic = false
         probePending = false
         enabled = value
     }
 
     fun restoreAuto() {
-        preferences.edit().remove(KEY).apply()
+        preferences.edit().remove(preferenceKey).apply()
         automatic = true
         enabled = automaticDefault()
         probePending = profile.shouldProbe(automatic)
@@ -90,6 +98,13 @@ internal object GlassCompatibility {
 }
 
 internal val useGlassCompatibility: Boolean get() = GlassCompatibility.enabled
+internal val upstreamVivoNormal: Boolean get() = GlassCompatibility.useUpstreamOnVivo && !useGlassCompatibility
+// Motion and live controls are shared by all brands. Keep the X300-specific
+// white correction and saved compatibility override scoped to their device.
+internal val normalGlassEffects: Boolean
+    get() = !useGlassCompatibility && !GlassCompatibility.needsStableOptics
+internal val kyantGlassEffects: Boolean
+    get() = useGlassCompatibility && !GlassCompatibility.needsStableOptics
 internal val useKesuNormalGlass: Boolean get() = GlassCompatibility.kesuNormal
 
 internal val useStableOptics: Boolean
@@ -153,9 +168,14 @@ internal fun Modifier.compatControlThumb(
     effects = {
         val held = lift().coerceIn(0f, 1f)
         // Non-dispersive refraction of the track only, no custom blend pass.
-        lens(5.dp.toPx() * held, 10.dp.toPx() * held, depthEffect = true)
+        if (kyantGlassEffects) lens(size.minDimension * .42f * held, size.minDimension * .19f * held, depthEffect = true)
+        else lens(5.dp.toPx() * held, 10.dp.toPx() * held, depthEffect = true)
     },
-    onDrawBehind = { drawLensBase(dark) },
+    onDrawBehind = {
+        if (kyantGlassEffects) drawRoundRect(
+            if (dark) Color(0xFF232229) else Color.White, cornerRadius = CornerRadius(size.minDimension / 2),
+        ) else drawLensBase(dark)
+    },
     onDrawSurface = {
         val held = lift().coerceIn(0f, 1f)
         drawRect(tint, alpha = 1f - .91f * held)

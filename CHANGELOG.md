@@ -12,6 +12,29 @@ This changelog summarizes official GitHub releases in China Standard Time (UTC+8
 
 尚无新的正式发行记录 / No new official release recorded.
 
+## [60.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101) — 2026-12-31
+
+### 界面与交互
+
+- 正常模式升级至 Glasmio 0.1.8，修正 vivo 和 iQOO 上玻璃变黑、滑块浮层和底栏背景采样异常的问题。移除旧版 LumaGlass 二进制依赖，保留手动兼容模式并调整 Kyant 按压效果
+- 恢复胶囊按钮，调整开关拖动、回弹和滑块透镜。滑条默认使用蓝色，滑条、开关和高亮色可以分别设置。支持的设备可在拖动时预览玻璃和 HDR 效果
+- 在「设置 → 外观」选择正常或经典顶栏，单独切换「iOS27返回动画」。应用授权页上滑时标题靠左，长标题按可用宽度适配，避免「临时关闭 USB 调试」最后一个字单独换行
+- 切换底栏时保留应用授权页及列表状态，点右上角刷新可重新加载。减少搜索展开和切页时的重复绘制。服务运行时首页显示 MonetSU Pro
+
+### 帮助与诊断
+
+- 更新 12 种语言的首次使用帮助和外观提示。启动失败后可查看诊断建议、刷新状态、复制诊断摘要。开发者接入页的源码标签、链接和复制命令跟随当前版本
+- 针对 [#30](https://github.com/monetcarlos2026/MonetSU/issues/30)（反馈者 [user828919](https://github.com/user828919)），修复同一应用切换页面时旧页面的延迟事件可能让监控提前恢复设置的问题。区分开始监控和系统确认关闭两种状态。仍需反馈者在原设备上复测
+- 临时关闭 USB 调试和开发者选项会影响整台设备，可能中断 ADB，仍需相应权限。反馈时请注明应用版本、机型、系统版本和复现步骤，截图或日志请先脱敏
+
+### English
+
+- Normal mode uses Glasmio 0.1.8. Corrected black rendering on vivo and iQOO, slider layering and shared dock sampling. Removed the old LumaGlass binaries from the app and refined Kyant press effects in compatibility mode.
+- Restored capsule buttons and adjusted switch movement and slider lenses. Sliders default to blue. The accent, slider and switch colors can be adjusted independently. Glass and HDR previews update during a drag on supported devices.
+- Appearance offers normal and classic top bars and an iOS27 back animation toggle. Long titles fit the space between controls. Apps keeps its list across tab changes and supports explicit refresh. Home shows MonetSU Pro while the service is running.
+- Updated first-use help in all 12 supported languages, added startup diagnostics and tied developer guide links and checkout commands to the current version.
+- [#30](https://github.com/monetcarlos2026/MonetSU/issues/30), reported by [user828919](https://github.com/user828919), prompted a fix for late activity events that could restore settings too early. The UI now distinguishes monitoring from confirmation by Android. Verification on the reporting device is pending. Both settings apply device-wide and may disconnect ADB.
+
 ## [58.27.0101](https://github.com/monetcarlos2026/MonetSU/releases/tag/v58.27.0101) — 2026-12-30
 
 ### 启动与授权

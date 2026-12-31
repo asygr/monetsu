@@ -81,8 +81,12 @@ class SupplementalReleaseTest(unittest.TestCase):
                             "purl": "pkg:maven/example/demo@1"}],
         }
 
-    def test_plan_v58_requires_all_actual_assets(self):
-        tag = "v58.27.0101"
+    def test_releases_with_helper_require_all_actual_assets(self):
+        for tag in ("v58.27.0101", "v60.27.0101"):
+            with self.subTest(tag=tag):
+                self.check_required_assets(tag)
+
+    def check_required_assets(self, tag):
         main, helper, sbom = release.release_names(tag)
         names = [release.CHECKSUMS, main, helper, sbom]
         github, gitee = self.inventories(tag, names)

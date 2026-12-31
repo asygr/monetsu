@@ -2,9 +2,12 @@ package com.monetcarlos.monetsu.manager
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.ui.text.font.FontWeight
 import com.monetcarlos.monetsu.manager.glass.useGlassCompatibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.ui.focus.FocusRequester
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.core.tween
@@ -47,7 +50,7 @@ internal fun SearchPageTitle(
     SearchHeader(query, onQueryChange, Modifier.padding(horizontal = 18.dp),
         placeholder = placeholder, expandedState = expanded) {
         PageBackButton(back)
-        Label(title, 26, weight = FontWeight.Bold, modifier = Modifier.weight(1f), lines = 2)
+        PageHeaderTitle(title)
     }
 }
 
@@ -59,6 +62,8 @@ internal fun SearchHeader(
     modifier: Modifier = Modifier,
     @StringRes placeholder: Int = R.string.ms_search_apps,
     searchable: Boolean = true,
+    prepareEditor: Boolean = false,
+    pageActive: () -> Boolean = { true },
     expandedState: MutableState<Boolean> = remember(searchable) { mutableStateOf(query.isNotEmpty()) },
     actions: (@Composable RowScope.() -> Unit)? = null,
     header: @Composable RowScope.() -> Unit,
@@ -68,11 +73,14 @@ internal fun SearchHeader(
     var editor by remember { mutableStateOf(TextFieldValue(query)) }
     var expanded by expandedState
     val hint = stringResource(placeholder)
-    val opening = searchable && expanded
+    val retainEditor = prepareEditor && searchable && !useGlassCompatibility
+    // Only the effects and the animation driver observe a retained editor’s
+    // request. Opening it must not recompose the three-button header.
+    val opening = !retainEditor && searchable && expanded
     if (useGlassCompatibility) {
         Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            if (opening) {
+            if (opening && pageActive()) {
                 ClassicSearchField(query, placeholder, onQueryChange) {
                     expanded = false
                     focus.clearFocus()
@@ -86,13 +94,24 @@ internal fun SearchHeader(
         }
         return
     }
-    val transition = updateTransition(opening, label = "Search header")
-    val reveal = transition.animateFloat(
-        transitionSpec = { tween(if (targetState) 470 else 335, easing = LinearEasing) },
-        label = "Search separation",
-    ) { if (it) 1f else 0f }
-    val showHeader by remember { derivedStateOf { reveal.value < .32f } }
-    val showField by remember { derivedStateOf { reveal.value > 0f } }
+    val reveal = if (retainEditor) {
+        val progress = remember(expandedState) { Animatable(if (expandedState.value) 1f else 0f) }
+        LaunchedEffect(progress, expandedState) {
+            snapshotFlow { expandedState.value }.collectLatest { target ->
+                progress.animateTo(if (target) 1f else 0f, tween(if (target) 470 else 335, easing = LinearEasing))
+            }
+        }
+        progress.asState()
+    } else {
+        val transition = updateTransition(opening, label = "Search header")
+        transition.animateFloat(
+            transitionSpec = { tween(if (targetState) 470 else 335, easing = LinearEasing) },
+            label = "Search separation",
+        ) { if (it) 1f else 0f }
+    }
+    val crossfadeEnd = if (prepareEditor) .22f else .32f
+    val showHeader by remember(reveal, crossfadeEnd) { derivedStateOf { reveal.value < crossfadeEnd } }
+    val showField by remember(reveal) { derivedStateOf { reveal.value > 0f } }
     val headerHeight = remember(LocalDensity.current) { mutableIntStateOf(0) }
     Box(modifier.fillMaxWidth().layout { measurable, constraints ->
         val minimum = headerHeight.intValue.coerceIn(constraints.minHeight, constraints.maxHeight)
@@ -101,7 +120,7 @@ internal fun SearchHeader(
     }, contentAlignment = Alignment.CenterEnd) {
         if (showHeader) {
             Row(Modifier.fillMaxWidth().onSizeChanged { headerHeight.intValue = it.height }
-                .graphicsLayer { alpha = 1f - ramp(reveal.value, 0f, .32f) }
+                .graphicsLayer { alpha = 1f - ramp(reveal.value, 0f, crossfadeEnd) }
                 .then(if (opening) Modifier.clearAndSetSemantics {} else Modifier),
                 horizontalArrangement = Arrangement.spacedBy(ControlGap),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -118,10 +137,20 @@ internal fun SearchHeader(
                 }
             }
         }
-        if (opening || showField) {
+        // An expanded field in a retained, unplaced tab must not own Back or
+        // request keyboard focus. Keep closed editors warm across tab changes.
+        if ((retainEditor || opening || showField) && (!showField && !opening || pageActive())) {
             // The field starts on top of the trailing button. Glasmio computes
             // the narrowing bridge from their actual bounds, in either direction.
-            GlasmioToolbarContactRow(Modifier.fillMaxWidth().padding(2.dp).graphicsLayer {
+            // Keep a retained field unplaced while hidden. Alpha alone would
+            // leave its close button and text field in the hit test tree.
+            val visibility = if (retainEditor) Modifier.layout { measurable, constraints ->
+                val child = measurable.measure(constraints)
+                layout(child.width, child.height) {
+                    if (showField) child.place(0, 0)
+                }
+            } else Modifier
+            GlasmioToolbarContactRow(Modifier.fillMaxWidth().then(visibility).padding(2.dp).graphicsLayer {
                 alpha = ramp(reveal.value, 0f, .14f)
             }) {
                 GlasmioSearchBar(
@@ -131,6 +160,7 @@ internal fun SearchHeader(
                         if (it.text != query) onQueryChange(it.text)
                     },
                     active = true,
+                    presented = if (retainEditor) expandedState else null,
                     reveal = reveal,
                     onActiveChange = { expanded = it },
                     onClose = {
@@ -147,6 +177,25 @@ internal fun SearchHeader(
                     onSearch = { keyboard?.hide() },
                 )
             }
+        }
+    }
+}
+
+// This small scope owns Back and focus. The editor itself keeps its measured
+// size, and a reversed opening cannot deliver a late keyboard request.
+@Composable
+internal fun PreparedSearchEffects(
+    presented: State<Boolean>,
+    reveal: State<Float>,
+    focus: FocusRequester,
+    close: () -> Unit,
+) {
+    val open by presented
+    BackHandler(enabled = open, onBack = close)
+    LaunchedEffect(open, reveal, focus) {
+        if (open) {
+            snapshotFlow { reveal.value >= .95f }.first { it }
+            focus.requestFocus()
         }
     }
 }

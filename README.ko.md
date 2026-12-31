@@ -39,6 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
 </p>
 
 <p align="center">
@@ -71,9 +72,9 @@ MonetSU는 독립적으로 실행되고 유지보수되는 Android 권한 관리
 
 [58.27.0101 호환성 테스트 및 Android 12 에뮬레이터 설정 화면](docs/compatibility-matrix.md)
 
-58.27.0101에는 Caesar 모드, 스마트 재연결과 Wi-Fi 대기, Root 대체 시작, 이전 rish, 시스템 정보, NFC, 전원 관리, 개발자 API 안내 및 업데이트 확인 설정이 추가됩니다. 충전 기능은 제조사 안내와 시스템 설정을 사용합니다. LumaGlass 두 라이브러리 및 수정 부분은 MIT이며 MonetSU는 Apache-2.0을 유지합니다. Android 13+ vivo/iQOO 일반 모드에서만 해당 렌더러를 사용합니다.
+**60.27.0101** · 일반 모드에 Glasmio 0.1.8을 적용하고 vivo 및 iQOO에서 유리가 검게 보이는 문제를 수정했습니다. 호환 모드는 수동으로 선택할 수 있습니다. 상단 표시줄과 뒤로 가기 애니메이션을 선택하고 강조색, 슬라이더 색상, 스위치 색상을 따로 조정할 수 있습니다. 시작에 실패하면 진단을 확인하세요.
 
-[58.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
+[60.27.0101](docs/startup-enhancements-preview.md) · [LumaGlass MIT](third_party/lumaglass/README.md) · [LSPosed](docs/lsposed-helper.md) · [Charging](docs/charging-tools.md)
 
 ## 프로젝트 정체성
 
@@ -89,7 +90,7 @@ MonetSU는 독립적으로 유지되는 Android 개발·디버깅·권한 관리
 | **CPU 아키텍처** | `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64` |
 | **서비스 시작** | 승인된 무선 디버깅, PC USB ADB 또는 기존 Root; 별도 Shizuku 불필요 |
 | **권한** | 특권 도구는 MonetSU 서비스와 사용자 승인이 필요하며 일반 NFC는 ADB/Root 불필요 |
-| **저장 공간** | 공식 APK 약 9.7 MB(58.27.0101), 설치 용량은 기기·캐시·플러그인에 따라 다름 |
+| **저장 공간** | 공식 APK 약 8.6 MB(60.27.0101), 설치 용량은 기기·캐시·플러그인에 따라 다름 |
 | **선택 사항** | 접근성 페어링은 명시적 승인 필요; HDR, NFC, 충전은 기기 의존 |
 
 <a name="monetsu-comparison"></a>
@@ -317,10 +318,10 @@ ADB 유틸리티, 앱 관리자 또는 기타 Android 앱을 개발할 때 Monet
 
 클라이언트 API는 [api/](api)에 있으며 `aidl`, `shared`, `api`, `provider`라는 네 개의 Android Library 모듈이 필요합니다. 현재 이 저장소에는 검증된 공개 Maven 의존성 좌표가 없습니다. 빌드 재현성을 위해 소스 모듈의 릴리스 태그를 고정하고 [API 라이선스](api/LICENSE) 및 [NOTICE](NOTICE)의 출처 표기를 유지하는 것을 권장합니다.
 
-예를 들어 58.27.0101 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
+예를 들어 60.27.0101 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
 
 ```sh
-git clone --depth 1 --branch v58.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
+git clone --depth 1 --branch v60.27.0101 https://github.com/monetcarlos2026/MonetSU.git vendor/MonetSU
 ```
 
 기존 구성을 유지하면서 프로젝트의 Groovy `settings.gradle`에 다음을 추가합니다.
@@ -333,7 +334,7 @@ def monetApi = file('vendor/MonetSU/api')
 }
 ```
 
-루트 `build.gradle`에 Android Library 플러그인이 등록되어 있는지 확인하고 해당 소스 모듈의 SDK를 구성합니다. 이 예제는 MonetSU의 AGP 8.11.1, JDK 21, Android SDK 36을 사용합니다.
+루트 `build.gradle`에 Android Library 플러그인이 등록되어 있는지 확인하고 해당 소스 모듈의 SDK를 구성합니다. 이 예제는 `examples/native-api-client`의 AGP 8.11.1, JDK 21, Android SDK 36을 사용합니다.
 
 ```groovy
 plugins {
@@ -496,7 +497,7 @@ Liquid Glass 인터페이스는 Super Monet 2.2.22, [AndroidLiquidGlass](https:/
 ### 파생 버전 및 원저작자 표기
 
 - 포크, 수정 버전, 병합 버전 및 재패키징된 빌드는 원저작자 이름 **MonetCarlos**와 [원본 MonetSU 저장소](https://github.com/monetcarlos2026/MonetSU)를 유지해야 합니다. 프로젝트 README와 해당 배포 크레디트에 두 정보를 모두 남기고 관련 [NOTICE](NOTICE) 내용을 유지하세요. 다운스트림 프로젝트의 자체 유지보수 담당자와 저장소도 함께 표기할 수 있습니다.
-- 이 저장소의 빌드 및 기여 규약에서는 파생 버전의 첫 번째 숫자 구간을 공식 공개된 메이저 버전 상한과 대조합니다. 예를 들어 `58.27.0101`의 현재 상한은 **58**이며 `58.x.x`는 규약에 부합하고 `59.x.x`는 상한을 초과합니다. [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다. 이 규약은 Apache-2.0, MIT 등 적용되는 오픈 소스 라이선스를 변경하거나 부여된 권리를 축소하지 않습니다.
+- 이 저장소의 빌드 및 기여 규약에서는 파생 버전의 첫 번째 숫자 구간을 공식 공개된 메이저 버전 상한과 대조합니다. 예를 들어 `60.27.0101`의 현재 상한은 **60**이며 `60.x.x`는 규약에 부합하고 `61.x.x`는 상한을 초과합니다. [빌드 시 버전 검사](gradle/version-policy.gradle)에서 적용됩니다. 이 규약은 Apache-2.0, MIT 등 적용되는 오픈 소스 라이선스를 변경하거나 부여된 권리를 축소하지 않습니다.
 
 이 저장소에 기여하거나 AI 도구를 사용하여 프로젝트를 병합, 수정 또는 패키징할 때는 [AGENTS.md](AGENTS.md)를 준수하세요. 소스 코드 라이선스 조건은 [LICENSE](LICENSE) 및 [API 라이선스](api/LICENSE)를 참고하세요.
 

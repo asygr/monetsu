@@ -41,6 +41,8 @@ internal class BackMotion(
     private val animateEntrance: Boolean = false,
     private val onClose: () -> Unit,
 ) : OnBackPressedCallback(true) {
+    // Resolve once per page. A drag and its release must use the same motion.
+    val usesGlasmioSlide = !animateEntrance && InterfaceSettings.useGlasmioBack()
     var progress by mutableFloatStateOf(0f)
         private set
     var offset by mutableFloatStateOf(0f)
@@ -88,7 +90,7 @@ internal class BackMotion(
     override fun handleOnBackCancelled() {
         if (!gestureInProgress) return
         gestureInProgress = false
-        if (!isClosing) animate(0f, 0f, 200, targetEntrance = 1f)
+        if (!isClosing) animate(0f, 0f, if (usesGlasmioSlide) PAGE_SLIDE_MS else 200, targetEntrance = 1f)
     }
 
     override fun handleOnBackPressed() = close()
@@ -98,7 +100,8 @@ internal class BackMotion(
         isClosing = true
         val ordinaryAlertDismiss = animateEntrance && progress == 0f
         animate(1f, if (ordinaryAlertDismiss) 0f else 1f,
-            ((1f - progress) * if (animateEntrance) DIALOG_EXIT_MS else 250).roundToInt().coerceAtLeast(90),
+            if (usesGlasmioSlide) PAGE_SLIDE_MS
+            else ((1f - progress) * if (animateEntrance) DIALOG_EXIT_MS else 250).roundToInt().coerceAtLeast(90),
             complete = onClose)
     }
 
@@ -129,6 +132,7 @@ internal class BackMotion(
             interpolator = when {
                 animateEntrance && target == 1f -> TimeInterpolator { dialogExitEasing.transform(it) }
                 animateEntrance && targetEntrance > fromEntrance -> TimeInterpolator { IosAlertMotion.Timing.transform(it) }
+                usesGlasmioSlide -> TimeInterpolator(::pageSlidePosition)
                 else -> PathInterpolator(.4f, 0f, .2f, 1f)
             }
             addUpdateListener {
@@ -234,6 +238,7 @@ abstract class SubpageActivity : LocalizedActivity() {
 /** Shared by activities and details presented above an existing, still-scrolled list. */
 @Composable
 internal fun SlidingPage(backMotion: BackMotion, animateEntry: Boolean, content: @Composable () -> Unit) {
+    if (backMotion.usesGlasmioSlide) return GlasmioSlidingPage(backMotion, animateEntry, content)
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val entry = remember(backMotion) { Animatable(if (animateEntry) 1f else 0f) }
     LaunchedEffect(entry) {
