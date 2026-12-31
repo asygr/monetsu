@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ MonetSU 的特色组合包括原生 API + 双兼容插件、凯撒模式、可�
 
 ### 1. 导入 API 源码
 
-MonetSU 客户端 API 源码位于 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四个所需 Android Library 模块。目前本仓库未提供经验证的公开 Maven 依赖坐标，建议使用指定发行标签的源码作为依赖，方便复现构建并保留 [API 许可](api/LICENSE) 和 [NOTICE](NOTICE) 的署名信息
+MonetSU 客户端 API 源码位于 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四个所需 Android Library 模块。Maven 依赖坐标已通过本地构建与独立客户端验证，远程引用须等待对应版本完成官方发布及下载核验，详见 [原生 SDK 指引](sdk/native-api/README.md)。源码方式建议使用指定发行标签作为依赖，方便复现构建并保留 [API 许可](api/LICENSE) 和 [NOTICE](NOTICE) 的署名信息
 
 以下以 60.27.0101 为例，在你自己的 Android 项目根目录中执行：
 

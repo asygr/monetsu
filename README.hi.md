@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub रिलीज़"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee रिलीज़"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ MonetSU स्वयं का API, दो संगतता प्लगइन
 
 ### 1. API स्रोत मॉड्यूल इंपोर्ट करें
 
-क्लाइंट API [api/](api) डायरेक्टरी में है और इसके लिए चार Android Library मॉड्यूल आवश्यक हैं: `aidl`, `shared`, `api` और `provider`। वर्तमान में यह रिपॉज़िटरी सत्यापित सार्वजनिक Maven डिपेंडेंसी कोऑर्डिनेट उपलब्ध नहीं कराती है। पुनरुत्पाद्य बिल्ड के लिए स्रोत मॉड्यूल के रिलीज़ टैग को निश्चित रखने तथा [API लाइसेंस](api/LICENSE) और [NOTICE](NOTICE) के श्रेय को बनाए रखने की सलाह दी जाती है।
+क्लाइंट API [api/](api) डायरेक्टरी में है और इसके लिए चार Android Library मॉड्यूल आवश्यक हैं: `aidl`, `shared`, `api` और `provider`। Maven डिपेंडेंसी कोऑर्डिनेट स्थानीय बिल्ड और एक स्वतंत्र क्लाइंट से सत्यापित हैं। संबंधित आधिकारिक SDK संस्करण प्रकाशित होने और उसके डाउनलोड सत्यापित होने के बाद ही उन्हें रिमोट रिपॉज़िटरी से उपयोग करें; [मूल SDK गाइड](sdk/native-api/README.md) देखें। पुनरुत्पाद्य बिल्ड के लिए स्रोत मॉड्यूल के रिलीज़ टैग को निश्चित रखने तथा [API लाइसेंस](api/LICENSE) और [NOTICE](NOTICE) के श्रेय को बनाए रखने की सलाह दी जाती है।
 
 उदाहरण के लिए, संस्करण 60.27.0101 का उपयोग करने के लिए अपने Android प्रोजेक्ट की रूट डायरेक्टरी से यह कमांड चलाएँ:
 

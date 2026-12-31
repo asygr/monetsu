@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="إصدارات GitHub"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="إصدارات Gitee"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ MonetSU مشروع مستقل الصيانة لتطوير Android وتصحيح �
 
 ### 1. استيراد الوحدات المصدرية لواجهة API
 
-توجد واجهة API للعميل في [api/](api) وتتطلب أربع وحدات Android Library: `aidl` و`shared` و`api` و`provider`. لا يوفر هذا المستودع حاليًا معرّفات تبعيات Maven عامة متحقّقًا منها. نوصي بتثبيت وسم إصدار الوحدات المصدرية لضمان إمكانية إعادة إنتاج البناء، والإبقاء على [ترخيص API](api/LICENSE) ونسبة العمل إلى أصحابه في [NOTICE](NOTICE).
+توجد واجهة API للعميل في [api/](api) وتتطلب أربع وحدات Android Library: `aidl` و`shared` و`api` و`provider`. تم التحقق من معرّفات تبعيات Maven بالبناء المحلي وعميل مستقل. لا تستخدمها عن بُعد إلا بعد نشر الإصدار الرسمي المقابل من SDK والتحقق من تنزيلاته، راجع [دليل SDK الأصلية](sdk/native-api/README.md). عند دمج المصدر، نوصي بتثبيت وسم الإصدار لضمان إمكانية إعادة إنتاج البناء، والإبقاء على [ترخيص API](api/LICENSE) ونسبة العمل إلى أصحابه في [NOTICE](NOTICE).
 
 على سبيل المثال، نفّذ الأمر التالي من جذر مشروع Android الخاص بك لاستخدام الإصدار 60.27.0101:
 

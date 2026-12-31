@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ If you are developing an ADB utility, app manager, or other Android app, you can
 
 ### 1. Import the API source modules
 
-The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. This repository does not currently provide verified public Maven dependency coordinates. We recommend pinning a release tag of the source modules for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
+The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. The Maven coordinates have been verified through local builds and an independent client. Use them remotely only once the corresponding official SDK version is published and its downloads verified; see the [native SDK guide](sdk/native-api/README.md). For source integration, we recommend pinning a release tag for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
 
 For example, run this from the root of your own Android project to use version 60.27.0101:
 

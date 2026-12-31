@@ -1,14 +1,14 @@
 # MonetSU 原生 API 接入示例 / Native MonetSU API client sample
 
-这是独立的、可构建的 Android Java 客户端示例，不是 MonetSU 管理器，也不是官方发行 APK。它使用仓库内的 MonetSU API 源码，并通过用户主动操作申请授权。只读取授权服务的 API 版本和运行 UID，不执行终端命令、不启动 ADB/Root、不修改系统设置、不提供背景服务
+这是独立的、可构建的 Android Java 客户端示例，不是 MonetSU 管理器，也不是官方发行 APK。它默认使用仓库内的 MonetSU API 源码，也可通过 [原生 SDK Maven 指引](../../sdk/native-api/README.md) 接入已验证的 SDK 发行版本，并通过用户主动操作申请授权。只读取授权服务的 API 版本和运行 UID，不执行终端命令、不启动 ADB/Root、不修改系统设置、不提供背景服务
 
-This is an independent, buildable Android Java client sample, not the MonetSU manager or an official release APK. It uses the repository's native MonetSU API source and requests authorization only on user action. It reads the authorized service's API version and UID; it never executes commands, starts ADB/Root, modifies device settings or runs a background service.
+This is an independent, buildable Android Java client sample, not the MonetSU manager or an official release APK. It uses the repository's native MonetSU API source by default. It can also consume a verified SDK release via the [native SDK Maven guide](../../sdk/native-api/README.md) and requests authorization only on user action. It reads the authorized service's API version and UID; it never executes commands, starts ADB/Root, modifies device settings or runs a background service.
 
 ## 构建 / Build
 
-要求 JDK 21、Android SDK Platform 36、Android Build Tools 36.0.0。最低支持 Android 12（API 31）。本示例与仓库主工程构建隔离，不需要 NDK、CMake、管理器签名凭据或其他 APK，不使用未验证的 Maven 发布坐标
+要求 JDK 21、Android SDK Platform 36、Android Build Tools 36.0.0。最低支持 Android 12（API 31）。本示例与仓库主工程构建隔离，不需要 NDK、CMake、管理器签名凭据或其他 APK，默认不使用远程 Maven 坐标
 
-Requires JDK 21, Android SDK Platform 36 and Android Build Tools 36.0.0. Minimum Android 12 (API 31). The sample has a separate Gradle project; it needs no NDK, CMake, manager build/signing credentials, other APKs or unverified Maven publication coordinates.
+Requires JDK 21, Android SDK Platform 36 and Android Build Tools 36.0.0. Minimum Android 12 (API 31). The sample has a separate Gradle project; it needs no NDK, CMake, manager build/signing credentials, other APKs or remote Maven coordinates in the default source mode.
 
 在完整的 [MonetSU 官方仓库](https://github.com/monetcarlos2026/MonetSU) 检出目录中，从仓库根目录执行。设置 `JAVA_HOME` 为 JDK 21 的路径、`ANDROID_HOME` 为本机 Android SDK 路径；也可在本示例目录（而非仓库根目录）配置 `local.properties` 的 `sdk.dir`
 
@@ -34,9 +34,22 @@ examples/native-api-client/app/build/outputs/apk/debug/app-debug.apk
 
 This APK uses ordinary debug signing and the package name `com.example.monetsuclient`. Install the debug APK only on an authorized test device using Android Studio or the system package installer. If another test app uses this package name, check its identity and signing certificate rather than replacing an unrelated app.
 
+## Maven SDK 验证模式 / Maven SDK verification mode
+
+使用已生成的本地 Maven 仓库构建同一客户端（不包括源码模块）/ Build the same client from locally emitted Maven artifacts without including any API source projects:
+
+```sh
+./gradlew -p sdk/native-api verifySdkArtifacts
+./gradlew -p examples/native-api-client :app:assembleDebug \
+  -PmonetsuSdkVersion=60.27.0101 \
+  "-PmonetsuSdkRepositoryDir=$PWD/sdk/native-api/build/repository"
+```
+
+只有官方发布并核验后，才省略 `monetsuSdkRepositoryDir` 使用 GitHub Packages；配置及认证方式见 [SDK 指引](../../sdk/native-api/README.md)。Omit `monetsuSdkRepositoryDir` only after the matching official package release has been published and verified; this uses GitHub Packages with the credentials described in the SDK guide.
+
 ## 接入模式 / Integration
 
-- `settings.gradle` 直接引用主仓库的 `api/aidl`、`api/shared`、`api/api`、`api/provider` 模块，不需要先构建管理器。/ Directly includes the four official local source modules without building the manager.
+- 默认源码模式的 `settings.gradle` 直接引用主仓库的 `api/aidl`、`api/shared`、`api/api`、`api/provider` 模块，不需要先构建管理器。/ Source mode directly includes the four official local source modules without building the manager.
 - Manifest 使用独立的 `${applicationId}.monetsu` Provider authority，保留 `android.permission.INTERACT_ACROSS_USERS_FULL` 保护，限定单进程；客户端协议标记 `moe.shizuku.manager.permission.API_V23` 不是授权本身。/ Uses the protected native Provider authority in a single process. The compatibility protocol marker alone grants no access.
 - `SampleApplication` 在 Provider 创建前关闭自动 Sui 初始化，示例不会自动接入其他管理器。/ Disables automatic Sui initialization before Provider creation.
 - `MainActivity` 由 MonetSU Binder 生命周期监听器和用户点击触发授权请求；只在授权服务确认允许后读取信息，Binder 断开、拒绝、授权撤销和异常时禁用操作。/ Uses native MonetSU Binder lifecycle listeners and the user-initiated permission request. It disables operations on disconnect, denial, revocation or exceptions.

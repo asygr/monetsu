@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ CI 比較依據 2026-12-30（臺北時間，UTC+8）各專案公開 GitHub Actio
 
 ### 1. 匯入 API 原始碼
 
-MonetSU 用戶端 API 原始碼位於 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四個必要的 Android Library 模組。目前此儲存庫未提供經驗證的公開 Maven 依賴座標，建議使用指定發行標籤的原始碼作為依賴，以利重現建置並保留 [API 授權條款](api/LICENSE) 與 [NOTICE](NOTICE) 的署名資訊
+MonetSU 用戶端 API 原始碼位於 [api/](api)，包含 `aidl`、`shared`、`api` 和 `provider` 四個必要的 Android Library 模組。Maven 依賴座標已通過本機建置與獨立用戶端驗證，遠端引用須待對應版本完成官方發行及下載驗證，詳見 [原生 SDK 指引](sdk/native-api/README.md)。原始碼方式建議使用指定發行標籤作為依賴，以利重現建置並保留 [API 授權條款](api/LICENSE) 與 [NOTICE](NOTICE) 的署名資訊
 
 以下以 60.27.0101 為例，在自己的 Android 專案根目錄執行：
 

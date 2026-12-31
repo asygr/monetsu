@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ MonetSU — самостоятельно поддерживаемый проек
 
 ### 1. Импорт исходного кода API
 
-Клиентский API находится в каталоге [api/](api) и требует четыре модуля Android Library: `aidl`, `shared`, `api` и `provider`. В этом репозитории пока нет проверенных публичных Maven-координат зависимостей. Рекомендуется импортировать исходный код с конкретным тегом релиза для воспроизводимой сборки и сохранить указание авторства из [лицензии API](api/LICENSE) и [NOTICE](NOTICE).
+Клиентский API находится в каталоге [api/](api) и требует четыре модуля Android Library: `aidl`, `shared`, `api` и `provider`. Maven-координаты проверены локальной сборкой и независимым клиентом. Используйте их из удалённого репозитория только после официальной публикации соответствующей версии SDK и проверки загружаемых файлов; см. [руководство по нативному SDK](sdk/native-api/README.md). Рекомендуется импортировать исходный код с конкретным тегом релиза для воспроизводимой сборки и сохранить указание авторства из [лицензии API](api/LICENSE) и [NOTICE](NOTICE).
 
 Например, для использования версии 60.27.0101 выполните в корне собственного Android-проекта:
 

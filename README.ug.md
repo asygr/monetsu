@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub نەشرلىرى"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee نەشرلىرى"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -316,7 +316,7 @@ CI سېلىشتۇرۇشى 2026-12-30 (ئۈرۈمچىنىڭ رەسمىي ۋاقت
 
 ### 1. API مەنبە مودۇللىرىنى كىرگۈزۈش
 
-خېرىدار API سى [api/](api) مۇندەرىجىسىدە بولۇپ، تۆت Android Library مودۇلى لازىم: `aidl`، `shared`، `api` ۋە `provider`. بۇ كود ئامبىرى ھازىرچە دەلىللەنگەن ئاممىۋى Maven بېقىنىش كوردىناتلىرىنى تەمىنلىمەيدۇ. قايتا ھاسىل قىلغىلى بولىدىغان ياساش ئۈچۈن مەنبە مودۇللىرىنىڭ نەشر بەلگىسىنى مۇقىملاشتۇرۇپ، [API ئىجازەتنامىسىنى](api/LICENSE) ۋە [NOTICE](NOTICE) دا كۆرسىتىلگەن مەنبە ۋە ئاپتور ئۇچۇرلىرىنى ساقلاش تەۋسىيە قىلىنىدۇ.
+خېرىدار API سى [api/](api) مۇندەرىجىسىدە بولۇپ، تۆت Android Library مودۇلى لازىم: `aidl`، `shared`، `api` ۋە `provider`. Maven بېقىنىش كوردىناتلىرى يەرلىك ياساش ۋە مۇستەقىل خېرىدار ئەپى ئارقىلىق دەلىللەندى. ماس رەسمىي SDK نەشرى ئېلان قىلىنىپ، چۈشۈرۈش ھۆججەتلىرى دەلىللەنگەندىن كېيىنلا يىراقتىن ئىشلىتىڭ؛ [ئەسلى SDK قوللانمىسىغا](sdk/native-api/README.md) قاراڭ. قايتا ھاسىل قىلغىلى بولىدىغان ياساش ئۈچۈن مەنبە مودۇللىرىنىڭ نەشر بەلگىسىنى مۇقىملاشتۇرۇپ، [API ئىجازەتنامىسىنى](api/LICENSE) ۋە [NOTICE](NOTICE) دا كۆرسىتىلگەن مەنبە ۋە ئاپتور ئۇچۇرلىرىنى ساقلاش تەۋسىيە قىلىنىدۇ.
 
 مەسىلەن، 60.27.0101 نەشرىنى ئىشلىتىش ئۈچۈن تۆۋەندىكى بۇيرۇقنى ئۆز Android تۈرىڭىزنىڭ يىلتىز مۇندەرىجىسىدە ئىجرا قىلىڭ:
 

@@ -39,7 +39,7 @@
 <p align="center">
   <a href="https://github.com/monetcarlos2026/MonetSU/releases"><img src="docs/badges/download-github.svg" height="26" alt="GitHub Releases"></a>
   <a href="https://gitee.com/monetcarlos/monetsu/releases"><img src="docs/badges/download-gitee.svg" height="26" alt="Gitee Releases"></a>
-  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="https://github.com/NEORUAA/Glasmio/tree/ee1e02054de7e70339ee43f25a3efb5885c18350">Glasmio 0.1.8</a>
+  <br><a href="https://github.com/monetcarlos2026/MonetSU/releases/tag/v60.27.0101"><strong>MonetSU 60.27.0101</strong></a> · <a href="CHANGELOG.md">CHANGELOG</a>
 </p>
 
 <p align="center">
@@ -222,7 +222,7 @@ El modo offline prepara un ayudante local autorizado para la sesión de arranque
 
 [Ejemplo compilable de cliente API nativa (Java)](examples/native-api-client/README.md)
 
-La API cliente se mantiene en [api/](api), bajo MIT. Se requieren cuatro módulos: `aidl`, `shared`, `api` y `provider`. No hay coordenadas Maven públicas verificadas; fija una etiqueta de versión y conserva las licencias. Consulta la [guía completa con configuración Gradle, Manifest y código Java](README.en.md#developer-guide-monetsu-authorization) y el [ejemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
+La API cliente se mantiene en [api/](api), bajo MIT. Se requieren cuatro módulos: `aidl`, `shared`, `api` y `provider`. Las coordenadas Maven se han verificado mediante compilación local y un cliente independiente; úsalas de forma remota solo después de publicar y verificar las descargas de la versión oficial del SDK. Consulta la [guía del SDK nativo](sdk/native-api/README.md). Para usar el código fuente, fija una etiqueta de versión y conserva las licencias. Consulta la [guía completa con configuración Gradle, Manifest y código Java](README.en.md#developer-guide-monetsu-authorization) y el [ejemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
 
 | API | Propósito |
 | --- | --- |
