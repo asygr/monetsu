@@ -316,7 +316,7 @@ Jika Anda mengembangkan utilitas ADB, pengelola aplikasi, atau aplikasi Android 
 
 ### 1. Impor modul kode sumber API
 
-API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Repositori ini belum menyediakan koordinat dependensi Maven publik yang telah diverifikasi. Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
+API klien berada di [api/](api) dan membutuhkan empat modul Android Library: `aidl`, `shared`, `api`, dan `provider`. Koordinat dependensi Maven telah diverifikasi melalui build lokal dan klien independen. Gunakan dari repositori jarak jauh hanya setelah versi SDK resmi yang sesuai diterbitkan dan unduhannya diverifikasi; lihat [panduan SDK native](sdk/native-api/README.md). Kami menyarankan menetapkan tag rilis modul sumber untuk build yang dapat direproduksi serta mempertahankan atribusi [lisensi API](api/LICENSE) dan [NOTICE](NOTICE).
 
 Sebagai contoh, jalankan perintah berikut dari direktori utama proyek Android Anda untuk menggunakan versi 60.27.0101:
 

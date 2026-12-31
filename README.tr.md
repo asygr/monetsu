@@ -316,7 +316,7 @@ Bir ADB aracı, uygulama yöneticisi veya başka bir Android uygulaması gelişt
 
 ### 1. API kaynak modüllerini içe aktarın
 
-İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Bu depo şu anda doğrulanmış herkese açık Maven bağımlılık koordinatları sunmamaktadır. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
+İstemci API'si [api/](api) dizinindedir ve dört Android Library modülü gerektirir: `aidl`, `shared`, `api` ve `provider`. Maven bağımlılık koordinatları yerel derleme ve bağımsız bir istemciyle doğrulandı. Uzak depodan yalnızca ilgili resmi SDK sürümü yayımlandıktan ve indirilen dosyalar doğrulandıktan sonra kullanın; [yerel SDK rehberine](sdk/native-api/README.md) bakın. Tekrarlanabilir derlemeler için kaynak modüllerin sürüm etiketini sabitlemenizi, [API lisansını](api/LICENSE) ve [NOTICE](NOTICE) içindeki kaynak atıflarını korumanızı öneririz.
 
 Örneğin, 60.27.0101 sürümünü kullanmak için kendi Android projenizin kök dizininde şu komutu çalıştırın:
 

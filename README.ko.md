@@ -316,7 +316,7 @@ ADB 유틸리티, 앱 관리자 또는 기타 Android 앱을 개발할 때 Monet
 
 ### 1. API 소스 모듈 가져오기
 
-클라이언트 API는 [api/](api)에 있으며 `aidl`, `shared`, `api`, `provider`라는 네 개의 Android Library 모듈이 필요합니다. 현재 이 저장소에는 검증된 공개 Maven 의존성 좌표가 없습니다. 빌드 재현성을 위해 소스 모듈의 릴리스 태그를 고정하고 [API 라이선스](api/LICENSE) 및 [NOTICE](NOTICE)의 출처 표기를 유지하는 것을 권장합니다.
+클라이언트 API는 [api/](api)에 있으며 `aidl`, `shared`, `api`, `provider`라는 네 개의 Android Library 모듈이 필요합니다. Maven 의존성 좌표는 로컬 빌드와 독립 클라이언트로 검증되었습니다. 해당 공식 SDK 버전이 게시되고 다운로드 검증이 완료된 후에만 원격 저장소에서 사용하세요. [네이티브 SDK 가이드](sdk/native-api/README.md)를 참조하세요. 빌드 재현성을 위해 소스 모듈의 릴리스 태그를 고정하고 [API 라이선스](api/LICENSE) 및 [NOTICE](NOTICE)의 출처 표기를 유지하는 것을 권장합니다.
 
 예를 들어 60.27.0101 버전을 사용하려면 자신의 Android 프로젝트 루트에서 다음을 실행합니다.
 

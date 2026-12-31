@@ -1,0 +1,230 @@
+// MonetSU native Android client SDK. No manager APK, signing key or publishing CI.
+plugins {
+    id 'com.android.library' apply false
+}
+
+def sourceRoot = file('../..')
+def sourceBuild = new File(sourceRoot, 'build.gradle').getText('UTF-8')
+def releaseVersion = (sourceBuild =~ /(?m)^\s*versionName\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*$/)
+if (!releaseVersion.find()) {
+    throw new GradleException('Unable to determine the MonetSU release version')
+}
+def sdkVersion = releaseVersion.group(1)
+def sdkGroup = 'com.monetcarlos.monetsu'
+def sdkTag = "v${sdkVersion}"
+def githubPublishing = providers.gradleProperty('monetsuPublishGitHub').map { it.toBoolean() }.orElse(false).get()
+def localMavenRepo = layout.buildDirectory.dir('repository')
+
+def verifySdkArtifacts = tasks.register('verifySdkArtifacts', Exec) {
+    group = 'verification'
+    description = 'Validate the actual local Maven SDK archives, dependency metadata and licenses.'
+    dependsOn 'publishSdkLocally'
+    commandLine 'python3', file('verify_sdk.py'), sdkVersion, '--repository', localMavenRepo.get().asFile
+}
+
+def verifyRemoteSdkAbsent
+if (githubPublishing) {
+    verifyRemoteSdkAbsent = tasks.register('verifyRemoteSdkAbsent', Exec) {
+        group = 'verification'
+        description = 'Check remote package versions are absent; never overwrite or delete them.'
+        dependsOn verifySdkArtifacts
+        commandLine 'python3', file('verify_sdk.py'), sdkVersion, '--repository', localMavenRepo.get().asFile,
+                '--remote', 'absent'
+    }
+}
+
+def sdkDescriptions = [
+    aidl: 'Type-safe Binder interfaces used by the MonetSU native client (upstream-compatible wire protocol).',
+    shared: 'Constants and shared utilities of the MonetSU native client.',
+    api: 'MonetSU native client for authorization, Binder lifecycle and authorized system-service access.',
+    provider: 'Protected ContentProvider used to receive the MonetSU service Binder.'
+]
+
+// The source modules are part of the same repository and use the official source files.
+// A release tag must exist and its client source must be clean before a remote upload.
+def verifyOfficialSdkSources = tasks.register('verifyOfficialSdkSources') {
+    description = 'Verify that SDK client sources and API license match the checked-out official release tag.'
+    group = 'verification'
+    doLast {
+        def paths = ['api/aidl', 'api/shared', 'api/api', 'api/provider', 'api/LICENSE', 'LICENSE', 'NOTICE']
+        def git = { List<String> arguments ->
+            def result = providers.exec {
+                workingDir sourceRoot
+                commandLine(['git'] + arguments)
+                ignoreExitValue = true
+            }
+            if (result.result.get().exitValue != 0) {
+                throw new GradleException("Git source verification failed: ${arguments.join(' ')}")
+            }
+            result.standardOutput.asText.get().trim()
+        }
+        git(['rev-parse', '--verify', "refs/tags/${sdkTag}^{commit}"])
+        git(['diff', '--exit-code', sdkTag, '--'] + paths)
+        def untracked = git(['ls-files', '--others', '--exclude-standard', '--'] + paths)
+        if (untracked) throw new GradleException("Unexpected untracked client SDK source: ${untracked}")
+    }
+}
+
+subprojects { clientModule ->
+    group = sdkGroup
+    version = sdkVersion
+    // Keep independent SDK outputs away from the manager and the source-based example.
+    layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("modules/${clientModule.name}"))
+
+    apply plugin: 'maven-publish'
+
+    plugins.withId('com.android.library') {
+        android {
+            compileSdk 36
+            buildToolsVersion '36.0.0'
+            defaultConfig {
+                minSdk 31
+                targetSdk 36
+            }
+            publishing {
+                singleVariant('release') {
+                    withSourcesJar()
+                }
+            }
+        }
+
+        // Internal manager/server offline-starter IPC is not a third-party client API.
+        // Keep the manager's normal build untouched.
+        if (clientModule.name == 'aidl') {
+            def clientAidlDir = layout.buildDirectory.dir('generated/clientAidl')
+            def syncClientAidl = tasks.register('syncClientAidl', Sync) {
+                from file('src/main/aidl')
+                into clientAidlDir
+                include 'moe/shizuku/server/IRemoteProcess.aidl',
+                        'moe/shizuku/server/IShizukuApplication.aidl',
+                        'moe/shizuku/server/IShizukuService.aidl',
+                        'moe/shizuku/server/IShizukuServiceConnection.aidl'
+            }
+            android.sourceSets.main.aidl.setSrcDirs([clientAidlDir.get().asFile])
+            tasks.matching { it.name.startsWith('compile') && it.name.endsWith('Aidl') }.configureEach {
+                dependsOn syncClientAidl
+            }
+            tasks.withType(Jar).configureEach {
+                if (name == 'sourceReleaseJar') {
+                    dependsOn syncClientAidl
+                    from(clientAidlDir) { into 'aidl' }
+                }
+            }
+        }
+
+        // Unique META-INF names keep notices in each AAR/classes.jar even if clients
+        // depend on all four libraries. The broader repository NOTICE is attribution,
+        // not a list of binaries included in the SDK.
+        def noticeDir = layout.buildDirectory.dir('generated/monetsuSdkNotices')
+        def syncNotices = tasks.register('syncSdkNotices', Sync) {
+            into noticeDir
+            into("META-INF/monetsu-sdk/${clientModule.name}") {
+                from(new File(sourceRoot, 'api/LICENSE')) { rename { 'API-LICENSE' } }
+                from(new File(sourceRoot, 'LICENSE')) { rename { 'PROJECT-LICENSE' } }
+                from(new File(sourceRoot, 'NOTICE'))
+            }
+        }
+        android.sourceSets.main.resources.srcDir(noticeDir.get().asFile)
+        tasks.named('preBuild').configure { dependsOn syncNotices }
+        tasks.matching { it.name.startsWith('process') && it.name.endsWith('JavaRes') }.configureEach {
+            dependsOn syncNotices
+        }
+        tasks.withType(Jar).configureEach {
+            if (name == 'sourceReleaseJar') {
+                dependsOn syncNotices
+                from(noticeDir)
+            }
+        }
+
+        // AGP creates the release component after evaluation.
+        afterEvaluate {
+            publishing {
+                publications {
+                    release(MavenPublication) {
+                        from components.release
+                        groupId = sdkGroup
+                        artifactId = clientModule.name
+                        version = sdkVersion
+                        pom {
+                            name = "MonetSU Native SDK - ${clientModule.name}"
+                            description = sdkDescriptions[clientModule.name]
+                            url = 'https://github.com/monetcarlos2026/MonetSU'
+                            licenses {
+                                license {
+                                    name = 'MIT License'
+                                    url = 'https://opensource.org/license/mit'
+                                    distribution = 'repo'
+                                }
+                            }
+                            developers {
+                                developer {
+                                    id = 'monetcarlos2026'
+                                    name = 'MonetCarlos'
+                                    url = 'https://github.com/monetcarlos2026'
+                                }
+                            }
+                            scm {
+                                connection = 'scm:git:https://github.com/monetcarlos2026/MonetSU.git'
+                                url = 'https://github.com/monetcarlos2026/MonetSU'
+                                tag = sdkTag
+                            }
+                        }
+                    }
+                }
+                repositories {
+                    maven {
+                        name = 'Sdk'
+                        url = localMavenRepo
+                    }
+                    if (githubPublishing) {
+                        maven {
+                            name = 'GitHubPackages'
+                            url = uri('https://maven.pkg.github.com/monetcarlos2026/monetsu')
+                            credentials {
+                                username = providers.environmentVariable('GITHUB_ACTOR').orNull
+                                password = providers.environmentVariable('GITHUB_PACKAGES_TOKEN')
+                                        .orElse(providers.environmentVariable('GITHUB_TOKEN')).orNull
+                            }
+                        }
+                    }
+                }
+            }
+            // No remote repository or publishing task exists unless deliberately enabled.
+            // The exact tagged source is verified before each remote publication.
+            tasks.withType(PublishToMavenRepository).configureEach {
+                def prerequisites = [
+                    aidl: [],
+                    shared: ['aidl'],
+                    api: ['aidl', 'shared'],
+                    provider: ['api']
+                ][clientModule.name]
+                prerequisites.each { prerequisite ->
+                    dependsOn ":${prerequisite}:publishReleasePublicationTo${repository.name}Repository"
+                }
+                if (repository.name == 'GitHubPackages') {
+                    dependsOn verifyOfficialSdkSources, verifyRemoteSdkAbsent
+                    doFirst {
+                        if (!providers.environmentVariable('GITHUB_ACTOR').isPresent() ||
+                                !providers.environmentVariable('GITHUB_PACKAGES_TOKEN')
+                                        .orElse(providers.environmentVariable('GITHUB_TOKEN')).isPresent()) {
+                            throw new GradleException('Set GITHUB_ACTOR and a GitHub Packages write token in the environment')
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.register('publishSdkLocally') {
+    group = 'publishing'
+    description = 'Build the four release AARs, source archives and Maven metadata into build/repository.'
+    dependsOn(subprojects.collect { "${it.path}:publishReleasePublicationToSdkRepository" })
+}
+if (githubPublishing) {
+    tasks.register('publishSdkToGitHubPackages') {
+        group = 'publishing'
+        description = 'Manually publish the verified SDK release to GitHub Packages.'
+        dependsOn(subprojects.collect { "${it.path}:publishReleasePublicationToGitHubPackagesRepository" })
+    }
+}

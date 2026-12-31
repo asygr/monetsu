@@ -1,0 +1,26 @@
+// Isolated publisher: only the native client API libraries, never manager/server APKs.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id 'com.android.library' version '9.3.1'
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'MonetSUNativeApiSDK'
+def apiRoot = new File(settingsDir, '../../api')
+['aidl', 'shared', 'api', 'provider'].each { module ->
+    include ":$module"
+    project(":$module").projectDir = new File(apiRoot, module)
+}

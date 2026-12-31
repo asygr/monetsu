@@ -222,7 +222,7 @@ Modo offline prepara um auxiliar local autorizado para a sessão de boot atual; 
 
 [Exemplo compilável de cliente da API nativa (Java)](examples/native-api-client/README.md)
 
-API cliente em [api/](api), sob MIT. São quatro módulos necessários: `aidl`, `shared`, `api` e `provider`. Não existem coordenadas Maven públicas verificadas; fixe uma tag de versão e mantenha licenças. Consulte o [guia completo com Gradle, Manifest e Java](README.en.md#developer-guide-monetsu-authorization) e o [exemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
+API cliente em [api/](api), sob MIT. São quatro módulos necessários: `aidl`, `shared`, `api` e `provider`. As coordenadas Maven foram verificadas por compilação local e um cliente independente; use-as remotamente apenas depois da publicação oficial da versão do SDK e da verificação dos downloads. Consulte o [guia do SDK nativo](sdk/native-api/README.md). Para usar o código-fonte, fixe uma tag de versão e mantenha as licenças. Consulte o [guia completo com Gradle, Manifest e Java](README.en.md#developer-guide-monetsu-authorization) e o [exemplo de Activity](docs/developer/MonetSUAuthorizationActivity.java)
 
 | API | Finalidade |
 | --- | --- |

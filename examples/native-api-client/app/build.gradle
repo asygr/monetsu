@@ -20,8 +20,14 @@ android {
 }
 
 dependencies {
-    implementation project(':api')
-    implementation project(':provider')
+    def sdkVersion = providers.gradleProperty('monetsuSdkVersion').orNull
+    if (sdkVersion == null) {
+        implementation project(':api')
+        implementation project(':provider')
+    } else {
+        implementation "com.monetcarlos.monetsu:api:$sdkVersion"
+        implementation "com.monetcarlos.monetsu:provider:$sdkVersion"
+    }
     // Match the API modules so their public annotation types are present at compile time.
     implementation 'androidx.annotation:annotation:1.3.0'
 }

@@ -11,20 +11,52 @@ pluginManagement {
     }
 }
 
+// The default remains checked-out source. Artifact mode is an independent
+// consumer smoke test and also demonstrates real Maven package integration.
+def sdkVersion = providers.gradleProperty('monetsuSdkVersion').orNull
+def sdkRepositoryDir = providers.gradleProperty('monetsuSdkRepositoryDir').orNull
+def githubUser = providers.environmentVariable('GITHUB_ACTOR').orNull
+def githubToken = providers.environmentVariable('GITHUB_PACKAGES_TOKEN')
+        .orElse(providers.environmentVariable('GITHUB_TOKEN')).orNull
+if (sdkRepositoryDir != null && sdkVersion == null) {
+    throw new GradleException('monetsuSdkRepositoryDir requires monetsuSdkVersion')
+}
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
         mavenCentral()
+        if (sdkVersion != null) {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        name = 'MonetSUNativeSdk'
+                        if (sdkRepositoryDir != null) {
+                            url = uri(file(sdkRepositoryDir))
+                        } else {
+                            url = uri('https://maven.pkg.github.com/monetcarlos2026/monetsu')
+                            credentials {
+                                username = githubUser
+                                password = githubToken
+                            }
+                        }
+                    }
+                }
+                filter { includeGroup('com.monetcarlos.monetsu') }
+            }
+        }
     }
 }
 
 rootProject.name = 'MonetSUApiClientSample'
 include ':app'
 
-// Use the checked-out API source, not unverified published Maven coordinates.
-def apiRoot = new File(settingsDir, '../../api')
-['aidl', 'shared', 'api', 'provider'].each { module ->
-    include ":$module"
-    project(":$module").projectDir = new File(apiRoot, module)
+// No client API source projects are included when testing external artifacts.
+if (sdkVersion == null) {
+    def apiRoot = new File(settingsDir, '../../api')
+    ['aidl', 'shared', 'api', 'provider'].each { module ->
+        include ":$module"
+        project(":$module").projectDir = new File(apiRoot, module)
+    }
 }

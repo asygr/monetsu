@@ -1,0 +1,104 @@
+name: Publish native SDK (manual)
+
+# Never publish packages automatically from a push, tag, PR, or schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing official app release tag (e.g. v60.27.0101)
+        required: true
+        type: string
+      release_commit:
+        description: Exact 40-character source commit of that official release tag
+        required: true
+        type: string
+      confirm_publish:
+        description: Confirm publishing the four native SDK packages (no APK or Release changes)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monetsu-native-sdk-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'monetcarlos2026/MonetSU' && github.ref == 'refs/heads/main' && inputs.confirm_publish == true
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify requested source tag and existing official release
+        id: release
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_COMMIT: ${{ inputs.release_commit }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RELEASE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")" == "$RELEASE_COMMIT" ]]
+          version="$(sed -nE "s/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*'([0-9]+\.[0-9]+\.[0-9]+)'[[:space:]]*$/\1/p" build.gradle)"
+          [[ "v$version" == "$RELEASE_TAG" ]]
+          [[ -z "$(git status --porcelain -- api/aidl api/shared api/api api/provider api/LICENSE LICENSE NOTICE)" ]]
+          git diff --exit-code "$RELEASE_COMMIT" -- api/aidl api/shared api/api api/provider api/LICENSE LICENSE NOTICE
+          release_json="$(gh release view "$RELEASE_TAG" --json tagName,isDraft,isPrerelease)"
+          [[ "$(jq -r '.tagName' <<< "$release_json")" == "$RELEASE_TAG" ]]
+          [[ "$(jq -r '.isDraft or .isPrerelease' <<< "$release_json")" == false ]]
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install required Android SDK platform and build tools only
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager_path="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdkmanager_path" ]]; then sdkmanager_path="$(command -v sdkmanager)"; fi
+          set +o pipefail
+          yes | "$sdkmanager_path" --sdk_root="$ANDROID_HOME" --licenses > /dev/null
+          set -o pipefail
+          "$sdkmanager_path" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0"
+      - name: Build and verify four SDK modules locally
+        run: ./gradlew --no-daemon --console=plain -p sdk/native-api verifyOfficialSdkSources verifySdkArtifacts
+      - name: Consume SDK through its local Maven repository
+        shell: bash
+        env:
+          SDK_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          ./gradlew --no-daemon --console=plain -p examples/native-api-client :app:assembleDebug \
+            "-PmonetsuSdkVersion=$SDK_VERSION" \
+            "-PmonetsuSdkRepositoryDir=$GITHUB_WORKSPACE/sdk/native-api/build/repository"
+      - name: Check remote versions and publish SDK packages
+        shell: bash
+        env:
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          ./gradlew --no-daemon --console=plain -p sdk/native-api \
+            -PmonetsuPublishGitHub=true publishSdkToGitHubPackages
+      - name: Verify registry downloads exactly match the local artifacts
+        env:
+          SDK_VERSION: ${{ steps.release.outputs.version }}
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 sdk/native-api/verify_sdk.py "$SDK_VERSION" --remote matching
+      - name: Build independent client against the published registry
+        env:
+          SDK_VERSION: ${{ steps.release.outputs.version }}
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew --no-daemon --console=plain --refresh-dependencies -p examples/native-api-client :app:assembleDebug \
+            "-PmonetsuSdkVersion=$SDK_VERSION"

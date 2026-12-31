@@ -316,7 +316,7 @@ If you are developing an ADB utility, app manager, or other Android app, you can
 
 ### 1. Import the API source modules
 
-The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. This repository does not currently provide verified public Maven dependency coordinates. We recommend pinning a release tag of the source modules for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
+The client API is in [api/](api) and requires four Android Library modules: `aidl`, `shared`, `api`, and `provider`. The Maven coordinates have been verified through local builds and an independent client. Use them remotely only once the corresponding official SDK version is published and its downloads verified; see the [native SDK guide](sdk/native-api/README.md). For source integration, we recommend pinning a release tag for reproducible builds and retaining the [API license](api/LICENSE) and [NOTICE](NOTICE) attribution.
 
 For example, run this from the root of your own Android project to use version 60.27.0101:
 
